@@ -1,6 +1,6 @@
 # Spectral-gap undecidability survives every small translation-invariant perturbation of the same range in three dimensions
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026.
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions); version 1.0.0: [10.5281/zenodo.24853343](https://doi.org/10.5281/zenodo.24853343).
 
 ## Abstract
 
@@ -61,6 +61,6 @@ The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 A
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *Spectral-gap undecidability survives every small translation-invariant perturbation of the same range in three dimensions*. Version 1.0.0. Zenodo. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *Spectral-gap undecidability survives every small translation-invariant perturbation of the same range in three dimensions*. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24853343. [Citation metadata](CITATION.cff)
 
 The paper and documentation are licensed under CC BY 4.0. The build script and the contents of `paper/programs/` are available under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)

@@ -3,6 +3,7 @@ message: |-
   Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
 title: "Spectral-gap undecidability survives every small translation-invariant perturbation of the same range in three dimensions"
 version: 1.0.0
+doi: "10.5281/zenodo.24853342"
 date-released: '2026-12-04'
 license: CC-BY-4.0
 authors:
