@@ -1,0 +1,51 @@
+{
+  "title": "Spectral-gap undecidability survives every small translation-invariant perturbation of the same range in three dimensions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-04",
+  "creators": [
+    {
+      "name": "Douglas, Seth",
+      "orcid": "0009-0007-4708-3252"
+    },
+    {
+      "name": "Mghirbi, Nidhal",
+      "orcid": "0009-0005-6534-1118"
+    }
+  ],
+  "description": "The theorem of Cubitt, Pérez-García and Wolf states that no algorithm decides whether a translation-invariant quantum spin Hamiltonian is gapped or gapless. The authors wrote that they did not know how stable this is to small deviations. We prove that in three dimensions undecidability survives every small translation-invariant error of the same range, without a protecting symmetry. There exist a computable family of fixed-range Hamiltonians on open cubes and a radius r>0 such that, for every translation-invariant perturbation V of the same range with norm below r, added to every member, no algorithm separates the gapped members from the gapless ones. The perturbation acts on the whole site space and may have noncomputable coefficients. Which members are gapped changes with V, and we show that it must. A computation decides whether two static gauge charges lie in one connected component, where they neutralize and the ground state is unique and gapped, or in two, where screening forces a particle onto a boundary edge whose motion fills a dense band at the bottom of the spectrum. The constants are shown to exist rather than computed. Under the common translation-invariant error every member on tori is neither gapped nor gapless. On cubes grown from a fixed corner, every bounded iid law of signed occupation energies in the same ball also leaves the two promises almost surely inseparable, with one field shared by all inputs. In the plane, we prove that the stability method used here cannot protect a reference whose local order varies macroscopically in space, such as a tiling pattern. We also prove that one two-dimensional Hamiltonian keeps a gapless edge band under every small translation-invariant perturbation of the same range, without an imposed symmetry.",
+  "keywords": [
+    "spectral gap",
+    "undecidability",
+    "quantum spin systems",
+    "translation-invariant Hamiltonians",
+    "stability of gapped ground states",
+    "computable inseparability",
+    "lattice gauge theory",
+    "local indistinguishability",
+    "random disorder",
+    "edge states"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "notes": "Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Apsiape/robust-spectral-gap-undecidability/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24823426",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24793143",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

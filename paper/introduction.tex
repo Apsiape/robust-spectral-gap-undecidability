@@ -1,0 +1,59 @@
+\section{Introduction}\label{sec:introduction}
+The theorem of Cubitt, P\'erez-Garc\'ia and Wolf states that the spectral gap is undecidable. The authors wrote that they ``do not know how stable the results are to small deviations'' \cite[Discussion]{cpw15}. Castilla-Castellano and Lucia subsequently showed that an arbitrarily weak common onsite perturbation makes the gap problem decidable for the one-dimensional family they study \cite[Theorems 6 and 18]{ccl}. What would a positive stability result mean? Proposition~\ref{prop:uniform} shows that a bounded computable family cannot retain an undecidable label at every input under every perturbation of one uniform radius. The question is whether undecidability survives after one perturbation is fixed and applied to the entire family.
+
+We prove that it does. One computable family in three dimensions remains undecidable after every sufficiently small translation-invariant perturbation of its full interaction table, of the same range. Couplings in a material are never known exactly; the theorem shows that the undecidability of the spectral gap does not rest on exact couplings, provided the errors are translation invariant. On anchored cubes, bounded iid scalar occupation energies in the same ball also leave the two promises almost surely inseparable for this family.
+
+The physical mechanism is a charge that must move. Computation decides which connected component contains a marked vertex. If two static binary gauge charges lie in the same component, they neutralize and the ground state is unique and gapped. Otherwise screening forces a particle onto a line, where its motion produces a dense low-energy band. Gauge averaging makes its transport string locally invisible. A conservation law need not be an imposed symmetry: energetic charge constraints suffice even when perturbations create particles.
+
+\paragraph{Scope.}
+The theorem concerns open cubes, zero temperature, fixed local dimension and range, and existential fixed constants defining a computable family. The common Hermitian perturbation has that same range, may mix all registers and may have noncomputable coefficients. The hard inputs can change with it. Random hopping and fields on the controls remain open. The copied configuration forest occupies the cube, while its zero tests, selector and static marks use open faces. The gapless mode lies on a single boundary edge. The gapped-branch gap depends on the input. On tori every input under the common translation-invariant perturbation is neither gapped nor gapless in the strict definitions used here. The two-dimensional result concerns a gapless edge band of one fixed interaction.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.85,every node/.style={font=\small}]
+\draw[blue!55,thick,rounded corners] (0,0) rectangle (4.8,1.5);
+\node at (2.4,1.9) {accepting component};
+\fill (1, .75) circle (2pt) node[above] {$s$};
+\fill (3.8,.75) circle (2pt) node[above] {$A$};
+\draw[dashed] (1,.75)--(3.8,.75);
+\node at (2.4,-.4) {two static charges; empty vacuum};
+\draw[blue!55,thick,rounded corners] (6,0) rectangle (7.7,1.5);
+\draw[red!60,thick,rounded corners] (8.2,0) rectangle (12.2,1.5);
+\fill (6.85,.75) circle (2pt) node[above] {$A$};
+\node at (6.85,.35) {screened};
+\fill (8.7,.75) circle (2pt) node[above] {$s$};
+\draw[thick] (9.5,.35)--(10.9,.35);
+\foreach \x in {9.5,9.85,10.2,10.55,10.9} \fill (\x,.35) circle (1.4pt);
+\node at (10.5,1.05) {mobile charge};
+\node at (8.7,1.9) {rejecting components};
+\node at (8.7,-.4) {one forced dispersive band};
+\end{tikzpicture}
+\caption{Component allocation, drawn independently of the spatial embedding. The accepting and rejecting drains belong to different trees. A marked input joins one of them. Copying both trees through the cube protects the gauge constraint; the mobile particle travels on the rejecting drain's boundary line.}\label{fig:mechanism}
+\end{figure}
+
+\paragraph{Relation to earlier work.}
+The baseline undecidability theorems concern square lattices \cite[Theorem 3]{cpw22} and chains \cite[Theorem 1]{bclpg}. Bausch, Cubitt and Watson obtained uncomputability on a positive-measure parameter set \cite[Theorem 2.1 and Corollary 2.2]{bcw}; Purcell, Li and Cubitt obtained a single uncomputable transition point \cite[Theorem 1]{plc}. Watson's thesis develops the continuous phase-diagram result and its positive-measure formulation \cite[Chapter 3]{watson}. Bausch, Cubitt, Lucia, P\'erez-Garc\'ia and Wolf combined a noncomputably large crossover size with stability of a topological phase \cite[``Stability'']{size}. Castilla-Castellano and Lucia also establish undecidability with lattice rotation symmetry \cite[Section 6]{rotation}. These results concern distinct forms of persistence. Here the decision problem remains undecidable on every commonly displaced family in a full finite-dimensional ball.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}@{}}
+\toprule
+Setting & Established persistence & Object varied here \\
+\midrule
+Continuous phase diagrams \cite{bcw,plc} & Intervals or a transition along a specified scalar parameter & Every additive table direction \\
+Topological stability \cite[Theorem 1]{bhm}\cite[Theorem 1]{mz}\cite[``Stability'']{size} & An isolated ground cluster under local perturbations & A dense band at the actual ground as well as a simple gapped level \\
+Common field on a chain \cite{ccl} & Decidability after a weak common field for the stated family & Undecidability after every small common same-range table \\
+Robust dynamics \cite{graca,robust} & Noncomputable basins or an undecidable stationary readout in a neighbourhood & Zero-temperature open-box spectra \\
+\bottomrule
+\end{tabular}
+\caption{The compared observables and perturbation quantifiers. A statement about one parameter curve does not quantify over the ambient interaction ball.}\label{tab:landscape}
+\end{table}
+
+The gauge construction follows Kitaev's charge and flatness framework \cite[Sections 1, 2 and 4]{kitaev}. Local reduced-state identities are closely related to Cui and coauthors' local-ground-condition theorem \cite[Theorem 3.1]{cui}; we prove the identities for the actual clipped configuration forest below. Screening of static charges by dynamical matter is illustrated by Alexandrou, Athenodorou, Blekos, Polykratis and K\"uhn \cite[Abstract]{screening}. Dispersing gauge excitations \cite[Section III]{sherman}, and frustration forcing a mobile defect with a gapless band \cite[Supplementary Material, discussion following Eq.~(14)]{odd}, provide physical precedents for the reader. The additional task is to force that band to the bottom of the full spectrum and retain it under small common translation-invariant perturbations of the same range.
+
+Robust noncomputability in a neighbourhood already occurs in smooth dynamics \cite[Theorems A and B]{graca}. Our released noisy-automaton construction protects an undecidable stationary readout by error correction \cite[Theorem E]{robust}. The mechanism here uses local invisibility of gauge transport. The uncharged reference and the distant particle positions obey the required local identities; the computational branch itself can be locally visible. In the bare rejecting band the cheap accept-site occupation equals one. It is the all-size spectral question that is undecidable.
+
+The review of Perales-Eceiza and coauthors asks about persistence under noise and disorder \cite[Sections 5.1.4 and 6.3]{review}. Xu and coauthors pose a stability question for an intrinsic bulk gap \cite[Discussion and Remark 3.8]{bulk}. Our boundary-dependent spectral promise is a different observable. The present band shows that a gapless spectral window, as well as an isolated cluster, can have a perturbatively stable mechanism.
+
+\paragraph{Reading guide.}
+Section~\ref{sec:statements} states the results. Sections~\ref{sec:machine}--\ref{sec:geometry} construct the controller and its local kernels. Sections~\ref{sec:stability} and~\ref{sec:band} prove the two abstract estimates; their hypotheses are verified separately in Section~\ref{sec:application}. The reduction for arbitrary real shifts is in Section~\ref{sec:family}. Readers interested in the quantifiers can proceed from the statements to Sections~\ref{sec:family} and~\ref{sec:uniform}, treating the local stability estimates as lemmas with explicit hypotheses. Section~\ref{sec:random} gives a separate proof for iid occupation energies. Section~\ref{sec:limits} explains the roles of dimension and boundary.

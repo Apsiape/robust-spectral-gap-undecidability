@@ -1,0 +1,94 @@
+\pdfoutput=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype,array,booktabs,enumitem,xcolor}
+\usepackage{tikz}
+\usepackage[unicode,hypertexnames=false,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathsf{H}}
+\newcommand{\cN}{\mathsf{NH}}
+\newcommand{\sa}{\mathsf a}
+\newcommand{\sbb}{\mathsf b}
+\newcommand{\dead}{\dagger}
+\newcommand{\be}{\mathbf e}
+\newcommand{\Eq}{\mathrm{Eq}}
+\newcommand{\Stat}{\mathrm{Stat}}
+\newcommand{\Lang}{\mathrm{Lang}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Mt}{\mathcal M_\theta}
+\newcommand{\Tol}{\mathcal T}
+\newcommand{\err}{\mathrm{err}}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlist{nosep,leftmargin=1.7em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{.15em}\@dottedtocline{1}{0pt}{2.4em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HALT}{\mathsf H}
+\newcommand{\coHALT}{\mathsf {NH}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\TI}{\mathrm{TI}}
+
+\hypersetup{pdftitle={Spectral-gap undecidability survives every small translation-invariant perturbation of the same range in three dimensions},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\title{\vspace{-1cm}\LARGE Spectral-gap undecidability survives every small translation-invariant perturbation of the same range in three dimensions}
+\author{Seth Douglas \and Nidhal Mghirbi}
+\date{\small Version 1.0.0, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract-text}
+\end{abstract}
+\begin{center}
+\resizebox{\textwidth}{!}{\small The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim (see ``How this work was done'').}
+\end{center}
+\input{introduction}
+\input{statements}
+\input{machine}
+\input{table}
+\input{geometry}
+\input{stability}
+\input{band}
+\input{application}
+\input{family}
+\input{labels}
+\input{uniform}
+\input{random}
+\input{limits}
+\input{discussion}
+\input{references}
+\end{document}

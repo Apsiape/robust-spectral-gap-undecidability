@@ -1,0 +1,89 @@
+\section{An abstract local-band estimate}\label{sec:band}
+An isolated lowest band need not be gapless from its actual bottom: an attractive end can create a detached ground state. We prove both locality of the compressed matrix and absorption of its end corrections.
+
+\begin{lemma}[Locality and a Dirichlet band]\label{lem:band}
+Suppose $H_s=C+T+sV$ has an isolated lowest band of rank $N$ throughout $0\le s\le1$, separated from the complement by $2h>0$. Assume the following fixed geometric data.
+\begin{enumerate}
+\item Its bare band has basis $|j\rangle=|\text{occupation at }v_j\rangle\otimes\Omega_j$, with all other occupation factors fixed, and bare matrix $E_*I-\tau A_{[1,N]}$. A radius-$\ell$ patch meets $O(1+\ell)$ line sites and has $O((1+\ell)^d)$ possible anchors contributing to a row.
+\item The gauge vectors are character-twisted uniform vectors on the trivial flat orbit of a fixed finite group. Every small clipped patch has a fillable induced enlargement with a fixed linear bound; its nonisolated exterior is connected in each component and carries the full exterior holonomy information. Compatible bra and ket potentials therefore differ only by internal vertex changes and removable component constants.
+\item Away from fixed-width end layers, the cropped physical term lists, background controls, incidences and potential laws are exactly covariant under line translation. All source-dependent failures of this covariance, after exterior-diagonal subtraction, are end-local.
+\end{enumerate}
+For a prescribed $M>d+6$, the transported band has, after one scalar subtraction, a decomposition
+\begin{equation}\label{eq:decomposition}
+ K_N=e_NI+P_{[1,N]}T_{f_N}P_{[1,N]}+E_N+R_N,
+ \qquad f_N(\theta)=-2\tau\cos\theta+v_N(\theta),
+\end{equation}
+where, for fixed $a,C$ and $D=C\epsilon h^{-a}$,
+\begin{align}\label{eq:bandbounds}
+ \sum_k(1+k^2)|\widehat v_N(k)|&\le CD,&
+ \sum_j|(E_N)_{ij}|&\le CD(1+d_i)^{-4},\\
+ \|R_N\|&\le CD N^{d+1-M},&d_i&=\min(i,N+1-i).\nonumber
+\end{align}
+Here $\epsilon$ is the strength of $V$ and is a sufficiently small fixed power of $h$. If $CD/\tau$ is sufficiently small, the actual lowest spectrum is eventually dense in a fixed positive window, for every sufficiently large $N$.
+\end{lemma}
+\begin{proof}
+Use the filters \eqref{eq:filters} along $H_s$, now with derivative $V$ alone. They are well defined by band separation, with no assumption on spacings inside the band. Formula \eqref{eq:derivative} and its cropped-flow construction yield Hermitian shells $O_{x,\ell}$ of norm at most $D(1+\ell)^{-M}$, locally determined by the physical list. Integrate in $s$. The argument in Lemma~\ref{lem:stability} applies to this flow without the kernel-sandwich step. At $V=0$ the derivative vanishes, so the prefactor is $\epsilon$, rather than $\tau$. Discarding $\ell>c'N$ costs at most $CDN^{d+1-M}$ in total norm, including any scalar subtraction of those shells.
+
+We derive the exact compression of a retained shell. On a connected trivial flat orbit write $u_{vw}=g_vg_w^{-1}$ with independent uniform potentials. If the source characters are $\chi_a$ at $r_a$, and the mobile character is $\chi$, then
+\[
+ \Omega_j(dg)=|\mathcal O|^{-1/2}
+      \prod_a\chi_a(g_{r_a})\,\overline{\chi(g_{v_j})},
+ \qquad \prod_a\chi_a=\chi.
+\]
+The equality of characters removes the common right-multiplication redundancy. Components with fixed neutralized charges contribute fixed factors. After enlarging the support, equality of exterior edge words permits bra potentials $g'_v=a_vg_v$, where $a_v=1$ on the nonisolated exterior and is free on isolated internal vertices. Averaging over $g$ and summing over these internal $a$ gives the local operator entry times
+\begin{equation}\label{eq:character}
+ \prod_a\overline{\chi_a(a_{r_a})}\,
+       \chi(a_{v_i})\chi(g_{v_i}g_{v_j}^{-1}).
+\end{equation}
+To verify its normalization, expand the two orbit vectors, retain exactly the pairs with equal exterior words, represent each ket word by its uniform potentials modulo constants, and enumerate the compatible bra words once by the internal changes. This gives the independent-potential average and an unnormalized sum over $a$. Substitution of the two phases gives \eqref{eq:character}. Norm bounds will use normalized physical vectors, so no bound on the number of potential assignments is needed. For the binary forest this factor is simply
+\[
+ (-1)^{u_s+u_i+g_i+g_j},
+\]
+where the internal additive change $u$ vanishes on both nonisolated exteriors.
+
+For $i\ne j$, a local matrix element is zero unless its support contains both altered occupation sites. This follows by tracing any untouched occupation factor and holds even for number-changing operators. If $i=j$ is outside the enlarged support, the mobile factor in \eqref{eq:character} equals one. Thus its diagonal is the same for every exterior position. Sources inside the patch contribute a common factor and do not change this conclusion. An exterior line position always exists at the retained radii. Subtract this common diagonal for each shell. The resulting matrix has norm at most twice the shell norm, zero rows outside the enlarged line support, and off-diagonal width $O(1+\ell)$.
+
+For interior patches, simultaneous translation of the anchor and two line indices preserves the cropped term list, the potential law and \eqref{eq:character}, including its scalar. Define the corresponding infinite-line local kernels with the same finite transverse geometry and sum them for $\ell\le c'N$. This is only a definition of local coefficients, requiring no infinite-cylinder gap. Hermiticity follows by taking both indices in an interior representative patch. The result is a convolution. At scale $\ell$ its absolute row sum costs $O((1+\ell)^d)$ anchors and $O(1+\ell)$ columns. Two Fourier derivatives cost another $(1+\ell)^2$. Summing $CD(1+\ell)^{d+3-M}$ proves the Fourier bound in \eqref{eq:bandbounds}.
+
+A row at distance $d_i$ from the ends agrees with the convolution for every shell with $C(1+\ell)<d_i$. Sum both absolute row estimates at all remaining radii to obtain
+\[
+ \sum_j|(E_N)_{ij}|\le CD\sum_{\ell\ge d_i/C-C}(1+\ell)^{d+1-M}
+ \le C'D(1+d_i)^{d+2-M}.
+\]
+The chosen $M$ gives the stated inverse-fourth-power bound. Cylinder anchors outside the finite interval are included in the same count. Only the retained kernels have exact covariance; the full matrix also contains $R_N$.
+
+The Fourier bound implies $\|v_N\|_{C^2}\le CD$. For $CD\ll\tau$, the cosine's positive curvature near zero and its fixed excess away from zero put the minimum $\theta_N$ in that neighbourhood. Taylor's theorem there, and the positive excess elsewhere, give
+\begin{equation}\label{eq:coercivity}
+ f_N(\theta)-m_N\ge c\tau|e^{i\theta}-e^{i\theta_N}|^2,
+ \qquad m_N=\min f_N.
+\end{equation}
+For example $c=1/8$ is allowed after shrinking the constant. Its image contains $[m_N,m_N+3\tau]$ after another fixed shrinking.
+
+Extend a vector $\psi$ by zero outside $[1,N]$. Fourier transformation of \eqref{eq:coercivity} bounds its energy above $m_N$ below by $c\tau\mathcal D_N(\psi)$, where
+\[
+ \mathcal D_N(\psi)=\sum_{i=0}^N
+       |\psi_{i+1}-e^{i\theta_N}\psi_i|^2,
+ \qquad\psi_0=\psi_{N+1}=0.
+\]
+Telescoping the phase-rotated vector from either zero endpoint and applying Cauchy--Schwarz gives $|\psi_i|^2\le d_i\mathcal D_N(\psi)$. Hermiticity and $2|\psi_i\psi_j|\le|\psi_i|^2+|\psi_j|^2$ imply
+\begin{equation}\label{eq:hardy}
+ |\langle\psi,E_N\psi\rangle|
+ \le CD\sum_i(1+d_i)^{-4}|\psi_i|^2
+ \le C'D\mathcal D_N(\psi).
+\end{equation}
+The constant is uniform since each positive distance occurs at most twice and $\sum_{n\ge1}n(1+n)^{-4}<\infty$. Choose $C'D<c\tau/2$. This weighted discrete Hardy argument includes both endpoint bonds and absorbs every permitted end attraction. Consequently
+\begin{equation}\label{eq:groundlower}
+ \lambda_{\min}(K_N)\ge e_N+m_N-\|R_N\|.
+\end{equation}
+More generally the same proof only requires $\sum_i d_i\sum_j|(E_N)_{ij}|<c\tau/2$.
+
+For the other spectral inclusion, cut $e^{i\theta j}$ to a normalized middle interval of length $\lfloor N/3\rfloor$. A shift by $k$ differs from its plane-wave value in norm by at most $C\sqrt{\min(|k|,N)/N}$. The uniform weighted absolute Fourier sum makes the convolution residual $o(1)$ uniformly in $\theta$ and $N$. On these vectors $\|E_N\psi\|=o(1)$: apply the row/column norm test to $E_N$ restricted to middle columns, whose column sums are $O(DN^{-4})$ while all row sums are $O(D)$. Also $\|R_N\|=o(1)$. The finite-dimensional spectral theorem therefore supplies an eigenvalue within $o(1)$ of every $e_N+f_N(\theta)$, uniformly. At $\theta_N$ this and \eqref{eq:groundlower} show
+\[
+ \lambda_{\min}(K_N)=e_N+m_N+o(1).
+\]
+The symbol image contains an interval of length $3\tau$, so a smaller fixed window, for example $\tau$, is dense above this actual minimum with vanishing mesh. The band is the lowest band of the full Hamiltonian by hypothesis. This proves the gapless conclusion.
+\end{proof}
+
+The endpoint estimate is substantive. Hopping $-\tau$ on a half-line with an attraction $-v$ at its end has a bound-state vector proportional to $(1,\tau/v,(\tau/v)^2,\ldots)$ when $v>\tau$, of energy $-v-\tau^2/v<-2\tau$. This follows by substituting the geometric sequence into the interior and end equations. Small spectral distance alone would therefore be insufficient. Inequality~\eqref{eq:hardy} excludes such detachment in the stated perturbative regime.
+
+A narrow transverse geometry is also insufficient for the locality hypothesis. On a bare tree, deleting one separating link can disconnect the nonisolated exterior and its electric field reads the string. On a bounded-width product a sequence of local insertions can complete a transverse cut at bounded perturbative order. The growing exterior of the present geometry is what permits the uniformly decaying-shell proof.

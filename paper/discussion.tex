@@ -1,0 +1,18 @@
+\section{Open questions}\label{sec:alternatives}
+The proof uses the configuration forest only through Lemmas~\ref{lem:table} and~\ref{lem:kernels} and the bare spectra of Section~\ref{sec:geometry}. Any fixed-range controller with a commuting reference of the same kind, a connected nonisolated exterior, the same local-kernel identities and a unique accepting vacuum could replace it; we do not pursue other controllers here.
+
+\paragraph{Two dimensions.}
+Theorem~\ref{thm:B} supplies a symmetry-free gapless edge band on open squares. Whether a family can retain spectral-gap undecidability under every small common translation-invariant perturbation of the same range in two dimensions remains open. The missing component is a fixed-range planar controller that switches the component charge according to halting, has a unique accepting vacuum, and preserves the connected-exterior and local-kernel properties at all sufficiently large sizes with computably bounded seed radii. Proposition~\ref{prop:plane} rules out this combination for the capped periodic wiring considered there.
+
+\paragraph{Positive temperature.}
+The forced carrier and its spectral band concern zero temperature. A positive-temperature computational readout would require its own observable and stability argument. The Gibbs obstruction cited in Section~\ref{sec:uniform} constrains readouts that retain one undecidable set across an interaction ball.
+
+\paragraph{Bulk-located controllers.}
+Open faces implement counter zero tests and the selector, and locate the static sources. A bulk realization must replace those operations and explain how the two spectral promises survive without the present boundary rule. A direct passage to periodic volumes does not do so, as the torus calculation shows.
+
+\paragraph{Finite computational illustrations.}
+The source bundle contains programs evaluating selector energies and binary gauge identities on small graphs in exact integer and rational arithmetic. They provide finite illustrations of the identities used in Sections~\ref{sec:machine} and~\ref{sec:geometry}; their output contains no floating-point quantities. The thermodynamic bounds and the halting reduction are the analytic arguments above. The universal interpreter and its many-site matrix are specified by the finite compilation, rather than materialized as a numerical matrix.
+
+\section*{How this work was done}
+\addcontentsline{toc}{section}{How this work was done}
+The authors directed a combination of AI models, used to develop the arguments and the proofs and to search the literature. The configuration-forest construction, the full-space comparison, the clipped-region gauge identities, the Dirichlet band estimate and the real-shift reduction are proved here; the quantum-double, computation and locality ingredients are credited to the literature with their stated scope. The authors take responsibility for the mathematical statements and their presentation.

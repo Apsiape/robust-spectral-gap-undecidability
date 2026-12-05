@@ -1,0 +1,48 @@
+\section{One family for every common real shift}\label{sec:family}
+The seed radii shrink with $p$. A dense list of countershifts turns them into a single fixed perturbation ball. The noncomputable-shift case requires an additional finite-net argument.
+
+\subsection{Normalization and computable shifts}
+The number of terms and every coefficient's norm bound in one seed table are uniform in $p$. Choose one positive rational $\lambda$ so $\|\lambda T_p\|\le1/2$ for all seeds of both site rules, including the two-edge rule of Section~\ref{sec:random}, and for the fixed diagnostic. Include hopping in $T_p$. Choose dyadic $r<1/8$ below the diagnostic threshold and the torus thresholds for both rules in Sections~\ref{sec:labels} and~\ref{sec:random}. Use this common smaller radius for both parts of the family.
+
+In a fixed rational Hermitian basis enumerate all rational-coordinate tables $D_j$ with $\|D_j\|<2r$. The list is computable and dense. Strict membership is decidable by positive definiteness of $2rI\pm D_j$, using exact rational principal minors. Canonical rational coordinates avoid duplicate encodings; a listed table's index can be recovered by enumeration and exact equality. Interleave two computable lists. Even indices contain the ordinary tables \eqref{eq:columns}, with an effective pairing of $p,j$, and the diagnostic without countershift. Odd indices enumerate the same pairs for the modified seeds in Section~\ref{sec:random}. In the present reduction $S(p,j)$ means evaluation at the corresponding even index. Then
+\[
+ \|h(p,j)\|\le\|\lambda T_p\|+\|D_j\|<\frac12+2r<\frac34.
+\]
+This bounds the one table, without input-dependent normalization.
+
+Fix $V$ with $\|V\|<r$. At a column satisfying $\|V-D_j\|<\delta_p$, divide the residual by $\lambda$ and apply Section~\ref{sec:application}. The two promises are unchanged by this fixed positive scaling. A halting input is gapped and a nonhalting input gapless, proving Theorem~\ref{thm:seeds}. If $V$ is computable, strict norm approximations can be dovetailed to find a matching $j(p)$ for every $p$. A separator on the entire family would then decide the usual halting problem on this computably selected subsequence.
+
+\subsection{Arbitrary real shifts}
+\begin{proof}[Inseparability in Theorem~\ref{thm:A}]
+Suppose that some fixed real $V$ has a total computable separator $S$. It need not have a computable name. We construct halting bits that this separator must misclassify.
+
+Reserve finitely many interpreted registers for a code $e$ and four integers $U,v,w,z$. Their prime-exponent seed is denoted $p(e,U,v,w,z)$. The fixed interpreter recovers $k=U^2+v$ and $i=wU+z$, and runs code $e$ on $(e,k,i)$. This does not change the fixed role list. General programs and input data can be stored in these finitely many registers.
+
+Write the following algorithm with a free code argument $d$, and call its code $e$. On input $(d,k,i)$ put $U=\lfloor\sqrt{k}\rfloor$, $v=k-U^2$, and, for $1\le\ell\le k$, put
+\[
+ w_\ell=\lfloor\ell/U\rfloor,\quad z_\ell=\ell\bmod U,
+ \quad p_\ell=p(d,U,v,w_\ell,z_\ell).
+\]
+The algorithm uses $k\ge1$; other inputs may halt immediately. Its well-formed seeds are distinct because the pair $(w_\ell,z_\ell)$ recovers $\ell$. With $d=e$ fixed,
+\begin{equation}\label{eq:shortseeds}
+ \max_{\ell\le k}\log(1+p_\ell)=O_e(1+\sqrt{k}):
+\end{equation}
+the program exponent is fixed, $v\le2U$, $w_\ell\le U+2$ and $z_\ell<U$, and the primes are fixed.
+
+The algorithm constructs a common rational net for the closed $r$-ball with mesh strictly smaller than $\min_\ell\delta_{p_\ell}$. Use fixed finite-dimensional norm-equivalence bounds, grid a bounded coordinate box, and refine so its operator-norm mesh is also $<r/2$. Retain points of norm $<2r$. They still cover the closed $r$-ball, since a nearest grid point to a member has norm less than $3r/2$. Membership and indices $j$ are effective by the rational test above. If $m$ is the fixed real dimension of the table space, the number of retained points obeys
+\begin{equation}\label{eq:netsize}
+ \log|\mathcal N_k|\le C_m+m\log\!\left(\frac{C_m}{\min_\ell\delta_{p_\ell}}\right)
+       =O_e(m(1+\sqrt{k})).
+\end{equation}
+All constants, however large, are fixed.
+
+For each net point $D_j$, compute the length-$k$ vector $(S(p_\ell,j))_{\ell=1}^k$. This terminates because $S$ is total. If a binary string is missing from the list, choose the lexicographically least such string $b$ and halt on the requested $i$ exactly when $b_i=1$; otherwise loop. The free argument $d$ lets the program construct these seeds without computing its own index. We now set $d=e$ in their input data, so each $p_\ell$ actually executes this same algorithm at $(e,k,\ell)$.
+
+For all sufficiently large $k$, \eqref{eq:netsize} is smaller than $k\log2$, so a missing $b$ exists. Some common net point $D_{j_*}$ lies within every $\delta_{p_\ell}$ of the actual $V$. At those columns the matched-seed result forces
+\[
+ S(p_\ell,j_*)=1\quad\Longleftrightarrow\quad
+ \text{the interpreter at }p_\ell\text{ halts}
+ \quad\Longleftrightarrow\quad b_\ell=1.
+\]
+Thus $b$ occurs among the predicted strings, a contradiction. No approximation oracle for $V$ was used. This proves inseparability for every real shift in the stated ball.
+\end{proof}

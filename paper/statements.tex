@@ -1,0 +1,40 @@
+\section{Statements and spectral conventions}\label{sec:statements}
+A side-$R$ table is a Hermitian operator on $(\mathbb C^q)^{\otimes R^d}$. Its norm is the operator norm of this one table. On $\Lambda_L=\{1,\ldots,L\}^d$ set
+\begin{equation}\label{eq:volume}
+ H_L(h)=\sum_{x:\ x+\{0,\ldots,R-1\}^d\subset\Lambda_L}h_x.
+\end{equation}
+Every fully contained translate occurs once. Periodic volumes use all periodic translates, for sufficiently large $L$. A family $h(n)$ is computable when its entries can be approximated uniformly from $n$ and a requested precision.
+
+Order eigenvalues with multiplicity as $E_0(L)\le E_1(L)\le\cdots$, and let $\Delta_L=E_1(L)-E_0(L)$. We use the following two disjoint promises \cite[Definitions 1 and 2]{cpw22}:
+\begin{align*}
+ \text{gapped: }&\exists\gamma>0\ \exists L_0\ \forall L\ge L_0:\quad
+ E_0(L)\text{ is simple and }\Delta_L\ge\gamma;\\
+ \text{gapless: }&\exists c>0\ \forall\vartheta>0\ \exists L_0\ \forall L\ge L_0:\quad
+ \sup_{e\in[E_0(L),E_0(L)+c]}\operatorname{dist}(e,\operatorname{spec}H_L)\le\vartheta.
+\end{align*}
+A table is \emph{neither} if it meets neither promise. For fixed $V$, write $G(V)$ and $\mathcal L(V)$ for the corresponding index sets of $h(n)+V$. A decidable separator is a total computable Boolean function equal to one on $G(V)$ and zero on $\mathcal L(V)$.
+
+The principal result fixes the perturbation before asking for a decision algorithm.
+\begin{mainthm}\label{thm:A}
+There exist fixed integers $q,R$, a computable translation-invariant family $h(n)$ with $\|h(n)\|<3/4$, and a dyadic $r>0$ such that, for every translation-invariant perturbation given by one Hermitian side-$R$ table $V$ with $\|V\|<r$, the sets $G(V)$ and $\mathcal L(V)$ on open three-dimensional cubes have no decidable separator. All real coordinates of $V$ are allowed, and it acts on the whole site Hilbert space. One fixed diagnostic index is neither throughout this ball; on tori every index is neither throughout the ball.
+\end{mainthm}
+
+All choices in this theorem precede $V$, the index and the volume. In particular its assertion is the existence of a computable family with fixed constants. A numerically specified radius or a printed universal-machine matrix is not part of the assertion.
+
+The following realization supplies the quantitative input used in the reduction.
+\begin{theorem}\label{thm:seeds}
+There are a fixed rational $\lambda>0$, fixed positive integers $A,C$, and uniformly computable seed tables $T_p$, $p\ge1$, with $\|\lambda T_p\|\le1/2$, having these properties. Put
+\begin{equation}\label{eq:columns}
+ \delta_p=\frac1{C(1+p)^A},\qquad h(p,j)=\lambda T_p-D_j,
+\end{equation}
+where $r<1/8$ is the dyadic radius fixed in Section~\ref{sec:family} and $(D_j)$ enumerates all rational-coordinate Hermitian tables of norm $<2r$. The tables $h(p,j)$ occur at the ordinary even indices of the full family. If $\|V-D_j\|<\delta_p$, the column $(p,j)$ is gapped when the fixed interpreter halts at seed $p$, and gapless otherwise. On a rejecting logical cube of side $N=L-R+1$ the lowest band has rank $N$, separated from its complement by a positive input-dependent constant. Its spectrum fills a window of positive input-dependent width, the same at every size, above its actual ground, with mesh tending to zero as $N\to\infty$. On an accepting cube the lowest level is simple with a positive input-dependent gap. These statements hold at every sufficiently large size for the relevant input.
+\end{theorem}
+
+The constants $A,C$ are fixed existence constants. A sufficient nonoptimal exponent is $A=530$ with the particular moment choices recorded in Section~\ref{sec:application}; the reduction only requires some fixed $A$. The diagonal selector margin and the bare mass are fixed multiples of $(p+1/2)^{-1}(p+1)^{-1}$. The eventual size can depend on a halting time, while none of the interaction coefficients do.
+
+A simpler geometry gives a two-dimensional consequence.
+\begin{mainthm}\label{thm:B}
+There are fixed $q_2,R_2$, a Hermitian side-$R_2$ table $h_2$ on the square lattice and $r_2>0$ such that $H_L(h_2+V)$ is gapless on open squares for every translation-invariant perturbation given by a Hermitian side-$R_2$ table $V$ with $\|V\|<r_2$. The perturbation has no symmetry restriction. The low-energy band is carried by one forced charge on a boundary edge.
+\end{mainthm}
+
+We prove Theorem~\ref{thm:B} in Section~\ref{sec:square}. Proposition~\ref{prop:uniform} supplies the uniform-label obstruction and its consequences. Theorem~\ref{thm:random} uses the odd indices of the same family for iid scalar occupation energies on anchored open cubes. Propositions~\ref{prop:plane} and~\ref{prop:tori} identify the limits of the component switch on squares and periodic three-dimensional lattices, and Proposition~\ref{prop:contrast} bounds the spatial contrast of any planar reference protected by the stability method of Section~\ref{sec:stability}.

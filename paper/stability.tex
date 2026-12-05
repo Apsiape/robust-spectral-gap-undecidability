@@ -1,0 +1,91 @@
+\section{An abstract full-space stability estimate}\label{sec:stability}
+This section proves the source-restoration estimate used below. It adapts scalar subtraction and local annihilation estimates from topological stability \cite[Sections 4--6]{bh}; the physical and parameter-time locality estimates are the finite-volume estimates of \cite[Theorems 3.1 and 3.4]{nsy}. We give the variant needed for a commuting reference with signed scalar rewards.
+
+\begin{lemma}[Reference comparison]\label{lem:stability}
+Fix local dimension, range, bounded local strength and incidence, and volume growth $C_v(1+\ell)^d$. Let $B$ be a uniformly local sum of commuting Hermitian terms, after a scalar subtraction, and let $Q$ be a sum of commuting local orthogonal projections with
+\[
+ B\ge gQ\ge0,\quad \ker B=\ker Q=\operatorname{ran}P,\quad 0<g\le1.
+\]
+Assume scalar local compression and the support implication \eqref{eq:tqo}, with fixed linear clipped-box enlargements up to radius $cN$. Let $W$ have finite-range strength $J$. For any prescribed finite error order $q_0$, there are fixed integers $a,b$ and constants $C,c_0>0$ such that, if $J\le c_0g^b$, the lowest $\operatorname{rank}P$ levels of $B+uW$ stay separated by at least $g/2$ for $0\le u\le1$, for all sufficiently large $N$. A unitary $U_u$ and one scalar $e_u$ satisfy
+\begin{align}\label{eq:referenceform}
+ U_u^*(B+uW)U_u&=e_u I+B+Z_u,\\
+ -\beta Q-d_NI\le Z_u&\le\beta Q+d_NI,\qquad
+ \beta\le CJg^{-a},\quad d_N\le CJg^{-a}N^{-q_0}.\nonumber
+\end{align}
+For a fixed-support $D$, $\|U_u^*DU_u-D\|\le C_DJg^{-a}$ after increasing $a$. All estimates hold on the whole Hilbert space.
+\end{lemma}
+\begin{proof}
+We give the locality details as well as the finite-dimensional spectral argument. Along any interval where the bottom band is separated by more than $h=g/4$, choose a real even smooth function $\phi$ supported in $(-1,1)$, equal to one near zero. For the local terms $w_x$ of $W$, define filtered operators by their energy-basis multipliers at $\omega=E_m-E_n$:
+\begin{equation}\label{eq:filters}
+ G_x:\quad\frac{i(1-\phi(\omega/h))}{\omega},\qquad
+ J_x:\quad\phi(\omega/h).
+\end{equation}
+Use value zero at $\omega=0$ for the former. Both are Hermitian. The low-pass time kernel has absolute $k$th moment $O(h^{-k})$. The generator kernel has moment $O(h^{-k-1})$. To see the latter without an ultraviolet problem, differentiate the odd $1/\omega$ tail: its positive derivatives are integrable, so repeated integration by parts gives arbitrary time decay away from zero. At zero its inverse transform is bounded by the sine integral and the compact transition contribution. Rescaling then gives the stated moments. The low-pass assertion follows directly by integration by parts for a compact smooth function.
+
+Let $U'=i(\sum_xG_x)U$, $U(0)=I$. Across the separating gap the generator multiplier is $i/\omega$. The spectral-projection derivative formula, or differentiation of its resolvent contour integral, therefore gives $P(u)=UPU^*$. Direct differentiation also gives the exact identity
+\begin{equation}\label{eq:derivative}
+ (U^*(B+uW)U)'=\sum_xX_x,\qquad X_x=U^*J_xU.
+\end{equation}
+Indeed $W+i[B+uW,\sum_xG_x]$ has multiplier $\phi$. Each $J_x$ has zero matrix elements across the band gap, so each $X_x$ reduces $P$. Internal band crossings have no role in either identity.
+
+For every fixed $M$, the operators $X_x$ have locally determined approximants $X_x^{[\ell]}$ with
+\begin{equation}\label{eq:localtail}
+ \|X_x-X_x^{[\ell]}\|\le K(1+\ell)^{-M},\qquad K=CJ h^{-a_M},
+\end{equation}
+provided $J$ is a sufficiently small fixed power of $h$. Here is a derivation with explicit finite losses. A finite-range commutator path expansion bounds physical dynamics by $C\|O\||\operatorname{supp}O|\exp(v|t|-c\ell)$ when comparing a local observable with its evolution in a clipped $\ell$-box. The comparison follows by Duhamel at the box boundary, whose size costs a fixed polynomial in $\ell$. Split the filter integral at $|t|=c'\ell$. Below this time choose $c'$ small enough for exponential spatial decay; above it use $2\|O\|$ and a sufficiently high absolute filter moment. Thus for any fixed $m$ a physical-filter truncation costs $CJh^{-m-c_1}(1+\ell)^{-m}$, with a fixed integer $c_1$. The same proof compares two term lists agreeing inside a box. It remains valid for a restricted list without a gap.
+
+Telescope such truncations into shells. For $F(s)=(1+s)^{-v}$, $v>d$, split a convolution at half the endpoint separation to obtain $F*F\le C_vF$. A shell expansion of order $m>v+d+2$ has $F$ interaction norm at most $CJh^{-a_m}$: centres covering a fixed pair cost $O((1+\ell)^d)$ and the radius is at least half their separation. Take this norm for the generator at most one. The parameter-time commutator path expansion for time at most one is then bounded by $C(e^{C\theta}-1)F\le C'\theta F$, where $\theta$ is that norm. Integrating its commutator with a fixed local $D$ proves the asserted $\|U^*DU-D\|$ bound.
+
+To prove local determination in \eqref{eq:localtail}, define both filters and the parameter evolution from complete physical terms lying in a cropped box. Cut the filtered observable at radius $\ell/8$ and compare its two parameter evolutions by Duhamel. For centres within $\ell/2$, compare generators on their common $\ell/4$ boxes; their sum costs at most $C(1+\ell)^d$ times the physical-filter tail. For farther centres at distance $s\ge\ell/2$, shells of radius at least $s/4$ cost the sum of $C(1+s)^{d-1}$ times their shell tails. For smaller shells the $F$ commutator estimate bounds the sum by
+\[
+ C K(1+\ell)^d\sum_{s\ge\ell/2}\sum_{j<s/4}
+       (1+s)^{d-1-v}(1+j)^{d-m}.
+\]
+For $m>d+1$ this is at most $CK(1+\ell)^{2d-v}$. The two other sums have powers $d-m$ and $d+1-m$. Choose $v$ and then $m$ large enough for the requested $M$. Every loss is a finite power of $h^{-1}$. The flow prefactor stays bounded by the imposed smallness of $\theta$; it introduces no $\exp(C/h)$ loss. This proves \eqref{eq:localtail}, its shell version, and exact covariance whenever cropped physical term lists are translates. It also proves the fixed-local-observable estimate. This argument is the finite-volume locality calculus underlying \cite[Theorems 3.1 and 3.4]{nsy}.
+
+We turn locality into a form estimate. Fix a cutoff $\ell_*=c'N$ small enough for all kernel enlargements. Set $z_x=\operatorname{tr}(PX_x)/\operatorname{rank}P$. Local scalar compression of the retained approximant, the tail bound, and the fact that $X_x$ reduces $P$ imply
+\[
+ \|(X_x-z_x)P\|\le CK(1+\ell_*)^{-M}.
+\]
+For $O_\ell=X_x^{[\ell]}-z_xI$, norm lifting \eqref{eq:normlift} gives
+\[
+ \|O_\ell P_{B_\ell}\|\le CK\bigl((1+\ell)^{-M}+(1+\ell_*)^{-M}\bigr).
+\]
+The norm-lifting proof in Lemma~\ref{lem:kernels} uses only the present abstract assumptions, so applies here. The Hermitian operator
+\[
+ Y_\ell=(1-P_{B_\ell})O_\ell(1-P_{B_\ell})
+\]
+approximates $X_x-z_xI$ to the same order. Choose nested enlargements and telescope $Y_\ell$. The increment at radius $\ell$ annihilates the larger local kernel on both sides, has support in its enlarged box, and norm bounded by the displayed shell estimate. For each Hermitian increment $Y$,
+\[
+ -\|Y\|\sum_{j:\operatorname{supp}q_j\subset B_\ell}q_j
+ \ \le Y\le\ \|Y\|\sum_{j:\operatorname{supp}q_j\subset B_\ell}q_j,
+\]
+because $1-P_{B_\ell}\le\sum q_j$. A fixed check is charged by at most $C(1+\ell)^d$ centres. The shell sum converges; the $\ell_*$-dependent term contributes at most $CK\ell_*^{d+1-M}$. The unsandwiched final tail has total norm at most $CKN^d\ell_*^{-M}$. Choose $M$ larger than $d+q_0+2$. Integrating \eqref{eq:derivative} gives \eqref{eq:referenceform}, with $e_u$ the integral of the sum of $z_x$ and some fixed inverse-gap power $a$.
+
+Finally $Q\le B/g$. Min--max bounds the band within $[e_u-d_N,e_u+d_N]$ and the next eigenvalue below by $e_u+g-\beta-d_N$. Its separation is at least $g-\beta-2d_N$. Choose $J\le c_0g^b$ so $\beta\le g/8$ and the generator bounds hold, and then $N$ so $2d_N\le g/8$. This improves a bootstrap separation $g/2$ to $3g/4$. At $u=0$ the gap is at least $g$; continuity excludes a point at which it reaches $g/2$. The flow extends to the whole interval, proving the lemma.
+\end{proof}
+
+\begin{lemma}[Restoring bounded local sources]\label{lem:restore}
+Under Lemma~\ref{lem:stability}, let $C=B+\sum_{a=1}^{m_0}D_a\ge0$, where $m_0$, the supports and norms of the $D_a$ are bounded independently of $N$. For $W=T+sV$, with strength $J\le c_T\tau+\epsilon$, its comparison unitary gives
+\begin{equation}\label{eq:chargedform}
+ (1-\eta)C-(\eta+d_N)I
+ \le U^*(C+T+sV)U-eI
+ \le(1+\eta)C+(\eta+d_N)I,
+ \quad \eta\le CJg^{-a'}.
+\end{equation}
+Sources can be arbitrarily far apart. No occupation conservation or gauge invariance is assumed for $T,V$.
+\end{lemma}
+\begin{proof}
+Put $D=\sum_aD_a$ and $d_D=\sum_a\|D_a\|$. Then
+\[
+ Q\le B/g=(C-D)/g\le(C+d_DI)/g,
+ \qquad \|U^*DU-D\|\le C_DJg^{-a}.
+\]
+Insert these bounds in
+\[
+ U^*(C+W)U-eI=C+Z+(U^*DU-D).
+\]
+The coefficient of $C$ is $\beta/g$, and the scalar error is at most $d_D\beta/g+C_DJg^{-a}+d_N$. Taking $\eta$ larger than both coefficients gives \eqref{eq:chargedform}. The source count enters the constants linearly; their separation never enters a norm estimate. This proves the lemma with one common scalar for the entire space.
+\end{proof}
+
+For a simple bare level at zero followed by energy at least $\mu$, \eqref{eq:chargedform} gives separation at least $\mu-\mu\eta-2\eta-2d_N$. For $N$ bare levels at $2\mu$ followed by at least $3\mu$, it gives separation at least $\mu-5\mu\eta-2\eta-2d_N$. Thus $\eta,d_N\le\mu/32$, $\mu\le1$, give respectively $27\mu/32$ and $23\mu/32$. These min--max comparisons include every number sector and every malformed control block.

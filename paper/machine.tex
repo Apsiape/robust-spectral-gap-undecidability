@@ -1,0 +1,35 @@
+\section{A configuration forest in two coordinates}\label{sec:machine}
+We use the two-register simulation of computation associated with G\"odel prime encoding \cite[Section 14.1, Theorem 14.1-1]{minsky}. The following version also guarantees termination from arbitrary states in a finite square. Its construction is part of the proof.
+
+\begin{lemma}\label{lem:forest}
+A fixed finite list of vertex roles and bounded-offset successor rules on $\{0,\ldots,N-1\}^2$ can be chosen so that its undirected graph consists of two trees, each containing a vertex at every coordinate. There is a start role for which the vertex $(p,0)$ reaches the accepting stop at every sufficiently large $N$ exactly when a fixed universal interpreter halts on seed $p$. Otherwise it reaches the rejecting stop at every size containing the seed. The rules use unit counter moves, finite control and tests of the four open faces.
+\end{lemma}
+\begin{proof}
+Fix a universal finite-register interpreter with operations increment, conditional decrement and zero test. For completeness, a tape can be represented by two stacks of base-$b$ digits, with the scanned symbol held in the finite state. Pushing and popping use multiplication or division by fixed $b$, performed by transfer loops and finitely many temporary registers; a fixed interpreter can parse a program stored in another register. Thus a fixed number of registers suffices.
+
+Encode these registers by distinct prime exponents in a positive counter $a$. Use another physical counter $b$ as scratch. Choose a clock prime $c$ larger than every register prime. At every macro entry require $a>0$ and $b=0$. A register increment multiplies $a$ by $c\ell$, where $\ell$ is its prime. A successful decrement divides by $\ell$ and multiplies by $c$; a zero branch multiplies by $c$. Decoding ignores the clock prime.
+
+Here is a finite compilation into unit moves. To multiply by a fixed integer, decrement $a$ and increment $b$ that many times until $a=0$, then transfer $b$ back into $a$. To test divisibility by $\ell$, empty $a$, count the remainder modulo $\ell$ in the finite state, and accumulate the quotient in $b$. If the remainder is zero, transfer $b$ to $a$ in batches of $c$. Otherwise transfer in batches of $c\ell$ and append $c$ times the recorded remainder. This restores $c$ times the old value and takes the zero branch. Every batch is split into unit moves using distinct intermediate states.
+
+Each consuming loop terminates or attempts to leave the finite square. An attempted positive-face exit instead enters a rejecting drain at the current coordinate. A decrement at zero uses its declared zero branch. A run begun in an arbitrary intermediate state completes its current finite transfer routine or overflows. On reaching a macro entry with $a=0$ or with nonempty scratch it rejects; both are face tests. At every valid nonhalting macro step, $a$ strictly increases because $c>\ell$. Consequently every finite-square configuration eventually halts or overflows. A halting computation has finitely many counter values, so it fits all sufficiently large squares. An infinite computation must overflow each fixed square containing its seed.
+
+Add an accepting drain role that increases $a$ to the positive face and then $b$ to the positive face, stopping there. Add a rejecting drain that decreases $a$ and then $b$ to zero. Each drain contains a spanning comb through its role at every coordinate. Every other role has exactly one successor; both stops have none. Every vertex reaches exactly one stop. In either basin the undirected graph is connected, and its number of edges is its number of vertices minus one. It is therefore a tree, counting distinct slots as distinct edges. Crossings between slots do not identify their endpoints. The combs give the required coordinate coverage.
+\end{proof}
+
+Add two roles $P_0,P_1$ with the following successors: move in the positive $a$ direction and toggle the role; at the positive face enter the accepting drain from $P_0$ and the rejecting drain from $P_1$. Every such configuration also terminates, so the two-tree conclusion is unchanged. A mark at $(0,0,P_0)$ accepts exactly for odd $N$. This will give a single size diagnostic without a symmetry-protected spectator.
+
+\subsection{A local selector for the input}
+Use one raw bit $z$ on the negative copy-direction face. Couple nearest neighbours in direction $(-1,+1)$ on that face with unit mismatch penalty. A one costs $\alpha$, and a one at the $b=0$ entry of a diagonal receives bonus $\beta$, where
+\begin{equation}\label{eq:selector}
+ \beta=\frac14,\qquad \alpha=\frac{\beta}{p+1/2},\qquad
+ \kappa=\frac{\alpha}{2(p+1)}.
+\end{equation}
+All other selectors are pinned to zero. A diagonal of length $j$ with such an entry has energy
+\[
+ \#\text{walls}+\alpha\#\text{ones}-\beta z_{\mathrm{entry}}.
+\]
+Its minimizer is all one for $j\le p$ and all zero for $j\ge p+1$.
+
+We need a Hamming estimate for arbitrary words, including partial diagonals. For $j\le p$, the all-zero word costs excess $\beta-j\alpha$, and its excess per wrong bit is at least $\alpha/(2p)\ge\kappa$. A mixed word has a wall. If its entry is one and it has $r$ wrong zeros, its excess is at least $1-\alpha r$; since $r\le p$, this exceeds $\kappa r$. If its entry is zero, its excess is at least $1+\beta-\alpha r$ and the same conclusion holds. For $j\ge p+1$, the all-one excess per bit is $\alpha-\beta/j\ge\kappa$. A mixed word with entry one has a wall paying its bonus, so its energy is at least $\alpha$ times its ones; with entry zero the conclusion is immediate. Diagonals with no bonus have unique all-zero minimizer and cost at least $\alpha$ per wrong one. These arguments include a diagonal clipped at either endpoint.
+
+For $N>p+1$, the $b=0$ row has ones at $a=0,\ldots,p-1$ and a zero at $a=p$. A local one-to-zero boundary therefore marks $(p,0)$ uniquely. The raw selector never evaluates a computation; it selects the integer seed. In the diagnostic, fix $p=1$ for its scalar energies and replace that start mark by the corner mark at $(0,0,P_0)$.

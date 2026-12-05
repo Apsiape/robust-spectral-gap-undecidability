@@ -1,0 +1,44 @@
+\section{Gauge kernels on clipped boxes}\label{sec:geometry}
+On ideal controls the complex is the disjoint union of $F_A\times[1,N]$ and $F_J\times[1,N]$, with $F_A,F_J$ the two trees. Give a vertex $v$ a potential $g_v\in\mathbb F_2$ and an edge $(v,w)$ the word $(dg)_{vw}=g_v+g_w$. Every flat edge word is of this form: assign potentials on one tree layer, propagate vertically, and use the product-square tests to recover all other horizontal edges. The kernel of $d$ consists of one constant per component.
+
+For a prescribed charge word $c_v\in\mathbb F_2$, the simultaneous flat, signed-star vector is proportional to
+\begin{equation}\label{eq:orbit}
+ \sum_{g\ \mathrm{modulo\ constants}}(-1)^{\sum_v c_vg_v}|dg\rangle.
+\end{equation}
+It exists exactly when $\sum_{v\in F_A\times[1,N]}c_v=0$ and the analogous sum on the other component is zero. Necessity follows either from invariance under the two redundant constants or from multiplying all stars in one component. When these conditions hold, the gauge action is transitive on the flat words, so \eqref{eq:orbit} spans the entire signed-star space. In particular the uncharged space has rank one, proving the kernel assertion in Lemma~\ref{lem:table}. These are the binary-gauge versions of the usual quantum-double charge constraints \cite[Sections 1, 2 and 4]{kitaev}.
+
+\begin{lemma}[Clipped support and local kernels]\label{lem:kernels}
+Let $P$ project onto $\ker Q$ on an open cube. There are fixed $a,b,c>0$ such that every clipped physical support of radius $\ell\le cN$ has a padded box $B$ of radius at most $a(\ell+1)+b$ satisfying
+\begin{equation}\label{eq:tqo}
+ POP\text{ is scalar on }P,\qquad OP=0\ \Longrightarrow\ OP_B=0.
+\end{equation}
+Here $O$ is supported in the queried region and $P_B$ is the common kernel of the $Q$ checks wholly inside the padded box. In a further fixed enlargement,
+\begin{equation}\label{eq:normlift}
+ \|OP_B\|=\|OP\|.
+\end{equation}
+The constants do not depend on the length of any machine trajectory.
+\end{lemma}
+\begin{proof}
+Enlarge the horizontal footprint to contain the endpoints of every queried slot and every queried occupation role, and enlarge its $t$ interval by a fixed collar. Call the horizontal vertex set $U$ and interval $I$. Use the induced region $D=F[U]\times I$, with its complete internal product squares. A forest times an interval is a disjoint union of contractible pieces, by contracting each tree and then the interval. Its face tests impose precisely its locally pure-gauge edge words. All these edges, faces and the stars whose every ambient edge belongs to $D$ lie in one fixed additional physical collar. This uses induced edges, rather than a truncation of a path drawn through the box.
+
+Delete the edges of $D$. In either basin, all vertices of positive exterior degree lie in one exterior component. To prove this, a layer outside $I$ contains the full horizontal tree. There is a horizontal column outside $U$, because the basin's drain comb visits every coordinate and the small footprint misses some coordinates. That column joins all outside layers, including both slabs when $I$ is interior. An exterior horizontal edge in an $I$-layer has an endpoint outside $U$ and reaches such a column; an exterior vertical edge either belongs to an outside column or reaches an outside slab. Every exterior edge is accounted for. The remaining exterior vertices are isolated. A small fixed $c$ ensures an outside layer and an outside column after all collars, also at a face or corner. No horizontal path-length estimate has entered.
+
+Sample ket potentials uniformly in \eqref{eq:orbit}. Equality of exterior edge words says that compatible bra potentials differ by a constant on each nonisolated exterior component and by arbitrary bits at isolated vertices. Remove the two global constants. The remaining changes are precisely the internal stars. Every locally flat edge assignment on $D$ extends globally: extend its potentials to the other vertices. Partitioning ket and bra words by their exterior restriction shows that the reduced support on $D$ is the span of uniform sums on these internal-star orbits.
+
+A vector annihilating the ideal checks in the padded box is locally flat and invariant under every such internal star. Its reduction to the queried support therefore lies in the same reduced support as $P$. Product pins for raw bits, inactive slots, vacancies and ghosts give the corresponding fixed tensor factors. An operator annihilating $P$ annihilates its reduced support, and hence this local reduced support. This proves the implication in \eqref{eq:tqo}. Scalar compression holds since $P$ has rank one. This is a direct proof for the present graph, in the spirit of the surface local-ground-condition result \cite[Theorem 3.1]{cui}.
+
+Here is the additional norm argument. Let $P_1$ impose every $Q$ check meeting the support of $O$, and put $K=P_1O^*OP_1$. It commutes with all $Q$ checks: those in $P_1$ annihilate it, and every other check commutes through $O$ and $P_1$. Thus it preserves $P$ and acts there as $c_0=\|OP\|^2$. The locally supported operator $K-c_0P_1$ annihilates $P$. Apply the implication already proved in a further collar. Since $P_B\le P_1$, sandwiching gives $P_BO^*OP_B=c_0P_B$, which proves \eqref{eq:normlift}. Shrink $c$ to fit both enlargements.
+\end{proof}
+
+The relevant exterior is the \emph{nonisolated} exterior. A bounded cut around the static source is allowed. It cannot distinguish two particle positions both outside the padded support: a potential constant on that exterior has the same value at both. For two complete separated $t$-layers, the vertical columns are edge-disjoint paths, so a separator between those complete layers meets every column. This growing transverse family is consistent with the bounded endpoint cut. It supplies no assertion that every cut separating two specified vertices grows.
+
+\subsection{The bare accepting level and rejecting band}
+On correct controls, the static charges sit at $s$ and $A$. If $s$ belongs to $F_A$, they neutralize. There is one empty ground vector of energy zero. Any occupation costs at least $\mu$; any gauge failure costs a unit. Incorrect controls cost more than $8\mu$ after the reserved budget. Thus the next eigenvalue of $C$ is at least $\mu$.
+
+If $s$ belongs to $F_J$, both components have odd static charge. No word with at most one particle can neutralize both. A word with two legal particles must put one at the single cheap site $A$ and one at a site $j$ of the $J$ line. For each $j$, \eqref{eq:orbit} gives one gauge vector, so the bottom has precisely $N$ vectors at energy $2\mu$. Any other two-particle word has an exclusion, raw defect or failed check. Three or more particles cost at least $3\mu$. Since $8\mu\le\min(1,\sigma)$, every competitor lies at or above $3\mu$.
+
+Denote these normalized band vectors by $|j\rangle$. The accept particle cancels the accept static sign. The remaining gauge phase is $(-1)^{g_s+g_j}$. Multiplication by $Z$ on the edge from $j$ to $j+1$ contributes $(-1)^{g_j+g_{j+1}}$. Therefore the Wilson hop in \eqref{eq:hop} maps $|j\rangle$ exactly to $-\tau|j+1\rangle$ and its reverse. On this ideal band,
+\begin{equation}\label{eq:bareband}
+ (C+T)_{\rm band}=2\mu I-\tau A_{[1,N]},
+\end{equation}
+where $A_{[1,N]}$ is open-path adjacency. Both end diagonals are zero after removing $2\mu I$. This identity is an ideal-control assertion; the whole-space proof below includes hopping among the small perturbation terms.

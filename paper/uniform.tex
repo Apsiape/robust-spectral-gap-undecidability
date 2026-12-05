@@ -1,0 +1,32 @@
+\section{Why the hard inputs must move}\label{sec:uniform}
+The distinction between persistence of undecidability and persistence of each label follows from compactness of a finite-dimensional interaction ball.
+
+\begin{proposition}[Uniform-label obstruction]\label{prop:uniform}
+Let $W$ be a finite-dimensional table space, or a fixed symmetry-invariant subspace, and let $h(n)$ be a computable family in a bounded subset of $W$. Give interactions a label from a fixed finite set. If one $r>0$ satisfies
+\[
+ \operatorname{label}(h(n)+V)=\operatorname{label}(h(n))
+ \quad\text{for every }n\text{ and every }\|V\|<r,
+\]
+then all label sets are decidable. Consequently:
+\begin{enumerate}[label=(\alph*)]
+\item An undecidable-gap family has members arbitrarily close to interactions with a different label. This is a statement about some members at every distance scale, not about each member.
+\item In a family with the conclusion of Theorem~\ref{thm:A}, the map $V\mapsto G(V)$ is constant on no nonempty open subset of the perturbation ball.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+If $\|h(n)-h(m)\|<r$, use $V=h(m)-h(n)$ to show that the two labels agree. Cover a compact ball containing the family by finitely many open rational balls of radius $\rho$ with $2\rho<r$. Each ball meeting the family has one label. Hard-code that finite list, assigning anything to an empty ball. On input $n$, approximate $h(n)$ until strict membership in one covering ball is certified. The open cover ensures termination; any certified ball has the correct label. This is a decision algorithm, although the finite hard-coded labels need not be effectively discovered from a presentation of the hypotheses.
+
+If (a) failed, some positive radius would preserve the label at every family member, and the argument would give a separator for the two spectral promises. The different label can be neither; no crossing directly between the two promises is asserted.
+
+For (b), suppose $G(V)$ were constant on a nonempty open set $O$ inside the ball. Choose any $V_0\in O$ and $\rho>0$ with $V_0+B_\rho\subset O$. If $\|h(n)-h(m)\|<\rho$, constancy on $O$ gives
+\begin{align*}
+ n\in G(V_0)
+ &\ \Longleftrightarrow\ n\in G(V_0+h(m)-h(n))\\
+ &\ \Longleftrightarrow\ m\in G(V_0).
+\end{align*}
+The same finite-cover algorithm, approximating only the computable $h(n)$ and hard-coding one membership bit per ball, decides $G(V_0)$. This is a separator since $G(V_0)$ and $\mathcal L(V_0)$ are disjoint. It contradicts Theorem~\ref{thm:A}. No computability of $V_0$ was needed.
+\end{proof}
+
+Our released paper on weak-field erasure proves an obstruction for classical Gibbs readouts. In its notation, fix disjoint nonempty sets $P_1,P_2$ of letters, sites $y_n\ne0$ computable from $n$ and a rational $\tau$, and let $F_n$ be the event that the origin carries a letter of $P_1$ and the site $y_n$ a letter of $P_2$. Its Theorem~B reads \cite[Theorem B]{erasure}: ``Suppose that on a nonempty open ball of the space of translation-invariant finite-range interactions on $\Sigma^{\Z^D}$, normed by $\|\Phi\|=\sum_{\Lambda\ni0}\|\Phi_\Lambda\|_\infty$, a set $\mathcal S(\Phi)$ of translation-invariant Gibbs measures of each $\Phi$ is chosen so that the set $U=\{n:\mu(F_n)>\tau\text{ for some }\mu\in\mathcal S(\Phi)\}$ is the same for all $\Phi$ in the ball. Then $U$ is decidable.'' The same holds for every other norm on that space \cite[Corollary 5.4]{erasure}. Such a ball contains interactions of every range, among them the fields conjugate to all the events $F_n$, and the proof uses them. Theorem~\ref{thm:A} does not meet this hypothesis: its gapped set $G(V)$ is not the same throughout the ball, and by Proposition~\ref{prop:uniform}(b) it is constant on no open subset. Its perturbations also have one fixed range, and it reads a zero-temperature spectral promise rather than a Gibbs mean. The two results are compatible.
+
+Proposition~\ref{prop:uniform} does not apply to our noisy-automaton theorem \cite[Theorem E]{robust}, in which one undecidable set is the same on a whole ball: there the input $n$ selects a readout event of one fixed automaton, not a member of a bounded family in a finite-dimensional space.

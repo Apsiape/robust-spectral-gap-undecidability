@@ -1,0 +1,47 @@
+\section{The diagnostic, periodic volumes and remaining labels}\label{sec:labels}
+\subsection{One fixed neither input}
+At the reserved diagnostic index use the normalized parity-role table from Section~\ref{sec:machine}, with fixed scalar selector parameter $p=1$ and no countershift. Decrease $r$ below its fixed residual allowance. On all sufficiently large odd logical sizes the marked role lies in the accepting tree, so the ground is simple with a uniform positive gap. On all sufficiently large even logical sizes it lies in the rejecting tree and the actual-ground dense-window estimate applies. The positive gap on the odd subsequence excludes gaplessness: choose an energy strictly between zero and both the gap and any proposed fixed window. The dense window on the even subsequence forces the gap counting multiplicity to tend to zero there and excludes gappedness. Hence this index is neither for every $\|V\|<r$.
+
+\subsection{Every torus input is neither}
+On a sufficiently large torus the type minimizer is uniformly logical. There are no open-face flags, static marks, active selectors or cheap sites. Selector bits have unit pins and occupations have exclusion at least one independently of $p$. The hopping vanishes on this ideal block. The horizontal rule has no stopped corner: every finite functional component is unicyclic.
+
+Its recurrent cycle has nonzero spatial winding. A drain moves continually in one coordinate. A transfer routine cannot leave its consuming loop by a zero-face test, and its return through its finite batch states consumes a nonzero net number of source-counter units. At a macro entry the absent $b=0$ face sends the rule to reject. The parity roles advance in $a$ until they repeat on the periodic square. These cases exhaust recurrent states of the compiled interpreter. They show that no recurrent cycle fits in a submacroscopic box.
+
+The product of each unicyclic component with the $t$ circle has two independent binary holonomies, so its uncharged flat-star space has rank greater than one. A small induced patch is a forest times an interval. After deleting its edges, an outside full layer carries the horizontal holonomy, and a vertical column outside its horizontal footprint carries the copy-direction holonomy. Such a column exists in each component because its winding horizontal cycle cannot fit in the footprint. The exterior is connected by the same layer-and-column argument as before and carries both holonomies.
+
+Different flat orbits have disjoint exterior restrictions, while their reductions in the small patch agree: locally the connection is pure gauge and the same internal-star fibres describe the density. Cross-orbit local matrix elements vanish and diagonal reductions are equal. The proof of Lemma~\ref{lem:kernels} consequently gives scalar compression and the local support implication for the \emph{whole} periodic ground projection. This establishes the required torus kernel properties without assuming a rank-one space.
+
+On malformed torus controls only boundedly many tests change per wrong bit. The type slack and the unit selector and occupation margins give a comparator
+\[
+ C\ge g_TQ_T,\qquad g_T>0
+\]
+independent of $p$, with the same ground kernel as $Q_T$. Here $C$ itself is the reference: no ideal sources are present. This is the discrepancy proof of Lemma~\ref{lem:table} with the uniform torus margins. The physical residual at every ordinary column satisfies $\|(V-D_j)/\lambda\|<3r/\lambda$, including unmatched columns. Make the maximum programmed hopping strength and $3r/\lambda$ smaller than the fixed threshold of Lemma~\ref{lem:stability}. It gives a lowest cluster of the original rank, greater than one, of width $o(1)$, with a uniform positive gap above. The same statement covers the diagnostic. It also covers the odd columns: their modified accept predicate vanishes on ideal torus controls and changes only boundedly many penalties per wrong bit.
+
+A cluster of rank greater than one and width $o(1)$ excludes the gapped promise, even if its finite-volume bottom splits. The gap above this cluster excludes any fixed dense interval: choose a fixed small positive energy below that separation and above the vanishing cluster width. Thus every torus input is neither for every shift in the ball, and both periodic promise sets are empty. This completes the boundary and diagnostic assertions of Theorem~\ref{thm:A}.
+
+\subsection{A limit characterization of unmatched columns}
+On the even half, ordinary columns matched to a common translation-invariant shift are never neither. For completeness the remaining labels admit an exact characterization from finite traces, without an assumed dynamical classification away from the matched balls. Put $b_L=(1+L^3)^2$, $b=b_L$, and
+\begin{align*}
+ A_L&=\frac{e^{-H_L}}{(\operatorname{tr}e^{-bH_L})^{1/b}},\\
+ u_L&=\left(\frac{1-\operatorname{tr}A_L^{2b}}2\right)^{1/b},&
+ v_L(x)&=\left(\operatorname{tr}[I-(A_L-xI)^2]^b\right)^{1/b},\quad 0\le x\le1.
+\end{align*}
+An unmatched column is neither exactly when
+\begin{equation}\label{eq:neither}
+ \limsup_Lu_L=1,\qquad
+ \forall k\ge2\ \exists x\in\mathbb Q\cap(1-1/k,1):\quad
+       \liminf_Lv_L(x)<1.
+\end{equation}
+This is a characterization of the spectral definitions, not a decision procedure.
+
+To prove it, let $D_L=q^{L^3}$. The largest eigenvalue $a_0$ of $A_L$ lies in $[D_L^{-1/b},1]$ because $\operatorname{tr}A_L^b=1$, so $a_0\to1$. If $(a_i)$ is its spectrum in decreasing order, then
+\[
+ \frac{1-\operatorname{tr}A_L^{2b}}2=\sum_{i<j}(a_ia_j)^b.
+\]
+Its $b$th root lies between $a_0a_1$ and $D_L^{2/b}a_0a_1$. Both normalization errors tend to zero, and $a_1/a_0=e^{-\Delta_L}$. Therefore $u_L-e^{-\Delta_L}\to0$. Failure of a uniform positive gap is precisely the initial condition in \eqref{eq:neither}, with multiplicity already included.
+
+The operator inside the definition of $v_L$ is positive with norm at most one. Taking the $b$th root of its trace differs by $o(1)$, uniformly in $x$, from
+\[
+ 1-\operatorname{dist}(x,\operatorname{spec}A_L)^2.
+\]
+Dividing $A_L$ by $a_0$ changes its spectrum by $o(1)$ and gives exactly $\{e^{-(E_i-E_0)}\}$. Distance functions are one-Lipschitz. Thus convergence of the distances to zero at every rational in one interval $(1-1/k,1)$ is equivalent, by finite nets, to uniform convergence on its closure. The exponential change of variables on a compact interval of $(0,1]$ makes this equivalent to a fixed dense energy window above the ground. Conversely any such energy window contains the image of one of these rational intervals. Negating this gapless condition gives the latter condition in \eqref{eq:neither}. These arguments prove both directions and make no computability claim about $V$ or the limiting operations.
