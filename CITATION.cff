@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: |-
-  Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
+  Preprint. Version 2.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
+  Previous version: 1.0.0 (10.5281/zenodo.24853343).
 title: "Spectral-gap undecidability survives every small translation-invariant perturbation of the same range in three dimensions"
-version: 1.0.0
+version: 2.0.0
 doi: "10.5281/zenodo.24853342"
-date-released: '2026-12-04'
+date-released: '2026-12-05'
 license: CC-BY-4.0
 authors:
   - family-names: Douglas
@@ -13,5 +14,5 @@ authors:
   - family-names: Mghirbi
     given-names: Nidhal
     orcid: https://orcid.org/0009-0005-6534-1118
-keywords: ["spectral gap", "undecidability", "quantum spin systems", "translation-invariant Hamiltonians", "stability of gapped ground states", "computable inseparability", "lattice gauge theory", "local indistinguishability", "random disorder", "edge states"]
-abstract: "The theorem of Cubitt, Pérez-García and Wolf states that no algorithm decides whether a translation-invariant quantum spin Hamiltonian is gapped or gapless. The authors wrote that they did not know how stable this is to small deviations. We prove that in three dimensions undecidability survives every small translation-invariant error of the same range, without a protecting symmetry. There exist a computable family of fixed-range Hamiltonians on open cubes and a radius r>0 such that, for every translation-invariant perturbation V of the same range with norm below r, added to every member, no algorithm separates the gapped members from the gapless ones. The perturbation acts on the whole site space and may have noncomputable coefficients. Which members are gapped changes with V, and we show that it must. A computation decides whether two static gauge charges lie in one connected component, where they neutralize and the ground state is unique and gapped, or in two, where screening forces a particle onto a boundary edge whose motion fills a dense band at the bottom of the spectrum. The constants are shown to exist rather than computed. Under the common translation-invariant error every member on tori is neither gapped nor gapless. On cubes grown from a fixed corner, every bounded iid law of signed occupation energies in the same ball also leaves the two promises almost surely inseparable, with one field shared by all inputs. In the plane, we prove that the stability method used here cannot protect a reference whose local order varies macroscopically in space, such as a tiling pattern. We also prove that one two-dimensional Hamiltonian keeps a gapless edge band under every small translation-invariant perturbation of the same range, without an imposed symmetry."
+keywords: ["spectral gap", "undecidability", "quantum spin systems", "translation-invariant Hamiltonians", "stability of gapped ground states", "computable inseparability", "lattice gauge theory", "local indistinguishability", "random disorder", "edge states", "impurity response", "Hermitian disorder"]
+abstract: "Does spectral-gap undecidability survive unknown weak interactions? We prove that in three dimensions it survives every small translation-invariant Hermitian perturbation of the same range, acting on the whole site space without a protecting symmetry. One computable family and one radius work for every common perturbation, including noncomputable coefficients. The hard inputs move with the perturbation. In dimension 90, a different family retains inseparability for every iid law of full Hermitian tables in one closed norm ball, including point masses. Four calibrated transition curves recover a halting real through their slope cross-ratio. In three dimensions, iid occupation energies and independent complex amplitudes on programmed edge hops also preserve inseparability. Rare favorable regions give spectral density above the actual ground; no transport is asserted. A fixed planar model keeps a gapless edge band under all small common same-range errors. A positional counterpart puts the input in one defect's position: every eligible cube has a simple ground and gap at least 1/32, while its corner answer settles to halting beyond any computable size bound. For each prescribed error diameter, one local-norm radius protects all those answers. Finally, we extend the planar component obstruction to computed wiring over a homogeneous vacuum and to nonperiodic readable grids. These are limits on the mechanism; robust two-dimensional spectral-gap undecidability remains open."

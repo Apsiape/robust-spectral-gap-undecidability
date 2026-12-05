@@ -1,0 +1,63 @@
+\begin{theorem}[Computed planar wiring over a homogeneous vacuum]\label{thm:homogeneous}
+Fix a site dimension, a range $R$ and a computable family indexed by $p$ with these properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The site space contains a sharp classical register with finite alphabet $\Sigma$ and blank letter $\circ$. The uncharged reference commutes with its letter projections. For every word $w$ on $\Lambda_L$, the sector bottom is
+\[
+ c(p,L)+\sum_{x:\,x+[0,R)^2\subseteq\Lambda_L}e_p(w|_{x+[0,R)^2}),
+\]
+where $e_p$ is uniformly computable and real, and $c(p,L)$ is independent of $w$.
+\item The constant word $\circ$ minimizes the infinite-plane energy density of $e_p$. Other minimizers are allowed.
+\item A graph with boundedly many roles and edge slots per site is decoded by computable predicates of bounded radius. They may depend on $x\bmod m(p)$, $L\bmod m(p)$ and the four distances to the sides capped at $b(p)$, with computable $m,b$. The source and accept marks lie in corner boxes of computably bounded side. Write $\beta_L(w)$ for undirected source-to-accept connectivity.
+\end{enumerate}
+Let $F$ be the diagonal side-$R$ table that is zero on the all-blank pattern and one on every other pattern. For every rational $\lambda>0$ there is a computable diagonal side-$R$ table $W$, the same for every $p$, with $\|W\|_\infty<\lambda/4$. Put $V=\lambda F+W$, so $\|V\|\le5\lambda/4$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is a computable $D(p,\lambda)$ such that every exact minimizer of the uncharged word energy plus $V$, on every $\Lambda_L$, is blank at all sites farther than $D$ from the sides.
+\item Either the blank-interior graph has a rank-one component on some size residue, or, for each $b\in\{0,1\}$, the set of sides $L$ at which some exact minimizer has $\beta_L=b$ is eventually periodic and computable from $p$. In the rank-one case, if that component carries a gauge field with nontrivial finite group, the tests of \eqref{eq:tqo} fail on arbitrarily large squares, by Proposition~\ref{prop:plane}.
+\end{enumerate}
+Consequently no such family has $r>0$ such that, under every diagonal side-$R$ table of norm below $r$, every exact minimizer of the uncharged word energy has the halting bit of $p$ at all sufficiently large sizes, while the selected charts satisfy \eqref{eq:tqo}.
+\end{theorem}
+
+\begin{proof}
+The confinement argument is a Peierls comparison. Fix $\lambda>0$. Initially let $W$ be any diagonal table with norm below $\lambda/4$, and set $\eta=\lambda/2$. A finite alteration of the blank plane has nonnegative bare excess: a negative droplet could be repeated in separated cells to lower the energy density. Under $V$ each changed pattern pays more than $\eta$. The southwest anchor of each nonblank site is distinct, so an isolated droplet of $n$ nonblank sites costs at least $\eta n$.
+
+Let $t$ be an exact open-square minimizer and $n(j)$ the number of nonblank sites in a radius-$j$ box around a nonblank interior site. Compare erasure of this box with the same droplet isolated in the blank plane. Interior anchors cancel. A crossing anchor can differ only if it meets an outside nonblank site. Each such site participates in at most $R^2$ anchors, and each discrepancy is at most $4J'$, where $J'\ge1$ is a computable upper bound on $\|e_p+V\|_\infty$. As long as the box and its range collar fit,
+\[
+ \eta n(j)\le4J'R^2\bigl(n(j+R)-n(j)\bigr).
+\]
+Starting at $n(0)\ge1$, iteration forces geometric growth. Compute an integer $t_*$ with
+\[
+ \left(1+\frac{\eta}{4J'R^2}\right)^{t_*}>(2Rt_*+1)^2.
+\]
+Then $D=R(t_*+1)$ confines every exact minimizer. This bound is effective and can be very loose.
+
+Choose $W$ once for the entire family. Enumerate all $p$ and all nonzero integer pattern-count vectors $d$. The equations
+$d\cdot(e_p+\lambda F+W)=0$ are proper computably presented affine hyperplanes in the physical diagonal coordinates. Start with a rational cube strictly inside $\|W\|_\infty<\lambda/4$. At stage $j$ choose a closed rational cube in the interior of the preceding one, with diameter at most $2^{-j}$, on which the next expression is separated from zero. Search over candidate cubes and precision certificates. A proper hyperplane cannot fill an open cube, so the search terminates. The nested limit is a computable $W$. A rational comparison vector is either identically zero or its dot product with $e_p+V$ has a sign found by approximation. This decides every comparison below.
+
+Beyond the frame and decoding collar, the graph is periodic. The finite quotient and its closed-walk displacement lattice are computable. Proposition~\ref{prop:plane} excludes rank one under protection. Rank-zero components have bounded diameter. At rank two, choose a computable integer $K$ for which both $K$ coordinate vectors lie in the lattice. Finite paths realizing these vectors and the finitely many alignment paths connect deep vertices of each coset within a fixed enlargement of their bounding rectangle. Replace each deep coset by one named vertex. Keep an additional band for bounded rank-zero excursions. Thus marked connectivity is exactly reproduced by a frame of bounded width, fixed corner pieces and finitely many common bulk labels.
+
+Sweep the four sides synchronously in blocks of a common period, after guessing their bounded corner words. A state stores enough word columns for the native table and a partition of the current ports, marks and bulk labels. Appending a block takes transitive closure before forgetting retired ports. This retains paths that leave and later return. The resulting finite automaton records the final bit and an integer vector of pattern counts relative to the all-blank square.
+
+For either bit its attainable length/count pairs form an effective finite union of linear sets,
+\[
+ (k_0,v_0)+\sum_i n_i(d_i,v_i),\qquad n_i\in\N.
+\]
+One can eliminate states to obtain a regular expression. Union and concatenation give union and addition. For a star, enumerate which linear summands are used, include one base of each used summand, and allow further copies of its base and period vectors. This is the classical Parikh-image construction \cite{parikh}; it gives the displayed effective semilinear representation. Zero-length generators have zero vector and may be removed.
+
+For each linear set with positive lengths choose $i$ minimizing
+$(e_p+V)\cdot v_i/d_i$. Replace $d_i$ copies of any other generator $j$ by $d_j$ copies of $i$. The length is unchanged and the cost cannot increase. Hence an optimum exists with $n_j<d_i$ for every $j\ne i$. Enumerating these finitely many residues leaves finitely many affine costs on progressions. Compare their slopes, then intercepts, using the generic refinement. Unequal slopes have computable crossover bounds by strict separation. The eventual minimizing progressions for each bit are therefore computable. Under eventual unanimity, reading their tail would decide halting. Choosing rational $\lambda$ with $5\lambda/4<r$ gives the consequence.
+\end{proof}
+
+\begin{remark}[The field is necessary; what is not claimed]\label{rem:planar-field}
+There is a computable family satisfying \textup{(i)--(iii)} whose unique zero-field minimizer opens a halting-dependent seam between two square gauge sheets. Its pinned uncharged reference satisfies \eqref{eq:tqo} in both branches and it uses $O_p(L)$ nonblank sites. Thus Proposition~\ref{prop:plane} does not extend to computed wiring at zero field. What fails is robust selection.
+
+Here $\beta_L$ is evaluated on exact minimizers of the uncharged word energies plus $V$. Static sources and screening charges enter only the spectral readout. A design in which screening energy competes with word selection is outside the theorem, as are near-minimizers. The theorem determines no CPW label and gives no separator. It excludes neither bulks without a single-letter density minimizer, including Robinson-type and fixed-point hierarchies, nor auxiliaries whose sector energy depends nonlocally on the word.
+\end{remark}
+
+Here is a construction for the example in Remark~\ref{rem:planar-field}.
+A finite boundary mask gives the logical square. In successive time rows a head bounces from the west side to a frontier and back. After each hit the frontier advances one site. Its first arrival at position $k$ is at time $k^2$, so the top frontier is
+$u=1+\lfloor\sqrt{N-2}\rfloor$ for $N\ge2$.
+A down-left diagonal bit has mismatch cost $U>b>0$, positive one cost
+$a_p=b/(p+1/2)$ and top reward $b$. Its unique minimum has one on precisely the top diagonals of lengths at most $p$. This writes a unary input. A mask propagated down-left from the frontier restricts a deterministic one-sided cellular simulation to the triangle $x+s\le u$. Its tip eventually records halting. Directional rules broadcast this bit down the west side and across the bottom. All later mismatch terms can vanish for the unique seed and clock, so the selected word is unique. The triangle has $(u+1)(u+2)/2$ cells; the clock and broadcasts use $O(N)$ sites. The blank logical bulk minimizes the density.
+
+Use two square gauge sheets on distinct registers. The bottom broadcast enables a bridge at each bottom vertex and faces between neighboring bridges. Consistent endpoint rules give zero uncharged gauge energy for every word. The selected gauge complex is either two disks or one folded rectangle. Flat words are gradients. In either branch a fixed patch has a fillable rectangular enlargement, and an unexcised part of the seam connects the exterior in the joined case. The potential argument of Proposition~\ref{prop:plane} gives the local support implication, while uniqueness gives scalar compression. Pinning the selected word is part of this ideal reference. A weak price can instead erase its computation; the theorem concerns that robust selection problem.
+

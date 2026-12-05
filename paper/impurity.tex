@@ -1,0 +1,175 @@
+\section{A positional impurity with a stable corner response}\label{sec:impurity}
+Proposition~\ref{prop:uniform} forces labels to move when the input varies in a bounded finite-dimensional table space. Theorem~\ref{thm:D} places the input in the position of one defect instead. Each input then keeps its own corner answer under one radius for each prescribed error diameter. The answer belongs to the anchored open-cube procedure in the theorem. The octant interaction itself has both corner sectors.
+
+\subsection{The forest and the full table}
+Use the clocked two-counter compilation in Lemma~\ref{lem:forest}, with the input register assigned prime $2$. The start coordinate is $(2^p,0)$ for input $p$ to the fixed interpreter. Move the accepting drain to the negative corner: in \emph{both} drain roles decrease $a$ until zero, then decrease $b$ until zero, and stop at $(0,0)$. Keep the roles distinct. Every intermediate transfer routine still terminates or overflows. At a valid macro entry the positive encoded counter increases strictly on every nonhalting step. Thus every finite-square vertex reaches one stop, each basin is a tree, and each basin contains its own drain comb through every coordinate. Write these trees as $T_A,T_J$.
+
+Here are all terms of the new table; the tables in Section~\ref{sec:table} remain those used for Theorems~\ref{thm:A}--\ref{thm:random}. Set
+\[
+ R=9,\quad K=\{0,\ldots,8\}^3,\quad k=(4,4,4),\quad
+ \mu=\frac1{16},\quad x=y+k.
+\]
+The translates have anchors $y\in\{0,\ldots,N-1\}^3$, where $N=L-8$. At every physical site store a type qubit $T$, two occupation qubits $n_A,n_J$, the horizontal gauge slots $E$, and one vertical gauge slot per role in $S$. Here $S,E$ are the finite role and deduplicated transition lists for the modified machine, with the same total decision-tree convention as in Section~\ref{sec:table}. In particular $q=2^{3+|E|+|S|}$ is fixed. There are no selector registers or hopping terms. An occupation used by the star at $x$ is stored at $y=x-k$. This displacement makes $F=n_J(0)$ a projector at the physical origin.
+
+Retain the immutable endpoints and the activity rules \eqref{eq:activity}, using the modified decision trees. In particular every incoming slot is tested at its own tail. A missing negative neighbour triggers the corresponding zero test; an attempted increment through a missing positive neighbour enters $J$ at displacement zero. Fix a rejecting default on every remaining invalid guard pattern and include its slot in $E$. Let $Z_{0,e}=(I-Z_e)/2$ and let $X_i(x)$ be the product of $X$ on all enabled incidences at $(x,i)$, counting repeated incidences modulo two. The host table $h_y$ is the following single-box sum.
+\begin{enumerate}
+\item Add the type field and all ghost gauge pins
+\[
+ \sum_{u\in K}T_{y+u}-(R^3+1)T_x,
+ \qquad
+ \sum_{u\in K}(1-T_{y+u})\sum_{e\in E\sqcup S}Z_{0,e}(y+u).
+\]
+\item At $x$ add the inactive horizontal and vertical pins
+\[
+ T_x\sum_{e\in E}(1-h_e(x))Z_{0,e}(x)
+ +T_x\sum_{i\in S}(1-d_i(x))Z_{0,i}(x).
+\]
+For every horizontal slot $e$ add the product-square check $F_e(x)(I-Z_{\partial e})/2$, with the four immutable slots specified in Section~\ref{sec:table}.
+\item Define the corner flag and sign bits by
+\begin{align*}
+ f_x&=T_x(1-T_{x-a})(1-T_{x-b})(1-T_{x-t}),\\
+ c_A(x)&=f_x(1+n_A(y)),\qquad c_J(x)=f_xn_J(y),
+ \qquad c_i(x)=0\quad(i\notin\{A,J\}),
+\end{align*}
+where signs are evaluated modulo two. Add $T_x[I-(-1)^{c_i(x)}X_i(x)]/2$ for every role $i$. Thus the host supplies the static $A$ sign at the logical corner, and either corner occupation toggles its own drain star.
+\item For each $\alpha\in\{A,J\}$ add the full price table
+\[
+                  \mu n_\alpha(y)+\sum_{u\in K\setminus\{0\}}n_\alpha(y+u).
+\]
+\end{enumerate}
+The defect is the fixed rational Hermitian table
+\begin{equation}\label{eq:imp-defect}
+                         d_y=T_xX_s(x),\qquad \|d\|=1.
+\end{equation}
+Its single translate has anchor $y_p=(2^p,0,0)$. The start role has no host sign. On every type block, adding \eqref{eq:imp-defect} changes its star penalty from $T_x(I-X_s)/2$ to $T_x(I+X_s)/2$. Both are nonnegative projectors. Every neighbour test at an incoming tail, every face and the displaced occupation fit in $y+K$. These formulas specify the tables on all raw words and give a fixed bound on their norms.
+
+Let $m_z$ be the number of full boxes covering a physical site $z$. The type coefficient is
+\[
+ m_z-(R^3+1)\one\{z\text{ is a translate centre}\}.
+\]
+Since $1\le m_z\le R^3$, its unique minimizer is the ideal word $\vartheta$ that equals one exactly at the centres. Every wrong type costs at least one. The origin has occupation price $\mu$ for each species. Every other site has price at least one: choose a positive coordinate of that site and a covering interval whose anchor is strictly smaller in that coordinate. The resulting covering box uses a nonzero offset there.
+
+Subtract the scalar minimum of the type field and call the bare charged Hamiltonian $C$. In each type and occupation block, all its gauge penalties commute. An enabled face is a closed walk and meets each star evenly. Inactive and ghost-owned pinned slots occur in no enabled star. This argument also covers missing stars and repeated incidences. All quantum penalties, including the defect-modified star, are nonnegative on every block.
+
+There is one further malformed case. A wrong type one at a physical site outside the logical cube can enable an edge into a vertex whose star has no translated table. Charge can escape through this vertex without screening. The wrong type still costs at least one. Such a block therefore has energy at least one, independently of its charge assignment. This cost will also pay for the changed check in the reference comparison below.
+
+\subsection{The bare spectrum and the reference}
+On ideal types the active complex is $(T_A\sqcup T_J)\times[0,N-1]$. Formula~\eqref{eq:orbit} applies to these two trees: a flat signed-star vector exists precisely when each component has even total charge, and then it is unique. The product of \emph{all} stars of each component is the identity, including at open faces.
+
+If the start reaches $A$, the static signs cancel in parity. The unique ground state has both corner occupations empty, $E_*=0$, and $F=0$. If it reaches $J$, both component parities are odd. Below unit energy the only available occupations are the two corner bits. Both must be occupied, giving a unique ground state with $E_*=2\mu=1/8$ and $F=1$. Every other type block costs at least one. On ideal types the next levels are
+\[
+                 E_1^{\rm ideal}=1\quad(A),\qquad
+                 E_1^{\rm ideal}=1+\mu=17/16\quad(J).
+\]
+Indeed, on acceptance a single failed independent face costs one; an occupation forces at least one failed star as well as its price. On rejection emptying just one corner costs one failed star and leaves the other occupation. A noncorner occupation costs at least one, and all other check failures have unit cost. Product squares supply independent face excitations when $N\ge2$, as holds at every size in the theorem. Consequently on the whole physical space
+\begin{equation}\label{eq:imp-baregap}
+ E_1\ge1,\qquad \Delta(C)\ge1-2\mu=7/8.
+\end{equation}
+The accepting gap is exactly one. The ideal rejecting competitor bounds the full rejecting gap above by $15/16$. In particular $E_1\ge E_*+\mu$ on both branches. We use this weaker bound for the perturbative constants.
+
+Define $B$ by removing the defect and suppressing only the static summand $f_x$ in the $A$ sign at anchor $y=0$. Keep the occupation-dependent sign there and every possible false corner sign elsewhere. Then
+\[
+ C=B+D_A+D_p,\qquad \|D_A\|,\|D_p\|\le1,
+\]
+with two fixed-size supports, independently of their separation. The reference is independent of $p$. Let $Q$ be the sum of wrong-type pins, vacancy pins for both species at every physical site, ideal uncharged stars and faces, and ideal inactive and ghost gauge pins counted once. These projections commute. A wrong type or occupied bit changes only a fixed finite list of ideal checks; this list includes the displaced star of a corner occupation. Let $d_0$ bound the number of such checks per controlling bit. At fixed raw and occupation words, let $w$ count wrong types and $k_n$ occupations. Retain a distinct unchanged $B$ penalty for every check in $S_{\rm paid}$. Charging each remaining ideal check to one differing bit gives
+\[
+ Q\le(1+d_0)(w+k_n)I+S_{\rm paid},\qquad
+ B\ge(w+\mu k_n)I+S_{\rm paid}.
+\]
+The type, price and gauge terms in the latter bound are distinct contributions. Thus
+\begin{equation}\label{eq:imp-comparator}
+ B\ge gQ,\qquad g=\frac{\mu}{1+d_0}>0,\qquad
+ \ker B=\ker Q=\operatorname{ran}P,
+\end{equation}
+where $P$ has rank one by the uncharged orbit formula.
+
+Lemma~\ref{lem:kernels} holds for this $Q$, including at the physical origin. To check the changed geometry, take its induced horizontal footprint and vertical interval after fixed collars. A small patch misses a horizontal coordinate and a complete copy layer. Each modified drain comb visits every coordinate, so each basin has an intact column outside the footprint connecting the outside slabs. Every surviving exterior edge reaches one of these slabs. Hence the nonisolated exterior is connected in each basin. Internal flat words extend by potentials, and two extensions agreeing outside differ exactly by internal stars and removable component constants. The reduced-support argument and the norm lift in that lemma now apply verbatim. The two drain roles remain distinct at their common coordinate, and the displaced occupation changes only a fixed collar.
+
+\subsection{Spatial errors, the gap and the detector}
+Fix $\rho$ before all locality constants. Attach each complete term $w_X$ to its least site. These terms have bounded radius and strength $J\le\|W\|_{\rm loc}$. Scalar terms may be discarded. Lemma~\ref{lem:stability}, with error order two and the fixed $g$ in \eqref{eq:imp-comparator}, gives constants $r_0,K_1,K_2>0$ and a geometric threshold $N_\rho$, independent of $p$ and of the coefficient field. The comparison has $\beta\le K_1J$ and $d_N\le K_2JN^{-2}$. Its proof uses local strength and clipped supports throughout; translation invariance enters only in the separate band lemma. Here rank one even gives $(X_x-\tr(PX_x))P=0$ exactly in its scalar subtraction.
+
+Restore the two sources using Lemma~\ref{lem:restore}. Since $C\ge0$ and $Q\le(C+2I)/g$, one may take
+\[
+ K_\eta=2K_1/g+K_{D_A}+K_{D_p},\qquad \eta=K_\eta J.
+\]
+There is one scalar $e$ such that
+\begin{equation}\label{eq:imp-form}
+ (1-\eta)C-(\eta+d_N)I
+ \le U^*(C+W)U-eI
+ \le(1+\eta)C+(\eta+d_N)I.
+\end{equation}
+The local rotation bound is $\|U^*FU-F\|\le K_FJ$. All constants are uniform in the locations of the sources and the coefficients of $W$.
+
+Let $\Omega$ be the bare ground state, $\psi$ an exact perturbed ground state, and $\phi=U^*\psi$. Min--max with multiplicity and the weaker bare gap $\mu$ give
+\begin{align}
+ \Delta(C+W)&\ge(1-\eta)(E_*+\mu)-(1+\eta)E_*-2(\eta+d_N),\label{eq:imp-gap}\\
+ 1-|\langle\Omega,\phi\rangle|^2
+ &\le\frac{2\eta(E_*+1)+2d_N}{(1-\eta)\mu}.\label{eq:imp-infidelity}
+\end{align}
+For the second bound, use $\Omega$ as a trial vector in the upper form bound and use the lower bound on $\phi$. Since $F\Omega=b\Omega$, the positive operator $F$ when $b=0$, or $I-F$ when $b=1$, is bounded above by $I-|\Omega\rangle\langle\Omega|$. Therefore
+\begin{equation}\label{eq:imp-detector}
+ |\langle\psi,F\psi\rangle-b|
+ \le\frac{2\eta(E_*+1)+2d_N}{(1-\eta)\mu}+K_FJ.
+\end{equation}
+Choose positive constants enlarged if necessary, and set
+\[
+ \epsilon=\frac1{1024},\qquad
+ r_\rho=\frac12\min\left\{r_0,\frac\epsilon{K_\eta},
+                  \frac\epsilon{K_2},\frac1{16K_F}\right\}.
+\]
+Increase $N_\rho$ to satisfy every geometric requirement. Then $\eta,d_N\le\epsilon$ and $K_FJ\le1/16$. Substitution in \eqref{eq:imp-gap} and \eqref{eq:imp-detector} gives
+\[
+\begin{array}{c|c|c|c}
+ \text{finite-square basin}&E_*&\text{gap lower bound}&\text{detector error upper bound}\\ \hline
+ A&0&959/16384&2047/16368\\
+ J&1/8&955/16384&2111/16368
+\end{array}
+\]
+Both gaps exceed $1/32$ and both detector errors are below $1/4$. A positive gap with eigenvalues counted with multiplicity proves simplicity. These estimates hold separately at every eligible size, with a new error field allowed at each size, including before a halting crossover.
+
+\subsection{Stabilization and the octant sectors}
+The bit $b(p,N)$ is computable by following the finite successor graph from $(2^p,0,s)$. A halting run lies in every square with $N>M(p)$; a nonhalting run overflows every containing square. An eventual physical side valid for every admissible error is
+\[
+ L_*(p,\rho)=
+ \begin{cases}
+ 8+\max\{N_\rho,2^p+1,M(p)+1\},&U(p)\text{ halts},\\
+ 8+\max\{N_\rho,2^p+1\},&U(p)\text{ does not halt}.
+ \end{cases}
+\]
+Threshold the detector at $1/2$. It agrees with $b(p,N)$ at every eligible size. Here the stabilization size is the least eligible physical side from which this thresholded answer is constant at all later sizes. For $2^p\ge N_\rho$ it equals the bare size: $9+M(p)$ on halting inputs and $9+2^p$ otherwise. Below the defect, $N\le2^p$, the defect translate is absent and the bare bit is zero; the theorem's guarantee starts when its box fits.
+
+For the running-time assertion, let $\tau(p)$ count the simulated interpreter instructions on a halting input, in the fixed register realization used by the compiler. Let $\ell_{\max}$ be the largest register prime. At macro entries each encoded counter grows by a factor between $c/\ell_{\max}>1$ and $c\ell_{\max}$. Intermediate transfers cost at most a fixed further factor in the largest counter value. Starting from $2^p$ gives
+\[
+                       \log(9+M(p))=\Theta(p+\tau(p))
+\]
+on halting inputs, with constants depending only on the fixed interpreter and compilation. The nonhalting stabilization size instead has logarithm $\Theta(p+1)$.
+
+If a total computable function $f(p)$ bounded stabilization for any fixed admissible field, compute the finite-square bit at physical side
+\[
+                 L=\max\{f(p),N_\rho+8,2^p+9\}.
+\]
+It would equal the eventual halting answer. The one fixed integer $N_\rho$ can be hard-coded; no computation of the error field is needed. This contradicts undecidability. The same argument works for an admissible choice of errors made independently at each size.
+
+For consequence~\textup{(iii)}, fix $p$ and set $W=0$. In a second sequence of cubes reverse the stars at both drain roles at the top layer above their common stop. These two unit-strength changes recede from every fixed local support. They reverse both component parities, so the bare argument gives a unique ground state with the opposite corner bit. Malformed blocks still cost at least one. Take weak-* subsequential limits of the prescribed and modified finite-volume states. For every local operator $a$, the finite-ground inequality passes to the limit as
+\[
+                         \omega(a^*[H,a])\ge0,
+\]
+since the changed boundary stars eventually commute with $a$, and all terms meeting its support eventually agree with the octant interaction. The resulting local ground states have $\omega(F)=0$ and $\omega(F)=1$. This proves~\textup{(iii)} for every input.
+
+\subsection{The finite-cover obstruction and the error range}
+The missing hypothesis in Proposition~\ref{prop:uniform} is total boundedness in the uniform local norm. On an infinite subsequence the defect boxes are disjoint, and
+\[
+                 \|d_{y_p}-d_{y_q}\|_{\rm loc}\ge1.
+\]
+The positional family has no finite cover by sufficiently small balls in that norm. Anchoring the detector and the boundary prevents translation of the defect from identifying the inputs. Convergence on each fixed local region does not repair the argument: the component-parity answer is not locally constant in that topology. Thus translation-invariant table inputs force labels to move, while positional inputs allow every label to remain fixed at a common radius for each prescribed range. The positional readout in our robust-undecidability result already uses this escape, through a separation $4^n$ \cite[Theorem E]{robust}.
+
+\begin{remark}[Dependence on the error diameter]\label{rem:imp-range}
+For this host, $r_\rho$ and $N_\rho$ cannot both be chosen independently of $\rho$. In a rejecting tree let $P_{sJ}$ be the path from the input to the $J$ stop. For each path edge $e$, the product $X_{\rm col}(e)=\prod_{t=0}^{N-1}X_{e,t}$ is the product of the stars on one bank times the copy interval. It commutes with every gauge check and reads that bank's charge parity. Orient the signs so the field $-v\sum_{e\in P_{sJ}}X_{\rm col}(e)$ charges the correct screening word an extra $v|P_{sJ}|$. Its diameter is $N-1$ and its local norm is at most a fixed slot multiplicity times $v$. Emptying the $J$ corner and violating one input-column star costs $1+\mu-v|P_{sJ}|$, instead of $2\mu+v|P_{sJ}|$. It wins when $2v|P_{sJ}|>1-\mu$. Since $|P_{sJ}|\ge2^p$, arbitrarily weak fields of growing diameter defeat any pair of range-independent constants by taking a nonhalting input and $N$ of order $2^p$. The theorem retains the order $\forall\rho\ \exists r_\rho,N_\rho$.
+\end{remark}
+
+Theorem~B of weak-field erasure concerns positional Gibbs readouts on a ball containing interactions of every finite range \cite[Theorem B]{erasure}. Its conjugate fields can reach each readout separation. Here the response is a zero-temperature boundary procedure, and the error diameter is fixed before the radius and threshold. The range dependence above explains why its conclusion is compatible with that obstruction.
+
+\paragraph{Relation to gapped crossovers and local perturbations.}
+An uncomputable crossover with a constant excitation gap already occurs in Bausch, Cubitt, Lucia, P\'erez-Garc\'ia and Wolf \cite{size}; their local dimension varies and the large-size ground space is topologically degenerate. Bausch, Cubitt and Watson already obtain an eventual one-site readout on open squares, with a unique product ground state on the gapped branch \cite[Theorem 2.1 and Appendix F]{bcw}. Our noise-diagram Theorem~B gives a positive-temperature worst-boundary radius with no computable bound and running-time lower bounds \cite[Theorem B]{noise}. These works supply the crossover and readout precedents. The addition here is their conjunction with one fixed host and dimension, positional input, a simple ground state and a common gap on both branches at every eligible size, and preservation of every finite-square answer against arbitrary spatial errors of a prescribed diameter. In particular the thresholded stabilization size is independent of those errors.
+
+Fawzi, Fawzi and Scalet bracket the expectations over \emph{all} ground states, including non-translation-invariant systems \cite[Theorem 1.1]{ffs}. The two octant sectors above make that interval $[0,1]$ here. The anchored procedure selects an eventual endpoint. De Roeck and Sch\"utz control the local effect of bounded-support changes along paths maintaining a gapped sector \cite[Theorem 3.2]{drs}. The comparison used here follows a weak-error path at the neutral reference and restores the full-strength sources algebraically. A gap at the two impurity endpoints does not supply the gapped interpolation required by that locality theorem.

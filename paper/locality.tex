@@ -1,0 +1,62 @@
+\subsection{Locality estimates}
+The following finite-volume estimates make the required moment choices explicit.
+They are the locality calculus used in the spectral flows above \cite{nsy,bh}.
+\begin{lemma}[Filters and spectral transport]\label{lem:filters}
+Work on finite subsets of the fixed physical lattice with the sup metric, including clipped cubes and slabs. Local dimension, stencil radius, the number of bare terms per site, and their maximum norms are fixed. All constants below are uniform in the subset. Scalar multiples of the all-space identity may be discarded in dynamics. A shell at centre \(x\), radius \(j\), means an operator in the clipped ball of that radius. Order \(m\) and strength \(J\) mean shell norms bounded by \(C_m J(1+j)^{-m}\) at each centre. Constants may change when order is lost. Every use below needs only finitely many moments for any specified output exponent.
+
+Let a differentiable physical path \(H(u)\) have bounded finite-range interactions and velocity \(\dot H=\sum_x w_x\) of strength \(J\). Allow piecewise differentiable paths parametrized on a bounded interval. Choose a real even smooth low-pass function \(\phi\), one on \([-h/2,h/2]\), zero outside \((-h,h)\), with fixed \(h>0\). At frequency \(\omega=E_m-E_n\) multiply each \(w_x\) by \(i(1-\phi(\omega))/\omega\) or by \(\phi(\omega)\), calling the outputs \(G_x,J_x\). Use zero for the generator at frequency zero. These operations preserve Hermiticity. The inverse transform of \(\phi\) is Schwartz. The odd generator multiplier has integrable positive derivatives of all orders; integration by parts gives arbitrary time decay away from zero. At zero the sine integral of its odd \(1/\omega\) tail is bounded, and the remaining compact transition is integrable after cutting out the origin. Thus both time kernels have every absolute polynomial moment.
+
+The unitary \(U'=i\sum_x G_x U,\ U(0)=I\), obeys
+\[
+ (U^*HU)'=\sum_x U^*J_x U .
+\]
+\end{lemma}
+\begin{proof}
+In fact the multiplier of \(\dot H+i[H,\sum G_x]\) is exactly \(\phi\). Across a group separated from its complement by more than \(h\), the generator multiplier is \(i/\omega\); differentiating the spectral projector in an eigenbasis gives \(P'=i[\sum G_x,P]\). This also follows from the contour formula at internal degeneracies. Therefore \(UP(0)U^*=P(u)\) and each \(U^*J_xU\) reduces \(P(0)\). If the width is below \(h/2\), its compression agrees with that of \(U^* w_x U\) throughout the group. In a wider band only the derivative identity and reduction are used.
+\end{proof}
+\begin{lemma}[Local determination]\label{lem:local-determination}
+For every \(m\), the filters of a local term and its transported filters admit approximants on a clipped \(\ell\)-ball using only the physical term lists and velocities in that ball, with norm error \(C_mJ(1+\ell)^{-m}\). An observable initially of norm one on a fixed stencil has the same estimates for its transported change, with prefactor \(J\). The approximants may be computed even on trial histories without any gap. Identical translated lists give identical translated approximants.
+\end{lemma}
+\begin{proof}
+Here are details of the bounds. For a finite-range interaction with per-site sum of norms times support cardinality bounded by \(A\), the iterated commutator bound between supports \(X,Y\) is at most
+\[
+  2\|O_X\|\|D_Y\||X| \sum_{n\ge {\rm dist}(X,Y)/R_0}
+            (2A|t|)^n/n!
+   \ \le C\|O_X\|\|D_Y\||X| e^{2e A|t|-{\rm dist}(X,Y)/R_0}.
+\]
+To obtain the connected-chain expansion, remove the terms acting within the current support by their unitary propagator in the commutator differential equation, then iterate the boundary terms. Each step intersects its predecessor; summing its choices at a site with the choice of the outgoing site costs at most \(A\). This proves the displayed estimate, with a larger constant for a bounded initial stencil. Duhamel comparison to the dynamics restricted to a ball sums this bound over its boundary terms, costing at most a polynomial in the radius. For \(|t|<a\ell\) choose \(a\) so the exponential decays; for other times use twice the observable norm and the time-kernel moments. Successive radii give shells of all orders.
+
+For parameter time let \(F(z)=(1+|z|)^{-p}\), \(p>d\). Splitting a convolution sum where one displacement is at least half the net displacement gives \(F*F\le 2^{p+1}\|F\|_1 F\). A shell interaction of order \(m>p+d+2\) has pair sum \(\sum_{Z\ni x,y}\|\Phi_Z\|\le C J F(x-y)\), by summing \(O((1+j)^d)\) centres for \(j\ge|x-y|/2\). The same chain expansion now bounds a propagated commutator on disjoint \(X,Y\) by \(C\|O\|\|D\|(e^{CJ|u|}-1)\sum_{a\in X,b\in Y}F(a-b)\). Coincident supports also have the initial commutator. For \(J\) in a fixed bounded interval all constants remain finite. Integrating \([O,i\sum G_x]\) for an initially local \(O\) proves the local \(O(J)\) change.
+
+For a local filtered term about \(x\), cut its support at \(\ell/8\). Compare its transports in the full and the ball dynamics using Duhamel in parameter time. The generator at centres within \(\ell/2\) differs by the common physical-filter tail of radius \(\ell/4\), at most \(C\ell^{d-m}J\) after summation. At farther centres of distance \(s\), shells of radius \(\ge s/4\) contribute at most \(C J\sum_{s\ge\ell/2}(1+s)^{d-m}\). Smaller shells have separation at least \(s/2\) from the first support after adjusting the fixed fractions. Their commutator bound sums to
+\[
+ C J(1+\ell)^d\sum_{s\ge\ell/2}(1+s)^{d-1-p}
+                    \sum_{j<s/4}(1+j)^{d-m}.
+\]
+The first observable supplies its own norm factor throughout. Choose \(p\) and then \(m\) larger than the desired output exponent plus \(2d+4\). This proves local determination. For a transported change of an initially fixed observable there is no initial filter error, and every discrepancy has a generator factor \(J\).
+\end{proof}
+\begin{lemma}[Truncation for quasi-local interactions]\label{lem:quasilocal}
+For interactions and velocities with sufficiently many shell moments, the
+local determination conclusion of Lemma~\ref{lem:local-determination}
+holds at any prescribed finite order. It also holds with generator centres
+confined to interfaces. A source at distance at least $D$ from those centres
+changes by $C_jD^{-j}$, after any prescribed polynomial multiplicity.
+\end{lemma}
+\begin{proof}
+We also need physical filtering when the initial interaction already has high-order shells. Restrict to the \(\ell\)-ball and discard terms of diameter exceeding \(\ell^{1/3}\). The total norm of long terms intersecting that ball is \(O_j(\ell^{-j})\) at any chosen \(j\) given sufficiently many input moments: for radius \(s\), at most \(C(\ell+s)^d\) centres contribute. Compare the full evolution to the short-range evolution restricted to the ball, using Duhamel. Long intersecting terms cost their norms times time. Short boundary terms use the finite-range path estimate with \(R_0=O(\ell^{1/3})\) and a uniform \(A\), since moments dominate support sizes. For \(|t|\le\ell^{1/3}\) the exponential is at most \(C\exp(C\ell^{1/3}-c\ell^{2/3})\) up to polynomial factors. Filter tails cover the other times. Initial quasi-local velocities or local observables are first cut at a fixed fraction of \(\ell\). The preceding parameter estimates then apply unchanged, after increasing the input moment. This proof applies also with the generator centres confined to interfaces. A source observable with high moments changed by a flow whose generator centres are all at distance \(\ge D\) differs by \(C_j D^{-j}\) after any prescribed polynomial multiplicity, by integrating the commutator with the fixed observable and summing tails. A sum of strictly local perturbations may be conjugated term by term without changing its anchor labels.
+\end{proof}
+\begin{lemma}[Dependence on a parameter history]\label{lem:path-locality}
+Suppose the coefficients of finitely many fixed finite-range lists depend linearly on scalar paths \(a(u)\) in a bounded set, with uniformly bounded velocities; include several scalar coordinates by summation. On the same disorder realization, for a fixed local input the interaction of generator differences has any specified weaker shell order and strength
+\[
+ C\bigl(|a-\widetilde a|+|\dot a-\dot{\widetilde a}|\bigr).
+\]
+\end{lemma}
+\begin{proof}
+For the velocity part this is linearity of the filters. For the Hamiltonian dependence interpolate between the two instantaneous coefficient vectors. Differentiating the time evolution inserts the commutator with the sum of the changed local terms integrated over an interval of length \(|t|\). The sum of commutator norms costs \(C(1+|t|)^d\) times the local observable norm, by the trivial bound inside a ball of radius \(C(1+|t|)\) and the finite-range exponential bound outside. This proves a polynomial-in-time derivative bound, including on restricted lists. For its spatial tail split at \(|t|=a\ell\): at short times omit centres outside \(\ell/2\) by the same exponential, and inside compare both physical evolutions in the inserted two-time expression using boundary Duhamel. The two times have total absolute value at most \(2|t|\); choose \(a\) smaller if needed. Polynomial factors from time, ball size and boundary are absorbed. At long times integrate the polynomial derivative bound against the kernel moments. Telescoping in \(\ell\) proves the shell claim.
+
+For clarity about integrating this estimate over a history, two shell interactions of orders as large as necessary have a commutator which is a shell interaction of prescribed order with strength bounded by the product. Centre the commutator at the first term. For radii \(l,j\), at most \(C(1+l+j)^d\) second centres meet the first support, and the commutator fits in radius \(2(l+j)+1\). Summing the two shell bounds after multiplication by any prescribed radius moment proves the assertion. Conjugation by a bounded-duration generator of sufficiently high order maps such anchored interactions to interactions of the prescribed weaker order with bounded norm, by the parameter bound above applied to each shell, with the support-volume losses absorbed. For two histories interpolate their generators linearly at parameter time. Duhamel differentiation in the interpolation variable inserts a commutator with the generator difference at earlier times, conjugated on the subintervals before and after insertion. The commutator and conjugation estimates just proved show that the difference of transports of an initially anchored list has shell strength bounded by its initial strength times
+\[
+ C\int_0^u (|a-\widetilde a|+|\dot a-\dot{\widetilde a}|)\,dt .
+\]
+The same argument allowing an initially time-dependent local probe adds its instantaneous difference. All estimates hold for fixed cutoffs without using a gap for either trial history. These estimates prove the locality assertions used in this section.
+\end{proof}
