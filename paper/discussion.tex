@@ -30,6 +30,27 @@ Open faces implement counter zero tests and the selector, and locate the static 
 \paragraph{Finite computational illustrations.}
 The source bundle contains programs evaluating selector energies and binary gauge identities on small graphs in exact integer and rational arithmetic. They provide finite illustrations of the identities used in Sections~\ref{sec:machine} and~\ref{sec:geometry}; their output contains no floating-point quantities. The thermodynamic bounds and the halting reduction are the analytic arguments above. The universal interpreter and its many-site matrix are specified by the finite compilation, rather than materialized as a numerical matrix.
 
+\section{Formal verification of the logic layer}\label{sec:lean}
+The folder \texttt{lean/} of the source distribution contains a Lean~4 development (Lean 4.35.0, Mathlib commit \texttt{56a0058}) of the logic layer of Theorem~\ref{thm:A}. Its default library contains no unproved step.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.64\textwidth}p{0.29\textwidth}@{}}
+\toprule
+Statement & Status in Lean\\
+\midrule
+Norm and eigenvalue conventions; the gapped and gapless promises are disjoint & proved\\
+Proposition~\ref{prop:uniform} with its consequences (a) and (b) & proved\\
+Strict membership by leading principal minors; the list of Section~\ref{sec:family} and its index & proved\\
+Lemma~\ref{lem:forest} for the unbounded machine: simulation by two counters, finite control, universality, and the computation of \(k\) and \(i\) from the seed & proved\\
+The inseparability step of Theorem~\ref{thm:A} for every Hermitian \(V\) with \(\|V\|<r\) on open cubes & proved from Theorem~\ref{thm:seeds}\\
+Theorem~\ref{thm:seeds}; the finite-square geometry of Lemma~\ref{lem:forest}; the other results & not formalized\\
+\bottomrule
+\end{tabular}
+\end{center}
+The headline formal statement reads as follows. Take any seed datum whose list, seed and halting predicate are the concrete definitions of Sections~\ref{sec:family} and~\ref{sec:machine}. If it satisfies Theorem~\ref{thm:seeds} for the open-cube volume map~\eqref{eq:volume}, then for every family carrying its columns and every Hermitian side-\(R\) table \(V\) with \(\|V\|<r\), the sets \(G(V)\) and \(\mathcal L(V)\) have no decidable separator. A machine-checked instance satisfies all hypotheses at once, with an explicit volume procedure in place of~\eqref{eq:volume}, so the conditional statement is not vacuous.
+
+The proofs use only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Lean's kernel and the independent kernel nanoda replay the exported proof, and the Lean comparator checks each formal statement against a separate file of unproved statement templates. From a fresh clone, \texttt{lake exe cache get} followed by \texttt{lake build} reproduces the build; \texttt{lean/RECEIPT.md} records such a run with its exit codes and export hashes.
+
 \section*{How this work was done}
 \addcontentsline{toc}{section}{How this work was done}
 The authors directed a combination of AI models, used to develop the arguments and the proofs and to search the literature. The configuration-forest construction, the full-space comparison, the clipped-region gauge identities, the Dirichlet band estimate and the real-shift reduction are proved here; the quantum-double, computation and locality ingredients are credited to the literature with their stated scope. The authors take responsibility for the mathematical statements and their presentation.
