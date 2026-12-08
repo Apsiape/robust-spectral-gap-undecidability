@@ -49,7 +49,7 @@ echo "== sorry in RobustGap/*.lean ($(ls RobustGap/*.lean | wc -l) files): $sorr
 # 3. Challenge build, exports and comparison.
 rc=0; lake build Challenge > "$OUT/challenge-build.log" 2>&1 || rc=$?
 tail -n 1 "$OUT/challenge-build.log"
-echo "== lake build Challenge EXIT=$rc; 'declaration uses sorry' warnings: $(grep -c "declaration uses 'sorry'" "$OUT/challenge-build.log" || true)"
+echo "== lake build Challenge EXIT=$rc; 'declaration uses sorry' warnings (one per target when built): $(grep -c 'declaration uses .sorry.' "$OUT/challenge-build.log" || true)"
 [ "$rc" -eq 0 ] || fail "lake build Challenge"
 LP=$(lake env printenv LEAN_PATH)
 TARGETS=$(tr '\n' ' ' < scripts/targets.txt)

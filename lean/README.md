@@ -83,7 +83,8 @@ list and its index); C3b is the interpreter of Lemma 3.1 and Section 9.2.
 
 Requirements: [elan](https://github.com/leanprover/elan), which installs the toolchain
 `leanprover/lean4:v4.35.0` named in `lean-toolchain`; git; network access for Mathlib and its build
-cache; about 8 GiB of memory; and free disk space for Mathlib and its cache. From this folder:
+cache; about 8 GiB of memory; and about 9 GB of free disk space (Mathlib, its dependencies and
+their build cache in `.lake/`). From this folder:
 
 ```sh
 export LEAN_NUM_THREADS=1
@@ -93,7 +94,9 @@ lake build
 
 `lakefile.lean` requires Mathlib at commit `56a005855ea17e0b0958f73ec801ae140b0a1679`, and
 `lake-manifest.json` pins Mathlib and its dependencies. The default target is the `RobustGap`
-library. The package passes `-j1 -M6144` to every Lean process it starts.
+library. The package passes `-j1 -M6144` to every Lean process it starts. For every file that
+imports Mathlib, Lake prints a note that the import is "designed for use with the module system";
+these notes are informational, and the build has no other warnings.
 
 ## Audit
 
@@ -110,8 +113,8 @@ python3 -I -B scripts/gen_challenge.py --check
 ```
 
 - Each of the 26 `#print axioms` lines must read `[propext, Classical.choice, Quot.sound]`.
-- `lake build Challenge` builds the statement template; its only warnings are the 26 intended
-  `declaration uses 'sorry'` lines.
+- `lake build Challenge` builds the statement template; as intended, it warns
+  ``declaration uses `sorry` `` once for each of the 26 targets.
 - `lake comparator` checks that every target in `RobustGap.Solution` has the Challenge statement,
   uses only the permitted axioms, and is accepted by Lean's kernel and by nanoda. It needs
   bubblewrap (`bwrap`); see `lake help comparator`.
