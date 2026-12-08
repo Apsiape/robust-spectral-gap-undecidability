@@ -1,10 +1,10 @@
-# Spectral-gap undecidability survives every small translation-invariant perturbation of the same range in three dimensions
+# Undecidability of the spectral gap survives every small translation-invariant perturbation of the same range in three dimensions
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 2.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions); version 2.0.0: [10.5281/zenodo.24869264](https://doi.org/10.5281/zenodo.24869264); version 1.0.0: [10.5281/zenodo.24853343](https://doi.org/10.5281/zenodo.24853343).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 2.1.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions); version 2.0.0: [10.5281/zenodo.24869264](https://doi.org/10.5281/zenodo.24869264); version 1.0.0: [10.5281/zenodo.24853343](https://doi.org/10.5281/zenodo.24853343).
 
 ## Abstract
 
-Does spectral-gap undecidability survive unknown weak interactions? We prove that in three dimensions it survives every small translation-invariant Hermitian perturbation of the same range, acting on the whole site space without a protecting symmetry. One computable family and one radius work for every common perturbation, including noncomputable coefficients. The hard inputs move with the perturbation. In dimension 90, a different family retains inseparability for every iid law of full Hermitian tables in one closed norm ball, including point masses. Four calibrated transition curves recover a halting real through their slope cross-ratio. In three dimensions, iid occupation energies and independent complex amplitudes on programmed edge hops also preserve inseparability. Rare favorable regions give spectral density above the actual ground; no transport is asserted. A fixed planar model keeps a gapless edge band under all small common same-range errors. A positional counterpart puts the input in one defect's position: every eligible cube has a simple ground and gap at least 1/32, while its corner answer settles to halting beyond any computable size bound. For each prescribed error diameter, one local-norm radius protects all those answers. Finally, we extend the planar component obstruction to computed wiring over a homogeneous vacuum and to nonperiodic readable grids. These are limits on the mechanism; robust two-dimensional spectral-gap undecidability remains open.
+The undecidability of the spectral gap, a theorem of Cubitt, Pérez-García and Wolf, concerns exactly specified interactions. Does it survive small unknown systematic errors in the couplings? We prove that in three dimensions it does. One computable family and one radius serve every translation-invariant perturbation of the same range within that radius, including ones that break all other symmetries or have noncomputable coefficients: with one such perturbation added to every member, no algorithm given a member's index separates gapped from gapless members on open-boundary cubes, whatever it answers on members that are neither. The set of gapped members changes inside every open ball of these perturbations; the undecidability does not. The family holds shifted copies of each program; those that nearly cancel the perturbation are gapped if it halts and gapless otherwise. In the unperturbed model, halting lets two static Z₂ gauge charges neutralize, leaving a unique gapped ground state; otherwise a charge is forced onto a cube edge, whose levels fill a window starting at the ground energy as the cube grows. Further results cover classes of iid disorder and a uniformly gapped host in which a defect's position encodes the program and a corner reading, stable under small site-dependent errors of any prescribed range, eventually gives its halting status, though no computable bound says when. In one dimension, by contrast, an arbitrarily weak common field makes the problem decidable for the family of Bausch et al., as Castilla-Castellano and Lucia showed. In two dimensions, the setting of the original theorem, the question is open: a fixed planar interaction keeps a gapless edge band on open squares under every such perturbation, but the planar wirings treated here cannot protect the switch that joins the two static charges in one component exactly when the program halts.
 
 ## Results
 
@@ -29,22 +29,21 @@ The theorem of Cubitt, Pérez-García and Wolf states that the spectral gap is u
 - Under every common translation-invariant perturbation in Theorem A's ball, every input on three-tori meets neither spectral promise. Theorem E uses a different family and carries no diagnostic or torus assertion.
 - Theorem D concerns an anchored open-cube procedure. Its error radius and size threshold are chosen after the prescribed error diameter. At zero error both octant corner sectors occur.
 - The planar obstructions retain their stated architectural and energy-selection hypotheses. Robust spectral-gap undecidability in the plane remains open.
+- Theorem 2.1 supplies the spectral hypothesis in the formalization. Its proof and the finite-square geometry of Lemma 3.1 are outside the Lean development.
 
-## Changes in version 2.0.0
+## Formal verification
 
-- **Theorem D: positional impurity response.** One fixed three-dimensional host takes its input in one defect position. Every eligible cube has a simple ground state and gap at least 1/32. For each prescribed error diameter, one local-norm radius protects its corner answer against arbitrary spatially varying Hermitian errors. The eventual thresholded answer has no computable stabilization bound.
-- **Theorem E and Corollary 2.2.** A different family in dimension 90 and range 9 retains inseparability for every iid Borel law of full Hermitian tables in one closed norm ball, with one field shared by all inputs and sizes. The choices precede the law. Point masses give the common-table corollary.
-- **Theorem 12.1: occupation and hopping disorder.** In three dimensions, iid scalar occupation energies and independent complex amplitude increments on the programmed reject-edge hops preserve inseparability under the theorem's amplitude and table-norm bounds. Rare edge stretches supply spectral density above the actual ground; no transport is asserted.
-- **Theorem 13.2 and Remark 13.3.** A common arbitrarily weak native-range diagonal field obstructs a robust halting-dependent component switch on exact uncharged word minimizers over a homogeneous vacuum, under the stated hypotheses. The zero-field example shows why the field is necessary. Sources and screening contribute only to readout; near-minimizers and the excluded hierarchical bulks are outside the statement.
-- **Proposition 13.8 and Corollary 13.9.** The planar analysis extends to nonperiodic tree lifts with connected fibres and native-range readable grids. Its area branch obstructs protection; its line-price branch bounds chart resolution in a fixed energy window. The bounded-resolution consequence retains the effective-tolerance hypothesis.
+Lean 4 with Mathlib verifies Proposition 11.1 and its consequences, the list and effective index of Section 9.1, and the unbounded interpreter of Lemma 3.1. From the named hypothesis `SeedsTheorem` (Theorem 2.1), Lean derives that no decidable separator exists for any Hermitian perturbation in Theorem A’s open ball. From `lean/`, run `lake exe cache get` and `lake build`. The audit instructions and clean-clone receipt give the comparator command, the export hashes and both kernel verdicts. [Build and audit instructions](lean/README.md) · [Clean-clone receipt](lean/RECEIPT.md)
 
 ## Version history
+
+Version 2.0.0: [10.5281/zenodo.24869264](https://doi.org/10.5281/zenodo.24869264).
 
 Version 1.0.0: [10.5281/zenodo.24853343](https://doi.org/10.5281/zenodo.24853343).
 
 ## Archive contents
 
-- `paper/main.pdf` is the 73-page manuscript. The directory also contains the LaTeX sources, both forms of the abstract, the build script and a plain-text description.
+- `paper/main.pdf` is the 75-page manuscript. The directory also contains the LaTeX sources, both forms of the abstract, the build script and a plain-text description.
 - `paper/programs/` contains the finite illustrations, the density instruction data and their `README.txt`.
 - From the archive root, verify every file listed in `SHA256SUMS` with `sha256sum -c SHA256SUMS`.
 
@@ -82,6 +81,6 @@ The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 A
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *Spectral-gap undecidability survives every small translation-invariant perturbation of the same range in three dimensions*. Version 2.0.0. Zenodo. https://doi.org/10.5281/zenodo.24853342. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *Undecidability of the spectral gap survives every small translation-invariant perturbation of the same range in three dimensions*. Version 2.1.0. Zenodo. https://doi.org/10.5281/zenodo.24853342. [Citation metadata](CITATION.cff)
 
-The paper and documentation are licensed under CC BY 4.0. The build script and the contents of `paper/programs/` are available under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)
+The paper and documentation are licensed under CC BY 4.0. The build script, the contents of `paper/programs/` and the Lean code in `lean/` are available under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)

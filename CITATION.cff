@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: |-
-  Preprint. Version 2.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
-  Previous version: 1.0.0 (10.5281/zenodo.24853343).
-title: "Spectral-gap undecidability survives every small translation-invariant perturbation of the same range in three dimensions"
-version: 2.0.0
+  Preprint. Version 2.1.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
+  Previous version: 2.0.0 (10.5281/zenodo.24869264).
+title: "Undecidability of the spectral gap survives every small translation-invariant perturbation of the same range in three dimensions"
+version: 2.1.0
 doi: "10.5281/zenodo.24853342"
-date-released: '2026-12-05'
+date-released: '2026-12-07'
 license: CC-BY-4.0
 authors:
   - family-names: Douglas
@@ -14,5 +14,5 @@ authors:
   - family-names: Mghirbi
     given-names: Nidhal
     orcid: https://orcid.org/0009-0005-6534-1118
-keywords: ["spectral gap", "undecidability", "quantum spin systems", "translation-invariant Hamiltonians", "stability of gapped ground states", "computable inseparability", "lattice gauge theory", "local indistinguishability", "random disorder", "edge states", "impurity response", "Hermitian disorder"]
-abstract: "Does spectral-gap undecidability survive unknown weak interactions? We prove that in three dimensions it survives every small translation-invariant Hermitian perturbation of the same range, acting on the whole site space without a protecting symmetry. One computable family and one radius work for every common perturbation, including noncomputable coefficients. The hard inputs move with the perturbation. In dimension 90, a different family retains inseparability for every iid law of full Hermitian tables in one closed norm ball, including point masses. Four calibrated transition curves recover a halting real through their slope cross-ratio. In three dimensions, iid occupation energies and independent complex amplitudes on programmed edge hops also preserve inseparability. Rare favorable regions give spectral density above the actual ground; no transport is asserted. A fixed planar model keeps a gapless edge band under all small common same-range errors. A positional counterpart puts the input in one defect's position: every eligible cube has a simple ground and gap at least 1/32, while its corner answer settles to halting beyond any computable size bound. For each prescribed error diameter, one local-norm radius protects all those answers. Finally, we extend the planar component obstruction to computed wiring over a homogeneous vacuum and to nonperiodic readable grids. These are limits on the mechanism; robust two-dimensional spectral-gap undecidability remains open."
+keywords: ["spectral gap", "undecidability", "quantum spin systems", "translation-invariant Hamiltonians", "stability of gapped ground states", "computable inseparability", "lattice gauge theory", "local indistinguishability", "random disorder", "edge states", "impurity response", "Hermitian disorder", "Lean 4", "formal verification"]
+abstract: "The undecidability of the spectral gap, a theorem of Cubitt, Pérez-García and Wolf, concerns exactly specified interactions. Does it survive small unknown systematic errors in the couplings? We prove that in three dimensions it does. One computable family and one radius serve every translation-invariant perturbation of the same range within that radius, including ones that break all other symmetries or have noncomputable coefficients: with one such perturbation added to every member, no algorithm given a member's index separates gapped from gapless members on open-boundary cubes, whatever it answers on members that are neither. The set of gapped members changes inside every open ball of these perturbations; the undecidability does not. The family holds shifted copies of each program; those that nearly cancel the perturbation are gapped if it halts and gapless otherwise. In the unperturbed model, halting lets two static Z₂ gauge charges neutralize, leaving a unique gapped ground state; otherwise a charge is forced onto a cube edge, whose levels fill a window starting at the ground energy as the cube grows. Further results cover classes of iid disorder and a uniformly gapped host in which a defect's position encodes the program and a corner reading, stable under small site-dependent errors of any prescribed range, eventually gives its halting status, though no computable bound says when. In one dimension, by contrast, an arbitrarily weak common field makes the problem decidable for the family of Bausch et al., as Castilla-Castellano and Lucia showed. In two dimensions, the setting of the original theorem, the question is open: a fixed planar interaction keeps a gapless edge band on open squares under every such perturbation, but the planar wirings treated here cannot protect the switch that joins the two static charges in one component exactly when the program halts."
