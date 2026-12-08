@@ -16,7 +16,7 @@ every common real shift").
 This file holds the definitions and statements (as named `Prop`s) of Proposition 11.1 and of the
 inseparability step; `RobustGap.DefsC3a` and `RobustGap.DefsC3b` add those of Section 9.1 and of
 the interpreter. `Challenge/` mirrors these three files, `Challenge.lean` adds one
-`theorem name : Statement := sorry` stub per target, the proof files prove each statement, and
+`theorem name : Statement := ...` stub per target, the proof files prove each statement, and
 `RobustGap/Solution.lean` collects them under the Challenge names.
 
 Conventions.
