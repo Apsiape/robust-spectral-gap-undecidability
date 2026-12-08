@@ -1,0 +1,42 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "RobustGap.Solution",
+  "theorem_names": [
+    "RobustGap.tableNormIsOperatorNorm",
+    "RobustGap.eigsAreEigenvalues",
+    "RobustGap.promisesDisjoint",
+    "RobustGap.propUniform",
+    "RobustGap.propUniform_a",
+    "RobustGap.propUniform_b",
+    "RobustGap.inseparabilityVia",
+    "RobustGap.inseparabilityThmA",
+    "RobustGap.seedsInterfaceSatisfiable",
+    "RobustGap.normLtIffPosDef",
+    "RobustGap.sylvesterCriterion",
+    "RobustGap.strictMembershipByMinors",
+    "RobustGap.strictMembershipDecidable",
+    "RobustGap.paperListClauses",
+    "RobustGap.paperListEffective",
+    "RobustGap.inseparabilityVia'",
+    "RobustGap.inseparabilityThmA'",
+    "RobustGap.seedsInterfaceSatisfiable'",
+    "RobustGap.paperSeedPrime",
+    "RobustGap.twoCounterSimulates",
+    "RobustGap.twoCounterFiniteControl",
+    "RobustGap.preludeComputesKI",
+    "RobustGap.registerUniversal",
+    "RobustGap.paperInterpreterRuns",
+    "RobustGap.inseparabilityThmA''",
+    "RobustGap.seedsInterfaceSatisfiable''"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

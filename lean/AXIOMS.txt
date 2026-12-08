@@ -1,0 +1,39 @@
+Axioms of the 26 comparator targets (namespace RobustGap).
+
+Each line: proved theorem, its statement (a named Prop), the module that states it, and the axioms
+printed by `#print axioms` in RobustGap/Audit.lean, RobustGap/AuditC3a.lean and
+RobustGap/AuditC3b.lean. Audit.lean and AuditC3a.lean also re-check, with an `example`, that each
+theorem has exactly the stated Prop as its type; AuditC3b.lean checks by `rfl` that the pinned
+definitions (seed, machine, interpreter, halting predicate) unfold as printed. Challenge.lean states
+the same Props with `sorry` proofs, and the comparator checks every target signature against it.
+
+RobustGap.tableNormIsOperatorNorm      : RobustGap.TableNormIsOperatorNorm  (RobustGap.Defs)  [propext, Classical.choice, Quot.sound]
+RobustGap.eigsAreEigenvalues           : RobustGap.EigsAreEigenvalues  (RobustGap.Defs)  [propext, Classical.choice, Quot.sound]
+RobustGap.promisesDisjoint             : RobustGap.PromisesDisjoint  (RobustGap.Defs)  [propext, Classical.choice, Quot.sound]
+RobustGap.propUniform                  : RobustGap.PropUniform  (RobustGap.Defs)  [propext, Classical.choice, Quot.sound]
+RobustGap.propUniform_a                : RobustGap.PropUniform_a  (RobustGap.Defs)  [propext, Classical.choice, Quot.sound]
+RobustGap.propUniform_b                : RobustGap.PropUniform_b  (RobustGap.Defs)  [propext, Classical.choice, Quot.sound]
+RobustGap.inseparabilityVia            : RobustGap.InseparabilityVia  (RobustGap.Defs)  [propext, Classical.choice, Quot.sound]
+RobustGap.inseparabilityThmA           : RobustGap.InseparabilityThmA  (RobustGap.Defs)  [propext, Classical.choice, Quot.sound]
+RobustGap.seedsInterfaceSatisfiable    : RobustGap.SeedsInterfaceSatisfiable  (RobustGap.Defs)  [propext, Classical.choice, Quot.sound]
+RobustGap.normLtIffPosDef              : RobustGap.NormLtIffPosDef  (RobustGap.DefsC3a)  [propext, Classical.choice, Quot.sound]
+RobustGap.sylvesterCriterion           : RobustGap.SylvesterCriterion  (RobustGap.DefsC3a)  [propext, Classical.choice, Quot.sound]
+RobustGap.strictMembershipByMinors     : RobustGap.StrictMembershipByMinors  (RobustGap.DefsC3a)  [propext, Classical.choice, Quot.sound]
+RobustGap.strictMembershipDecidable    : RobustGap.StrictMembershipDecidable  (RobustGap.DefsC3a)  [propext, Classical.choice, Quot.sound]
+RobustGap.paperListClauses             : RobustGap.PaperListClauses  (RobustGap.DefsC3a)  [propext, Classical.choice, Quot.sound]
+RobustGap.paperListEffective           : RobustGap.PaperListEffective  (RobustGap.DefsC3a)  [propext, Classical.choice, Quot.sound]
+RobustGap.inseparabilityVia'           : RobustGap.InseparabilityVia'  (RobustGap.DefsC3a)  [propext, Classical.choice, Quot.sound]
+RobustGap.inseparabilityThmA'          : RobustGap.InseparabilityThmA'  (RobustGap.DefsC3a)  [propext, Classical.choice, Quot.sound]
+RobustGap.seedsInterfaceSatisfiable'   : RobustGap.SeedsInterfaceSatisfiable'  (RobustGap.DefsC3a)  [propext, Classical.choice, Quot.sound]
+RobustGap.paperSeedPrime               : RobustGap.PaperSeedPrime  (RobustGap.DefsC3b)  [propext, Classical.choice, Quot.sound]
+RobustGap.twoCounterSimulates          : RobustGap.TwoCounterSimulates  (RobustGap.DefsC3b)  [propext, Classical.choice, Quot.sound]
+RobustGap.twoCounterFiniteControl      : RobustGap.TwoCounterFiniteControl  (RobustGap.DefsC3b)  [propext, Classical.choice, Quot.sound]
+RobustGap.preludeComputesKI            : RobustGap.PreludeComputesKI  (RobustGap.DefsC3b)  [propext, Classical.choice, Quot.sound]
+RobustGap.registerUniversal            : RobustGap.RegisterUniversal  (RobustGap.DefsC3b)  [propext, Classical.choice, Quot.sound]
+RobustGap.paperInterpreterRuns         : RobustGap.PaperInterpreterRuns  (RobustGap.DefsC3b)  [propext, Classical.choice, Quot.sound]
+RobustGap.inseparabilityThmA''         : RobustGap.InseparabilityThmA''  (RobustGap.DefsC3b)  [propext, Classical.choice, Quot.sound]
+RobustGap.seedsInterfaceSatisfiable''  : RobustGap.SeedsInterfaceSatisfiable''  (RobustGap.DefsC3b)  [propext, Classical.choice, Quot.sound]
+
+Distinct axiom sets: ['[propext, Classical.choice, Quot.sound]']
+No target uses sorryAx, Lean.ofReduceBool or any axiom other than propext, Classical.choice and
+Quot.sound.
