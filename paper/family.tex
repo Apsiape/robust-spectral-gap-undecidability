@@ -2,7 +2,7 @@
 The seed radii shrink with $p$. A dense list of countershifts turns them into a single fixed perturbation ball. The noncomputable-shift case requires an additional finite-net argument.
 
 \subsection{Normalization and computable shifts}
-The number of terms and every coefficient's norm bound in one seed table are uniform in $p$. Choose one positive rational $\lambda$ so $\|\lambda T_p\|\le1/2$ for all seeds of both site rules, including the modified odd-index rule of Section~\ref{sec:random}, and for the fixed diagnostic. Include hopping in $T_p$. Choose dyadic $r<1/8$, with $r\le\lambda$, below the diagnostic threshold and the torus thresholds for both rules in Sections~\ref{sec:labels} and~\ref{sec:random}. Use this common smaller radius for both parts of the family.
+The number of terms and every coefficient's norm bound in one seed table are uniform in $p$. Choose one positive rational $\lambda$ so $\|\lambda T_p\|\le1/2$ for all seeds of both site rules, including the modified odd-index rule of Section~\ref{sec:random}, and for the fixed diagnostic. Include hopping in $T_p$. Choose dyadic $r<1/8$, with $r\le\lambda$, below the diagnostic threshold and the torus thresholds for both rules in Sections~\ref{sec:labels} and~\ref{sec:random}. Use this common smaller radius for both parts of the family.\looseness=-1
 
 In a fixed rational Hermitian basis enumerate all rational-coordinate tables $D_j$ with $\|D_j\|<2r$. The list is computable and dense. Strict membership is decidable by positive definiteness of $2rI\pm D_j$, using exact rational leading principal minors (Sylvester's criterion). Indexing the list by canonical rational coordinates makes a listed table's index computable from its coordinates; repetitions are harmless. Interleave two computable lists. Even indices contain the ordinary tables \eqref{eq:columns}, with an effective pairing of $p,j$, and the diagnostic without countershift. Odd indices enumerate the same pairs for the modified seeds in Section~\ref{sec:random}. In the present reduction $S(p,j)$ means evaluation at the corresponding even index. Then
 \[
@@ -14,7 +14,7 @@ Fix $V$ with $\|V\|<r$. At a column satisfying $\|V-D_j\|<\delta_p$, divide the 
 
 \subsection{Arbitrary real shifts}
 \begin{proof}[Inseparability in Theorem~\ref{thm:A}]
-Suppose that some fixed real $V$ has a total computable separator $S$. It need not have a computable name. We construct halting bits that this separator must misclassify.
+Suppose that some fixed real $V$ has a total computable separator $S$. It need not have a computable name. We construct halting bits that this separator must misclassify.\looseness=-1
 
 Reserve finitely many interpreted registers for a code $e$ and four integers $U,v,w,z$. Their prime-exponent seed is denoted $p(e,U,v,w,z)$. The fixed interpreter recovers $k=U^2+v$ and $i=wU+z$, and runs code $e$ on $(e,k,i)$. This does not change the fixed role list. General programs and input data can be stored in these finitely many registers.
 
@@ -29,7 +29,7 @@ The algorithm uses $k\ge1$; other inputs may halt immediately. Its well-formed s
 \end{equation}
 the program exponent is fixed, $v\le2U$, $w_\ell\le U+2$ and $z_\ell<U$, and the primes are fixed.
 
-The algorithm constructs a common rational net for the closed $r$-ball with mesh strictly smaller than $\min_\ell\delta_{p_\ell}$. Use fixed finite-dimensional norm-equivalence bounds, grid a bounded coordinate box, and refine so its operator-norm mesh is also $<r/2$. Retain points of norm $<2r$. They still cover the closed $r$-ball, since a nearest grid point to a member has norm less than $3r/2$. Membership and indices $j$ are effective by the rational test above. If $m$ is the fixed real dimension of the table space, the number of retained points obeys
+The algorithm constructs a common rational net for the closed $r$-ball with mesh strictly smaller than $\min_\ell\delta_{p_\ell}$. Use fixed finite-dimensional norm-equivalence bounds, grid a bounded coordinate box, and refine so its operator-norm mesh is also $<r/2$. Retain points of norm~$<2r$. They still cover the closed $r$-ball, since a nearest grid point to a member has norm less than $3r/2$. Membership and indices $j$ are effective by the rational test above. If $m$ is the fixed real dimension of the table space, the number of retained points obeys
 \begin{equation}\label{eq:netsize}
  \log|\mathcal N_k|\le C_m+m\log\!\left(\frac{C_m}{\min_\ell\delta_{p_\ell}}\right)
        =O_e(m(1+\sqrt{k})).
@@ -38,21 +38,25 @@ All constants, however large, are fixed.
 
 For each net point $D_j$, compute the length-$k$ vector $(S(p_\ell,j))_{\ell=1}^k$. This terminates because $S$ is total. If a binary string is missing from the list, choose the lexicographically least such string $b$ and halt on the requested $i$ exactly when $b_i=1$; otherwise loop. The free argument $d$ lets the program construct these seeds without computing its own index. We now set $d=e$ in their input data, so each $p_\ell$ actually executes this same algorithm at $(e,k,\ell)$.
 
-For all sufficiently large $k$, \eqref{eq:netsize} is smaller than $k\log2$, so a missing $b$ exists. Some common net point $D_{j_*}$ lies within every $\delta_{p_\ell}$ of the actual $V$. At those columns the matched-seed result forces
+For all sufficiently large $k$, \eqref{eq:netsize} is smaller than $k\log2$, so a missing $b$ exists. Some common net point $D_{j_*}$ lies within every $\delta_{p_\ell}$ of the actual $V$. At those columns the matched-seed result~forces
 \[
  S(p_\ell,j_*)=1\quad\Longleftrightarrow\quad
  \text{the interpreter at }p_\ell\text{ halts}
  \quad\Longleftrightarrow\quad b_\ell=1.
 \]
-The rows in the schematic are whole predicted strings. One matched row would reproduce the string chosen outside the list.
-\begin{center}
-\begin{tikzpicture}[every node/.style={font=\small,align=center}]
-\node[draw] (net) at (0,0) {net points\\$D_1,\ldots,D_j,\ldots$};
-\node[draw] (rows) at (3.4,0) {one row per point\\$(S(p_i,j))_{i=1}^k$};
-\node[draw] (bits) at (7.7,0) {choose omitted $b$\\program $i$ halts iff $b_i=1$};
+The rows in the schematic of Figure~\ref{fig:omitted} are whole predicted strings. One matched row would reproduce the string chosen outside the list.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small,align=center,inner sep=5pt},>={Stealth[length=1.8mm]}]
+\node[draw,rounded corners] (net) at (0,0) {net points\\$D_1,\ldots,D_j,\ldots$};
+\node[draw,rounded corners] (rows) at (3.75,0) {one row per point\\$(S(p_\ell,j))_{\ell=1}^k$};
+\node[draw,rounded corners] (bits) at (8.2,0) {choose omitted $b$\\program $\ell$ halts iff $b_\ell=1$};
 \draw[->] (net)--(rows);\draw[->] (rows)--(bits);
-\draw[->] (bits.south)--++(0,-.5)-|(rows.south);
+\draw[->] (bits.south)--++(0,-.55)-|node[pos=.25,below,inner sep=3pt]{matched row must equal $b$}(rows.south);
 \end{tikzpicture}
-\end{center}
+\caption{The omitted-string argument. Each net point gives one row of predicted halting bits. The algorithm chooses a string $b$ missing from all rows, and the matched row would have to reproduce it.}\label{fig:omitted}
+\end{figure}
+
 Thus $b$ occurs among the predicted strings, a contradiction. No approximation oracle for $V$ was used. This proves inseparability for every real shift in the stated ball.
 \end{proof}

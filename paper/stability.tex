@@ -1,17 +1,19 @@
 \section{An abstract full-space stability estimate}\label{sec:stability}
-This section proves the source-restoration estimate used below. We use the quasi-adiabatic continuation of Hastings \cite{hastings} and Hastings and Wen \cite{hw}, Osborne's exact filter \cite{osborne}, and the spectral flow for an isolated spectral patch of Bachmann, Michalakis, Nachtergaele and Sims \cite[Proposition 2.4 and Theorem 4.5]{bmns}. The norm lifting, scalar subtraction, filtered transport and gap bootstrap follow Bravyi and Hastings \cite[Corollary 1, Lemmas 3 and 6, Sections 6 and 7]{bh}. For finite-volume dynamics and locality of the spectral flow we use the estimates of Nachtergaele, Sims and Young \cite[Theorems 3.1, 3.4, 6.3 and 6.4]{nsy}. Their Part II develops the stability argument for frustration-free ground states under local topological order \cite{nsyii}. We give the variant needed for a commuting reference with signed scalar rewards.
+This section proves the source-restoration estimate used below. We use the quasi-adiabatic continuation of Hastings \cite{hastings} and Hastings and Wen \cite{hw}, Osborne's exact filter \cite{osborne}, and the spectral flow for an isolated spectral patch of Bachmann, Michalakis, Nachtergaele and Sims \cite[Proposition~2.4 and Theorem~4.5]{bmns}. The norm lifting, scalar subtraction, filtered transport and gap bootstrap follow Bravyi and Hastings \cite[Corollary~1, Lemmas~3 and~6, Sections~6 and~7]{bh}. For finite-volume dynamics and locality of the spectral flow we use the estimates of Nachtergaele, Sims and Young \cite[Theorems~3.1, 3.4, 6.3 and~6.4]{nsy}. Their Part II develops the stability argument for frustration-free ground states under local topological order \cite{nsyii}. We give the variant needed for a commuting reference with signed scalar rewards.
 
 \begin{lemma}[Reference comparison]\label{lem:stability}
 Fix local dimension, range, bounded local strength and incidence, and volume growth $c_{\rm vol}(1+\ell)^d$. Let $B$ be a uniformly local sum of commuting Hermitian terms, after a scalar subtraction, and let $Q$ be a sum of commuting local orthogonal projections with
 \[
  B\ge gQ\ge0,\quad \ker B=\ker Q=\operatorname{ran}P,\quad 0<g\le1.
 \]
-Here $N$ indexes cube side (a fixed additive collar is allowed), with $O(N^d)$ sites. For a support in a clipped radius-$\ell$ box, $\ell\le cN$, assume $POP=z(O)P$ for every operator on it. Assume that a concentric clipped box $\mathscr B_\ell$ of radius at most $a_0(1+\ell)+b_0$ satisfies $OP=0\Rightarrow OP_{\mathscr B_\ell}=0$, where $P_{\mathscr B_\ell}$ imposes all complete $Q$ checks inside. Enlarging to the given upper radius makes the boxes nested. Write $W=\sum_X w_X$ with uniformly bounded diameters and strength ${\mathcal J}=\sup_y\sum_{X\ni y}\|w_X\|$. Terms may be grouped at one of their sites. The error order $q_0\ge0$ prescribes the power of $N^{-1}$ in the additive, whole-space norm bound. For any such finite order, there are fixed integers $a$ (the \emph{comparator power}) and $b$, and constants $C,c_0>0$, such that, if ${\mathcal J}\le c_0g^b$, the lowest $\operatorname{rank}P$ levels of $B+uW$ stay separated by at least $g/2$ for $0\le u\le1$, for all sufficiently large $N$. A unitary $U_u$ and one scalar $e_u$ satisfy
-\begin{align}\label{eq:referenceform}
+Here $N$ indexes cube side (a fixed additive collar is allowed), with $O(N^d)$ sites. For a support in a clipped radius-$\ell$ box, $\ell\le cN$, assume $POP=z(O)P$ for every operator on it. Assume that a concentric clipped box $\mathscr B_\ell$ of radius at most $a_0(1+\ell)+b_0$ satisfies $OP=0\Rightarrow{OP_{\mathscr B_\ell}=0}$, where $P_{\mathscr B_\ell}$ imposes all complete $Q$ checks inside. Enlarging to the given upper radius makes the boxes nested. Write $W=\sum_X w_X$ with uniformly bounded diameters and strength ${{\mathcal J}=\sup_y\sum_{X\ni y}\|w_X\|}$. Terms may be grouped at one of their sites. The error order $q_0\ge0$ prescribes the power of $N^{-1}$ in the additive, whole-space norm bound. For any such finite order, there are fixed integers $a$ (the \emph{comparator power}) and $b$, and constants $C,c_0>0$, such that, if ${\mathcal J}\le c_0g^b$, the lowest $\operatorname{rank}P$ levels of $B+uW$ stay separated by at least $g/2$ for $0\le u\le1$, for all sufficiently large $N$. A unitary $U_u$ and one scalar $e_u$ satisfy
+\begin{equation}\label{eq:referenceform}
+\begin{aligned}
  U_u^*(B+uW)U_u&=e_u I+B+Z_u,\\
  -\beta Q-d_NI\le Z_u&\le\beta Q+d_NI,\qquad
- \beta\le C{\mathcal J}g^{-a},\quad d_N\le C{\mathcal J}g^{-a}N^{-q_0}.\nonumber
-\end{align}
+ \beta\le C{\mathcal J}g^{-a},\quad d_N\le C{\mathcal J}g^{-a}N^{-q_0}.
+\end{aligned}
+\end{equation}
 For a fixed-support $O_{\rm fix}$, $\|U_u^*O_{\rm fix}U_u-O_{\rm fix}\|\le C_{\rm fix}{\mathcal J}g^{-a}$ after increasing $a$. All estimates hold on the whole Hilbert space.
 \end{lemma}
 \begin{proof}
@@ -29,13 +31,13 @@ Let $U'=i(\sum_xG_x)U$, $U(0)=I$. Across the separating gap the generator multip
 Indeed $W+i[B+uW,\sum_xG_x]$ has multiplier $\phi$. Each $\mathcal L_x$ has zero matrix elements across the band gap, so each $X_x$ reduces $P$. Internal band crossings have no role in either identity.
 \renewcommand{\qedsymbol}{}\end{proof}
 
-\begin{croplemma}
+\begin{lemma}[Filtered crop]\label{lem:crop}
 For the finite-range path above, write $X_x^{[\ell]}$ for the operator obtained by retaining the complete terms in the clipped $\ell$-box about $x$ in both filters and in the parameter flow. Include the fixed support radius in the box convention. For each $M$ take integers $v>M+2d$ and $m>\max(v+d+2,M+d+2)$. If $0<h\le1$ and ${\mathcal J}h^{-(m+1)}$ is sufficiently small, then
 \begin{equation}\label{eq:localtail}
  \|X_x-X_x^{[\ell]}\|\le C_m {\mathcal J} h^{-(m+1)}(1+\ell)^{-M}.
 \end{equation}
 Its successive crop differences satisfy the same bound with a larger $C_m$. The constants depend on the fixed range, incidence, strength of the physical path, geometry and chosen kernels. They are uniform in the gap, volume and crop. The crop itself needs no gap.
-\end{croplemma}
+\end{lemma}
 \begin{proof}
 Let $L_h(t)$ and $D_h(t)$ be the inverse Fourier transforms of the two multipliers, low-pass and generator respectively. At scale one $L_1$ is Schwartz. For $D_1$ the odd $1/\omega$ tail has bounded inverse transform near time zero by the bounded sine integral. Every positive derivative of its smooth multiplier is integrable, giving arbitrary decay for $|t|\ge1$ by integration by parts. The changes of variables $\nu=\omega/h$ and $s=ht$ give
 \[
@@ -44,7 +46,7 @@ Let $L_h(t)$ and $D_h(t)$ be the inverse Fourier transforms of the two multiplie
  D_h(t)&=D_1(ht), &\int |t|^m|D_h(t)|\,dt&=C_m^D h^{-m-1}.
 \end{aligned}
 \]
-The finite propagation estimate of Lieb and Robinson \cite{lr}, in the finite-volume form of \cite[Theorems 3.1 and 3.4]{nsy}, bounds physical dynamics by $C\|O\||\operatorname{supp}O|\exp(v|t|-c\ell)$ when comparing a local observable with its evolution in a clipped $\ell$-box. The comparison follows by Duhamel at the box boundary, whose size costs a fixed polynomial in $\ell$. Indeed if $H_C$ contains the terms wholly in the crop, Duhamel bounds the difference by
+The finite propagation estimate of Lieb and Robinson \cite{lr}, in the finite-volume form of \cite[Theorems~3.1 and~3.4]{nsy}, bounds physical dynamics by $C\|O\||\operatorname{supp}O|\exp(v|t|-c\ell)$ when comparing a local observable with its evolution in a clipped $\ell$-box. The comparison follows by Duhamel at the box boundary, whose size costs a fixed polynomial in $\ell$. Indeed if $H_C$ contains the terms wholly in the crop, Duhamel bounds the difference by
 \[
  \int_0^{|t|}\sum_{Z\text{ crossing }\partial C}
        \|[\Phi(Z),\tau^{C}_{s}(w_x)]\|\,ds
@@ -95,11 +97,11 @@ For $m>d+1$ this is at most $CK_m(1+\ell)^{2d-v}$. For near centres there are $C
  CK_m\sum_{s\ge\ell/2}(1+s)^{d-1}\sum_{j\ge s/4}(1+j)^{-m}
  \le C'K_m(1+\ell)^{d+1-m}.
 \]
-Here the displayed sphere count uses the cube lattice. Equivalently on polynomial-growth volumes one sums over dyadic annuli of radius $s$, with $O(s^d)$ centres per annulus, giving the same powers. Choose $v$ and then $m$ large enough for the requested $M$. The discarded low-pass tail is at most $C_m{\mathcal J}h^{-m}(1+\ell)^{-m}$. All three generator comparisons cost at most $CK_m(1+\ell)^{-M}$, so one can take $a(M)=m+1$ and $K=CK_m$ in \eqref{eq:localtail}. This proves \eqref{eq:localtail}, its shell version, and exact covariance whenever cropped physical term lists are translates. It also proves the fixed-local-observable estimate. The spectral-flow locality theorems \cite[Theorems 6.3 and 6.4]{nsy} are analogues. The estimates above apply the dynamics bounds to the particular multipliers in \eqref{eq:filters}.
+Here the displayed sphere count uses the cube lattice. Equivalently on polynomial-growth volumes one sums over dyadic annuli of radius $s$, with $O(s^d)$ centres per annulus, giving the same powers. Choose $v$ and then $m$ large enough for the requested $M$. The discarded low-pass tail is at most $C_m{\mathcal J}h^{-m}(1+\ell)^{-m}$. All three generator comparisons cost at most $CK_m(1+\ell)^{-M}$, so one can take $a(M)=m+1$ and $K=CK_m$ in \eqref{eq:localtail}. This proves \eqref{eq:localtail}, its shell version, and exact covariance whenever cropped physical term lists are translates. It also proves the fixed-local-observable estimate. The spectral-flow locality theorems \cite[Theorems~6.3 and~6.4]{nsy} are analogues. The estimates above apply the dynamics bounds to the particular multipliers in \eqref{eq:filters}.
 \end{proof}
 \begin{proof}[Completion of the proof of Lemma~\ref{lem:stability}]
 
-We turn locality into a form estimate. Fix a cutoff $\ell_*=c'N$ small enough for all kernel enlargements. Set $\bar X_x=\operatorname{tr}(PX_x)/\operatorname{rank}P$. Local scalar compression of the retained approximant, the tail bound, and the fact that $X_x$ reduces $P$ imply
+We turn locality into a form estimate. Fix a cutoff $\ell_*=c'N$ small enough for all kernel enlargements. Set $\bar X_x=\operatorname{tr}(PX_x)/\operatorname{rank}P$. Local scalar compression of the retained approximant, the tail bound, and the fact that $X_x$ reduces $P$~imply
 \[
  \|(X_x-\bar X_x)P\|\le CK(1+\ell_*)^{-M}.
 \]
@@ -114,7 +116,7 @@ For a degenerate $P$, the local operator $P_1 O_\ell^*O_\ell P_1$ in the norm-li
 approximates $X_x-\bar X_xI$ to the same order. Choose nested enlargements and telescope $Y_\ell$. The increment at radius $\ell$ annihilates the larger local kernel on both sides, has support in its enlarged box, and norm bounded by the displayed shell estimate. For each Hermitian increment $Y$,
 \[
  -\|Y\|\sum_{j:\operatorname{supp}q_j\subset\mathscr B_\ell}q_j
- \ \le Y\le\ \|Y\|\sum_{j:\operatorname{supp}q_j\subset\mathscr B_\ell}q_j,
+ \le Y\le\|Y\|\sum_{j:\operatorname{supp}q_j\subset\mathscr B_\ell}q_j,
 \]
 because $1-P_{\mathscr B_\ell}\le\sum q_j$. A fixed check is charged by at most $C(1+\ell)^d$ centres. The $\ell_*$ part of the telescoping increments is charged to each check, while the last unsandwiched remainder is summed over all centres. Their respective costs are
 \[
@@ -122,7 +124,7 @@ because $1-P_{\mathscr B_\ell}\le\sum q_j$. A fixed check is charged by at most 
  \le C'K_m(1+\ell_*)^{d+1-M},\qquad
  C K_m N^d(1+\ell_*)^{-M}.
 \]
-The other increments cost $CK_m\sum_\ell(1+\ell)^{d-M}$ per check. With $\ell_*\asymp N$ and $M>d+q_0+2$, integration of \eqref{eq:derivative} gives \eqref{eq:referenceform}. Explicitly, put $Y_{-1}=0$ and $D_\ell=Y_\ell-Y_{\ell-1}$. Since $P_{\mathscr B_\ell}\le P_{\mathscr B_{\ell-1}}$, both terms kill $P_{\mathscr B_\ell}$. The triangle inequality against $X_x-\bar X_xI$ (and the zeroth-shell norm bound) gives
+The other increments cost $CK_m\sum_\ell(1+\ell)^{d-M}$ per check. With $\ell_*\asymp N$ and $M>d+q_0+2$, integration of \eqref{eq:derivative} gives \eqref{eq:referenceform}. Put $Y_{-1}=0$ and $D_\ell=Y_\ell-Y_{\ell-1}$. Since $P_{\mathscr B_\ell}\le P_{\mathscr B_{\ell-1}}$, both terms kill $P_{\mathscr B_\ell}$. The triangle inequality against $X_x-\bar X_xI$ (and the zeroth-shell norm bound)~gives
 \[
  \|D_\ell\|\le CK_m[(1+\ell)^{-M}+(1+\ell_*)^{-M}].
 \]
@@ -144,10 +146,12 @@ Finally $Q\le B/g$. Min--max bounds the band within $[e_u-d_N,e_u+d_N]$ and the 
 \begin{lemma}[Restoring bounded local sources]\label{lem:restore}
 Under Lemma~\ref{lem:stability}, let $H_{\rm ch}=B+\sum_{a=1}^{m_0}\Xi_a\ge0$, where $m_0$, the supports and norms of the $\Xi_a$ are bounded independently of $N$. For $W=T+sV_{\rm res}$, with strength ${\mathcal J}\le c_T\tau+\epsilon$, its comparison unitary gives
 \begin{equation}\label{eq:chargedform}
+\begin{gathered}
  (1-\eta)H_{\rm ch}-(\eta+d_N)I
  \le U^*(H_{\rm ch}+T+sV_{\rm res})U-eI
- \le(1+\eta)H_{\rm ch}+(\eta+d_N)I,
- \quad \eta\le C{\mathcal J}g^{-(a+1)}.
+ \le(1+\eta)H_{\rm ch}+(\eta+d_N)I,\\
+ \eta\le C{\mathcal J}g^{-(a+1)}.
+\end{gathered}
 \end{equation}
 The \emph{source-restored power} $a+1$ exceeds the comparator power $a$ of Lemma~\ref{lem:stability} by one: the coefficient of $H_{\rm ch}$ is $\beta/g$. Sources can be arbitrarily far apart. No occupation conservation or gauge invariance is assumed for $T,V_{\rm res}$.
 \end{lemma}
@@ -161,7 +165,11 @@ Insert these bounds in
 \[
  U^*(H_{\rm ch}+W)U-eI=H_{\rm ch}+Z+(U^*\Xi U-\Xi).
 \]
-The coefficient of $H_{\rm ch}$ is $\beta/g\le C{\mathcal J}g^{-(a+1)}$, and the scalar error is at most $d_{\Xi}\beta/g+C_{\Xi}{\mathcal J}g^{-a}+d_N$, where the first two terms are at most a constant times ${\mathcal J}g^{-(a+1)}$ since $g\le1$. Taking $\eta$ larger than both coefficients gives \eqref{eq:chargedform}. The source count enters the constants linearly; their separation never enters a norm estimate. This proves the lemma with one common scalar for the entire space.
+The coefficient of $H_{\rm ch}$ is $\beta/g\le C{\mathcal J}g^{-(a+1)}$, and the scalar error is at most
+\[
+ d_{\Xi}\beta/g+C_{\Xi}{\mathcal J}g^{-a}+d_N,
+\]
+where the first two terms are at most a constant times ${\mathcal J}g^{-(a+1)}$ since $g\le1$. Taking $\eta$ larger than both coefficients gives \eqref{eq:chargedform}. The source count enters the constants linearly; their separation never enters a norm estimate. This proves the lemma with one common scalar for the entire space.
 \end{proof}
 
 For a simple bare level at zero followed by energy at least $\mu$, \eqref{eq:chargedform} gives separation at least $\mu-\mu\eta-2\eta-2d_N$. For $N$ bare levels at $2\mu$ followed by at least $3\mu$, it gives separation at least $\mu-5\mu\eta-2\eta-2d_N$. Thus $\eta,d_N\le\mu/32$, $\mu\le1$, give respectively $27\mu/32$ and $23\mu/32$. These min--max comparisons include every number sector and every malformed control block.

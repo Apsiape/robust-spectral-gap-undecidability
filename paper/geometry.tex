@@ -3,12 +3,12 @@ On ideal controls the complex is the disjoint union of $F_A\times[1,N]$ and $F_J
 
 For a prescribed charge word $c_v\in\mathbb F_2$, the simultaneous flat, signed-star vector is proportional to
 \begin{equation}\label{eq:orbit}
- \sum_{g\ \mathrm{modulo\ constants}}(-1)^{\sum_v c_vg_v}|dg\rangle.
+ \sum_{\substack{g\ \mathrm{modulo}\\ \mathrm{constants}}}(-1)^{\sum_v c_vg_v}|dg\rangle.
 \end{equation}
-It exists exactly when $\sum_{v\in F_A\times[1,N]}c_v=0$ and the analogous sum on the other component is zero. Necessity follows either from invariance under the two redundant constants or from multiplying all stars in one component. When these conditions hold, the gauge action is transitive on the flat words, so \eqref{eq:orbit} spans the entire signed-star space. In particular the uncharged space has rank one, proving the kernel assertion in Lemma~\ref{lem:table}. These are the binary-gauge versions of the usual quantum-double charge constraints \cite[arXiv version, Sections 1, 2 and 4]{kitaev}.
+It exists exactly when $\sum_{v\in F_A\times[1,N]}c_v=0$ and the analogous sum on the other component is zero. Necessity follows either from invariance under the two redundant constants or from multiplying all stars in one component. When these conditions hold, the gauge action is transitive on the flat words, so \eqref{eq:orbit} spans the entire signed-star space. In particular the uncharged space has rank one, proving the kernel assertion in Lemma~\ref{lem:table}. These are the binary-gauge versions of the usual quantum-double charge constraints \cite[arXiv version, Sections~1, 2 and~4]{kitaev}.
 
 \begin{lemma}[Clipped support and local kernels]\label{lem:kernels}
-A clipped support of radius $\ell$ lies in the intersection of the physical volume with an $\ell^\infty$ box of that radius. The nonisolated exterior consists of the vertices incident to at least one edge left after excision, with all such edges. Let $P$ project onto $\ker Q$ on an open cube. There are fixed $a_{\rm pad},b_{\rm pad},c>0$ such that every clipped physical support of radius $\ell\le cN$ has a padded box $\mathscr B$ of radius at most $a_{\rm pad}(\ell+1)+b_{\rm pad}$ satisfying
+A clipped support of radius $\ell$ lies in the intersection of the physical volume with an $\ell^\infty$ box of that radius. The nonisolated exterior consists of the vertices incident to at least one edge left after excision, with all such edges. Let $P$ project onto $\ker Q$ on an open cube. There are fixed $a_{\rm pad},b_{\rm pad},c>0$ such that every clipped physical support of radius $\ell\le cN$ has a padded box $\mathscr B$ of radius at most ${a_{\rm pad}(\ell+1)+b_{\rm pad}}$~satisfying
 \begin{equation}\label{eq:tqo}
  POP\text{ is scalar on }P,\qquad OP=0\ \Longrightarrow\ OP_{\mathscr B}=0.
 \end{equation}
@@ -26,7 +26,7 @@ Delete the edges of $\mathscr U$ (Figure~\ref{fig:exterior}). In either basin, a
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1.18cm,y=.62cm,every node/.style={font=\small}]
-\fill[red!9] (-.18,1.74) rectangle (2.18,4.26);
+\fill[red!18] (0,1.74) rectangle (2.18,4.26);
 \foreach \t in {0,...,5}{
   \draw[black!45] (0,\t)--(4,\t);
   \foreach \v in {0,...,4} \fill[black!65] (\v,\t) circle (1.3pt);
@@ -38,15 +38,15 @@ Delete the edges of $\mathscr U$ (Figure~\ref{fig:exterior}). In either basin, a
 \node[right] at (4.12,5) {outside layer};
 \node[right] at (4.12,3) {outside column};
 \node[right] at (4.12,1) {outside layer};
-\node[below] at (1,0) {footprint $U$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0,-.35)--(2,-.35) node[midway,below=5pt] {footprint $U$};
 \draw[<->] (-.5,2)--(-.5,4) node[midway,left] {$I$};
 \end{tikzpicture}
-\caption{A path in one horizontal tree, copied through the layers. Dashed red edges are excised from the induced patch, here clipped at the left face. Outside layers contain the whole tree, and an intact blue column joins them. If $I$ meets a copy end, one outside slab suffices.}\label{fig:exterior}
+\caption{A path in one horizontal tree, copied through the layers. Dashed red edges are excised from the induced patch, shaded with a small margin except at the left face, where the patch is clipped. Outside layers contain the whole tree, and an intact blue column joins them. If $I$ meets a copy end, one outside slab suffices.}\label{fig:exterior}
 \end{figure}
 
 Sample ket potentials uniformly in \eqref{eq:orbit}. Equality of exterior edge words says that compatible bra potentials differ by a constant on each nonisolated exterior component and by arbitrary bits at isolated vertices. Remove the two global constants. The remaining changes are precisely the internal stars. Every locally flat edge assignment on $\mathscr U$ extends globally: extend its potentials to the other vertices. Partitioning ket and bra words by their exterior restriction shows that the reduced support on $\mathscr U$ is the span of uniform sums on these internal-star orbits.
 
-More explicitly, if $\mathcal C$ is an orbit of local edge words under the isolated-vertex stars, write $u_{\mathcal C}=\sum_{z\in\mathcal C}|z\rangle$. At fixed exterior word the compatible interior kets give just one such sum, with equal coefficients. Conversely each locally flat word extends, so each orbit occurs with positive weight. The partial trace is therefore a sum of positive multiples of $|u_{\mathcal C}\rangle\langle u_{\mathcal C}|$. The fixed subspace of the internal stars on the flat words has exactly this basis. A vector annihilating the ideal checks in the padded box is locally flat and invariant under every such internal star. Its reduction to the queried support therefore lies in the same reduced support as $P$. Product pins for raw bits, inactive slots, vacancies and ghosts give the corresponding fixed tensor factors. An operator annihilating $P$ annihilates its reduced support, and hence this local reduced support. This proves the implication in \eqref{eq:tqo}. Scalar compression holds since $P$ has rank one. This is a direct proof for the present graph, in the spirit of the surface local-ground-condition result \cite[Theorem 3.1]{cui}.
+More explicitly, if $\mathcal C$ is an orbit of local edge words under the isolated-vertex stars, write $u_{\mathcal C}=\sum_{z\in\mathcal C}|z\rangle$. At fixed exterior word the compatible interior kets give just one such sum, with equal coefficients. Conversely each locally flat word extends, so each orbit occurs with positive weight. The partial trace is therefore a sum of positive multiples of $|u_{\mathcal C}\rangle\langle u_{\mathcal C}|$. The fixed subspace of the internal stars on the flat words has exactly this basis. A vector annihilating the ideal checks in the padded box is locally flat and invariant under every such internal star. Its reduction to the queried support therefore lies in the same reduced support as $P$. Product pins for raw bits, inactive slots, vacancies and ghosts give the corresponding fixed tensor factors. An operator annihilating $P$ annihilates its reduced support, and hence this local reduced support. This proves the implication in \eqref{eq:tqo}. Scalar compression holds since $P$ has rank one. This is a direct proof for the present graph, in the spirit of the surface local-ground-condition result \cite[Theorem~3.1]{cui}.
 
 Here is the additional norm argument. Let $P_1$ impose every $Q$ check meeting the support of $O$, and put $K=P_1O^*OP_1$. It commutes with all $Q$ checks: those in $P_1$ annihilate it, and every other check commutes through $O$ and $P_1$. Thus it preserves $P$ and acts there as $c_0=\|OP\|^2$. The locally supported operator $K-c_0P_1$ annihilates $P$. Apply the implication already proved in a further collar. Since $P_{\mathscr B}\le P_1$, sandwiching gives $P_{\mathscr B}O^*OP_{\mathscr B}=c_0P_{\mathscr B}$, which proves \eqref{eq:normlift}. Shrink $c$ to fit both enlargements.
 \end{proof}
@@ -62,22 +62,24 @@ Denote these normalized band vectors by $|j\rangle$. The accept particle cancels
 \begin{equation}\label{eq:bareband}
  (H_{\rm ch}+T)_{\rm band}=2\mu I-\tau A_{[1,N]},
 \end{equation}
-where $A_{[1,N]}$ is open-path adjacency. Both end diagonals are zero after removing $2\mu I$. This identity is an ideal-control assertion; the whole-space proof below includes hopping among the small perturbation terms.
+where $A_{[1,N]}$ is open-path adjacency. Both end diagonals are zero after removing $2\mu I$. This identity is an ideal-control assertion; the whole-space proof below includes hopping among the small perturbation terms. Figure~\ref{fig:spectra} sketches the resulting spectra.
 
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[x=1cm,y=.72cm,every node/.style={font=\small}]
-\foreach \x/\name in {0/accept,4/reject,8/torus}{
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=.72cm,every node/.style={font=\small},>={Stealth[length=1.6mm]}]
+\foreach \x/\w/\name in {0/2.6/accept,4.7/3.1/reject,10.2/2.6/torus}{
  \draw[->] (\x,0)--(\x,3.4);
- \fill[black!12] (\x+.15,2.4) rectangle (\x+2.6,3.0);
- \node at (\x+1.4,2.7) {bulk levels};\node at (\x+1.4,-.42) {\name};}
-\draw[blue!65!black,thick] (.2,.2)--(2.5,.2);
-\foreach \y in {.2,.31,.48,.68,.87,1.02,1.1} \draw[red!70!black] (4.2,\y)--(6.5,\y);
-\draw[red!70!black,->] (3.1,.2)--(4.15,.2);
-\node[above,font=\footnotesize] at (3.55,.2) {$E_0(L)$};
-\foreach \y in {.2,.26} \draw[blue!65!black] (8.2,\y)--(10.5,\y);
-\node at (1.4,1.3) {gap};
-\node at (5.4,1.7) {isolated band};
-\node at (9.4,1.1) {flux cluster};
+ \fill[black!12] (\x+.15,2.4) rectangle (\x+\w,3.0);
+ \node at ({\x+.075+\w/2},2.7) {bulk levels};\node[anchor=base] at ({\x+.075+\w/2},-.65) {\name};}
+\draw[thick] (.2,.2)--(2.5,.2);
+\draw[<->,shorten >=1pt,shorten <=1pt] (1.1,.2)--(1.1,2.4);
+\node[right] at (1.15,1.3) {gap};
+\foreach \y in {.2,.31,.48,.68,.87,1.02,1.1} \draw[semithick] (4.9,\y)--(7.7,\y);
+\draw[<-] (7.8,.2)--(8.35,.2) node[right] {$E_0(L)$};
+\node at (5.95,1.75) {isolated band};
+\draw[<->,shorten >=1pt,shorten <=1pt] (7.35,1.1)--(7.35,2.4);
+\node[right] at (7.4,1.75) {gap};
+\foreach \y in {.2,.26} \draw (10.4,\y)--(12.7,\y);
+\node at (11.6,1.1) {flux cluster};
 \end{tikzpicture}
-\caption{Energy increases upwards in each schematic column, with a separate ground-energy origin. The open accepting ground is simple. The open rejecting band has bare width tending to $4\tau$ and an input-dependent gap to its complement. Its lowest level $E_0(L)$ (arrow) is the actual ground energy, where the window of the gapless promise starts. The matched perturbations have size below $\delta_p$; the bare mass is $\kappa/64$ before normalization. On tori there is a gap above the shrinking ground cluster. Vertical spacings are schematic.}\label{fig:spectra}
+\caption{Energy increases upwards in each schematic column, with a separate ground-energy origin. The open accepting ground is simple. The open rejecting band has bare width tending to $4\tau$, and its lowest level $E_0(L)$ (arrow) is the actual ground energy, where the window of the gapless promise starts. Double arrows mark the input-dependent gaps, above the accepting ground and above the rejecting band. On tori there is a gap above the shrinking ground cluster. Vertical spacings are schematic.}\label{fig:spectra}
 \end{figure}

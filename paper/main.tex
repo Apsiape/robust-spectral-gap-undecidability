@@ -4,15 +4,20 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs}
 \usepackage[margin=1.08in]{geometry}
-\usepackage{microtype,array,booktabs,enumitem,xcolor}
+\usepackage{microtype,array,booktabs,enumitem,xcolor,ragged2e}
+\usepackage{cite}
+\renewcommand{\citemid}{,\nobreakspace}
+\renewcommand{\citepunct}{,\penalty500\ }
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathreplacing}
+\usepackage[font=small,labelfont=bf,margin=1.5em,singlelinecheck=false]{caption}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
 \usepackage[unicode,hypertexnames=false,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\urlstyle{same}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem*{croplemma}{Filtered-crop lemma}
-\newtheorem*{interiorlemma}{Interior translation lemma}
 \newtheorem{mainthm}{Theorem}
 \renewcommand{\themainthm}{\Alph{mainthm}}
 \theoremstyle{definition}
@@ -46,7 +51,9 @@
 \setlist{nosep,leftmargin=1.7em}
 \setcounter{tocdepth}{1}
 \makeatletter
-\renewcommand*\l@section[2]{\addvspace{.15em}\@dottedtocline{1}{0pt}{2.4em}{\bfseries #1}{\bfseries #2}}
+\newif\if@tocunnumbered
+\newcommand*\tocunnumbered{\global\@tocunnumberedtrue}
+\renewcommand*\l@section[2]{\addvspace{.15em}\@dottedtocline{1}{0pt}{2.4em}{\if@tocunnumbered\hspace*{2.4em}\fi\bfseries #1}{\bfseries #2}\global\@tocunnumberedfalse}
 \makeatother
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[1]
@@ -67,20 +74,23 @@
 \newcommand{\TI}{\mathrm{TI}}
 
 \hypersetup{pdftitle={Undecidability of the spectral gap survives every small translation-invariant perturbation of the same range in three dimensions},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
-\title{\vspace{-1cm}\LARGE Undecidability of the spectral gap survives every small\\ translation-invariant perturbation\\ of the same range in three dimensions}
-\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\title{\vspace{-1cm}\LARGE Undecidability of the spectral gap survives\\ every small translation-invariant perturbation\\ of the same range in three dimensions}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small ORCID \href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small ORCID \href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
 \date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 \input{abstract-text}
 \end{abstract}
-\begin{center}
-\small The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim (see ``How this work was done''). Archive, programs and Lean sources: \href{https://doi.org/10.5281/zenodo.24853342}{doi:10.5281/zenodo.24853342}. Theorems A--C were first deposited there on 4 December 2026, Theorem D on 5 December 2026.
-\end{center}
-\noindent{\small\textit{Keywords}\quad spectral gap, undecidability, robustness, translation-invariant Hamiltonians, topological stability, gauge charges\par
-\noindent\textit{2020 MSC}\quad 81Q10, 03D80, 82B20\par}
-{\small\tableofcontents}
+\medskip
+{\small\setlength{\leftskip}{\leftmargini}\setlength{\rightskip}{\leftmargini}
+\noindent The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim (see ``How this work was done''). Archive, programs and Lean sources: \href{https://doi.org/10.5281/zenodo.24853342}{doi:10.5281/zenodo.24853342}. Theorems~A--C were first deposited there on \mbox{4~December 2026}, Theorem~D on \mbox{5~December 2026}.\par
+\smallskip
+\setbox0=\hbox{\textit{2020 MSC}\quad}%
+\noindent\hangindent=\wd0\hangafter=1\hbox to\wd0{\textit{Keywords}\hfil}spectral gap, undecidability, robustness, translation-invariant Hamiltonians, topological stability, gauge charges\par
+\noindent\hbox to\wd0{\textit{2020 MSC}\hfil}81Q10, 03D80, 82B20\par}
+\clearpage
+{\small\hypersetup{linkcolor=black}\tableofcontents}
 \input{introduction}
 \input{statements}
 \input{machine}

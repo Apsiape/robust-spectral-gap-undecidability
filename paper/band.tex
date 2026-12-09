@@ -1,7 +1,7 @@
 \section{An abstract local-band estimate}\label{sec:band}
 An isolated lowest band need not be gapless from its actual bottom: an attractive end can create a detached ground state. We prove both locality of the compressed matrix and absorption of its end corrections.
 
-The following definitions specify the geometric hypotheses. A flat word on the trivial orbit has edge values $g_vg_w^{-1}$ for vertex frames in a fixed finite group. Give each vertex a one-dimensional unitary character $\chi_v$, including the mobile character at $v_j$, with product character trivial in each component. A character-twisted uniform vector has amplitude proportional to $\prod_v\chi_v(g_v)$ on that word. Common right multiplication of the frames in one component preserves its amplitude. The normalization is the inverse square root of the number of orbit words.
+The following definitions specify the geometric hypotheses. A flat word on the trivial orbit has edge values $g_vg_w^{-1}$ for vertex frames in a fixed finite group. Give each vertex a one-dimensional unitary character $\chi_v$, including the mobile character at $v_j$, with product character trivial in each component. A character-twisted uniform vector has amplitude proportional to $\prod_v\chi_v(g_v)$ on that word. Common right multiplication of the frames in one component preserves its amplitude. The normalization is the inverse square root of the number of orbit words.\looseness=-1
 
 A fillable induced enlargement contains the queried sites and their edge endpoints, all edges between its chosen vertices in the prescribed footprint and copy interval, and their internal faces. It fits in a clipped box of radius $C(1+\ell)$. Every assignment passing its internal face tests is the restriction of a global flat word on the orbit. The exterior consists of the remaining edges. Full exterior holonomy information means that restriction to the exterior distinguishes the global flat holonomy classes up to gauge: gauge-equivalent restrictions can come only from the same class. In a tree times an interval there is just one class. In addition we require all exterior vertices of positive exterior degree to be connected within each ambient component that has exterior edges.
 
@@ -10,7 +10,11 @@ For the line let $d_i=\min(i,N+1-i)$. By end-local data we mean the following fi
 \begin{lemma}[Locality and a Dirichlet band]\label{lem:band}
 Suppose $H_s=H_{\rm ch}+T+sV_{\rm res}$, $0\le s\le1$, is a finite-range path satisfying, uniformly in $N$ and $s$, the locality hypotheses of Lemma~\ref{lem:stability} (fixed local dimension and range, bounded local strength and incidence, volume growth $c_{\rm vol}(1+\ell)^d$), under which the filtered-crop estimate \eqref{eq:localtail} holds. Suppose it has an isolated lowest band of rank $N$ throughout, separated from the complement by $2h>0$. Assume the following fixed geometric data.
 \begin{enumerate}
-\item Its bare band, the lowest band of $H_{\rm ch}+T$ at zero residual, has basis $|j\rangle=|\text{occupation at }v_j\rangle\otimes\Omega_j$, with all other occupation factors fixed, and bare matrix $E_*I-\tau A_{[1,N]}$. The indices $j$ of the line sites $v_j$ meeting any padded patch of radius $\ell$ lie in an interval of length at most $C(1+\ell)$, and $O((1+\ell)^d)$ anchors contribute to a row at radius $\ell$.
+\item Its bare band, the lowest band of $H_{\rm ch}+T$ at zero residual, has basis
+\[
+ |j\rangle=|\text{occupation at }v_j\rangle\otimes\Omega_j,
+\]
+with all other occupation factors fixed, and bare matrix $E_*I-\tau A_{[1,N]}$. The indices $j$ of the line sites $v_j$ meeting any padded patch of radius $\ell$ lie in an interval of length at most $C(1+\ell)$, and $O((1+\ell)^d)$ anchors contribute to a row at radius $\ell$.
 \item The gauge vectors are character-twisted uniform vectors on the trivial flat orbit of a fixed finite group. Every small clipped patch has a fillable induced enlargement with a fixed linear bound; its nonisolated exterior is connected in each component and carries the full exterior holonomy information. Compatible bra and ket potentials therefore differ only by internal vertex changes and removable component constants. The frames of an ambient component lying wholly inside a padded patch are summed modulo the common right action of the group on that component.
 \item Away from fixed-width end layers, the cropped physical term lists, background controls, incidences and potential laws are exactly covariant under line translation. All source-dependent failures of this covariance, after exterior-diagonal subtraction, are end-local. The retained fraction $c'$ is so small that at every radius $\ell\le c'N$, for all large $N$, some anchor has a padded patch whose line indices, and hence those of all partners of its rows, satisfy $d_i>C(1+\ell)$; we call it an interior representative.
 \end{enumerate}
@@ -20,21 +24,23 @@ For a prescribed $M>d+6$, the transported band has a decomposition
  \qquad f_N(\theta)=-2\tau\cos\theta+v_N(\theta),
 \end{equation}
 where, for fixed $a,C$ and $\varepsilon_{\rm band}=C\epsilon h^{-a}$,
-\begin{align}\label{eq:bandbounds}
+\begin{equation}\label{eq:bandbounds}
+\begin{aligned}
  \sum_k(1+k^2)|\widehat v_N(k)|&\le C\varepsilon_{\rm band},&
  \sum_j|(E_N)_{ij}|&\le C\varepsilon_{\rm band}(1+d_i)^{-4},\\
- \|R_N\|&\le C\varepsilon_{\rm band} N^{d+1-M},&d_i&=\min(i,N+1-i).\nonumber
-\end{align}
+ \|R_N\|&\le C\varepsilon_{\rm band} N^{d+1-M},&d_i&=\min(i,N+1-i).
+\end{aligned}
+\end{equation}
 Here $K_N$ is the restriction of the final Hamiltonian conjugated by the band transport to the initial band, in the basis $|j\rangle$. We include the sum of the removed diagonals in $e_N$. $T_{f_N}$ denotes convolution by the Fourier coefficients of $f_N$ on $\ell^2(\Z)$, and $P_{[1,N]}$ compresses to the interval. Here $\epsilon$ is the strength of $V_{\rm res}$ and is a sufficiently small fixed power of $h$. If $C\varepsilon_{\rm band}/\tau$ is sufficiently small, the actual lowest spectrum is eventually dense in a fixed positive window, for every sufficiently large $N$.
 \end{lemma}
 \begin{proof}
-Use the filters \eqref{eq:filters} along $H_s$, now with derivative $V_{\rm res}$ alone. They are well defined by band separation, with no assumption on spacings inside the band \cite[Proposition 2.4]{bmns}\cite[Theorem 6.3]{nsy}. Formula \eqref{eq:derivative} and its cropped-flow construction yield Hermitian shells $O_{x,\ell}$ of norm at most $\varepsilon_{\rm band}(1+\ell)^{-M}$, locally determined by the physical list. Integrate in $s$. The argument in Lemma~\ref{lem:stability} applies to this flow without the kernel-sandwich step. At $V_{\rm res}=0$ the derivative vanishes, so the prefactor is $\epsilon$, rather than $\tau$. Discarding $\ell>c'N$ costs at most $C\varepsilon_{\rm band}N^{d+1-M}$ in total norm, including any scalar subtraction of those shells.
+Use the filters \eqref{eq:filters} along $H_s$, now with derivative $V_{\rm res}$ alone. They are well defined by band separation, with no assumption on spacings inside the band \cite[Proposition~2.4]{bmns}, \cite[Theorem~6.3]{nsy}. Formula \eqref{eq:derivative} and its cropped-flow construction yield Hermitian shells $O_{x,\ell}$ of norm at most $\varepsilon_{\rm band}(1+\ell)^{-M}$, locally determined by the physical list. Integrate in $s$. The argument in Lemma~\ref{lem:stability} applies to this flow without the kernel-sandwich step. At $V_{\rm res}=0$ the derivative vanishes, so the prefactor is $\epsilon$, rather than $\tau$. Discarding $\ell>c'N$ costs at most $C\varepsilon_{\rm band}N^{d+1-M}$ in total norm, including any scalar subtraction of those shells.
 
 For both applications the flat orbit is binary. Write the edge bit as $g_v+g_w$ with uniform vertex bits modulo one constant per component. The fixed screening charges cancel in pairs, leaving the phase $(-1)^{g_s+g_{v_j}}$. For a ket word, compatible bra potentials have the form $g+u$. Equality of exterior words lets us fix $u=0$ on each nonisolated exterior, with arbitrary bits at the isolated internal vertices. Each ket word is counted by its normalized orbit weight, and each compatible bra word occurs once in the sum over these internal changes. Multiplication of the two phases gives the matrix-element factor
 \begin{equation}\label{eq:character}
  (-1)^{u_s+u_{v_i}+g_{v_i}+g_{v_j}} .
 \end{equation}
-For the finite-group hypothesis of the lemma the same pairing uses uniform potentials modulo common right multiplication. The bra is obtained by internal left multipliers, equal to the identity on the nonisolated exterior. A component lying wholly inside the patch has no exterior; summing its frames modulo the common right action, as in hypothesis~2, again lists each compatible bra word once. In the product of the conjugate bra phase and the ket phase, each fixed source contributes its conjugate character on the internal multiplier. The mobile factor for mobile character $\chi$ is $\overline{\chi(u_{v_i})}\chi(g_{v_j}g_{v_i}^{-1})$. The product of the source characters is the inverse mobile character, so neutrality cancels the common right gauge. Thus the diagonal and translation properties used below hold in the stated generality.
+For the finite-group hypothesis of the lemma the same pairing uses uniform potentials modulo common right multiplication. The bra is obtained by internal left multipliers, equal to the identity on the nonisolated exterior. A component lying wholly inside the patch has no exterior; summing its frames modulo the common right action, as in hypothesis~2, again lists each compatible bra word once. In the product of the conjugate bra phase and the ket phase, each fixed source contributes its conjugate character on the internal multiplier. The mobile factor for mobile character $\chi$ is $\bar\chi(u_{v_i})\chi(g_{v_j}g_{v_i}^{-1})$. The product of the source characters is the inverse mobile character, so neutrality cancels the common right gauge. Thus the diagonal and translation properties used below hold in the stated generality.
 
 For $i\ne j$, a local matrix element is zero unless its support contains both altered occupation sites. This follows by tracing any untouched occupation factor and holds even for number-changing operators. For example, writing $\Gamma_j(g)$ for the full ket phase and $D$ for the isolated internal vertices other than one chosen root $r$ of each component lying wholly inside the patch (so $u_r=1$ at these roots), an entry for fixed occupations is
 \[
@@ -46,13 +52,13 @@ Here $u$ is extended by the identity off $D$. The ket average accounts for the i
 
 \renewcommand{\qedsymbol}{}\end{proof}
 
-\begin{interiorlemma}
+\begin{lemma}[Interior translation]\label{lem:interior}
 At a retained radius, translate an anchor and its line indices within layers for which their padded crops miss the end data and every effective source. The exterior-diagonal-subtracted shell matrices are exact translates.
-\end{interiorlemma}
+\end{lemma}
 \begin{proof}
 The translation identifies every term of both physical lists on the two crops, including terms at the transverse boundary. Functional calculus intertwines their physical evolutions and hence their two filter integrals. The parameter-flow equations now have intertwined generators and the same identity initial condition. Uniqueness of their finite-dimensional solutions intertwines the resulting observables. Subtracting consecutive crops and integrating preserves that identity.
 
-For their compressed entries, sample independent uniform frames, equivalently fixing one exterior frame in each component to remove the common right action (one internal frame for a component lying wholly inside the crop). For a fixed ket, equality of exterior edge words forces a common right multiplier on each connected exterior: on an edge $g'_v(g'_w)^{-1}=g_vg_w^{-1}$ implies $g_v^{-1}g'_v=g_w^{-1}g'_w$. Remove that multiplier. Only the isolated internal frames can change, independently. The marginal of the ket frames required by the patch is the same uniform law before and after translation (one may average over the removed redundant constants). Translation permutes the internal changes bijectively. For mobile positions within the patch the remaining factors depend only on those frames and indices by \eqref{eq:character} or its character version. For an exterior diagonal the mobile phase cancels. Thus the translated entries and their common exterior diagonals agree term by term in the averages. Subtraction proves the claim.
+For their compressed entries, sample independent uniform frames, equivalently fixing one exterior frame in each component to remove the common right action (one internal frame for a component lying wholly inside the crop). For a fixed ket, equality of exterior edge words forces a common right multiplier on each connected exterior: on an edge $g'_v(g'_w)^{-1}=g_vg_w^{-1}$ implies $g_v^{-1}g'_v=g_w^{-1}g'_w$. Remove that multiplier. Only the isolated internal frames can change, independently. The marginal of the ket frames required by the patch is the same uniform law before and after translation (one may average over the removed redundant constants). Translation permutes the internal changes bijectively. For mobile positions within the patch the remaining factors depend only on those frames and indices by \eqref{eq:character} or its character version. For an exterior diagonal the mobile phase cancels. Thus the translated entries and their common exterior diagonals agree term by term in the averages. Subtraction proves the claim.\looseness=-1
 \end{proof}
 
 \begin{proof}[Completion of the proof of Lemma~\ref{lem:band}]
@@ -84,7 +90,7 @@ Telescoping the phase-rotated vector from either zero endpoint and applying Cauc
  \le C\varepsilon_{\rm band}\sum_i(1+d_i)^{-4}|\psi_i|^2
  \le C'\varepsilon_{\rm band}\mathcal D_N(\psi).
 \end{equation}
-The constant is uniform since each positive distance occurs at most twice and $\sum_{n\ge1}n(1+n)^{-4}<\infty$. Choose $C'\varepsilon_{\rm band}<c\tau/2$. For the discrete half-line Hardy inequality see Keller, Pinchover and Pogorzelski \cite{hardy}. The finite-interval estimate here includes both endpoint bonds and absorbs every permitted end attraction. Consequently
+The constant is uniform since ${\sum_{n\ge1}n(1+n)^{-4}<\infty}$ and each positive distance occurs at most twice. Choose $C'\varepsilon_{\rm band}<c\tau/2$. For the discrete half-line Hardy inequality see Keller, Pinchover and Pogorzelski \cite{hardy}. The finite-interval estimate here includes both endpoint bonds and absorbs every permitted end attraction. Consequently
 \begin{equation}\label{eq:groundlower}
  \lambda_{\min}(K_N)\ge e_N+m_N-\|R_N\|.
 \end{equation}

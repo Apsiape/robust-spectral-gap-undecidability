@@ -1,5 +1,5 @@
 \subsection{Complex hopping on the programmed edge}
-\begin{theorem}[Iid occupation and hopping disorder]\label{thm:hopping}
+\begin{theorem}[IID occupation and hopping disorder]\label{thm:hopping}
 The family, site space, range and radius of Theorem~\ref{thm:A} can be chosen so that the following also holds. At each translate centre $x$ add
 $\xi_x n_x+\mathcal X_x(\zeta_x)$. Here $n_x$ is the central occupation projector, and the random exchange $\mathcal X_x(\zeta)$ is the programmed Wilson exchange \eqref{eq:hop} of the reject edge wire at $x$ with $\tau$ replaced by the complex amplitude increment $\zeta$ on $|10\rangle\langle01|$ and by $\bar\zeta$ on the reverse term $|01\rangle\langle10|$; it is zero where that bond is absent. The pairs $(\xi_x,\zeta_x)$ are iid, $\xi_x$ is real, $|\zeta_x|\le r/8$, and $\xi_x$ is independent of $\zeta_x$. Each table $\xi_xn_x+\mathcal X_x(\zeta_x)$ has norm at most $r$; $|\xi_x|+|\zeta_x|<r$ suffices. For each such law, almost surely a single field fixed for all inputs and all anchored open cubes leaves the gapped and gapless index sets computably inseparable. Atoms, singular laws, noncomputable laws and point masses are allowed. The gapless side is spectral density from rare edge stretches and asserts no transport.
 \end{theorem}
@@ -18,7 +18,7 @@ $|a_{\rm col}|\le r$, $c\le r/4$ and $\|D_j\|<2r$.
 After the ideal scalar is removed, discard the positive occupation terms
 $(\xi_x-a_{\rm dis})M_x$.
 
-The bond owned by the centre $x$ joins $x$ to $x+\hat e_t$, with Boolean coefficient $\chi_x=j_xj_{x+\hat e_t}\gamma^{\rm v}_J(x)$ and total amplitude $t+\zeta_x$. It is bounded below by $-\chi_x|t+\zeta_x|(n_x+n_{x+\hat e_t})$, and $|t+\zeta_x|\le t+w$. A site is the lower endpoint of at most one bond and the upper endpoint of at most one. A collar site is never a lower endpoint, since no table is centred there. If $\chi_x=1$, then $j_x=1$, and the upper endpoint $y=x+\hat e_t$ is either a centre with $j_y=1$ or a collar site with $T_y=1$, that is, a false type. Write $H_{\rm hop}=\lambda T+\sum_x\mathcal X_x(\zeta_x)$ for the total hopping. Each bond bound is an operator inequality on the two endpoint occupations: the exchange block has eigenvalues $\pm\chi_x|t+\zeta_x|$ on $|10\rangle,|01\rangle$ and vanishes on $|00\rangle,|11\rangle$. Summing the bond bounds and using $c\ge2w$ gives, as an inequality of quadratic forms on each control block (all superpositions of occupation words with fixed control bits, which hopping does not preserve word by word),
+{\medmuskip=4mu plus 2mu minus 1mu\relax The bond owned by the centre $x$ joins $x$ to $x+\hat e_t$, with Boolean coefficient $\chi_x=j_xj_{x+\hat e_t}\gamma^{\rm v}_J(x)$ and total amplitude $t+\zeta_x$. It is bounded below by $-\chi_x|t+\zeta_x|(n_x+n_{x+\hat e_t})$, and $|t+\zeta_x|\le t+w$. A site is the lower endpoint of at most one bond and the upper endpoint of at most one. A collar site is never a lower endpoint, since no table is centred there. If $\chi_x=1$, then $j_x=1$, and the upper endpoint $y=x+\hat e_t$ is either a centre with $j_y=1$ or a collar site with $T_y=1$, that is, a false type. Write $H_{\rm hop}=\lambda T+\sum_x\mathcal X_x(\zeta_x)$ for the total hopping. Each bond bound is an operator inequality on the two endpoint occupations: the exchange block has eigenvalues $\pm\chi_x|t+\zeta_x|$ on $|10\rangle,|01\rangle$ and vanishes on $|00\rangle,|11\rangle$. Summing the bond bounds and using $c\ge2w$ gives, as an inequality of quadratic forms on each control block (all superpositions of occupation words with fixed control bits, which hopping does not preserve word by word),
 \begin{equation}\label{eq:hopcomp}
 \begin{aligned}
  c\sum_xM_{{\rm wire},x}+H_{\rm hop}
@@ -30,7 +30,7 @@ where $K$ is total occupation, $y$ runs over the collar sites and $n_{\rm false}
 \[
  \begin{pmatrix}2w&-(t+w)\\-(t+w)&0\end{pmatrix},
 \]
-and adding $2tI$ gives determinant $(t+w)(3t-w)$, which is negative when $w>3t$.
+and adding $2tI$ gives determinant $(t+w)(3t-w)$, which is negative when $w>3t$.\par}
 
 The type margin pays for this term. In the proof of Lemma~\ref{lem:table} each false type has margin $u_{\rm type}-(R^3+11)=3R^3+53$ above its change of selector energy. The scalar-and-mass budget of that lemma uses at most $\kappa/2+\mu<1$ of it per false type: $\sigma=\kappa/2$, and one mass for a false collar type. Two reserves are kept apart. The \emph{selector reserve} $\lambda\sigma n_{\rm ctl}$, where $n_{\rm ctl}$ is the number of wrong raw type and selector bits, gives the sector separation below. The \emph{false-collar reserve} $\lambda n_{\rm false}$ is one further unit of each false type's margin, disjoint from $\sigma$ and from the masses, and pays only the last term of \eqref{eq:hopcomp}. After the ideal scalar is removed, that proof, the nonnegative gauge, exclusion and occupation terms and \eqref{eq:hopcomp} bound the full Hamiltonian below by
 \[
@@ -58,7 +58,7 @@ First consider a seed with $t_{\rm ess}>0$. We verify this condition for the who
 Choose a support point $\zeta_*$ attaining $|t+\zeta_*|=t_{\rm ess}$.
 For each fixed stretch length $n_{\rm seg}\ge2$ and tolerance $\eta>0$,
 choose an interior interval of $n_{\rm seg}$ reject sites. Require $\xi_x<a_{\rm dis}+\eta$ at each of those sites and $|\zeta_x-\zeta_*|<\eta$ at the centres indexing all $n_{\rm seg}+1$ bonds touching the interval, including the two bonds leaving it. The coordinate independence and the iid pairs give this event a positive probability. Intervals with disjoint enlarged blocks give exponentially small miss probability in $N$ at fixed $n_{\rm seg},\eta$. The same estimate supplies one accept screening site with $\xi_x<a_{\rm dis}+\eta$. Both miss probabilities are summable.
-On a favorable block use a normalized plane wave and absorb the
+On a favourable block use a normalized plane wave and absorb the
 phase of $t+\zeta_*$ in its momentum. In the full Hilbert space its residual
 at energy $2m+2b+c-2t_{\rm ess}\cos\theta$ is at most
 \[
@@ -76,7 +76,7 @@ Let $q_U$ be the fixed prime for the $U$ register in the encoding of Sections~\r
 \[
  \min_{\ell\le k}p_\ell\ge q_U^{\lfloor\sqrt{k}\rfloor},
  \qquad
- \max_{\ell\le k}t_{p_\ell}\le \tfrac1{16}\max_{\ell\le k}m_{p_\ell}\longrightarrow0 .
+ \max_{\ell\le k}t_{p_\ell}\le \frac1{16}\max_{\ell\le k}m_{p_\ell}\longrightarrow0 .
 \]
 Indeed $m_p=\lambda\kappa/64$ tends to zero by \eqref{eq:selector}. For $w>0$, every seed in every sufficiently large batch satisfies $t_{\rm ess}(p_\ell)\ge w-t_{p_\ell}>0$. For $w=0$ one has $t_{\rm ess}(p_\ell)=t_{p_\ell}>0$ at every seed. The positive widths may depend on the seed. Independently, the lower bound on $m_p$ and \eqref{eq:shortseeds} make the logarithm of the product mesh size $O_e(1+\sqrt{k})<k\log2$ for large $k$. A common mesh point then matches both unknown numbers at all $k$ seeds.
 The same contradiction proves inseparability. The physical spectral

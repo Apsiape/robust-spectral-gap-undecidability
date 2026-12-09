@@ -52,21 +52,23 @@ $M_L$ its anchored sum.
 Suppose that along an unbounded sequence of sides there are words
 within $O(1)$ of $\min\spec H_L$ with $M_L=o(L^2)$.
 For every $\lambda>0$, $L\ge R$ and word $u$,
-\begin{align}
+\begin{equation}\label{eq:line-price}
+\begin{split}
  &\min\spec(H_L|_u)+\lambda M_L(u)-\min\spec(H_L+\lambda M_L)
- \notag\\
+ \\
  &\hspace{1cm}\ge
- \lambda M_L(u)-2J[L^2-(L-R+1)^2]-2sL. \label{eq:line-price}
-\end{align}
+ \lambda M_L(u)-2J[L^2-(L-R+1)^2]-2sL.
+\end{split}
+\end{equation}
 If, for fixed constants $a_{\rm line}>0$ and finite $b_{\rm line}$, every valid chart of resolution $n$ has $M_L\ge a_{\rm line}L(n-b_{\rm line})$,
-then, for each fixed $\lambda$ and window $\omega_{\rm win}$, once $L\ge \omega_{\rm win}$ no chart with
+then, for each fixed $\lambda$ and window $\omega_{\rm win}$, once $L\ge \omega_{\rm win}$ no chart~with
 \[
            n>b_{\rm line}+\frac{4J(R-1)+2s+1}{\lambda a_{\rm line}}
 \]
 lies within $\omega_{\rm win}$ of the perturbed minimum.
 No selected minimizing words $t_L$ with $M_L(t_L)/L$ unbounded
 satisfy a size-independent positive pattern-count comparison
-$E_L(u)-E_L(t_L)\ge c_{\rm pat}\|c_L(u)-c_L(t_L)\|_1$.
+${E_L(u)-E_L(t_L)\ge c_{\rm pat}\|c_L(u)-c_L(t_L)\|_1}$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}

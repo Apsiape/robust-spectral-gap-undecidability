@@ -8,22 +8,25 @@ Write the physical directions as $a,b,t$. Let $\mathcal R$ be the fixed role set
 \]
 is fixed. The slot $e=(s,s',v)$ at $x$ joins $(x,s)$ to $(x+v,s')$. A vertical slot $s$ at $x$ joins $(x,s)$ to $(x+t,s)$.
 
-For each role, a finite total decision tree $f_s$ reads the four horizontal neighbour types and returns a successor and displacement, or a stop. Gottesman and Irani use boundary interaction counts to encode information with translation-invariant rules \cite[Sections 4.1 and 5.8]{gi}. Here the type flags expose the faces to the counter tests. A missing negative neighbour triggers its zero test. A missing positive neighbour on an attempted increment routes to the rejecting drain at displacement zero. Fix a guard order and a rejecting default for every other case. Add every fallback edge to $E$. The same decision tree is used at every occurrence of a slot, including an incoming-tail lookup. Set
-\begin{align}\label{eq:activity}
+For each role, a finite total decision tree $f_s$ reads the four horizontal neighbour types and returns a successor and displacement, or a stop. Gottesman and Irani use boundary interaction counts to encode information with translation-invariant rules \cite[Sections~4.1 and~5.8]{gi}. Here the type flags expose the faces to the counter tests. A missing negative neighbour triggers its zero test. A missing positive neighbour on an attempted increment routes to the rejecting drain at displacement zero. Fix a guard order and a rejecting default for every other case. Add every fallback edge to $E$. The same decision tree is used at every occurrence of a slot, including an incoming-tail lookup. Set
+\begin{equation}\label{eq:activity}
+\begin{aligned}
  \gamma_e(x)&=T_xT_{x+v}\one\{f_s(x)=(s',v)\},& \gamma^{\rm v}_s(x)&=T_xT_{x+t},\\
- \gamma^{\square}_e(x)&=\gamma_e(x)\gamma_e(x+t)\gamma^{\rm v}_s(x)\gamma^{\rm v}_{s'}(x+v).\nonumber
-\end{align}
-Write $Z_{\partial e}$ for the product of Pauli $Z$ on the boundary slots, counting repeated occurrences. In the diagram circles are role vertices. The heavy incidences at the lower left belong to its star, which also contains its other enabled edges.
-\begin{center}
-\begin{tikzpicture}[x=.8cm,y=.7cm,every node/.style={font=\small}]
-\draw[thick,blue!65!black] (0,0)--node[below] {$e@x$}(3,0);
-\draw[thick,blue!65!black] (0,0)--node[left] {$s@x$}(0,2);
-\draw (0,2)--node[above] {$e@(x+t)$}(3,2)--node[right] {$s'@(x+v)$}(3,0);
-\draw[thick,blue!65!black] (0,0)--(-.7,-.4);
-\foreach \x/\y in {0/0,0/2,3/0,3/2} \fill (\x,\y) circle(1.8pt);
+ \gamma^{\square}_e(x)&=\gamma_e(x)\gamma_e(x+t)\gamma^{\rm v}_s(x)\gamma^{\rm v}_{s'}(x+v).
+\end{aligned}
+\end{equation}
+Write $Z_{\partial e}$ for the product of Pauli $Z$ on the boundary slots, counting repeated occurrences. In Figure~\ref{fig:product-square} circles are role vertices. The heavy incidences at the lower left belong to its star, which also contains its other enabled edges. The four slots of this product square are $e@x,e@(x+t),s@x,s'@(x+v)$.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.9cm,y=.8cm,every node/.style={font=\small}]
+\draw (0,2)--node[above=2pt] {$e@(x+t)$}(3,2)--node[right=3pt] {$s'@(x+v)$}(3,0);
+\draw[line width=1.6pt] (0,0)--node[below=3pt] {$e@x$}(3,0);
+\draw[line width=1.6pt] (0,0)--node[left=3pt] {$s@x$}(0,2);
+\draw[line width=1.6pt] (0,0)--(-.8,-.45);
+\foreach \x/\y in {0/0,0/2,3/0,3/2} \draw[fill=white] (\x,\y) circle(2.4pt);
 \end{tikzpicture}
-\end{center}
-The four slots of this product square are $e@x,e@(x+t),s@x,s'@(x+v)$.
+\caption{One product square. Circles are role vertices and the four sides are the slots $e@x$, $e@(x+t)$, $s@x$ and $s'@(x+v)$. The heavy incidences belong to the star of the lower-left vertex; the short heavy stub stands for its other enabled edges.}\label{fig:product-square}
+\end{figure}
 
 Take $R=9$ and $K=\{-4,\ldots,4\}^3$. This contains the centre, every incidence endpoint and the neighbour tests at an incoming tail. For $i=a,b,t$ put $b_i^\pm(x)=1-T_{x\pm i}$, and define
 \begin{align*}
@@ -32,7 +35,7 @@ Take $R=9$ and $K=\{-4,\ldots,4\}^3$. This contains the centre, every incidence 
  m_x&=\ell^{\rm face}_xb_b^-(x)T_{x-a}z_{x-a}(1-z_x),\\
  m'_x&=\ell^{\rm face}_xb_b^-(x)b_a^-(x).
 \end{align*}
-Call a site \emph{cheap} if occupation pays the mass alone, with no unit exclusion. Here $a_x$ selects the cheap accept site and $j_x$ the cheap rejecting line. The ordinary static sign is $m_x$ at the start role; the diagnostic uses $m'_x$ at $P_0$. Both use static sign $a_x$ at $A$. The occupation toggles the star at $A$ by $n_xa_x$ and at $J$ by $n_xj_x$. All applicable sign bits are added modulo two to give $c_s(x)$. Figure~\ref{fig:cube-selector} locates the ordinary start mark, accept site and rejecting line on the logical cube.
+Call a site \emph{cheap} if occupation pays the mass alone, with no unit exclusion. Here $a_x$ selects the cheap accept site and $j_x$ the cheap rejecting line. The ordinary static sign is $m_x$ at the start role; the diagnostic uses $m'_x$ at $P_0$. Both use static sign $a_x$ at $A$. The occupation toggles the star at $A$ by $n_xa_x$ and at $J$ by $n_xj_x$. All applicable sign bits are added modulo two to give $c_s(x)$. Figure~\ref{fig:cube-selector} locates the ordinary start mark, accept site and rejecting line on the logical cube.\looseness=-1
 
 \begin{figure}[htbp]
 \centering
@@ -40,11 +43,11 @@ Call a site \emph{cheap} if occupation pays the mass alone, with no unit exclusi
                     every node/.style={font=\small}]
 % The collar width in the perspective view is compressed.
 \foreach \t in {-.7,6.7}
-  \draw[black!42,densely dotted] (-.7,-.7,\t)--(6.7,-.7,\t)--(6.7,6.7,\t)--(-.7,6.7,\t)--cycle;
+  \draw[black!60,densely dotted] (-.7,-.7,\t)--(6.7,-.7,\t)--(6.7,6.7,\t)--(-.7,6.7,\t)--cycle;
 \foreach \a/\b in {-.7/-.7,6.7/-.7,6.7/6.7,-.7/6.7}
-  \draw[black!42,densely dotted] (\a,\b,-.7)--(\a,\b,6.7);
+  \draw[black!60,densely dotted] (\a,\b,-.7)--(\a,\b,6.7);
 % The first copy is the selector plane. The front left edge carries J.
-\fill[blue!4] (0,0,0)--(6,0,0)--(6,6,0)--(0,6,0)--cycle;
+\fill[blue!10] (0,0,0)--(6,0,0)--(6,6,0)--(0,6,0)--cycle;
 \draw[black!55] (0,0,0)--(6,0,0)--(6,6,0)--(0,6,0)--cycle;
 \draw[black!55] (0,0,6)--(6,0,6)--(6,6,6)--(0,6,6)--cycle;
 \foreach \a/\b in {6/0,6/6,0/6}
@@ -65,15 +68,19 @@ Call a site \emph{cheap} if occupation pays the mass alone, with no unit exclusi
 \draw[->] (4,-.8,0)--(5.5,-.8,0) node[right] {$a$};
 \draw[->] (6.6,1,0)--(6.6,4,0) node[right] {$b$};
 \draw[->] (-.6,0,4)--(-.6,0,5.5) node[above] {$t$};
-\begin{scope}[shift={(10.05,0,2.9)},x={(.39cm,0cm)},y={(0cm,.39cm)}]
+\begin{scope}[shift={(8.5cm,2.75cm)},x={(.42cm,0cm)},y={(0cm,.42cm)}]
+  \draw[black!35,rounded corners=2pt] (-1.3,-2.35) rectangle (8.5,2.85);
   \foreach \i in {0,...,3} \draw[fill=black!10] (\i,0) rectangle ++(1,1);
-  \draw[fill=blue!12] (4,0) rectangle (5,1);
-  \draw[<->] (0,-.35)--(4,-.35) node[midway,below] {4 ghost layers};
-  \node[above] at (2,1) {$T=0$};
-  \node[above] at (4.85,1) {$T=1$};
+  \fill[blue!12] (4,0) rectangle (5,1);
+  \fill[pattern=north east lines,pattern color=blue!60!black] (4,0) rectangle (5,1);
+  \draw (4,0) rectangle (5,1);
+  \draw[decorate,decoration={brace,amplitude=4pt}] (0,1.2)--(4,1.2)
+    node[midway,above=5pt] {$T=0$};
+  \node[right=3pt] at (5,.5) {$T=1$};
+  \draw[<->] (0,-.45)--(4,-.45) node[midway,below=2pt] {4 ghost layers};
 \end{scope}
 \end{tikzpicture}
-\caption{The dotted outer cube bounds the physical lattice. A collar of four ghost sites on every face separates it from the logical cube ($L=N+8$, collar width drawn schematically). The inset follows a normal from the physical face across four pinned type-zero sites to the first type-one centre. On the first copy face the solid blue diagonals have $z=1$ (shown for $p=3$). The dashed diagonal is the first with $z=0$. Its entry on $b=0$ gives the start mark $s$ at $(a,b)=(p,0)$. The opposite corner of this face carries $A$, and the red edge at $(a,b)=(0,0)$ carries the rejecting wire $J$ along $t$.}\label{fig:cube-selector}
+\caption{The dotted outer cube bounds the physical lattice. A collar of four ghost sites on every face separates it from the logical cube ($L=N+8$, collar width drawn schematically). The framed inset follows a normal from the physical face across four pinned type-zero sites (grey) to the first type-one centre (hatched). On the first copy face the solid blue diagonals have $z=1$ (shown for $p=3$). The dashed diagonal is the first with $z=0$. Its entry on $b=0$ gives the start mark $s$ at $(a,b)=(p,0)$. The opposite corner of this face carries $A$, and the red edge at $(a,b)=(0,0)$ carries the rejecting wire $J$ along $t$.}\label{fig:cube-selector}
 \end{figure}
 
 \subsection{The single-box sum}
@@ -105,7 +112,7 @@ The star includes every active oriented incidence, incoming and outgoing, using 
 \end{enumerate}
 Write $T$ for the sum of all translates of \eqref{eq:hop}. In that expression $J$ indexes the rejecting drain role, $\gamma^{\rm v}_J(x)$ enables its vertical edge, and $Z_J(x)$ is Pauli $Z$ on that slot. All products with Boolean coefficients are direct sums in the raw bits. Hopping eligibility does not depend on occupations. Both endpoints of its ideal line have the same mass as interior sites, and its diagonal is zero.
 
-The type field favors one at every translate centre and zero at every other physical site. Indeed a centre has coefficient at most $R^3u_{\rm type}-M_{\rm type}\le-u_{\rm type}$; a noncentre is covered at least once and has positive coefficient at least $u_{\rm type}$. The logical side is $N=L-R+1$. Every physical site is covered when $L\ge R$. Logical neighbour tests therefore read the true faces using the ghost collar. All sites have the same tensor factors.
+The type field favours one at every translate centre and zero at every other physical site. Indeed a centre has coefficient at most $R^3u_{\rm type}-M_{\rm type}\le-u_{\rm type}$; a noncentre is covered at least once and has positive coefficient at least $u_{\rm type}$. The logical side is $N=L-R+1$. Every physical site is covered when $L\ge R$. Logical neighbour tests therefore read the true faces using the ghost collar. All sites have the same tensor factors.
 
 \begin{lemma}\label{lem:table}
 The no-hopping elementary terms commute on the whole Hilbert space. Their rule is a finite computable table. After subtracting the ideal scalar minimum, their sum $H_{\rm ch}$ has a nonnegative raw-control and particle budget, and the reference $B$ defined below obeys $B\ge gQ$ with the same kernel as $Q$, for $g$ a fixed positive multiple of $\kappa$.
@@ -145,7 +152,7 @@ Set $g=\mu/[2(1+d_0)]$. Since $\sigma\ge\mu$, $g(1+d_0)\le\mu$ and $g\le1$, the 
   &\ge g\big[(1+d_0)(w+k)I+S_{\rm paid}\big]\ge gQ .
 \end{aligned}
 \end{equation}
-When $w+k>0$ both block kernels are zero: $Q\ge(w+k)I$ and $B\ge\min(\sigma,\mu)(w+k)I$. On the remaining block the scalar excess vanishes, all exclusions vanish, and every enabled quantum penalty is an ideal test or a repeated ghost pin. Its common zero space is exactly $\ker Q$. Direct summation proves the asserted equality. The kernel is shown to have rank one below.
+When $w+k>0$ both block kernels are zero: $Q\ge(w+k)I$ and $B\ge\min(\sigma,\mu)(w+k)I$. On the remaining block the scalar excess vanishes, all exclusions vanish, and every enabled quantum penalty is an ideal test or a repeated ghost pin. Its common zero space is exactly $\ker Q$. Direct summation proves the asserted equality. The kernel is shown to have rank one below.\looseness=-1
 \end{proof}
 
 No commutation of hopping with the no-hopping sum is required on malformed controls. Exact invariance of the intended Wilson band will be proved on ideal controls only.

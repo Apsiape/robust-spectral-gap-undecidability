@@ -1,19 +1,23 @@
 \section{Unit-move roles of the finite-square compiler}\label{app:roles}
-Fix the finite register interpreter in Lemma~\ref{lem:forest}. The table below is an indexed list: make disjoint copies of the indicated roles for each instruction, residue, batch and return address in the finite program. $A,J$ denote drain roles. A test and a change of role without counter motion use displacement zero. The table uses the zero face and the positive face of the indicated counter. An attempted increment on its positive face goes to $J$ with zero displacement. Branch on zero before a decrement. When both faces are present (side one), these tests retain this order. At a macro entry test $a=0$ and then $b\ne0$ before decoding. The same tests, on the same four flags, are used at incoming and outgoing incidences. Guards not selected by these clauses default to $J$.
-\begin{center}\small
-\begin{tabular}{@{}p{.25\linewidth}p{.68\linewidth}@{}}\toprule
+Fix the finite register interpreter in Lemma~\ref{lem:forest}. Table~\ref{tab:roles} is an indexed list: make disjoint copies of the indicated roles for each instruction, residue, batch and return address in the finite program. $A,J$ denote drain roles. A test and a change of role without counter motion use displacement zero. The table uses the zero face and the positive face of the indicated counter. An attempted increment on its positive face goes to $J$ with zero displacement. Branch on zero before a decrement. When both faces are present (side one), these tests retain this order. At a macro entry test $a=0$ and then $b\ne0$ before decoding. The same tests, on the same four flags, are used at incoming and outgoing incidences. Guards not selected by these clauses default to $J$.\looseness=-1
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}@{}}\toprule
 Role or family & Transition on the square\\ \midrule
-Entry $E_i$ & Invalid entry goes to $J$. Halt goes to $A$. Increment of register prime $\ell$ calls $D_{a,b,c\ell}$, returning to $D_{b,a,1}$ and then the successor entry. Conditional decrement of $\ell$ enters $C_0$.\\
-Batch $D_{u,v,m}$ & If $u=0$, go to the stored return address. Otherwise decrement $u$ and enter $I_1$.\\
-$I_j$, $1\le j\le m$ & Increment $v$. Go to $I_{j+1}$ if $j<m$ and back to $D_{u,v,m}$ if $j=m$.\\
-Division $C_i$, $0\le i<\ell$ & With $a>0$ decrement $a$. Go to $C_{i+1}$ when $i+1<\ell$ and to $H$ otherwise. With $a=0,i=0$ call $D_{b,a,c}$, returning to the nonzero-register successor. With $a=0,i>0$ call $D_{b,a,c\ell}$, returning to the suffix for $i$.\\
-Quotient carry $H$ & Increment $b$ and go to $C_0$.\\
-Suffix $P_{i,j}$, $1\le j\le ci$ & Increment $a$ and advance to the next suffix role, or after the last to the zero-register successor.\\
-$A$ & Increment $a$ until its positive face, then increment $b$ until its positive face, then stop.\\
-$J$ & Decrement $a$ until zero, then decrement $b$ until zero, then stop.\\
+Entry $E_i$ & Invalid entry goes to $J$. Halt goes to $A$. Increment of register prime $\ell$ calls $D_{a,b,c\ell}$, returning to $D_{b,a,1}$ and then the successor entry. Conditional decrement of $\ell$ enters $C_0$.\\ \addlinespace[3pt]
+Batch $D_{u,v,m}$ & If $u=0$, go to the stored return address. Otherwise decrement $u$ and enter $I_1$.\\ \addlinespace[3pt]
+Batch step $I_j$, $1\le j\le m$ & Increment $v$. Go to $I_{j+1}$ if $j<m$ and back to $D_{u,v,m}$ if $j=m$.\\ \addlinespace[3pt]
+Division $C_i$, $0\le i<\ell$ & With $a>0$ decrement $a$. Go to $C_{i+1}$ when $i+1<\ell$ and to $H$ otherwise. With $a=0,i=0$ call $D_{b,a,c}$, returning to the nonzero-register successor. With $a=0,i>0$ call $D_{b,a,c\ell}$, returning to the suffix for $i$.\\ \addlinespace[3pt]
+Quotient carry $H$ & Increment $b$ and go to $C_0$.\\ \addlinespace[3pt]
+Suffix $P_{i,j}$, $1\le j\le ci$ & Increment $a$ and advance to the next suffix role, or after the last to the zero-register successor.\\ \addlinespace[3pt]
+Accept drain $A$ & Increment $a$ until its positive face, then increment $b$ until its positive face, then stop.\\ \addlinespace[3pt]
+Reject drain $J$ & Decrement $a$ until zero, then decrement $b$ until zero, then stop.\\ \addlinespace[3pt]
 Parity $P_0,P_1$ & Increment $a$ and toggle. At its positive face instead go to $A$ from $P_0$ and $J$ from $P_1$.\\ \bottomrule
 \end{tabular}
-\end{center}
+\caption{Unit-move roles of the finite-square compiler. Each row gives one role or indexed family of roles and its transition on the square.}\label{tab:roles}
+\end{table}
+
 A zero test without a decrement can be compiled as conditional decrement followed on its successful branch by an increment of the same register. This preserves the simulated register value; the additional clock tick is an instruction of the fixed compiled program.
 
 \begin{lemma}[Termination from any role]\label{lem:termination}

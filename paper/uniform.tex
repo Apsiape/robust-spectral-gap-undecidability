@@ -8,8 +8,8 @@ Let $\mathscr T$ be a finite-dimensional table space, or a fixed symmetry-invari
  \quad\text{for every }n\text{ and every }\|V\|<r,
 \]
 then all label sets are decidable. Consequently:
-\begin{enumerate}[label=(\alph*)]
-\item An undecidable-gap family has members arbitrarily close to interactions with a different label. This is a statement about some members at every distance scale, not about each member.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item An undecidable-gap family has members arbitrarily close to interactions with a different label. This is a statement about some members at every distance scale, not about each~member.
 \item In a family with the conclusion of Theorem~\ref{thm:A}, the map $V\mapsto G(V)$ is constant on no nonempty open subset of the perturbation ball.
 \end{enumerate}
 \end{proposition}
@@ -27,6 +27,6 @@ For (b), suppose $G(V)$ were constant on a nonempty open set $O$ inside the ball
 The same finite-cover algorithm, approximating only the computable $h(n)$ and hard-coding one membership bit per ball, decides $G(V_0)$. This is a separator since $G(V_0)$ and $\mathcal L(V_0)$ are disjoint. It contradicts Theorem~\ref{thm:A}. No computability of $V_0$ was needed.
 \end{proof}
 
-Cubitt, P\'erez-Garc\'ia and Wolf write that in their models an arbitrarily small change of parameters can cross an arbitrary number of gapped/gapless transitions \cite[Discussion]{cpw15}, and Bausch et al.\ write that they expect no stability of the encoded phase should hold for any undecidable property \cite[Section 9]{bclpg}. Part (a) proves a form of this instability for every bounded computable family with undecidable labels, and part (b), with Theorem~\ref{thm:A}, shows that it constrains the labels but not the undecidability.
+Cubitt, P\'erez-Garc\'ia and Wolf write that in their models an arbitrarily small change of parameters can cross an arbitrary number of gapped/gapless transitions \cite[Discussion]{cpw15}, and Bausch et al.\ write that they expect no stability of the encoded phase should hold for any undecidable property \cite[Section~9]{bclpg}. Part (a) proves a form of this instability for every bounded computable family with undecidable labels, and part (b), with Theorem~\ref{thm:A}, shows that it constrains the labels but not the undecidability.
 
-For comparison, weak-field erasure gives a decidability statement for positional two-site Gibbs events when their index set stays fixed on an open ball allowing all interaction ranges \cite[Theorem B and Corollary 5.4]{erasure}. In the noisy automaton the input selects a readout event at a separation in one fixed system \cite[Theorem E]{robust}. The finite cover here applies to inputs that are themselves bounded tables.
+For comparison, weak-field erasure gives a decidability statement for positional two-site Gibbs events when their index set stays fixed on an open ball allowing all interaction ranges \cite[Theorem~B and Corollary~5.4]{erasure}. In the noisy automaton the input selects a readout event at a separation in one fixed system \cite[Theorem~E]{robust}. The finite cover here applies to inputs that are themselves bounded tables.
