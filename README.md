@@ -1,6 +1,6 @@
 # Undecidability of the spectral gap survives every small translation-invariant perturbation of the same range in three dimensions
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 3.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 3.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions); version 3.0.0: [10.5281/zenodo.24989600](https://doi.org/10.5281/zenodo.24989600); version 2.1.0: [10.5281/zenodo.24966532](https://doi.org/10.5281/zenodo.24966532); version 2.0.0: [10.5281/zenodo.24869264](https://doi.org/10.5281/zenodo.24869264); version 1.0.0: [10.5281/zenodo.24853343](https://doi.org/10.5281/zenodo.24853343).
 
 ## Abstract
 
