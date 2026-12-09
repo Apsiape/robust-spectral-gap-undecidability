@@ -17,13 +17,15 @@ machine.tex, proof of Lemma 3.1 (`lem:forest`), first three paragraphs:
 > zero test. [...] Thus a fixed number of registers suffices.
 >
 > Encode these registers by distinct prime exponents in a positive counter `a`. Use another
-> physical counter `b` as scratch. Choose a clock prime `c` larger than every register prime. At
+> physical counter `b` as scratch. Choose a clock prime `c` larger than every register prime;
+> distinctness suffices for the simulation, and the size is used for termination below. At
 > every macro entry require `a>0` and `b=0`. A register increment multiplies `a` by `cℓ`, where `ℓ`
 > is its prime. A successful decrement divides by `ℓ` and multiplies by `c`; a zero branch
 > multiplies by `c`. Decoding ignores the clock prime.
 >
-> Here is a finite compilation into unit moves. To multiply by a fixed integer, decrement `a` and
-> increment `b` that many times until `a=0`, then transfer `b` back into `a`. To test divisibility
+> Here is a finite compilation into unit moves. To multiply by a fixed integer `m`, repeatedly
+> decrement `a` once and increment `b` `m` times until `a=0`, then transfer `b` back into `a`.
+> To test divisibility
 > by `ℓ`, empty `a`, count the remainder modulo `ℓ` in the finite state, and accumulate the quotient
 > in `b`. If the remainder is zero, transfer `b` to `a` in batches of `c`. Otherwise transfer in
 > batches of `cℓ` and append `c` times the recorded remainder. This restores `c` times the old value
@@ -255,9 +257,9 @@ def godelProg (P : RegProg) (ℓ : ℕ → ℕ) (c : ℕ) : GRole → CMInstr GR
   | .accept => .accept
   | .reject => .reject
 
-/-- The Gödel code of the registers `< K`: `∏ ℓ_i ^ s_i` ("registers stored as distinct prime
-exponents of one counter"). The clock prime is not part of it ("decoding ignores the clock
-prime"). -/
+/-- The Gödel code of the registers `< K`: `∏ ℓ_i ^ s_i` ("encode these registers by distinct prime
+exponents in a positive counter `a`"). The clock prime is not part of it ("decoding ignores the
+clock prime"). -/
 def godelCode (ℓ : ℕ → ℕ) (K : ℕ) (s : ℕ → ℕ) : ℕ := ∏ i ∈ Finset.range K, ℓ i ^ s i
 
 /-- The register primes: register `i` is stored in the exponent of the `i`-th prime

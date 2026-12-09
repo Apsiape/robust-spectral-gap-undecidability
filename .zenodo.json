@@ -2,8 +2,8 @@
   "title": "Undecidability of the spectral gap survives every small translation-invariant perturbation of the same range in three dimensions",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.1.0",
-  "publication_date": "2026-12-07",
+  "version": "3.0.0",
+  "publication_date": "2026-12-08",
   "creators": [
     {
       "name": "Douglas, Seth",
@@ -14,30 +14,32 @@
       "orcid": "0009-0005-6534-1118"
     }
   ],
-  "description": "The undecidability of the spectral gap, a theorem of Cubitt, Pérez-García and Wolf, concerns exactly specified interactions. Does it survive small unknown systematic errors in the couplings? We prove that in three dimensions it does. One computable family and one radius serve every translation-invariant perturbation of the same range within that radius, including ones that break all other symmetries or have noncomputable coefficients: with one such perturbation added to every member, no algorithm given a member's index separates gapped from gapless members on open-boundary cubes, whatever it answers on members that are neither. The set of gapped members changes inside every open ball of these perturbations; the undecidability does not. The family holds shifted copies of each program; those that nearly cancel the perturbation are gapped if it halts and gapless otherwise. In the unperturbed model, halting lets two static Z₂ gauge charges neutralize, leaving a unique gapped ground state; otherwise a charge is forced onto a cube edge, whose levels fill a window starting at the ground energy as the cube grows. Further results cover classes of iid disorder and a uniformly gapped host in which a defect's position encodes the program and a corner reading, stable under small site-dependent errors of any prescribed range, eventually gives its halting status, though no computable bound says when. In one dimension, by contrast, an arbitrarily weak common field makes the problem decidable for the family of Bausch et al., as Castilla-Castellano and Lucia showed. In two dimensions, the setting of the original theorem, the question is open: a fixed planar interaction keeps a gapless edge band on open squares under every such perturbation, but the planar wirings treated here cannot protect the switch that joins the two static charges in one component exactly when the program halts.",
+  "description": "<p>Does the undecidability of the spectral gap, a theorem of Cubitt, Pérez-García and Wolf for exactly specified couplings, survive small unknown errors in those couplings? On open three-dimensional cubes it survives every sufficiently small common translation-invariant perturbation of the same range. On tori every member satisfies neither spectral promise. One computable family works even for perturbations with noncomputable coefficients that break all other symmetries. No algorithm separates the gapped indices from the gapless ones. The gaps depend on the input, and the constants are nonexplicit. The gapped index set changes in every open subball. Shifted copies that nearly cancel the perturbation are gapped if their program halts and gapless otherwise. In a bare seed before its countershift, two static gauge charges then either neutralize or force a screening charge onto a cube edge. Its levels fill a window above the ground energy as the cube grows. On anchored open cubes without the common perturbation, inseparability also survives small iid occupation energies at translate centres and small independent hopping disorder on the programmed edge. In a second construction a defect position encodes the program. On eligible cubes with the defect present, the ground state is unique and has gap at least 1/32. For each fixed error diameter a positive radius protects the corner reading against site-dependent errors. No computable bound says when it settles. For the chain of Bausch and coauthors, Castilla-Castellano and Lucia state that an arbitrarily weak common rank-one onsite perturbation makes the problem decidable. The two-dimensional stability question remains open. A fixed planar interaction retains a gapless edge band on open squares, while the planar wiring classes considered here obstruct the component switch.</p><p>Version 3.0.0 contains Theorems A, B, C and D. Theorem E and Corollary 2.2 are not in this version; they remain in versions 2.0.0 to 2.1.0 and will appear separately. Version 3.0.0 also corrects two proofs from versions 2.0.0 and 2.1.0: the malformed-control bound in the proof of Theorem 12.1 (statement unchanged) and Proposition 13.8(a), whose support bound now also depends on the number of parallel edge slots. It also closes four gaps between statement and proof: Lemma 7.1 and Corollary 13.9 state the hypotheses their proofs use, Theorem B describes its band through the spectral flow of the bare band, and Remark 14.1 compares the whole sector of the correct corner bit.</p><p>Lean 4 with Mathlib verifies the logic layer of Theorem A: Proposition 11.1, the list and effective index of Section 9.1, the unbounded interpreter of Lemma 3.1, and the inseparability step from Theorem 2.1, which enters as a named hypothesis. The proof of Theorem 2.1, the analytic stability estimates and the finite-square geometry are on paper. The archive contains the paper and its LaTeX source, the finite illustration programs, and the Lean development with a clean-clone build receipt.</p>",
   "keywords": [
     "spectral gap",
     "undecidability",
-    "quantum spin systems",
+    "robustness",
     "translation-invariant Hamiltonians",
+    "quantum spin systems",
     "stability of gapped ground states",
+    "topological stability",
     "computable inseparability",
     "lattice gauge theory",
+    "gauge charges",
     "local indistinguishability",
     "random disorder",
     "edge states",
     "impurity response",
-    "Hermitian disorder",
     "Lean 4",
     "formal verification"
   ],
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
-  "notes": "Preprint. Version 2.1.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0. Previous version: 2.0.0 (10.5281/zenodo.24869264).",
+  "notes": "Preprint. Version 3.0.0. Text: CC BY 4.0. Programs and Lean code: MIT or Apache-2.0. Theorem E and Corollary 2.2 are not in this version; they remain in versions 2.0.0 to 2.1.0 and will appear separately. Version 3.0.0 also corrects two proofs from versions 2.0.0 and 2.1.0: the malformed-control bound in the proof of Theorem 12.1 (statement unchanged) and Proposition 13.8(a), whose support bound now also depends on the number of parallel edge slots. It also closes four gaps between statement and proof: Lemma 7.1 and Corollary 13.9 state the hypotheses their proofs use, Theorem B describes its band through the spectral flow of the bare band, and Remark 14.1 compares the whole sector of the correct corner bit. Previous version: 2.1.0 (10.5281/zenodo.24966532).",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/Apsiape/robust-spectral-gap-undecidability/tree/v2.1.0",
+      "identifier": "https://github.com/Apsiape/robust-spectral-gap-undecidability/tree/v3.0.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
@@ -53,6 +55,26 @@
     },
     {
       "identifier": "10.5281/zenodo.24775399",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24793197",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24757892",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24804804",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24966532",
       "relation": "references",
       "scheme": "doi"
     }

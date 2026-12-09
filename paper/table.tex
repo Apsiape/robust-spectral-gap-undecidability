@@ -2,44 +2,96 @@
 We now specify the table on every raw configuration. Logical edges have immutable endpoints; their activity is a Boolean coefficient. This distinction ensures that malformed controls still give commuting gauge tests.
 
 \subsection{Registers, activity and signs}
-Write the physical directions as $a,b,t$. Let $S$ be the fixed role set of Lemma~\ref{lem:forest}, including the parity roles, and let $E$ be the deduplicated list of all possible transitions $(s,s',v)$, with $v\in\{0,\pm a,\pm b\}$. At each site store a type bit $T_x$, selector $z_x$, hard-core occupation $n_x$, one gauge qubit for every slot in $E$, and one vertical gauge qubit for every $s\in S$. Thus
+Write the physical directions as $a,b,t$. Let $\mathcal R$ be the fixed role set of Lemma~\ref{lem:forest}, including the parity roles, and let $E$ be the deduplicated list of all possible transitions $(s,s',v)$, with $v\in\{0,\pm a,\pm b\}$. At each site store a type bit $T_x$, selector $z_x$, hard-core occupation $n_x$, one gauge qubit for every slot in $E$, and one vertical gauge qubit for every $s\in\mathcal R$. Thus
 \[
- q=2^{3+|E|+|S|}
+ q=2^{3+|E|+|\mathcal R|}
 \]
 is fixed. The slot $e=(s,s',v)$ at $x$ joins $(x,s)$ to $(x+v,s')$. A vertical slot $s$ at $x$ joins $(x,s)$ to $(x+t,s)$.
 
-For each role, a finite total decision tree $f_s$ reads the four horizontal neighbour types and returns a successor and displacement, or a stop. A missing negative neighbour triggers its zero test. A missing positive neighbour on an attempted increment routes to the rejecting drain at displacement zero. Fix a guard order and a rejecting default for every other case. Add every fallback edge to $E$. The same decision tree is used at every occurrence of a slot, including an incoming-tail lookup. Set
+For each role, a finite total decision tree $f_s$ reads the four horizontal neighbour types and returns a successor and displacement, or a stop. Gottesman and Irani use boundary interaction counts to encode information with translation-invariant rules \cite[Sections 4.1 and 5.8]{gi}. Here the type flags expose the faces to the counter tests. A missing negative neighbour triggers its zero test. A missing positive neighbour on an attempted increment routes to the rejecting drain at displacement zero. Fix a guard order and a rejecting default for every other case. Add every fallback edge to $E$. The same decision tree is used at every occurrence of a slot, including an incoming-tail lookup. Set
 \begin{align}\label{eq:activity}
- h_e(x)&=T_xT_{x+v}\one\{f_s(x)=(s',v)\},& d_s(x)&=T_xT_{x+t},\\
- F_e(x)&=h_e(x)h_e(x+t)d_s(x)d_{s'}(x+v).\nonumber
+ \gamma_e(x)&=T_xT_{x+v}\one\{f_s(x)=(s',v)\},& \gamma^{\rm v}_s(x)&=T_xT_{x+t},\\
+ \gamma^{\square}_e(x)&=\gamma_e(x)\gamma_e(x+t)\gamma^{\rm v}_s(x)\gamma^{\rm v}_{s'}(x+v).\nonumber
 \end{align}
+Write $Z_{\partial e}$ for the product of Pauli $Z$ on the boundary slots, counting repeated occurrences. In the diagram circles are role vertices. The heavy incidences at the lower left belong to its star, which also contains its other enabled edges.
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.7cm,every node/.style={font=\small}]
+\draw[thick,blue!65!black] (0,0)--node[below] {$e@x$}(3,0);
+\draw[thick,blue!65!black] (0,0)--node[left] {$s@x$}(0,2);
+\draw (0,2)--node[above] {$e@(x+t)$}(3,2)--node[right] {$s'@(x+v)$}(3,0);
+\draw[thick,blue!65!black] (0,0)--(-.7,-.4);
+\foreach \x/\y in {0/0,0/2,3/0,3/2} \fill (\x,\y) circle(1.8pt);
+\end{tikzpicture}
+\end{center}
 The four slots of this product square are $e@x,e@(x+t),s@x,s'@(x+v)$.
 
 Take $R=9$ and $K=\{-4,\ldots,4\}^3$. This contains the centre, every incidence endpoint and the neighbour tests at an incoming tail. For $i=a,b,t$ put $b_i^\pm(x)=1-T_{x\pm i}$, and define
 \begin{align*}
- S_x&=T_xb_t^-(x),& a_x&=S_xb_a^+(x)b_b^+(x),\\
+ \ell^{\rm face}_x&=T_xb_t^-(x),& a_x&=\ell^{\rm face}_xb_a^+(x)b_b^+(x),\\
  j_x&=T_xb_a^-(x)b_b^-(x)(1-a_x),&
- m_x&=S_xb_b^-(x)T_{x-a}z_{x-a}(1-z_x),\\
- m'_x&=S_xb_b^-(x)b_a^-(x).
+ m_x&=\ell^{\rm face}_xb_b^-(x)T_{x-a}z_{x-a}(1-z_x),\\
+ m'_x&=\ell^{\rm face}_xb_b^-(x)b_a^-(x).
 \end{align*}
-Here $a_x$ selects the cheap accept site and $j_x$ the cheap rejecting line. The ordinary static sign is $m_x$ at the start role; the diagnostic uses $m'_x$ at $P_0$. Both use static sign $a_x$ at $A$. The occupation toggles the star at $A$ by $n_xa_x$ and at $J$ by $n_xj_x$. All applicable sign bits are added modulo two to give $c_s(x)$.
+Call a site \emph{cheap} if occupation pays the mass alone, with no unit exclusion. Here $a_x$ selects the cheap accept site and $j_x$ the cheap rejecting line. The ordinary static sign is $m_x$ at the start role; the diagnostic uses $m'_x$ at $P_0$. Both use static sign $a_x$ at $A$. The occupation toggles the star at $A$ by $n_xa_x$ and at $J$ by $n_xj_x$. All applicable sign bits are added modulo two to give $c_s(x)$. Figure~\ref{fig:cube-selector} locates the ordinary start mark, accept site and rejecting line on the logical cube.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x={(.78cm,0cm)},y={(.34cm,.20cm)},z={(0cm,.57cm)},
+                    every node/.style={font=\small}]
+% The collar width in the perspective view is compressed.
+\foreach \t in {-.7,6.7}
+  \draw[black!42,densely dotted] (-.7,-.7,\t)--(6.7,-.7,\t)--(6.7,6.7,\t)--(-.7,6.7,\t)--cycle;
+\foreach \a/\b in {-.7/-.7,6.7/-.7,6.7/6.7,-.7/6.7}
+  \draw[black!42,densely dotted] (\a,\b,-.7)--(\a,\b,6.7);
+% The first copy is the selector plane. The front left edge carries J.
+\fill[blue!4] (0,0,0)--(6,0,0)--(6,6,0)--(0,6,0)--cycle;
+\draw[black!55] (0,0,0)--(6,0,0)--(6,6,0)--(0,6,0)--cycle;
+\draw[black!55] (0,0,6)--(6,0,6)--(6,6,6)--(0,6,6)--cycle;
+\foreach \a/\b in {6/0,6/6,0/6}
+  \draw[black!45,dashed] (\a,\b,0)--(\a,\b,6);
+\foreach \j in {1,2}
+  \draw[blue!65!black,thick] (\j,0,0)--(0,\j,0);
+\foreach \a/\b in {0/0,1/0,0/1,2/0,1/1,0/2}
+  \fill[blue!65!black] (\a,\b,0) circle (1.8pt);
+\draw[blue!65!black,dashed] (3,0,0)--(0,3,0);
+\foreach \a in {0,1,2,3}
+  \draw[blue!65!black,fill=white] (\a,{3-\a},0) circle (1.6pt);
+\draw[red!65!black,very thick] (0,0,0)--(0,0,6);
+\foreach \t in {1,...,6}
+  \fill[red!65!black] (0,0,\t) circle (1.7pt);
+\node[left,red!65!black] at (0,0,3.1) {$J$};
+\fill (3,0,0) circle (2.3pt) node[below=3pt] {$s$};
+\fill (6,6,0) circle (2.3pt) node[right=3pt] {$A$};
+\draw[->] (4,-.8,0)--(5.5,-.8,0) node[right] {$a$};
+\draw[->] (6.6,1,0)--(6.6,4,0) node[right] {$b$};
+\draw[->] (-.6,0,4)--(-.6,0,5.5) node[above] {$t$};
+\begin{scope}[shift={(10.05,0,2.9)},x={(.39cm,0cm)},y={(0cm,.39cm)}]
+  \foreach \i in {0,...,3} \draw[fill=black!10] (\i,0) rectangle ++(1,1);
+  \draw[fill=blue!12] (4,0) rectangle (5,1);
+  \draw[<->] (0,-.35)--(4,-.35) node[midway,below] {4 ghost layers};
+  \node[above] at (2,1) {$T=0$};
+  \node[above] at (4.85,1) {$T=1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The dotted outer cube bounds the physical lattice. A collar of four ghost sites on every face separates it from the logical cube ($L=N+8$, collar width drawn schematically). The inset follows a normal from the physical face across four pinned type-zero sites to the first type-one centre. On the first copy face the solid blue diagonals have $z=1$ (shown for $p=3$). The dashed diagonal is the first with $z=0$. Its entry on $b=0$ gives the start mark $s$ at $(a,b)=(p,0)$. The opposite corner of this face carries $A$, and the red edge at $(a,b)=(0,0)$ carries the rejecting wire $J$ along $t$.}\label{fig:cube-selector}
+\end{figure}
 
 \subsection{The single-box sum}
 For an edge qubit let $Z_0=(I-Z)/2$. Use these elementary contributions at the centre $x$ of one table.
 \begin{enumerate}
 \item A type field
 \[
- \eta_{\rm type}\sum_{k\in K}T_{x+k}-M_{\rm type}T_x,
- \quad \eta_{\rm type}=4(R^3+16),\quad
- M_{\rm type}=(R^3+1)\eta_{\rm type}.
+ u_{\rm type}\sum_{k\in K}T_{x+k}-M_{\rm type}T_x,
+ \quad u_{\rm type}=4(R^3+16),\quad
+ M_{\rm type}=(R^3+1)u_{\rm type}.
 \]
 At every offset $k$, add $(1-T_{x+k})$ times its selector, occupation and every edge $Z_0$ pin.
 \item The scalar selector terms
 \[
- \alpha S_xz_x-\beta S_xb_b^-(x)z_x+T_x(1-S_x)z_x
-   +S_xS_{x+u}(z_x\mathbin{\mathrm{XOR}}z_{x+u}),\quad u=-a+b.
+ \alpha \ell^{\rm face}_xz_x-b_{\rm sel} \ell^{\rm face}_xb_b^-(x)z_x+T_x(1-\ell^{\rm face}_x)z_x
+   +\ell^{\rm face}_x\ell^{\rm face}_{x+u}(z_x\mathbin{\mathrm{XOR}}z_{x+u}),\quad u=-a+b.
 \]
-\item Logical inactive-slot pins $T_x(1-h_e(x))Z_{0,e}(x)$ and $T_x(1-d_s(x))Z_{0,s}(x)$; for each $e$, the face penalty $F_e(x)(I-Z_{\partial e})/2$ on the four immutable slots.
+\item Logical inactive-slot pins $T_x(1-\gamma_e(x))Z_{0,e}(x)$ and $T_x(1-\gamma^{\rm v}_s(x))Z_{0,s}(x)$; for each $e$, the face penalty $\gamma^{\square}_e(x)(I-Z_{\partial e})/2$ on the four immutable slots.
 \item For every role, the star penalty
 \[
  \frac{T_x}{2}\bigl(I-(-1)^{c_s(x)}X_{\operatorname{star}(x,s)}\bigr).
@@ -47,41 +99,53 @@ At every offset $k$, add $(1-T_{x+k})$ times its selector, occupation and every 
 The star includes every active oriented incidence, incoming and outgoing, using its tail's predicate in \eqref{eq:activity}. Repeated incidences cancel in pairs.
 \item Mass and exclusion $\mu n_x+T_x(1-a_x)(1-j_x)n_x$, where $\mu=\kappa/64$, and hopping
 \begin{equation}\label{eq:hop}
- -\tau j_xj_{x+t}d_J(x)Z_J(x)
+ -\tau j_xj_{x+t}\gamma^{\rm v}_J(x)Z_J(x)
  \bigl(|10\rangle\langle01|+|01\rangle\langle10|\bigr).
 \end{equation}
 \end{enumerate}
-All products with Boolean coefficients are direct sums in the raw bits. Hopping eligibility does not depend on occupations. Both endpoints of its ideal line have the same mass as interior sites, and its diagonal is zero.
+Write $T$ for the sum of all translates of \eqref{eq:hop}. In that expression $J$ indexes the rejecting drain role, $\gamma^{\rm v}_J(x)$ enables its vertical edge, and $Z_J(x)$ is Pauli $Z$ on that slot. All products with Boolean coefficients are direct sums in the raw bits. Hopping eligibility does not depend on occupations. Both endpoints of its ideal line have the same mass as interior sites, and its diagonal is zero.
 
-The type field favors one at every translate centre and zero at every other physical site. Indeed a centre has coefficient at most $R^3\eta_{\rm type}-M_{\rm type}\le-\eta_{\rm type}$; a noncentre is covered at least once and has positive coefficient at least $\eta_{\rm type}$. The logical side is $N=L-R+1$. Every physical site is covered when $L\ge R$. Logical neighbour tests therefore read the true faces using the ghost collar. All sites have the same tensor factors.
+The type field favors one at every translate centre and zero at every other physical site. Indeed a centre has coefficient at most $R^3u_{\rm type}-M_{\rm type}\le-u_{\rm type}$; a noncentre is covered at least once and has positive coefficient at least $u_{\rm type}$. The logical side is $N=L-R+1$. Every physical site is covered when $L\ge R$. Logical neighbour tests therefore read the true faces using the ghost collar. All sites have the same tensor factors.
 
 \begin{lemma}\label{lem:table}
-The no-hopping elementary terms commute on the whole Hilbert space. Their rule is a finite computable table. After subtracting the ideal scalar minimum, their sum $C$ has a nonnegative raw-control and particle budget, and the reference $B$ defined below obeys $B\ge gQ$ with the same kernel as $Q$, for $g$ a fixed positive multiple of $\kappa$.
+The no-hopping elementary terms commute on the whole Hilbert space. Their rule is a finite computable table. After subtracting the ideal scalar minimum, their sum $H_{\rm ch}$ has a nonnegative raw-control and particle budget, and the reference $B$ defined below obeys $B\ge gQ$ with the same kernel as $Q$, for $g$ a fixed positive multiple of $\kappa$.
 \end{lemma}
 \begin{proof}
 Fix raw types, selectors and occupations. All remaining noncommutation could involve $X$ and $Z$ on gauge slots. Stars use $X$ only and commute with each other; faces and pins use $Z$ only. An enabled face is a closed walk with all its incidences enabled. Every visit to a role contributes an arrival and a departure to that role's star, so its intersection with the face is even. This also treats coincident physical sites, distinct role slots and repeated incidences. An inactive-slot pin has false activity in every star lookup. A ghost-owned slot has false tail type, so it too occurs in no star. Missing centres omit checks and do not change this reasoning. Scalar terms and occupation-dependent signs are diagonal in the fixed block. Taking the direct sum proves whole-space commutation. All lookups and products are finite; no reachable-state test is used.
 
-For the budget, changing one type changes the scalar selector energy, on the same selector word, by at most $R^3+11$. The terms affected comprise the at most $R^3$ ghost-selector pins, two $\alpha$ terms, three bonus tests, two centre pins and four bonds. This is smaller than the type margin. Repair all types and apply the Hamming proof following \eqref{eq:selector}. Reserve a fraction of the remaining type slack to pay a missing occupation mass at a false logical noncentre. True ghost occupations already have a unit pin. Reducing constants leaves a scalar-and-mass budget at least $\sigma w+\mu k$, where $w$ counts wrong raw type and selector bits and $k$ all occupations; one can take $\sigma=\kappa/2$. All other gauge and exclusion costs are nonnegative projections. Split positive budgets into fixed fractions when a pin is used twice in the following comparison.
+For the budget, changing one type changes the scalar selector energy, on the same selector word, by at most $R^3+11$. The terms affected comprise the at most $R^3$ ghost-selector pins, two $\alpha$ terms, three bonus tests, two centre pins and four bonds. This is smaller than the type margin. Repair all types and apply the Hamming proof following \eqref{eq:selector}. A ghost site $y$ with false type $T_y=1$ loses its $(1-T_y)n_y$ pin and has no centre mass term, so its own remaining type slack need cover at most the single occupation cost $\mu n_y$. True ghost occupations already have a unit pin. Indeed write $w_T,w_z$ for the two error counts, $k_C$ for centre occupation and $k_{\rm true},k_{\rm false}$ for occupation on ideal ghost sites with correct or incorrect type. Then $k_{\rm false}\le w_T$ and the disjoint contributions obey
+\[
+ \begin{aligned}
+ E_{\rm raw+mass}-E_{\rm ideal}
+ &\ge [u_{\rm type}-(R^3+11)]w_T+\kappa w_z
+          +\mu k_C+k_{\rm true}\\
+ &\ge (\kappa/2)(w_T+w_z)+\mu(k_C+k_{\rm true}+k_{\rm false}).
+ \end{aligned}
+\]
+The second line uses $u_{\rm type}-(R^3+11)\ge\kappa/2+\mu$ and $\mu\le1$. This gives a scalar-and-mass budget at least $\sigma w+\mu k$, where $w$ counts wrong raw type and selector bits and $k$ all occupations; one can take $\sigma=\kappa/2$. All other gauge and exclusion costs are nonnegative projections.
 
 On each cube suppress only the two intended static sign summands, at the ideal input site and at the ideal accept site, even on a malformed block. Keep every false mark elsewhere, every occupation-conditioned sign, every mass and exclusion. Write
 \begin{equation}\label{eq:sources}
- C=B+D_s+D_A,\qquad \|D_s\|,\|D_A\|\le1.
+ H_{\rm ch}=B+\Xi_s+\Xi_A,\qquad \|\Xi_s\|,\|\Xi_A\|\le1.
 \end{equation}
 Each difference is supported in a fixed box about its own site, regardless of their separation. Let $Q$ consist of unit ideal raw pins, one vacancy pin per site, and all ideal uncharged star, face, inactive and ghost gauge pins, counted once. These projections commute.
 
 Each wrong raw or occupied bit can alter only a bounded list of ideal quantum checks. A safe bound is
 \[
- d_0=4(2R+1)^3(1+|E|+|S|)^2.
+ d_0=4(2R+1)^3(1+|E|+|\mathcal R|)^2.
 \]
-Every altered check has an owner within radius $R$ of such a bit; at most $2(|E|+|S|)$ ideal checks are owned at one site, and the displayed expression overcounts all incidences and multiplicities. On a fixed raw/occupation block let $S_{\rm paid}$ be the sum of unchanged quantum penalties that remain in $B$. Every missing ideal penalty is bounded above by $I$. Choosing one existing covering translate for a ghost pin gives
+Every altered check has an owner within radius $R$ of such a bit; at most $2(|E|+|\mathcal R|)$ ideal checks are owned at one site, and the displayed expression overcounts all incidences and multiplicities. On a fixed block reserve the scalar selector terms, all centre masses and the ghost occupation pins for $\sigma w+\mu k$. No gauge pin occurs in this account. Pair each unchanged ideal gauge check injectively with its actual penalty: for a ghost gauge slot choose one covering translate and for every other check use its native owner. Write $S_{\rm paid}$ for these distinct positive summands. For every unpaired check, assign one wrong controlling bit in its lookup neighbourhood. Its norm is at most one and each bit receives at most $d_0$ assignments. The ideal raw and vacancy pins themselves sum to $(w+k)I$. Thus
 \[
- Q\le (1+d_0)(w+k)I+S_{\rm paid}
+ Q\le (1+d_0)(w+k)I+S_{\rm paid}.
 \]
-up to fixed multiplicities already covered by $d_0$. The reserved fractions of the positive scalar, mass and pin costs imply
+Set $g=\mu/[2(1+d_0)]$. Since $\sigma\ge\mu$, $g(1+d_0)\le\mu$ and $g\le1$, the distinct budgets give
 \begin{equation}\label{eq:comparator}
- B\ge gQ,\qquad g=\frac{\mu}{2(d_0+1)}.
+\begin{aligned}
+ B&\ge(\sigma w+\mu k)I+S_{\rm paid}\\
+  &\ge g\big[(1+d_0)(w+k)I+S_{\rm paid}\big]\ge gQ .
+\end{aligned}
 \end{equation}
-This is a form inequality on every block and hence on their direct sum. A vector in its kernel must have ideal raw bits, no particles and all ideal uncharged gauge tests satisfied. Conversely such a vector annihilates $B$. Thus $\ker B=\ker Q$. The kernel is shown to have rank one below.
+When $w+k>0$ both block kernels are zero: $Q\ge(w+k)I$ and $B\ge\min(\sigma,\mu)(w+k)I$. On the remaining block the scalar excess vanishes, all exclusions vanish, and every enabled quantum penalty is an ideal test or a repeated ghost pin. Its common zero space is exactly $\ker Q$. Direct summation proves the asserted equality. The kernel is shown to have rank one below.
 \end{proof}
 
 No commutation of hopping with the no-hopping sum is required on malformed controls. Exact invariance of the intended Wilson band will be proved on ideal controls only.

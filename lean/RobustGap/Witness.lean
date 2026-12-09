@@ -9,7 +9,8 @@ import RobustGap.Analysis
 `EffectiveIndex` and the family/pairing hypotheses of `InseparabilityVia` at once:
 
 * one-letter, side-one tables (`q = R = 1`, `d = 3`), so tables are `1 × 1` Hermitian matrices;
-* `λ = 1`, `A = 2`, `C = 8`, `r = 1/16`, seed tables `T_p = 1/(p+1)`;
+* `λ = 1`, `A = 2` (the paper's `d_seed`), `C = 8` (the paper's `C_seed`), `r = 1/16`, seed
+  tables `T_p = 1/(p+1)`;
 * `(D_j)` enumerates every rational table of norm `< 1/8` through canonical coordinates
   (`j = ⟨N, a⟩ ↦ (a - N)/N`), and `EffectiveIndex` is met by a primitive recursive index map;
 * the seed `p(e,U,v,w,z) = 3^e 5^U 7^v 11^w 13^z`, read back by prime factorization, and the

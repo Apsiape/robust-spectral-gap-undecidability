@@ -3,44 +3,50 @@ A side-$R$ table is a Hermitian operator on $(\mathbb C^q)^{\otimes R^d}$. Its n
 \begin{equation}\label{eq:volume}
  H_L(h)=\sum_{x:\ x+\{0,\ldots,R-1\}^d\subset\Lambda_L}h_x.
 \end{equation}
-Every fully contained translate occurs once. Periodic volumes use all periodic translates, for sufficiently large $L$. A family $h(n)$ is computable when its entries can be approximated uniformly from $n$ and a requested precision.
+We call $x$ the lower-corner anchor of a translate. For odd $R$ its centre is $x+((R-1)/2)\mathbf1$. The centres form the \emph{logical cube}, of side $N=L-R+1$; the remaining physical sites form its \emph{ghost collar}. Open cubes are anchored when all lower corners coincide in one fixed lattice. We may move that common origin from $1$ to $0$ in every coordinate. Every fully contained translate occurs once. Periodic volumes use all periodic translates, for sufficiently large $L$. A family $h(n)$ is computable when its entries can be approximated uniformly from $n$ and a requested precision.
 
 Order eigenvalues with multiplicity as $E_0(L)\le E_1(L)\le\cdots$, and let $\Delta_L=E_1(L)-E_0(L)$. We use the following two disjoint promises \cite[Definitions 1 and 2]{cpw22}:
-\begin{align*}
+\begin{align}
  \text{gapped: }&\exists\gamma>0\ \exists L_0\ \forall L\ge L_0:\quad
- E_0(L)\text{ is simple and }\Delta_L\ge\gamma;\\
+ E_0(L)\text{ is simple and }\Delta_L\ge\gamma;\tag{P1}\label{eq:gapped}\\
  \text{gapless: }&\exists c>0\ \forall\vartheta>0\ \exists L_0\ \forall L\ge L_0:\quad
- \sup_{e\in[E_0(L),E_0(L)+c]}\operatorname{dist}(e,\operatorname{spec}H_L)\le\vartheta.
-\end{align*}
+ \sup_{e\in[E_0(L),E_0(L)+c]}\operatorname{dist}(e,\operatorname{spec}H_L)\le\vartheta.\tag{P2}\label{eq:gapless}
+\end{align}
 A table is \emph{neither} if it meets neither promise. For fixed $V$, write $G(V)$ and $\mathcal L(V)$ for the corresponding index sets of $h(n)+V$. A decidable separator is a total computable Boolean function equal to one on $G(V)$ and zero on $\mathcal L(V)$.
 
-The principal result fixes the perturbation before asking for a decision algorithm.
+A seed is the positive integer given as initial counter data to the fixed interpreter. A diagnostic index is a reserved family member whose marked path tests the parity of the logical side. The principal result fixes the perturbation before asking for a decision algorithm.
 \begin{mainthm}\label{thm:A}
 There exist fixed integers $q,R$, a computable translation-invariant family $h(n)$ with $\|h(n)\|<3/4$, and a dyadic $r>0$ such that, for every translation-invariant perturbation given by one Hermitian side-$R$ table $V$ with $\|V\|<r$, the sets $G(V)$ and $\mathcal L(V)$ on open three-dimensional cubes have no decidable separator. All real coordinates of $V$ are allowed, and it acts on the whole site Hilbert space. One fixed diagnostic index is neither throughout this ball; on tori every index is neither throughout the ball.
 \end{mainthm}
 
 All choices in this theorem precede $V$, the index and the volume. In particular its assertion is the existence of a computable family with fixed constants. A numerically specified radius or a printed universal-machine matrix is not part of the assertion.
 
+\paragraph{Why include countershifts?}
+Proposition~\ref{prop:uniform} implies that a common positive radius preserving every label would make the labels decidable. The columns let different indices realize the same program at different perturbations. Their per-seed matching tolerance may tend to zero. The finite-cover argument forces labels to move; it imposes no particular encoding of that movement.
+
 The following realization supplies the quantitative input used in the reduction.
 \begin{theorem}\label{thm:seeds}
-There are a fixed rational $\lambda>0$, fixed positive integers $A,C$, and uniformly computable seed tables $T_p$, $p\ge1$, with $\|\lambda T_p\|\le1/2$, having these properties. Put
+There are a fixed rational $\lambda>0$, fixed positive integers $d_{\rm seed},C_{\rm seed}$, and uniformly computable seed tables $T_p$, $p\ge1$, with $\|\lambda T_p\|\le1/2$, having these properties. Put
 \begin{equation}\label{eq:columns}
- \delta_p=\frac1{C(1+p)^A},\qquad h(p,j)=\lambda T_p-D_j,
+ \delta_p=\frac1{C_{\rm seed}(1+p)^{d_{\rm seed}}},\qquad h(p,j)=\lambda T_p-D_j,
 \end{equation}
-where $r<1/8$ is the dyadic radius fixed in Section~\ref{sec:family} and $(D_j)$ enumerates all rational-coordinate Hermitian tables of norm $<2r$. The tables $h(p,j)$ occur at the ordinary even indices of the full family. Let $V$ be a Hermitian side-$R$ table with $\|V\|<r$, and let $p\ge1$. If $\|V-D_j\|<\delta_p$, then $h(p,j)+V$ is gapped when the fixed interpreter halts at seed $p$, and gapless otherwise. On a rejecting logical cube of side $N=L-R+1$ the lowest band has rank $N$, separated from its complement by a positive input-dependent constant. Its spectrum fills a window of positive input-dependent width, the same at every size, above its actual ground, with mesh tending to zero as $N\to\infty$. On an accepting cube the lowest level is simple with a positive input-dependent gap. These statements hold at every sufficiently large size for the relevant input.
+where $r<1/8$ is the dyadic radius fixed in Section~\ref{sec:family} and $(D_j)$ enumerates all rational-coordinate Hermitian tables of norm $<2r$. The tables $h(p,j)$ occur at the ordinary even indices of the full family. Let $V$ be a Hermitian side-$R$ table with $\|V\|<r$, and let $p\ge1$. If $\|V-D_j\|<\delta_p$, then $h(p,j)+V$ is gapped when the fixed interpreter halts at seed $p$, and gapless otherwise. On a rejecting logical cube of side $N=L-R+1$ the lowest band has rank $N$, separated from its complement by a positive input-dependent constant. Its spectrum fills a window of positive input-dependent width, the same at every size, above its actual ground, with mesh tending to zero as $N\to\infty$. On an accepting cube the lowest level is simple with a positive input-dependent gap. For each fixed matched input the bounds apply to every sufficiently large cube of the indicated type. For a halting seed, rejection is possible only while the square fails to contain its complete run. The rejecting asymptotic statement thus concerns an unbounded sequence of sizes only for nonhalting seeds.
 \end{theorem}
 
-The constants $A,C$ are fixed existence constants. A sufficient nonoptimal exponent is $A=530$ with the particular moment choices recorded in Section~\ref{sec:application}; the reduction only requires some fixed $A$. The diagonal selector margin and the bare mass are fixed multiples of $(p+1/2)^{-1}(p+1)^{-1}$. The eventual size can depend on a halting time, while none of the interaction coefficients do.
+The constants $d_{\rm seed},C_{\rm seed}$ are fixed existence constants. A sufficient nonoptimal exponent is $d_{\rm seed}=530$ with the particular moment choices recorded in Section~\ref{sec:application}; the reduction only requires some fixed $d_{\rm seed}$. The diagonal selector margin and the bare mass are fixed multiples of $(p+1/2)^{-1}(p+1)^{-1}$. The eventual size can depend on a halting time, while none of the interaction coefficients do.
 
 A simpler geometry gives a two-dimensional consequence.
 \begin{mainthm}\label{thm:B}
-There are fixed $q_2,R_2$, a Hermitian side-$R_2$ table $h_2$ on the square lattice and $r_2>0$ such that $H_L(h_2+V)$ is gapless on open squares for every translation-invariant perturbation given by a Hermitian side-$R_2$ table $V$ with $\|V\|<r_2$. The perturbation has no symmetry restriction. The low-energy band is carried by one forced charge on a boundary edge.
+There are fixed $q_2,R_2$, a Hermitian side-$R_2$ table $h_2$ on the square lattice and $r_2>0$ such that $H_L(h_2+V)$ is gapless on open squares for every translation-invariant perturbation given by a Hermitian side-$R_2$ table $V$ with $\|V\|<r_2$. The perturbation has no symmetry restriction. The isolated lowest band is the spectral-flow image, along $h_2+sV$ with $0\le s\le1$, of the bare one-charge boundary band described in Section~\ref{sec:square}.
+\end{mainthm}
+
+\begin{mainthm}[Random occupation energies]\label{thm:random}
+The family, site space, range and radius in Theorem~\ref{thm:A} can be chosen so that the following also holds. Set the common perturbation $V=0$. At each translate centre $x$ add $\xi_x n_x$, where $n_x$ projects onto occupied states at that site and the real $\xi_x$ are iid with any bounded law in the radius-$r$ ball. For each such law, on an event of probability one a single field, fixed for all inputs and all anchored open cubes, leaves the gapped and gapless index sets computably inseparable. The promises are those of Section~\ref{sec:statements} for the sampled finite-volume spectra. Both signs, atoms and noncomputable laws are allowed.
 \end{mainthm}
 
 The next theorem keeps each answer fixed by placing the input in one defect position.
-\setcounter{mainthm}{3}
 \begin{mainthm}[Positional impurity response]\label{thm:D}
-Fix a universal interpreter $U$. There are a finite on-site dimension $q$ and rational Hermitian tables $h,d$ on $K=\{0,\ldots,8\}^3$, both of norm at most a fixed constant, with $\|d\|=1$. Let $F$ be the projector of one qubit at the origin. For every $\rho\in\N$ there exist $r_\rho>0$ and $N_\rho\in\N$ with the following property; these constants are existential and are not computed.
+Fix a universal interpreter $U$. There are a finite on-site dimension $q$ and rational Hermitian tables $h,D_{\rm imp}$ on $K=\{0,\ldots,8\}^3$, both of norm at most a fixed constant, with $\|D_{\rm imp}\|=1$. Let $F$ be the projector of one qubit at the origin. For every $\rho\in\N$ there exist $r_\rho>0$ and $N_\rho\in\N$ with the following property; these constants are existential and are not computed.
 
 Take any $p\in\N$ and any $L$ with $N:=L-8\ge N_\rho$ and $N>2^p$. On $\Lambda_L=\{0,\ldots,L-1\}^3$ take any family of Hermitian operators $(w_X)_{X\subseteq\Lambda_L}$ satisfying
 \[
@@ -49,7 +55,7 @@ Take any $p\in\N$ and any $L$ with $N:=L-8\ge N_\rho$ and $N>2^p$. On $\Lambda_L
 \]
 Their coefficients are otherwise arbitrary and may be chosen independently for each $L$. Then
 \begin{equation}\label{eq:imp-H}
- H=\sum_{y:\,y+K\subseteq\Lambda_L}h_y+d_{(2^p,0,0)}+\sum_Xw_X
+ H=\sum_{y:\,y+K\subseteq\Lambda_L}h_y+D_{{\rm imp},(2^p,0,0)}+\sum_Xw_X
 \end{equation}
 has a simple ground state $\psi$, a gap of at least $1/32$ to the next eigenvalue, and
 \[
@@ -58,13 +64,50 @@ has a simple ground state $\psi$, a gap of at least $1/32$ to the next eigenvalu
 The bit $b(p,N)\in\{0,1\}$ is computable. It equals zero exactly when the fixed clocked two-counter simulation of $U$ on $p$ halts inside the $N\times N$ square. Moreover:
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item If $U$ halts on $p$, then $\langle F\rangle<1/4$ at every such size with $N>M(p)$, where $M(p)$ is the largest counter value of the halting run. Otherwise $\langle F\rangle>3/4$ at every such size.
-\item For every fixed admissible field, no total computable function of $p$ bounds the size beyond which the answer thresholded at $1/2$ is constant. For every $p$ with $2^p\ge N_\rho$, this stabilization size equals the error-free one. On halting inputs its logarithm is $\Theta(p+\tau(p))$, where $\tau(p)$ is the number of simulated interpreter steps.
-\item At zero error the octant interaction has local ground states with $\langle F\rangle=0$ and with $\langle F\rangle=1$, for every $p$.
+\item The stabilization size is the least eligible physical side, with $N=L-8\ge N_\rho$ and $N>2^p$, from which the answer thresholded at $1/2$ is the same at every larger eligible side. For every fixed admissible field, no total computable function of $p$ bounds it. For every $p$ with $2^p\ge N_\rho$, it equals the error-free one. On halting inputs with $2^p\ge N_\rho$ its logarithm is $\Theta(p+n_{\rm step}(p))$, where $n_{\rm step}(p)$ is the number of register instructions (increments, conditional decrements and zero tests of the fixed interpreter) executed by the halting run.
+\item At zero error the octant interaction (all host translates contained in $\{0,1,\ldots\}^3$, with the same single defect) has local ground states with $\langle F\rangle=0$ and with $\langle F\rangle=1$, for every $p$.
 \end{enumerate}
 \end{mainthm}
-\setcounter{mainthm}{2}
 This is a property of the anchored open-cube procedure, with all fully contained host translates included once and the defect included when its box fits. It does not assign a value to a unique infinite-volume ground state. Section~\ref{sec:impurity} proves the theorem and specifies the stabilization size on the eligible cubes.
 
-\input{every-iid-statement}
-
 We prove Theorem~\ref{thm:B} in Section~\ref{sec:square}. Proposition~\ref{prop:uniform} supplies the uniform-label obstruction and its consequences. Theorem~\ref{thm:random} uses the odd indices of the same family for iid scalar occupation energies on anchored open cubes. Propositions~\ref{prop:plane} and~\ref{prop:tori} identify the limits of the component switch on squares and periodic three-dimensional lattices. Theorem~\ref{thm:homogeneous} treats exact uncharged minimizers over a homogeneous vacuum, and Proposition~\ref{prop:nonperiodic} extends the planar analysis to nonperiodic tree lifts and readable grids. Proposition~\ref{prop:contrast} bounds the spatial contrast of any planar reference protected by the stability method of Section~\ref{sec:stability}.
+
+\paragraph{Notation and coordinates.}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}@{}}\toprule
+Symbols & Meaning\\ \midrule
+$L,N,R$ & Physical side, side of the cube of translate centres, table side. A corner-indexed translate with lower corner $y$ has centre $y+((R-1)/2)\mathbf1$.\\
+$p,j,D_j,V$ & Program seed, column index, rational countershift and physical common shift. The perturbation on the seed scale is $V_{\rm res}=(V-D_j)/\lambda$.\\
+$a,b,t$ & Two counter coordinates and the copy direction. Counter coordinates begin at zero; line indices in the band begin at one.\\
+$A,J,s,F_A,F_J$ & Accept and reject drain roles, input mark, and the two plane trees. Distinct roles at one coordinate are different vertices.\\
+$B,Q,P,H_{\rm ch}$ & Reference after source removal, sum of ideal checks, common kernel projection and bare charged Hamiltonian.\\
+$\kappa,\mu,g,\tau$ & Selector cost per error, occupation mass, reference comparison coefficient and bare hopping amplitude. The positional host has its own mass $\mu_{\rm imp}$.\\
+$\mathcal J,h,M$ & Local perturbation strength, filter cutoff and spatial decay order in the stability proof. The table $h(n)$ always has an argument when it appears beside a cutoff.\\
+$r,\rho,\delta_p$ & Common table radius, prescribed error diameter in the positional result, and matching tolerance at seed $p$.\\
+$\xi_x,\zeta_x,n_x$ & Sampled occupation energy, complex hopping increment and occupation projector. The selector bit is $z_x$.\\ \bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\subsection*{Proof of Theorem A at a glance}\label{sec:glance}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small,align=center},x=1cm,y=1cm]
+\node[draw,rounded corners] (f) at (0,0) {finite-square forest\\and charge parity};
+\node[draw,rounded corners] (g) at (4,0) {reference and\\clipped kernels};
+\node[draw,rounded corners] (b) at (8,0) {isolated line and\\end estimate};
+\node[draw,rounded corners] (s) at (4,-1.5) {matched columns\\Theorem~\ref{thm:seeds}};
+\node[draw,rounded corners] (c) at (0,-3) {finite net and\\omitted string};
+\node[draw,rounded corners] (a) at (4,-3) {Theorem~\ref{thm:A}};
+\node[draw,rounded corners] (t) at (8,-3) {parity diagnostic\\and torus cluster};
+\foreach \src in {f,g,b} \draw[->] (\src)--(s);
+\draw[->] (s)--(c);\draw[->] (c)--(a);\draw[->] (t)--(a);
+\end{tikzpicture}
+\end{center}
+\paragraph{From the program to two spectra.}
+The input chooses a starting vertex. On a finite square, its successor path ends in one of two drain trees. A complete halting run fits in all large squares. Otherwise every containing square rejects. A flat signed-star vector exists precisely when each tree has even charge. On acceptance the two static charges permit the vacuum. In the bare seed, rejection puts one screening charge at the accept corner and gives a second one $N$ possible positions on the opposite edge.
+\paragraph{From two spectra to a matching radius.}
+The reference comparison controls the whole Hilbert space, including wrong control bits and particles created by the perturbation. Restoring the two static sources isolates the appropriate bottom cluster, the spectral-flow image of the bare one. On rejection the cropped-flow calculation controls deviations from a translated edge matrix. Its end attraction is absorbed by the Dirichlet kinetic energy. This gives a dense window above the actual lowest level. The powers of the selector margin allow a tolerance $\delta_p\ge C^{-1}(1+p)^{-530}$.
+\paragraph{From a matching radius to inseparability.}
+For any fixed real shift, a common rational net point matches all seeds in a batch. The number of net points is smaller than the number of binary strings of halting answers in that batch. The interpreter can request a string omitted by a proposed separator. The matched column would then have to produce that very string.
+\paragraph{The other boundary clauses.}
+A parity role alternates between the two drains on open cubes. On the torus the horizontal cycles wind and the periodic ground cluster has multiple flux sectors. Its width tends to zero and the gap above it stays positive. Section~\ref{sec:labels} derives the two neither conclusions from these different spectra.
+\clearpage

@@ -8,9 +8,9 @@ Section 9.1 of the paper (family.tex, "Normalization and computable shifts"):
 
 > In a fixed rational Hermitian basis enumerate all rational-coordinate tables `D_j` with
 > `‖D_j‖ < 2r`. The list is computable and dense. Strict membership is decidable by positive
-> definiteness of `2rI ± D_j`, using exact rational principal minors. Canonical rational
-> coordinates avoid duplicate encodings; a listed table's index can be recovered by enumeration
-> and exact equality.
+> definiteness of `2rI ± D_j`, using exact rational leading principal minors (Sylvester's
+> criterion). Indexing the list by canonical rational coordinates makes a listed table's index
+> computable from its coordinates; repetitions are harmless.
 
 `RobustGap.Defs` states the effective part of this paragraph as the named hypothesis
 `EffectiveIndex`. This file states what is proved instead:

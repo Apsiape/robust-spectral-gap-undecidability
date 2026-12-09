@@ -1,5 +1,5 @@
 \section{A configuration forest in two coordinates}\label{sec:machine}
-We use the two-register simulation of computation associated with G\"odel prime encoding \cite[Section 14.1, Theorem 14.1-1]{minsky}. The following version also guarantees termination from arbitrary states in a finite square. Its construction is part of the proof.
+The undecidable machine predicate comes from Turing's universal-machine argument \cite{turing}. We use Minsky's two-counter simulation \cite{minsky61} with the G\"odel prime encoding of \cite[Section 14.1, Theorem 14.1-1]{minsky}. The following version also guarantees termination from arbitrary states in a finite square. Its construction is part of the proof.
 
 \begin{lemma}\label{lem:forest}
 A fixed finite list of vertex roles and bounded-offset successor rules on $\{0,\ldots,N-1\}^2$ can be chosen so that its undirected graph consists of two trees, each containing a vertex at every coordinate. There is a start role for which the vertex $(p,0)$ reaches the accepting stop at every sufficiently large $N$ exactly when a fixed universal interpreter halts on seed $p$. Otherwise it reaches the rejecting stop at every size containing the seed. The rules use unit counter moves, finite control and tests of the four open faces.
@@ -11,25 +11,42 @@ Encode these registers by distinct prime exponents in a positive counter $a$. Us
 
 Here is a finite compilation into unit moves. To multiply by a fixed integer $m$, repeatedly decrement $a$ once and increment $b$ $m$ times until $a=0$, then transfer $b$ back into $a$. To test divisibility by $\ell$, empty $a$, count the remainder modulo $\ell$ in the finite state, and accumulate the quotient in $b$. If the remainder is zero, transfer $b$ to $a$ in batches of $c$. Otherwise transfer in batches of $c\ell$ and append $c$ times the recorded remainder. This restores $c$ times the old value and takes the zero branch. Every batch is split into unit moves using distinct intermediate states.
 
-Each consuming loop terminates or attempts to leave the finite square. An attempted positive-face exit instead enters a rejecting drain at the current coordinate. A decrement at zero uses its declared zero branch. A run begun in an arbitrary intermediate state completes its current finite transfer routine or overflows. On reaching a macro entry with $a=0$ or with nonempty scratch it rejects; both are face tests. At every valid nonhalting macro step, $a$ strictly increases because $c>\ell$. Consequently every finite-square configuration eventually halts or overflows. A halting computation has finitely many counter values, so it fits all sufficiently large squares. An infinite computation must overflow each fixed square containing its seed.
+Appendix~\ref{app:roles} gives the indexed role list, including the target of every branch. Its termination lemma applies even when execution starts inside a batch. Each consuming loop terminates or attempts to leave the finite square. An attempted positive-face exit instead enters a rejecting drain at the current coordinate. A decrement at zero uses its declared zero branch. A run begun in an arbitrary intermediate state completes its current finite transfer routine or overflows. On reaching a macro entry with $a=0$ or with nonempty scratch it rejects; both are face tests. At every valid nonhalting macro step, $a$ strictly increases because $c>\ell$. Consequently every finite-square configuration eventually halts or overflows. A halting computation has finitely many counter values, so it fits all sufficiently large squares. An infinite computation must overflow each fixed square containing its seed.
 
 Add an accepting drain role that increases $a$ to the positive face and then $b$ to the positive face, stopping there. Add a rejecting drain that decreases $a$ and then $b$ to zero. Each drain contains a spanning comb through its role at every coordinate. Every other role has exactly one successor; both stops have none. Every vertex reaches exactly one stop. In either basin the undirected graph is connected, and its number of edges is its number of vertices minus one. It is therefore a tree, counting distinct slots as distinct edges. Crossings between slots do not identify their endpoints. The combs give the required coordinate coverage.
 \end{proof}
 
-Add two roles $P_0,P_1$ with the following successors: move in the positive $a$ direction and toggle the role; at the positive face enter the accepting drain from $P_0$ and the rejecting drain from $P_1$. Every such configuration also terminates, so the two-tree conclusion is unchanged. A mark at $(0,0,P_0)$ accepts exactly for odd $N$. This will give a single size diagnostic without a symmetry-protected spectator.
+Add two roles $P_0,P_1$ with the following successors: move in the positive $a$ direction and toggle the role; at the positive face enter the accepting drain from $P_0$ and the rejecting drain from $P_1$. Every such configuration also terminates, so the two-tree conclusion is unchanged. A mark at $(0,0,P_0)$ accepts exactly for odd $N$. This gives the size diagnostic. Figure~\ref{fig:combs} shows the two drain layers.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.58cm,y=.55cm,every node/.style={font=\small}]
+\foreach \shift/\lab in {0/A,6/J}{
+ \begin{scope}[xshift=\shift cm]
+ \foreach \y in {0,1,2}{\foreach \x in {0,1,2}{\fill (\x,\y) circle(1.7pt);}
+ \ifnum\shift=0 \draw[->] (0,\y)--(1,\y);\draw[->] (1,\y)--(2,\y);
+ \else \draw[<-] (0,\y)--(1,\y);\draw[<-] (1,\y)--(2,\y);\fi}
+ \ifnum\shift=0 \draw[->] (2,0)--(2,1);\draw[->] (2,1)--(2,2);
+ \node[right] at (2,2) {$A$ stop};
+ \else \draw[<-] (0,0)--(0,1);\draw[<-] (0,1)--(0,2);
+ \node[left] at (0,0) {$J$ stop};\fi
+ \end{scope}}
+\node at (6,-1.2) {$P_0(0,0)\to P_1(1,0)\to P_0(2,0)\to A(2,0)$};
+\node at (6,-2.2) {$D(0,1)\to I_1(0,0)\to D(1,0)$};
+\end{tikzpicture}
+\caption{Two distinct drain roles on the same three-by-three square. The parity run enters the accepting comb. The last row shows one batch of the transfer routine $D_{b,a,1}$ of Appendix~\ref{app:roles}; its next test exits on $b=0$. The other instruction layers attach by their unique successor.}\label{fig:combs}
+\end{figure}
 
 \subsection{A local selector for the input}
-Use one raw bit $z$ on the negative copy-direction face. Couple nearest neighbours in direction $(-1,+1)$ on that face with unit mismatch penalty. A one costs $\alpha$, and a one at the $b=0$ entry of a diagonal receives bonus $\beta$, where
+Use one raw bit $z$ on the negative copy-direction face. Couple nearest neighbours in direction $(-1,+1)$ on that face with unit mismatch penalty. A one costs $\alpha$, and a one at the $b=0$ entry of a diagonal receives bonus $b_{\rm sel}$, where
 \begin{equation}\label{eq:selector}
- \beta=\frac14,\qquad \alpha=\frac{\beta}{p+1/2},\qquad
+ b_{\rm sel}=\frac14,\qquad \alpha=\frac{b_{\rm sel}}{p+1/2},\qquad
  \kappa=\frac{\alpha}{2(p+1)}.
 \end{equation}
 All other selectors are pinned to zero. A diagonal of length $j$ with such an entry has energy
 \[
- \#\text{walls}+\alpha\#\text{ones}-\beta z_{\mathrm{entry}}.
+ \#\text{walls}+\alpha\#\text{ones}-b_{\rm sel} z_{\mathrm{entry}}.
 \]
 Its minimizer is all one for $j\le p$ and all zero for $j\ge p+1$.
 
-We need a Hamming estimate for arbitrary words, including partial diagonals. For $j\le p$, the all-zero word costs excess $\beta-j\alpha$, and its excess per wrong bit is at least $\alpha/(2p)\ge\kappa$. A mixed word has a wall. If its entry is one and it has $r$ wrong zeros, its excess is at least $1-\alpha r$; since $r\le p$, this exceeds $\kappa r$. If its entry is zero, its excess is at least $1+\beta-\alpha r$ and the same conclusion holds. For $j\ge p+1$, the all-one excess per bit is $\alpha-\beta/j\ge\kappa$. A mixed word with entry one has a wall paying its bonus, so its energy is at least $\alpha$ times its ones; with entry zero the conclusion is immediate. Diagonals with no bonus have unique all-zero minimizer and cost at least $\alpha$ per wrong one. These arguments include a diagonal clipped at either endpoint.
+We need a Hamming estimate for arbitrary words, including partial diagonals. For $j\le p$, the all-zero word costs excess $b_{\rm sel}-j\alpha$, and its excess per wrong bit is at least $\alpha/(2p)\ge\kappa$. A mixed word has a wall. If its entry is one and it has $n_0$ wrong zeros, its excess is at least $1-\alpha n_0$; since $n_0\le p$, this exceeds $\kappa n_0$. If its entry is zero, its excess is at least $1+b_{\rm sel}-\alpha n_0$ and the same conclusion holds. For $j\ge p+1$, the all-one excess per bit is $\alpha-b_{\rm sel}/j\ge\kappa$. A mixed word with entry one has a wall paying its bonus, so its energy is at least $\alpha$ times its ones; with entry zero the conclusion is immediate. Diagonals with no bonus have unique all-zero minimizer and cost at least $\alpha$ per wrong one. These arguments include a diagonal clipped at either endpoint.
 
 For $N>p+1$, the $b=0$ row has ones at $a=0,\ldots,p-1$ and a zero at $a=p$. A local one-to-zero boundary therefore marks $(p,0)$ uniquely. The raw selector never evaluates a computation; it selects the integer seed. In the diagnostic, fix $p=1$ for its scalar energies and replace that start mark by the corner mark at $(0,0,P_0)$.

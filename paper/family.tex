@@ -2,7 +2,7 @@
 The seed radii shrink with $p$. A dense list of countershifts turns them into a single fixed perturbation ball. The noncomputable-shift case requires an additional finite-net argument.
 
 \subsection{Normalization and computable shifts}
-The number of terms and every coefficient's norm bound in one seed table are uniform in $p$. Choose one positive rational $\lambda$ so $\|\lambda T_p\|\le1/2$ for all seeds of both site rules, including the two-edge rule of Section~\ref{sec:random}, and for the fixed diagnostic. Include hopping in $T_p$. Choose dyadic $r<1/8$ below the diagnostic threshold and the torus thresholds for both rules in Sections~\ref{sec:labels} and~\ref{sec:random}. Use this common smaller radius for both parts of the family.
+The number of terms and every coefficient's norm bound in one seed table are uniform in $p$. Choose one positive rational $\lambda$ so $\|\lambda T_p\|\le1/2$ for all seeds of both site rules, including the modified odd-index rule of Section~\ref{sec:random}, and for the fixed diagnostic. Include hopping in $T_p$. Choose dyadic $r<1/8$, with $r\le\lambda$, below the diagnostic threshold and the torus thresholds for both rules in Sections~\ref{sec:labels} and~\ref{sec:random}. Use this common smaller radius for both parts of the family.
 
 In a fixed rational Hermitian basis enumerate all rational-coordinate tables $D_j$ with $\|D_j\|<2r$. The list is computable and dense. Strict membership is decidable by positive definiteness of $2rI\pm D_j$, using exact rational leading principal minors (Sylvester's criterion). Indexing the list by canonical rational coordinates makes a listed table's index computable from its coordinates; repetitions are harmless. Interleave two computable lists. Even indices contain the ordinary tables \eqref{eq:columns}, with an effective pairing of $p,j$, and the diagnostic without countershift. Odd indices enumerate the same pairs for the modified seeds in Section~\ref{sec:random}. In the present reduction $S(p,j)$ means evaluation at the corresponding even index. Then
 \[
@@ -44,5 +44,15 @@ For all sufficiently large $k$, \eqref{eq:netsize} is smaller than $k\log2$, so 
  \text{the interpreter at }p_\ell\text{ halts}
  \quad\Longleftrightarrow\quad b_\ell=1.
 \]
+The rows in the schematic are whole predicted strings. One matched row would reproduce the string chosen outside the list.
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small,align=center}]
+\node[draw] (net) at (0,0) {net points\\$D_1,\ldots,D_j,\ldots$};
+\node[draw] (rows) at (3.4,0) {one row per point\\$(S(p_i,j))_{i=1}^k$};
+\node[draw] (bits) at (7.7,0) {choose omitted $b$\\program $i$ halts iff $b_i=1$};
+\draw[->] (net)--(rows);\draw[->] (rows)--(bits);
+\draw[->] (bits.south)--++(0,-.5)-|(rows.south);
+\end{tikzpicture}
+\end{center}
 Thus $b$ occurs among the predicted strings, a contradiction. No approximation oracle for $V$ was used. This proves inseparability for every real shift in the stated ball.
 \end{proof}

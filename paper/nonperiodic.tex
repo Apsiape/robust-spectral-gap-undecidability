@@ -3,17 +3,36 @@ The next proposition uses two counting inequalities. Its dense branch
 tests the uncharged gauge code by Gauss's law across a cut. Its sparse branch prices readable lines
 and allows the minimizing wiring to change.
 
+We use the following terms. A component $C$ of a gauge graph is a
+\emph{lift of a tree with connected fibres} if there are a tree
+$\mathcal T$ and a surjective map $\pi$ from the vertices of $C$ onto
+those of $\mathcal T$ such that each \emph{fibre} $\pi^{-1}(v)$ induces a
+connected subgraph of $C$, and every edge of $C$ joins two vertices of one
+fibre or of two fibres over adjacent tree vertices. An edge of the second
+kind \emph{realizes} that tree edge. Deleting a tree edge splits
+$\mathcal T$ into two subtrees; the union of the fibres over either one
+is a \emph{bank} of that edge. A \emph{chart of resolution $n$} is a tile
+word whose decoded wiring carries the controller on a logical $n$-by-$n$
+square, with its logical rows and columns on $n$ readable horizontal and
+$n$ readable vertical grid lines. Its \emph{logical trial} is the finite
+run of the controller on that logical square, which fixes the
+source-to-accept connectivity of the chart. A chart is \emph{whole-side}
+with \emph{spacing} $w$ if its grid lines cross the whole physical square
+and parallel lines are at least $w$ apart. Then $(n-1)w\le L$, that is,
+$n\le1+L/w$.
+
 \begin{proposition}[Nonperiodic planar wiring]\label{prop:nonperiodic}
 Fix a nontrivial finite group $G$. Consider open-square tile words, one
-per side $L$, carrying gauge graphs with at most $d$ vertices per site
-and edges of sup displacement at most $a$. Let one component be a lift
+per side $L$, carrying gauge graphs with at most $d$ vertices per site,
+edges of sup displacement at most $a$, and at most $n_{\rm par}$ parallel
+edge slots joining any two vertices. Let one component be a lift
 of a tree with connected fibres.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item Suppose there are $c,b>0$ such that, for every integer $r\ge1$
-and every $B>0$, arbitrarily large $L$ have at least $cr^2$ distinct
+and every $n_{\rm bank}>0$, arbitrarily large $L$ have at least $cr^2$ distinct
 tree vertices with fibre representatives in one box of side $br$,
-each incident to a tree edge both of whose banks have more than $B$
-vertices. There is $s_0=s_0(c,b,d,a)$ such that, for every
+each incident to a tree edge both of whose banks have more than $n_{\rm bank}$
+vertices. There is $s_0=s_0(c,b,d,a,n_{\rm par})$ such that, for every
 size-independent enlargement, on infinitely many sides an orthogonal
 projection $O$ supported on at most $s_0$ edges annihilates the
 uncharged pure-gauge vacuum and has expectation
@@ -25,7 +44,7 @@ endpoints outside the enlargement.
 The conjunction of the quantum tests in \eqref{eq:tqo}, and the exterior
 test, fail on these sides.
 At bounded logical spacing the native two-counter controller satisfies
-the hypothesis through its drain comb.
+the hypothesis through its drain comb, with $n_{\rm par}$ fixed by its finite slot list.
 \item Let $H_L$ be an open sum of a side-$R$ table of norm $J$,
 block diagonal in the tile word, plus a correction of norm at most $sL$.
 Let $F$ be a side-$R$ tile-diagonal table with $0\le F\le I$, and
@@ -39,48 +58,50 @@ For every $\lambda>0$, $L\ge R$ and word $u$,
  &\hspace{1cm}\ge
  \lambda M_L(u)-2J[L^2-(L-R+1)^2]-2sL. \label{eq:line-price}
 \end{align}
-If every valid chart of resolution $n$ has $M_L\ge aL(n-b)$,
-then, for each fixed $\lambda$ and window $W$, once $L\ge W$ no chart with
+If, for fixed constants $a_{\rm line}>0$ and finite $b_{\rm line}$, every valid chart of resolution $n$ has $M_L\ge a_{\rm line}L(n-b_{\rm line})$,
+then, for each fixed $\lambda$ and window $\omega_{\rm win}$, once $L\ge \omega_{\rm win}$ no chart with
 \[
-           n>b+\frac{4J(R-1)+2s+1}{\lambda a}
+           n>b_{\rm line}+\frac{4J(R-1)+2s+1}{\lambda a_{\rm line}}
 \]
-lies within $W$ of the perturbed minimum.
+lies within $\omega_{\rm win}$ of the perturbed minimum.
 No selected minimizing words $t_L$ with $M_L(t_L)/L$ unbounded
 satisfy a size-independent positive pattern-count comparison
-$E_L(u)-E_L(t_L)\ge\rho\|c_L(u)-c_L(t_L)\|_1$.
+$E_L(u)-E_L(t_L)\ge c_{\rm pat}\|c_L(u)-c_L(t_L)\|_1$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 If every listed fibre had at least $K$ vertices, connectedness would
 put $K$ of them within distance $aK$ of its representative. Distinct
-fibres occupy distinct slots, so
+fibres occupy distinct vertex slots, so
 \[
                 cr^2K\le d(br+2aK+2)^2.
 \]
 Choose $K$ with $cK>d(b+1)^2$, then fix $r$ with $2aK+2\le r$.
-The inequality is impossible. A fibre of size below $K$ has bounded
-diameter. All edges realizing its designated tree bridge meet that
-fibre and form a bounded cut. The two banks remain connected and,
-by their size and bounded degree, have endpoints outside any proposed
-fixed enlargement.
+The inequality is impossible, so some listed fibre has fewer than $K$
+vertices and diameter less than $aK$. A vertex has at most $d(2a+1)^2$
+possible neighbours, and at most $n_{\rm par}$ slots join it to each of them.
+Every edge realizing the designated tree bridge of this fibre has an
+endpoint in the fibre, so at most $n_{\rm par}Kd(2a+1)^2$ edges realize it.
+They form a cut. The two banks remain connected and, by their size,
+have vertices outside any proposed fixed enlargement.
 
 Let $S$ contain a spanning tree of the small fibre and all these
-bridge slots; it is connected and has bounded size.
+bridge slots. It is connected and has at most
+\[
+ s_0=K-1+n_{\rm par}Kd(2a+1)^2
+\]
+edges, where $K$ depends only on $c,b,d$. In particular $|V(S)|-1\le s_0$.
 Give the two banks frames $1$ and $g\ne1$, and call the resulting
 pure-gauge word $\alpha$. It differs from identity only on the cut.
 Project on $S$ onto $(|1_S\rangle-|\alpha_S\rangle)/\sqrt2$.
-Right multiplication of vertex frames by the bank frames bijects
-the exterior completions of the two local words. It preserves all
-exterior edge values for any finite group. Thus the projection kills
-the uncharged vacuum.
+Normalize the frames of a completion of $1_S$ to be $1$ on the connected set $V(S)$. Right multiplication at each vertex by its bank frame gives local word $\alpha_S$. On exterior edges the two multipliers agree and cancel in the edge word. Multiplying by their inverses recovers the original word. Thus paired completions have the same exterior and the projection kills the uncharged vacuum.
 
-For the probe, take the uniform pure-gauge superposition with equal
-frames at two remote endpoints in opposite banks.
-Every face passes and every star away from the endpoints passes.
-The identity and $\alpha_S$ have equally weighted local completions,
-but their partners with the same exterior cannot both satisfy the
-endpoint condition. The two diagonal contributions, each halved
-by the projection, give exactly $|G|^{-(|V(S)|-1)}$.
+For the probe, take the uniform superposition of pure gauges whose frames agree at remote vertices $v_-,v_+$ in opposite banks, both outside the enlargement. Every face passes and every star away from $v_-,v_+$ permutes the summands. Write $V$ for the vertices of this component and fix the common right gauge by setting $g_{v_-}=g_{v_+}=1$. There are $|G|^{|V|-2}$ distinct words. For either prescribed local word $1_S$ or $\alpha_S$, a choice of frame at one vertex of $S$ determines all the frames on $V(S)$ by connectedness. The other $|V|-|V(S)|-2$ free vertices lie off $S$ and away from the endpoints. Hence
+\[
+ \#\{\text{completions per local word}\}
+   =|G|\,|G|^{|V|-|V(S)|-2}=|G|^{|V|-|V(S)|-1}.
+\]
+The pairing above changes equal endpoint frames into unequal ones because the bank multipliers differ. For a fixed exterior and prescribed local word the entire edge word is fixed, so the probe has zero cross-term. The two diagonal terms of the projection each contribute half the same probability, giving $|G|^{-(|V(S)|-1)}$. Other components factor out.
 If scalar compression holds on the full flat ground space, positivity
 and vacuum annihilation imply $OP=0$. The probe belongs to the kernel
 of every proposed enlargement but is not killed by $O$.
@@ -107,7 +128,7 @@ The trial state $\sigma_L$ bounds the priced minimum, while the
 word $u$ has bare energy at least $E_L$. This is \eqref{eq:line-price}.
 Use $L^2-a_L\le2(R-1)L$ for the chart ceiling.
 Above the displayed threshold the excess is greater than $L$, hence
-greater than $W$ when $L\ge W$.
+greater than $\omega_{\rm win}$ when $L\ge \omega_{\rm win}$.
 
 Block diagonality lets one choose a zero-marker word from $\sigma_L$
 with bare energy no higher than its mean. Its count vector differs
@@ -118,39 +139,79 @@ The zero-marker bulk-limit construction is a standard variational
 surface estimate; the pattern-count formulation is related to
 strict boundary comparison \cite{miekisz}.
 \end{proof}
+The multiplicity cannot be omitted from $s_0$. Replace each edge of a nearest-neighbour snake path
+through the square by $m$ parallel slots with digon flatness checks. Then $d=a=1$ and the hypothesis
+of \textup{(a)} holds with $c=b=1$. A set of fewer than $m$ slots misses a copy of every path edge.
+The vacuum reduces on it to the span of words constant on each set of parallel copies, and every
+flat state reduces into that span. A projection killing the vacuum therefore vanishes in every flat
+state, so $s_0\ge m$.
 
 \begin{corollary}[Component switches on whole-side grids]\label{cor:whole-side}
 Consider the planar gauge-charge component switch with any nontrivial
 finite group, static sources and mobile screening charges.
+Let $H_L$ and a readout table $F$ satisfy the hypotheses of
+Proposition~\ref{prop:nonperiodic}\textup{(b)}.
 Assume whole-side charts of resolution $n\to\infty$ and spacing $w$,
-represented within $O(1)$ of the bare minimum at every sufficiently large size, with chart lines readable by a side-$R$ table $F$ satisfying
-$aL(n-b)\le M_L\le AL(n+b)$.
-If $w$ is bounded on an unbounded sequence of sides, the protection
-criterion of the three-dimensional construction fails there on a
-size-independent patch, by Proposition~\ref{prop:nonperiodic}\textup{(a)}.
-Otherwise $w\to\infty$, and for every $\lambda>0$ the native-range
-table $\lambda F$ lifts every chart of diverging resolution out of
-every fixed window, by \textup{(b)}.
-
-If the per-input tolerance is computably bounded below, possibly
-up to a fixed unknown positive factor, a switch surviving every
-tile-diagonal table below that tolerance at bounded resolution
-would decide halting.
+represented within $O(1)$ of the bare minimum at every sufficiently
+large size. Assume, for fixed constants $a_{\rm line}>0$, $A_{\rm line}>0$ and finite $b_{\rm line}$, that every valid chart of resolution $n$ has
+$M_L\ge a_{\rm line}L(n-b_{\rm line})$ and that the represented charts
+have $M_L\le A_{\rm line}L(n+b_{\rm line})$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Suppose that $w$ is bounded on an unbounded sequence of sides,
+and that along it the switch component of the represented charts
+satisfies hypothesis \textup{(a)} of
+Proposition~\ref{prop:nonperiodic}: it is a lift of a tree with
+connected fibres, with at most $d$ vertices per site, edge displacement
+at most $a$ and at most $n_{\rm par}$ parallel slots; and there are
+$c,b>0$ such that, for every $r\ge1$ and $n_{\rm bank}>0$, arbitrarily
+large sides of the sequence
+carry at least $cr^2$ distinct tree vertices with fibre representatives
+in one box of side $br$, each incident to a tree edge whose two banks
+both have more than $n_{\rm bank}$ vertices. Then the protection
+criterion of the three-dimensional construction fails along that
+sequence on a size-independent patch.
+\item Suppose that $w\to\infty$. Then $n\le1+L/w$ gives $M_L=o(L^2)$
+for the represented charts, and for every $\lambda>0$ the native-range
+table $\lambda F$ lifts every chart of resolution above the ceiling in
+Proposition~\ref{prop:nonperiodic}\textup{(b)}, in particular every
+chart of diverging resolution, out of every fixed window.
+\item In case \textup{(b)}, suppose further that the per-input tolerance
+is computably bounded below, possibly up to a fixed unknown positive
+factor; that $J,s,R,a_{\rm line},b_{\rm line}$ are computable from the
+input; that the connectivity of every valid chart of resolution $n$ is
+that of a logical trial in a finite list computable from $n$ and the
+input; that every accepting trial certifies halting, as when overflow
+never produces acceptance; and that on halting inputs a surviving switch
+keeps an accepting chart within the window at every sufficiently large
+size. Then a switch surviving every tile-diagonal table below that
+tolerance, necessarily at bounded resolution, would decide halting.
+\end{enumerate}
 \end{corollary}
 \begin{proof}
-In the second case the upper count bound gives the zero-density
-subsequence needed in part \textup{(b)} for bare charts represented
-within $O(1)$ of the minimum.
-At a computable price below the tolerance the ceiling on resolution
-is computable. Search all logical sizes through that ceiling.
-A connected query is a sound finite certificate of halting:
-overflow cannot create acceptance. Preservation of a correct chart
-on every sufficiently large square makes the search complete.
-A fixed unknown factor may be hard-coded, since existence of a
-decision procedure is what is contradicted.
+In case \textup{(a)} the hypotheses of
+Proposition~\ref{prop:nonperiodic}\textup{(a)} hold along the sequence,
+and it applies there. In case \textup{(b)},
+$M_L\le A_{\rm line}L(1+b_{\rm line}+L/w)=o(L^2)$. This is the
+zero-density hypothesis of part \textup{(b)} for the bare charts
+represented within $O(1)$ of the minimum, and part \textup{(b)} gives
+the ceiling $b_{\rm line}+(4J(R-1)+2s+1)/(\lambda a_{\rm line})$.
+For \textup{(c)} fix a computable positive price $\lambda F$ below the tolerance; under it an accepting chart in the window has bounded resolution, and the
+ceiling is then computable. Run the finitely many logical trials of all
+resolutions through the ceiling and answer halting exactly when one
+accepts. An accepting trial certifies halting, so the answer is correct
+on nonhalting inputs. On a halting input a surviving switch keeps an
+accepting chart within the window at every sufficiently large size; by
+\textup{(b)} its resolution is at most the ceiling, so its trial is in
+the search. A fixed unknown factor may be hard-coded, since existence of
+a decision procedure is what is contradicted.
 \end{proof}
+Bounded slot counts and displacements alone do not supply the
+hypotheses of \textup{(a)}. A filled square sheet carrying readable grid
+lines at bounded spacing has bounded degree, and counting its lines
+produces no bounded bridge separating two large banks.
 
-These results determine no CPW label and give no separator.
+
+These results determine no gapped or gapless label and give no separator.
 They concern methods requiring a chart of diverging resolution in
 a bounded window after each weak diagonal field, or the stated
 computable tolerance in the bounded-resolution case.

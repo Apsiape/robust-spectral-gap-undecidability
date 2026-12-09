@@ -2,22 +2,42 @@
 
 A build and audit of this folder from a fresh clone, exactly as an outside checker would run it.
 
-- **Date** (from `date`): 7 December 2026, 22:42 to 22:52 PST (8 December 2026, 06:42 to 06:52 UTC).
-- **Cloned commit:** `528f474c6420c165fae95cf209c13c8e6637b3cd` (branch `v2.1-arxiv`), by `git clone`
-  from a git bundle of this repository. The clone held no build artifacts before the build.
-  The clone was then fast-forwarded to `4a2db5e80fdb040f485f2ec88135a671635e672b`, which changes
-  only `lean/README.md` and `lean/scripts/audit.sh`, and the audit script was run again.
+- **Date** (from `date`): 8 December 2026, 13:00 to 13:07 PST (21:00 to 21:07 UTC).
+- **Cloned commit:** `a2d2109267e5b9e5685e505edb99f954e279e362`, by `git clone` from a git bundle of this repository.
+  The clone held no build artifacts before the build.
+- **Source identity that survives a squash.** The tree of `lean/` at the cloned commit is
+  `48d2216a0a4580c8dc6535e685dda361586cfb26` (`git rev-parse <commit>:lean`). That tree contains the previous text of
+  this receipt; the commit that adds this text changes no other file under `lean/`. On any later commit, the other 36
+  files of `lean/` are the ones built here exactly when
+
+  ```sh
+  git ls-tree -r HEAD lean | grep -v 'lean/RECEIPT.md$' | sha256sum
+  ```
+
+  prints `98e639b323bfae1a3ee910fd0c518ab09a03d6718165e782aaf1dc5db8e784ac`. The objects at the cloned commit:
+
+  | Path | Git object |
+  |---|---|
+  | `lean/RobustGap/` | `eb13220cf23f70e058c1fc7518a5041fb1afbb50` |
+  | `lean/Challenge/` | `5ed66938fc9d03d96c444fae881716a2ef17b276` |
+  | `lean/scripts/` | `efc5494b39ad29c2d4b268fb05f0c821a9d6e213` |
+  | `lean/Challenge.lean` | `4d29964dd15b4d3e01a3576be773cc6791a6419e` |
+  | `lean/lakefile.lean` | `56c712837f2c83caf12d75f115fc83e96480be5d` |
+  | `lean/lean-toolchain` | `a6aff065db2882c535684f8c5bcd4f16e9a23915` |
+  | `lean/lake-manifest.json` | `f2093455b8eb573efd1c4c2f04b1fa4ecb0a55ca` |
+  | `lean/comparator.json` | `ebb2d3cdd6256c4065978d012aeb113093e56d2f` |
+  | `lean/AXIOMS.txt` | `e9319153e2e731619bc52e89f048d0ca5d032360` |
+  | `lean/README.md` | `98ed8d034c67b5ca87569a81f45bd6942a01a20c` |
+  | `lean/.gitignore` | `01f8cdb637da2370fa79960e25efa59dd8cffd6d` |
+
 - **Toolchain:** `leanprover/lean4:v4.35.0`: Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit
-  `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, Release); Lake version 5.0.0-src+eb6cafb. Linux
-  x86_64. The release toolchain was used as a plain directory rather than through elan. Its `lean`
-  was wrapped to add `-j1 -M6144` and to run one compilation at a time.
+  `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, Release); Lake version 5.0.0-src+eb6cafb. Linux x86_64. The release
+  toolchain was used as a plain directory rather than through elan. Its `lean` was wrapped to add `-j1 -M6144` and to
+  run one compilation at a time.
 - **Mathlib:** `56a005855ea17e0b0958f73ec801ae140b0a1679`, required in `lakefile.lean` and pinned in
-  `lake-manifest.json` (sha256 `11b02bab06a315566868ae1912f6713b3be71e592eeb26c40ebfb1064331fd6f`).
-  The manifest also pins plausible `dfa4f381`, LeanSearchClient `d6b4c7be`, importGraph `a41f0e9a`,
+  `lake-manifest.json` (sha256 `11b02bab06a315566868ae1912f6713b3be71e592eeb26c40ebfb1064331fd6f`, unchanged by the
+  build). The manifest also pins plausible `dfa4f381`, LeanSearchClient `d6b4c7be`, importGraph `a41f0e9a`,
   proofwidgets `df72b022`, aesop `4a174c49`, Qq `dce0ad79`, batteries `66e46918` and Cli `c24fe607`.
-  Lake generated it in an earlier fresh-clone build of `e8620c0298f1eae163704c084b924928eea06062`
-  (`lake exe cache get` exit 0, `lake build` exit 0). It was committed unchanged in
-  `07f4b56b80b3150ee793884cfd2e2035e29f3163`, and the build below left it unchanged.
 
 ## Commands
 
@@ -25,24 +45,23 @@ Run in `lean/` of the clone, in this order.
 
 | Command | Exit | Result |
 |---|---|---|
-| `git clone -b v2.1-arxiv <bundle> repo` | 0 | commit `528f474c` |
-| `lake exe cache get` | 0 | 81 s; 9031 Mathlib build files downloaded and decompressed |
-| `lake build` | 0 | 62 s; "Build completed successfully (2781 jobs)"; the 21 `RobustGap` modules compiled; no error, no `sorry` warning; tracked files unchanged |
-| `AUDIT_BWRAP=<bwrap> bash scripts/audit.sh` | 0 | 158 s; `AUDIT PASS` |
-| `lake comparator --config comparator.json` | 0 | 75 s; "nanoda kernel accepts the solution", "Lean default kernel accepts the solution", "Your solution is okay!" |
-| `python3 -I -B scripts/gen_challenge.py --check` | 0 | `CHECK PASS` |
-| `git merge --ff-only <4a2db5e8>` | 0 | changes `lean/README.md` and `lean/scripts/audit.sh` only |
-| `lake build` | 0 | 10 s; nothing recompiled |
-| `AUDIT_BWRAP=<bwrap> bash scripts/audit.sh` | 0 | 159 s; `AUDIT PASS` (steps below) |
+| `git clone -b <branch> <bundle> repo` | 0 | commit `a2d2109` |
+| `lake exe cache get` | 0 | 84 s; 9031 Mathlib build files downloaded and decompressed |
+| `lake build` | 0 | 61 s; "Build completed successfully (2781 jobs)"; the 21 `RobustGap` modules compiled; no error, no `sorry` warning, no warning other than the module-system notes; tracked files unchanged |
+| `AUDIT_BWRAP=<bwrap> bash scripts/audit.sh` | 0 | 152 s; `AUDIT PASS` (steps below) |
+| `lake comparator --config comparator.json` | 0 | 73 s; "nanoda kernel accepts the solution", "Lean default kernel accepts the solution", "Your solution is okay!" |
+| `python3 -I -B scripts/gen_challenge.py --check` | 0 | `CHECK PASS`: the Challenge files, targets and comparator config are generated |
 
-The steps of the second `scripts/audit.sh` run:
+Tracked files were unchanged after the audit, and no untracked file outside `.lake/` appeared.
+
+The steps of the `scripts/audit.sh` run:
 
 | Step | Exit | Result |
 |---|---|---|
-| `lake env lean -j1 -M6144 RobustGap/Audit.lean` | 0 | 9 axiom lines |
-| `lake env lean -j1 -M6144 RobustGap/AuditC3a.lean` | 0 | 9 axiom lines |
-| `lake env lean -j1 -M6144 RobustGap/AuditC3b.lean` | 0 | 8 axiom lines |
-| axiom check | pass | 26 of 26 targets exactly `[propext, Classical.choice, Quot.sound]` |
+| `lake env lean -j1 -M6144 RobustGap/Audit.lean` | 0 | axiom lines of the `RobustGap.Defs` targets |
+| `lake env lean -j1 -M6144 RobustGap/AuditC3a.lean` | 0 | axiom lines of the `RobustGap.DefsC3a` targets |
+| `lake env lean -j1 -M6144 RobustGap/AuditC3b.lean` | 0 | axiom lines of the `RobustGap.DefsC3b` targets |
+| axiom check | pass | 26 axiom lines; 26 of 26 targets exactly `[propext, Classical.choice, Quot.sound]` |
 | `sorry` count of `RobustGap/*.lean` (21 files, comments included) | pass | 0 |
 | `lake build Challenge` | 0 | 26 intended `declaration uses sorry` warnings, one per target |
 | `leanexport Challenge` (bubblewrap sandbox: read-only, no network) | 0 | 202001403 bytes |
@@ -53,9 +72,8 @@ The steps of the second `scripts/audit.sh` run:
 
 ## Sorry count
 
-Default library `RobustGap` (21 modules): 0 occurrences of `sorry` in the sources, 0 `sorry`
-warnings in the build. The only `sorry`s are the 26 stubs of `Challenge.lean`, outside the default
-target.
+Default library `RobustGap` (21 modules): 0 occurrences of `sorry` in the sources, 0 `sorry` warnings in the build.
+The only `sorry`s are the 26 stubs of `Challenge.lean`, outside the default target.
 
 ## Axioms
 
@@ -95,12 +113,9 @@ target.
 - `Challenge`: `762063d8ee83b5e35d45e8aaf23e8812abf0b2c651f11be575dd0faa061ba48d` (202001403 bytes)
 - `RobustGap.Solution`: `371c619d3eef99b5253b1a858a4b172f589c64fe50ac2c2fce83166930efab53` (237341083 bytes)
 
-Both exports are byte-identical to the exports of a direct `lean` build of the same sources against
-a prebuilt Mathlib at the same commit.
-
 ## Kernel verdicts
 
 - Lean's default kernel accepts the Solution export (`leanchecker --from-export`, and again inside
   `lake comparator`).
-- nanoda 0.4.19 accepts the Solution export with permitted axioms `propext`, `Classical.choice` and
-  `Quot.sound` (`scripts/audit.sh`, and again inside `lake comparator`).
+- nanoda accepts the Solution export with permitted axioms `propext`, `Classical.choice` and `Quot.sound`
+  (`scripts/audit.sh`, and again inside `lake comparator`).

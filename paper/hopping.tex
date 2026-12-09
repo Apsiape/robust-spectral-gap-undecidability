@@ -1,74 +1,89 @@
 \subsection{Complex hopping on the programmed edge}
 \begin{theorem}[Iid occupation and hopping disorder]\label{thm:hopping}
-The family, site space, range and radius of Theorem~\ref{thm:A} can be chosen so that the following also holds. At each translate corner $x$ add
-$z_x n_x+T_x(\zeta_x)$. Here $n_x$ is the central occupation projector, and $T_x(\zeta)$ is the programmed Wilson exchange of the reject edge wire at $x$ with complex amplitude increment $\zeta$, zero where that bond is absent. The pairs $(z_x,\zeta_x)$ are iid, $z_x$ is real, $|\zeta_x|\le r/8$, and $z_x$ is independent of $\zeta_x$. Each table $z_xn_x+T_x(\zeta_x)$ has norm at most $r$; $|z_x|+|\zeta_x|<r$ suffices. For each such law, almost surely a single field fixed for all inputs and all anchored open cubes leaves the gapped and gapless index sets computably inseparable. Atoms, singular laws, noncomputable laws and point masses are allowed. The gapless side is spectral density from rare edge stretches and asserts no transport.
+The family, site space, range and radius of Theorem~\ref{thm:A} can be chosen so that the following also holds. At each translate centre $x$ add
+$\xi_x n_x+\mathcal X_x(\zeta_x)$. Here $n_x$ is the central occupation projector, and the random exchange $\mathcal X_x(\zeta)$ is the programmed Wilson exchange \eqref{eq:hop} of the reject edge wire at $x$ with $\tau$ replaced by the complex amplitude increment $\zeta$ on $|10\rangle\langle01|$ and by $\bar\zeta$ on the reverse term $|01\rangle\langle10|$; it is zero where that bond is absent. The pairs $(\xi_x,\zeta_x)$ are iid, $\xi_x$ is real, $|\zeta_x|\le r/8$, and $\xi_x$ is independent of $\zeta_x$. Each table $\xi_xn_x+\mathcal X_x(\zeta_x)$ has norm at most $r$; $|\xi_x|+|\zeta_x|<r$ suffices. For each such law, almost surely a single field fixed for all inputs and all anchored open cubes leaves the gapped and gapless index sets computably inseparable. Atoms, singular laws, noncomputable laws and point masses are allowed. The gapless side is spectral density from rare edge stretches and asserts no transport.
 \end{theorem}
 \begin{proof}
-Use the odd indices and write $m,t$ for the physical mass and hopping at a fixed seed, with $0<t\le m/16$. The smaller common radius and normalization can be chosen for all the statements. Put
-$a=\operatorname{ess\,inf}z_x$ and $w=\operatorname{ess\,sup}|\zeta_x|$.
-Let $M$ be central occupation and $W$ central occupation on an eligible reject wire site. Choose a rational column subtraction
+Use the odd indices and write $m,t$ for the physical mass and hopping at a fixed seed, with $0<t\le m/16$. The smaller common radius and normalization can be chosen for all the statements; in addition take $r\le\lambda$. Put
+$a_{\rm dis}=\operatorname{ess\,inf}\xi_x$ and $w=\operatorname{ess\,sup}|\zeta_x|$, so that $w\le r/8\le\lambda/8$.
+Let $M$ be central occupation, and let $M_{\rm wire}$ be the table $j_xn_x$, where $j_x$ is the reject predicate that enables the hopping bond \eqref{eq:hop} at $x$. Its translate centred at $x$ is $M_{{\rm wire},x}=j_xn_x$, and below $\sum_x$ runs over all translate centres $x$, the sites of the logical cube. Choose a rational column subtraction
 \[
- D_j=qM-cW,\qquad q\le a,\quad c\ge2w,\quad
- b=a-q\in[0,m/32],\quad c-2w\in[0,m/32].
+\begin{gathered}
+ D_j=a_{\rm col}M-cM_{\rm wire},\qquad a_{\rm col}\le a_{\rm dis},\qquad c\ge2w,\\
+ b=a_{\rm dis}-a_{\rm col}\in[0,m/32],\qquad c-2w\in[0,m/32].
+\end{gathered}
 \]
-One-sided dyadic meshes in the closed intervals give such columns with
-$|q|\le r$, $c\le r/4$ and $\|D_j\|<2r$.
+Subdivide the closed dyadic intervals $[-r,r]$ and $[0,r/4]$ into equal dyadic steps finer than $m/32$. Rounding down in the first and up in the second includes both endpoints, in particular $r/4$ when $2w=r/4$. This gives
+$|a_{\rm col}|\le r$, $c\le r/4$ and $\|D_j\|<2r$.
 After the ideal scalar is removed, discard the positive occupation terms
-$(z_x-a)M_x$. A bond of total amplitude $t+\zeta_x$ is bounded below
-by $-|t+\zeta_x|$ times its endpoint occupations.
-Every site meets at most two bonds. Therefore $c\sum W_x$ plus hopping
-is at least $-2tK$ on every control word, where $K$ is total occupation.
+$(\xi_x-a_{\rm dis})M_x$.
 
-Wrong controls cost at least $8m$. Correct controls with $K\ge3$ cost
+The bond owned by the centre $x$ joins $x$ to $x+\hat e_t$, with Boolean coefficient $\chi_x=j_xj_{x+\hat e_t}\gamma^{\rm v}_J(x)$ and total amplitude $t+\zeta_x$. It is bounded below by $-\chi_x|t+\zeta_x|(n_x+n_{x+\hat e_t})$, and $|t+\zeta_x|\le t+w$. A site is the lower endpoint of at most one bond and the upper endpoint of at most one. A collar site is never a lower endpoint, since no table is centred there. If $\chi_x=1$, then $j_x=1$, and the upper endpoint $y=x+\hat e_t$ is either a centre with $j_y=1$ or a collar site with $T_y=1$, that is, a false type. Write $H_{\rm hop}=\lambda T+\sum_x\mathcal X_x(\zeta_x)$ for the total hopping. Each bond bound is an operator inequality on the two endpoint occupations: the exchange block has eigenvalues $\pm\chi_x|t+\zeta_x|$ on $|10\rangle,|01\rangle$ and vanishes on $|00\rangle,|11\rangle$. Summing the bond bounds and using $c\ge2w$ gives, as an inequality of quadratic forms on each control block (all superpositions of occupation words with fixed control bits, which hopping does not preserve word by word),
+\begin{equation}\label{eq:hopcomp}
+\begin{aligned}
+ c\sum_xM_{{\rm wire},x}+H_{\rm hop}
+ &\ge-2tK+(c-2w)\sum_xj_xn_x-w\sum_{y\ {\rm collar}}T_yn_y\\
+ &\ge-2tK-w\,n_{\rm false},
+\end{aligned}
+\end{equation}
+where $K$ is total occupation, $y$ runs over the collar sites and $n_{\rm false}$ is the number of false types. On correct controls the last term vanishes. On malformed controls it cannot be dropped. If the last bond of the wire enters a false collar type $y$, then for $c=2w$ and an increment aligned with $t$ the one-particle compression of the left side to $x,y$ is
+\[
+ \begin{pmatrix}2w&-(t+w)\\-(t+w)&0\end{pmatrix},
+\]
+and adding $2tI$ gives determinant $(t+w)(3t-w)$, which is negative when $w>3t$.
+
+The type margin pays for this term. In the proof of Lemma~\ref{lem:table} each false type has margin $u_{\rm type}-(R^3+11)=3R^3+53$ above its change of selector energy. The scalar-and-mass budget of that lemma uses at most $\kappa/2+\mu<1$ of it per false type: $\sigma=\kappa/2$, and one mass for a false collar type. Two reserves are kept apart. The \emph{selector reserve} $\lambda\sigma n_{\rm ctl}$, where $n_{\rm ctl}$ is the number of wrong raw type and selector bits, gives the sector separation below. The \emph{false-collar reserve} $\lambda n_{\rm false}$ is one further unit of each false type's margin, disjoint from $\sigma$ and from the masses, and pays only the last term of \eqref{eq:hopcomp}. After the ideal scalar is removed, that proof, the nonnegative gauge, exclusion and occupation terms and \eqref{eq:hopcomp} bound the full Hamiltonian below by
+\[
+ \lambda\sigma n_{\rm ctl}+(m-2t)K+(\lambda-w)\,n_{\rm false}
+ \ \ge\ \lambda\sigma n_{\rm ctl}+(m-2t)K
+\]
+as quadratic forms on each control block, superpositions of occupation words included, since $w\le\lambda/8$.
+
+Since $\lambda\sigma\ge8m$, wrong controls cost at least $8m$. Correct controls with $K\ge3$ cost
 at least $3(m-2t)\ge21m/8$. Illegal correct-control states with $K\le2$
 retain the gauge or exclusion penalty, and the legal span reduces
 every comparator bond. Acceptance has the exact empty ground and a
 gap at least $7m/8$.
 On rejection the legal comparator is a Dirichlet Jacobi path plus
-$2m+2b+c$. With $A=\operatorname{ess\,sup}|t+\zeta_x|$, its bottom is
+$2m+2b+c$. With $t_{\rm ess}=\operatorname{ess\,sup}|t+\zeta_x|$, its bottom is
 at least
 \[
- B=2m+2b+c-2A
+ e_{\rm hop}=2m+2b+c-2t_{\rm ess}
  \le(2+2/32+1/32+2/16)m
  =71m/32<21m/8.
 \]
-Here $|A-w|\le t$. Thus $B$ lower-bounds the full ground.
-For arbitrarily large seeds $A>0$: if $w>0$, take $t<w$, while for
-$w=0$ one has $A=t>0$.
+Here $|t_{\rm ess}-w|\le t$. Thus $e_{\rm hop}$ lower-bounds the full ground.
+First consider a seed with $t_{\rm ess}>0$. We verify this condition for the whole batch used in the reduction below.
 
-Choose a support point $\zeta_*$ attaining $|t+\zeta_*|=A$.
-For each fixed stretch length $\ell\ge2$ and tolerance $\eta>0$,
-independence gives positive joint probability of
-$z_x<a+\eta$ and $|\zeta_x-\zeta_*|<\eta$ at its anchors.
-Disjoint blocks on the reject line, and the possible screening sites
-on the accept edge, give summable miss probabilities.
+Choose a support point $\zeta_*$ attaining $|t+\zeta_*|=t_{\rm ess}$.
+For each fixed stretch length $n_{\rm seg}\ge2$ and tolerance $\eta>0$,
+choose an interior interval of $n_{\rm seg}$ reject sites. Require $\xi_x<a_{\rm dis}+\eta$ at each of those sites and $|\zeta_x-\zeta_*|<\eta$ at the centres indexing all $n_{\rm seg}+1$ bonds touching the interval, including the two bonds leaving it. The coordinate independence and the iid pairs give this event a positive probability. Intervals with disjoint enlarged blocks give exponentially small miss probability in $N$ at fixed $n_{\rm seg},\eta$. The same estimate supplies one accept screening site with $\xi_x<a_{\rm dis}+\eta$. Both miss probabilities are summable.
 On a favorable block use a normalized plane wave and absorb the
 phase of $t+\zeta_*$ in its momentum. In the full Hilbert space its residual
-at energy $2m+2b+c-2A\cos k$ is at most
+at energy $2m+2b+c-2t_{\rm ess}\cos\theta$ is at most
 \[
-                 2A/\sqrt{\ell}+(3+\sqrt{\ell})\eta .
+                 2t_{\rm ess}/\sqrt{n_{\rm seg}}+4\eta .
 \]
-The boundary contribution is $2A/\sqrt{\ell}$; the bond error is at
-most $2\eta$, and the occupation errors are at most $2\eta$, which
-is bounded by the stated remaining term.
-First take $\ell$ large, then $\eta$ small.
-The bottom tends to $B$, and a window of width $2A$ above the actual
-ground is filled. Borel--Cantelli and a countable intersection give
+For the constant hopping, truncation gives four boundary entries of modulus $t_{\rm ess}/\sqrt{n_{\rm seg}}$. On the controlled bonds the difference is a weighted shift plus its adjoint, of combined norm at most $2\eta$. The two occupied sites contribute at most another $2\eta$ in norm.
+First take $n_{\rm seg}$ large, then $\eta$ small.
+The bottom tends to $e_{\rm hop}$, and a window of width $2t_{\rm ess}$ above the actual
+ground is filled with vanishing mesh. Borel--Cantelli and a countable intersection give
 one event for every seed and matched rational column.
 
 The omitted-string reduction in the proof of Theorem~\ref{thm:random}
-now uses the product of the one-sided meshes for $a$ and $2w$.
-The seed lower bound on $m$ makes the logarithm of this product size
-$O_e(1+\sqrt{k})$, still smaller than $k$ for large $k$.
-A common mesh point matches both unknown numbers at all $k$ seeds.
+now uses the product of the one-sided meshes for $a_{\rm dis}$ and $2w$.
+Let $q_U$ be the fixed prime for the $U$ register in the encoding of Sections~\ref{sec:machine} and~\ref{sec:family}. Each seed contains its factor $q_U^U$, so
+\[
+ \min_{\ell\le k}p_\ell\ge q_U^{\lfloor\sqrt{k}\rfloor},
+ \qquad
+ \max_{\ell\le k}t_{p_\ell}\le \tfrac1{16}\max_{\ell\le k}m_{p_\ell}\longrightarrow0 .
+\]
+Indeed $m_p=\lambda\kappa/64$ tends to zero by \eqref{eq:selector}. For $w>0$, every seed in every sufficiently large batch satisfies $t_{\rm ess}(p_\ell)\ge w-t_{p_\ell}>0$. For $w=0$ one has $t_{\rm ess}(p_\ell)=t_{p_\ell}>0$ at every seed. The positive widths may depend on the seed. Independently, the lower bound on $m_p$ and \eqref{eq:shortseeds} make the logarithm of the product mesh size $O_e(1+\sqrt{k})<k\log2$ for large $k$. A common mesh point then matches both unknown numbers at all $k$ seeds.
 The same contradiction proves inseparability. The physical spectral
 events are Borel by the finite-spectrum argument used there.
 \end{proof}
 
 Computable inseparability can also arise from the realization alone:
-a threshold set by one random table is almost surely noncomputable
-for an atomless law. Theorems~\ref{thm:random} and~\ref{thm:hopping}
+for example, take the threshold to be a real scalar coordinate with atomless marginal law. Each computable real has probability zero, and there are only countably many finite programs naming computable reals. Their union still has probability zero. Theorems~\ref{thm:random} and~\ref{thm:hopping}
 hold for point-mass laws, where the field is deterministic.
 Their hardness therefore comes from the computation.
-Theorem~\ref{thm:E} treats full Hermitian iid tables with a different
-family in dimension $90$.

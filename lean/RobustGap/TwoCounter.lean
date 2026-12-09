@@ -133,7 +133,8 @@ theorem back_loop {pc r l : ℕ} (hpc : P[pc]? = some (.inc r l)) :
     have := ih (a + 1)
     rwa [show a + 1 + b = a + (b + 1) by omega] at this
 
-/-- The multiplication loop: "decrement `a` and increment `b` that many times until `a = 0`". -/
+/-- The multiplication loop: "repeatedly decrement `a` once and increment `b` `m` times until
+`a=0`", here with `m = cℓ`. -/
 theorem mul_loop {pc r l : ℕ} (hpc : P[pc]? = some (.inc r l)) (hm : 0 < c * ℓ r) :
     ∀ a b, Reaches (cmStep (godelProg P ℓ c)) (.mulDec pc, a, b)
       (.backDec pc, 0, b + c * ℓ r * a) := by

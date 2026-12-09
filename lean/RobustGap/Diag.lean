@@ -25,7 +25,8 @@ def seedList (d k : ℕ) : List ℕ :=
   (List.range k).map fun ℓ =>
     seed d (Nat.sqrt k) (k - Nat.sqrt k * Nat.sqrt k) ((ℓ + 1) / Nat.sqrt k) ((ℓ + 1) % Nat.sqrt k)
 
-/-- The net scale `N = K C (1 + max_ℓ p_ℓ)^A`: mesh `2 Dm²/N < min_ℓ δ_{p_ℓ}`. -/
+/-- The net scale `N = K C (1 + max_ℓ p_ℓ)^A` (`A = d_seed`, `C = C_seed`): mesh
+`2 Dm²/N < min_ℓ δ_{p_ℓ}`. -/
 def meshScale (ps : List ℕ) : ℕ := K * C * (1 + listMax ps) ^ A
 
 /-- The canonical coordinates of the grid at scale `N` (coordinates in `[0, 2N]`). -/

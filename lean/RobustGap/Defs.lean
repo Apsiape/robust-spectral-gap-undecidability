@@ -9,9 +9,10 @@ import Mathlib.Data.Multiset.Sort
 
 Paper: S. Douglas, N. Mghirbi, *Undecidability of the spectral gap survives every small
 translation-invariant perturbation of the same range in three dimensions* (the LaTeX source in
-`paper/` of this repository; the numbering is the same as in version 2.0.0). Numbers refer to that
-text (Theorem 2.1 = `thm:seeds`, Proposition 11.1 = `prop:uniform`, Section 9 = "One family for
-every common real shift").
+`paper/` of this repository). Numbers refer to that text (Theorem 2.1 = `thm:seeds`,
+Proposition 11.1 = `prop:uniform`, Section 9 = "One family for every common real shift").
+The paper's constants `d_seed` and `C_seed` of Theorem 2.1 are the fields `A` and `C` of
+`SeedData` below.
 
 This file holds the definitions and statements (as named `Prop`s) of Proposition 11.1 and of the
 inseparability step; `RobustGap.DefsC3a` and `RobustGap.DefsC3b` add those of Section 9.1 and of
@@ -196,10 +197,12 @@ def ratTable {ι : Type} {Dm : ℕ} (e : ι ≃ Fin Dm) (N : ℕ) (rows : List (
 
 /-! ## 6. The interface of Theorem 2.1 (`thm:seeds`) and of Section 9 -/
 
-/-- The tolerance `δ_p = 1/(C(1+p)^A)` of equation (2.2). -/
+/-- The tolerance `δ_p = 1/(C_seed (1+p)^d_seed)` of equation (2.2), with `A = d_seed` and
+`C = C_seed`. -/
 def tol (A C p : ℕ) : ℝ := 1 / ((C : ℝ) * (1 + (p : ℝ)) ^ A)
 
-/-- The data fixed by Theorem 2.1 and Section 9: `λ`, `A`, `C`, the dyadic radius `r`, the seed
+/-- The data fixed by Theorem 2.1 and Section 9: `λ`, `A` (the paper's `d_seed`), `C` (the paper's
+`C_seed`), the dyadic radius `r`, the seed
 tables `T_p`, the list `(D_j)`, the seed encoding `p(e,U,v,w,z)` and the halting set of the fixed
 interpreter. -/
 structure SeedData (q R d : ℕ) where
@@ -218,11 +221,12 @@ def SeedData.col {q R d : ℕ} (S : SeedData q R d) (p j : ℕ) : Table q R d :=
 
 /-- **Theorem 2.1** (`thm:seeds`), the part used by the inseparability step, relative to a volume
 procedure `Vol` (for the paper, `Vol = volumeHam q R 3`, see `InseparabilityThmA`):
-* `λ > 0` rational, `A, C` positive integers, `‖λT_p‖ ≤ 1/2`, `T_p` Hermitian;
+* `λ > 0` rational, `A = d_seed` and `C = C_seed` positive integers, `‖λT_p‖ ≤ 1/2`, `T_p`
+  Hermitian;
 * `r < 1/8` is a positive dyadic rational;
 * `(D_j)` enumerates all rational-coordinate Hermitian tables of norm `< 2r`;
-* if `‖V - D_j‖ < δ_p`, the column `(p,j)` is gapped when the fixed interpreter halts at seed `p`,
-  and gapless otherwise (for Hermitian `V` in the ball `‖V‖ < r`).
+* for Hermitian `V` with `‖V‖ < r` and `p ≥ 1`: if `‖V - D_j‖ < δ_p`, then `h(p,j) + V` is gapped
+  when the fixed interpreter halts at seed `p`, and gapless otherwise.
 The band-structure sentences of Theorem 2.1 (rank-`N` band, window, simple accepting level) are
 how the paper establishes the two promises; the inseparability step uses only the promises. -/
 def SeedsTheorem {q R d : ℕ} {ι : ℕ → Type} [∀ L, Fintype (ι L)] [∀ L, DecidableEq (ι L)]
@@ -257,8 +261,9 @@ def InterpreterSpec {q R d : ℕ} (S : SeedData q R d) : Prop :=
   IsPrimeExponentSeed S.seed ∧ InterpreterRuns S.halts S.seed
 
 /-- Section 9.1: "Strict membership is decidable by positive definiteness of `2rI ± D_j`, using
-exact rational principal minors. Canonical rational coordinates avoid duplicate encodings; a
-listed table's index can be recovered by enumeration and exact equality." A computable map from
+exact rational leading principal minors (Sylvester's criterion). Indexing the list by canonical
+rational coordinates makes a listed table's index computable from its coordinates; repetitions are
+harmless." A computable map from
 canonical coordinates to `some j` with `D_j` equal to that table, defined at least on every table
 of norm `< 2r`. -/
 def EffectiveIndex {q R d Dm : ℕ} (e : BoxCfg q R d ≃ Fin Dm) (S : SeedData q R d) : Prop :=
@@ -283,11 +288,12 @@ def PromisesDisjoint : Prop :=
   ∀ (ι : ℕ → Type) [∀ L, Fintype (ι L)] [∀ L, DecidableEq (ι L)]
     (H : ∀ L, Matrix (ι L) (ι L) ℂ), Gapped H → ¬ Gapless H
 
-/-- **Proposition 11.1** (`prop:uniform`), main statement. "Let `W` be a finite-dimensional table
+/-- **Proposition 11.1** (`prop:uniform`), main statement. "Let `𝒯` be a finite-dimensional table
 space, or a fixed symmetry-invariant subspace, and let `h(n)` be a computable family in a bounded
-subset of `W`. Give interactions a label from a fixed finite set. If one `r > 0` satisfies
+subset of `𝒯`. Give interactions a label from a fixed finite set. If one `r > 0` satisfies
 `label(h(n)+V) = label(h(n))` for every `n` and every `‖V‖ < r`, then all label sets are
-decidable." Tables are `ι × ι` Hermitian matrices; `W` is any real subspace. -/
+decidable." Tables are `ι × ι` Hermitian matrices; the paper's `𝒯` is the real subspace `W`
+below, which may be any real subspace. -/
 def PropUniform : Prop :=
   ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (D : ℕ) (e : ι ≃ Fin D)
     (W : Submodule ℝ (Matrix ι ι ℂ)) (h : ℕ → Matrix ι ι ℂ)
