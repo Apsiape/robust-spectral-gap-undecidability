@@ -1,0 +1,40 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+  wallone/.style={draw=blue!62!black,very thick},
+  walltwo/.style={draw=orange!82!black,very thick}]
+  \fill[gray!5] (0,0) rectangle (4.3,4.3);
+  \draw[gray!48,thin] (0,0) rectangle (4.3,4.3);
+  \foreach \x in {1.46,2.84} {
+    \draw[black!42,dashed] (\x,.15)--(\x,4.15);
+    \draw[black!42,dashed] (.15,\x)--(4.15,\x);
+  }
+  \fill[blue!8] (1.57,1.57) rectangle (2.73,2.73);
+  \draw[black!45] (1.57,1.57) rectangle (2.73,2.73);
+  \foreach \x in {1.86,2.15,2.44} {
+    \draw[black!42] (\x,1.57)--(\x,2.73);
+    \draw[black!42] (1.57,\x)--(2.73,\x);
+  }
+  \draw[wallone] (0,4.3)--(4.3,4.3);
+  \draw[wallone,densely dotted] (4.3,4.3)--(4.3,0);
+  \draw[walltwo] (0,4.3)--(0,0);
+  \draw[walltwo,densely dotted] (0,0)--(4.3,0);
+  \fill[white] (0,4.3) circle [radius=.134];
+  \draw[black,semithick] (0,4.3) circle [radius=.134];
+  \fill[black] (4.3,0) circle [radius=.085];
+  \fill[blue!62!black] (2.15,4.3) circle [radius=.091];
+  \fill[orange!82!black] (0,2.10) circle [radius=.091];
+  \node[anchor=south east] at (-.19,4.46) {corner controller};
+  \node[anchor=south] at (2.15,4.51) {\textcolor{blue!62!black}{wall 1}};
+  \node[anchor=east] at (-.20,2.10) {wall 2};
+  \node[anchor=west] at (4.60,2.15) {nested verifier boxes};
+  \draw[black!52] (2.75,2.15)--(4.08,2.15);
+  \node[anchor=north west] at (4.52,-.13) {two fixed spins};
+\end{tikzpicture}
+\caption{The square before perturbation, in the branch with two domain walls.
+The computation sets the starting spins of two paths at the upper left.
+Both paths end at the lower right, on separate fixed spins. The end spins force a
+break in the alternating spin pattern on each path. Each break can move along
+its solid segment. A wall costs more energy on the dotted segments. The nested
+boxes show where the local tests check the computation.}\label{fig:planar}
+\end{figure}

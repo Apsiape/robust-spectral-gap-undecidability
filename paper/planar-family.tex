@@ -1,0 +1,18 @@
+\Needspace{8\baselineskip}
+\section{A common planar perturbation ball}\label{sec:planar-family}
+
+Collect the finitely many polynomial losses. In Section~\ref{sec:planar-histogram} the scale and alphabet bounds are polynomial in $1+r$ and the selector contributes only polynomial factors in $Z$. In Section~\ref{sec:planar-spectrum} the powers needed to sum the excluded-patch estimates are fixed. In Section~\ref{sec:planar-band} first fix the period and end exponents (geometric quantities), then the decay power to sum the weighted tails, then the crop moment and the final input power. All fixed strengths are uniform, $w^{-1},t^{-1}\le C Z$ and the selector parameters are rational. Thus some \textbf{fixed integers} $d_*,c_*>0$ give a sufficient tolerance
+\[
+                   \tau_p=2^{-c_*} Z(p)^{-d_*}
+\]
+in the bare table units. The integers may be hard-coded. This is an existence proof of a computable lower bound, and does not call for extracting a convergence time of the simulated machine. For comparison with the cubic tolerance \eqref{eq:columns}, the zooms give $\log P_p=\Theta(p^2)$, and $P_p\le s_p<P_{p+1}$. Since $\kappa^{-1}$ is quadratic in $a=2s_p+1$, the specified planar tolerance has $\log(1/\tau_p)=\Theta(p^2)$. The proof uses an effective name of $V$ to match this tolerance.
+
+Let $T_p$ be the resulting physical table. It is uniformly computable by the finite construction and uniformly bounded. Choose a fixed positive dyadic $\lambda$ with $\|\lambda T_p\|\le 1/2$. Set $r_0=1/16$. Enumerate all Hermitian rational-coordinate tables $D_j$ with $\|D_j\|<2r_0$ in the same space, independently of $p$, and take
+\[
+                        h_{\rm sq}(p,j)=\lambda T_p-D_j .
+\]
+The indices are paired by a computable bijection. Rational real and imaginary parts are used. The strict norm test is decidable here by exact positive definiteness of $2r_0 I\pm D_j$. The family has norm below one.
+
+For \textbf{any fixed computable} Hermitian $V$ of norm less than $r_0$, dovetail strict upper bounds on $\|V-D_j\|$ until one is below $\lambda\tau_p$. The list is dense, so this computes $j(p)$ using a finite algorithm naming $V$. The physical table at $(p,j(p))$ after the shift is the seed with a permitted residual, up to positive scale. Proposition~\ref{prop:planar-controller} identifies the eventual bit at the matched seed. Proposition~\ref{prop:planar-form} gives the gapped promise on halting seeds, and Theorem~\ref{thm:planar-dense-window} gives the strongly gapless promise on nonhalting seeds. A total computable separator for the entire perturbed family would decide the halting problem by composition. It need not provide any information on the other columns. This uses approximation with an effective per-program tolerance. It does not enumerate the computable reals or restrict the perturbation to a list. The argument is the computable-shift part of the cubic reduction of Section~\ref{sec:family}.
+
+This proves Theorem~\ref{thm:planar}. The matching index may depend on the program and the shift.

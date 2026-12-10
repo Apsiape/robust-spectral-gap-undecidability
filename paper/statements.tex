@@ -3,18 +3,21 @@ A side-$R$ table is a Hermitian operator on $(\mathbb C^q)^{\otimes R^d}$. Its n
 \begin{equation}\label{eq:volume}
  H_L(h)=\sum_{x:\ x+\{0,\ldots,R-1\}^d\subset\Lambda_L}h_x.
 \end{equation}
-We call $x$ the lower-corner anchor of a translate. For odd $R$ its centre is $x+((R-1)/2)\mathbf1$. The centres form the \emph{logical cube}, of side $N=L-R+1$; the remaining physical sites form its \emph{ghost collar}. Open cubes are anchored when all lower corners coincide in one fixed lattice. We may move that common origin from $1$ to $0$ in every coordinate. Every fully contained translate occurs once. Periodic volumes use all periodic translates, for sufficiently large $L$. A family $h(n)$ is computable when its entries can be approximated uniformly from $n$ and a requested precision.
+We call $x$ the lower-corner anchor of a translate. For odd $R$ its centre is $x+((R-1)/2)\mathbf1$. The centres form the \emph{logical volume}, of side $N=L-R+1$. The remaining physical sites form its \emph{ghost collar}. Open cubes are anchored when all lower corners coincide in one fixed lattice. We may move that common origin from $1$ to $0$ in every coordinate. Every fully contained translate occurs once. Periodic volumes use all periodic translates, for sufficiently large $L$. A family $h(n)$ is computable when its entries can be approximated uniformly from $n$ and a requested precision.
 
 Order eigenvalues with multiplicity as $E_0(L)\le E_1(L)\le\cdots$, and let $\Delta_L=E_1(L)-E_0(L)$. We use the following two disjoint promises \cite[Definitions~1 and~2]{cpw22}:
 \begin{align}
  \text{gapped: }&\exists\gamma>0\ \exists L_0\ \forall L\ge L_0:\quad
  E_0(L)\text{ is simple and }\Delta_L\ge\gamma;\tag{P1}\label{eq:gapped}\\
- \text{gapless: }&\exists c>0\ \forall\vartheta>0\ \exists L_0\ \forall L\ge L_0:\quad
+ \text{strongly gapless: }&\exists c>0\ \forall\vartheta>0\ \exists L_0\ \forall L\ge L_0:\quad
  \sup_{e\in[E_0(L),E_0(L)+c]}\operatorname{dist}(e,\operatorname{spec}H_L)\le\vartheta.\tag{P2}\label{eq:gapless}
 \end{align}
-A table is \emph{neither} if it meets neither promise. For fixed $V$, write $G(V)$ and $\mathcal L(V)$ for the corresponding index sets of $h(n)+V$. A decidable separator is a total computable Boolean function equal to one on $G(V)$ and zero on $\mathcal L(V)$.
+We also call the second promise \emph{gapless} for short. A table is \emph{neither} if it meets neither promise. For fixed $V$, write $G(V)$ and $\mathcal L(V)$ for the corresponding index sets of $h(n)+V$. A decidable separator is a total computable Boolean function equal to one on $G(V)$ and zero on $\mathcal L(V)$.
 
 A seed is the positive integer given as initial counter data to the fixed interpreter. A diagnostic index is a reserved family member whose marked path tests the parity of the logical side. The principal result fixes the perturbation before asking for a decision algorithm.
+Theorems A, B and D retain the letters of the cubic paper \cite{gapv3}.
+The skipped letters C and E identify disorder results in the released
+cubic paper and the companion, respectively \cite{gapv3,gapdisorder}. The new square-family result is Theorem~F.
 \begin{mainthm}[Robust inseparability on open cubes]\label{thm:A}
 There exist fixed integers $q,R$, a computable translation-invariant family $h(n)$ with $\|h(n)\|<3/4$, and a dyadic $r>0$ such that, for every translation-invariant perturbation given by one Hermitian side-$R$ table $V$ with $\|V\|<r$, the sets $G(V)$ and $\mathcal L(V)$ on open three-dimensional cubes have no decidable separator. All real coordinates of $V$ are allowed, and it acts on the whole site Hilbert space. One fixed diagnostic index is neither throughout this ball; on tori every index is neither throughout the ball.
 \end{mainthm}
@@ -30,21 +33,19 @@ There are a fixed rational $\lambda>0$, fixed positive integers $d_{\rm seed},C_
 \begin{equation}\label{eq:columns}
  \delta_p=\frac1{C_{\rm seed}(1+p)^{d_{\rm seed}}},\qquad h(p,j)=\lambda T_p-D_j,
 \end{equation}
-where $r<1/8$ is the dyadic radius fixed in Section~\ref{sec:family} and $(D_j)$ enumerates all rational-coordinate Hermitian tables of norm $<2r$. The tables $h(p,j)$ occur at the ordinary even indices of the full family. Let $V$ be a Hermitian side-$R$ table with $\|V\|<r$, and let $p\ge1$. If $\|V-D_j\|<\delta_p$, then $h(p,j)+V$ is gapped when the fixed interpreter halts at seed $p$, and gapless otherwise. On a rejecting logical cube of side $N=L-R+1$ the lowest band has rank $N$, separated from its complement by a positive input-dependent constant. Its spectrum fills a window of positive input-dependent width, the same at every size, above its actual ground, with mesh tending to zero as $N\to\infty$. On an accepting cube the lowest level is simple with a positive input-dependent gap. For each fixed matched input the bounds apply to every sufficiently large cube of the indicated type. For a halting seed, rejection is possible only while the square fails to contain its complete run. The rejecting asymptotic statement thus concerns an unbounded sequence of sizes only for nonhalting seeds.
+where $r<1/8$ is the dyadic radius fixed in Section~\ref{sec:family} and $(D_j)$ enumerates all rational-coordinate Hermitian tables of norm $<2r$. The tables $h(p,j)$ occur at the ordinary even indices of the full family. Let $V$ be a Hermitian side-$R$ table with $\|V\|<r$, and let $p\ge1$. If $\|V-D_j\|<\delta_p$, then $h(p,j)+V$ is gapped when the fixed interpreter halts at seed $p$, and gapless otherwise. On a rejecting logical cube of side $N=L-R+1$ the lowest band has rank $N$, separated from its complement by a positive input-dependent constant. Its spectrum fills a window of positive input-dependent width, the same at every size, above its actual ground, with mesh tending to zero as $N\to\infty$. On an accepting cube the lowest level is simple with a positive input-dependent gap. For each fixed matched input the bounds apply to every sufficiently large cube of the indicated type. For a halting seed, rejection is possible only while the cube fails to contain its complete run. The rejecting asymptotic statement thus concerns an unbounded sequence of sizes only for nonhalting seeds.
 \end{theorem}
 
 The constants $d_{\rm seed},C_{\rm seed}$ are fixed existence constants. A sufficient nonoptimal exponent is $d_{\rm seed}=530$ with the particular moment choices recorded in Section~\ref{sec:application}; the reduction only requires some fixed $d_{\rm seed}$. The diagonal selector margin and the bare mass are fixed multiples of $(p+1/2)^{-1}(p+1)^{-1}$. The eventual size can depend on a halting time, while none of the interaction coefficients do.
 
 A simpler geometry gives a two-dimensional consequence.
+\Needspace{7\baselineskip}
 \begin{mainthm}[Planar gapless edge band]\label{thm:B}
 There are fixed $q_2,R_2$, a Hermitian side-$R_2$ table $h_2$ on the square lattice and $r_2>0$ such that $H_L(h_2+V)$ is gapless on open squares for every translation-invariant perturbation given by a Hermitian side-$R_2$ table $V$ with $\|V\|<r_2$. The perturbation has no symmetry restriction. The isolated lowest band is the spectral-flow image, along $h_2+sV$ with $0\le s\le1$, of the bare one-charge boundary band described in Section~\ref{sec:square}.
 \end{mainthm}
 
-\begin{mainthm}[Random occupation energies]\label{thm:random}
-The family, site space, range and radius in Theorem~\ref{thm:A} can be chosen so that the following also holds. Set the common perturbation $V=0$. At each translate centre $x$ add $\xi_x n_x$, where $n_x$ projects onto occupied states at that site and the real $\xi_x$ are iid with any bounded law in the radius-$r$ ball. For each such law, on an event of probability one a single field, fixed for all inputs and all anchored open cubes, leaves the gapped and gapless index sets computably inseparable. The promises are those of Section~\ref{sec:statements} for the sampled finite-volume spectra. Both signs, atoms and noncomputable laws are allowed.
-\end{mainthm}
-
 The next theorem keeps each answer fixed by placing the input in one defect position.
+\setcounter{mainthm}{3}
 \begin{mainthm}[Positional impurity response]\label{thm:D}
 Fix a universal interpreter $U$. There are a finite on-site dimension $q$ and rational Hermitian tables $h,D_{\rm imp}$ on $K=\{0,\ldots,8\}^3$, both of norm at most a fixed constant, with $\|D_{\rm imp}\|=1$. Let $F$ be the projector of one qubit at the origin. For every $\rho\in\N$ there exist $r_\rho>0$ and $N_\rho\in\N$ with the following property; these constants are existential and are not computed.
 
@@ -70,9 +71,70 @@ The bit $b(p,N)\in\{0,1\}$ is computable. It equals zero exactly when the fixed 
 \end{mainthm}
 This is a property of the anchored open-cube procedure, with all fully contained host translates included once and the defect included when its box fits. It does not assign a value to a unique infinite-volume ground state. Section~\ref{sec:impurity} proves the theorem and specifies the stabilization size on the eligible cubes.
 
-We prove Theorem~\ref{thm:B} in Section~\ref{sec:square}. Proposition~\ref{prop:uniform} supplies the uniform-label obstruction and its consequences. Theorem~\ref{thm:random} uses the odd indices of the same family for iid scalar occupation energies on anchored open cubes. Propositions~\ref{prop:plane} and~\ref{prop:tori} identify the limits of the component switch on squares and periodic three-dimensional lattices. Theorem~\ref{thm:homogeneous} treats exact uncharged minimizers over a homogeneous vacuum, and Proposition~\ref{prop:nonperiodic} extends the planar analysis to nonperiodic tree lifts and readable grids. Proposition~\ref{prop:contrast} bounds the spatial contrast of any planar reference protected by the stability method of Section~\ref{sec:stability}.
+We prove Theorem~\ref{thm:B} in Section~\ref{sec:square}. Proposition~\ref{prop:uniform} supplies the uniform-label obstruction and its consequences. Propositions~\ref{prop:plane} and~\ref{prop:tori} identify the limits of the component switch on squares and periodic three-dimensional lattices. Theorem~\ref{thm:homogeneous} treats exact uncharged minimizers over a homogeneous vacuum. Its obstruction to robust selection concerns the branch without rank one or the specified nontrivial gauge realization of rank-one components. Proposition~\ref{prop:nonperiodic} treats nonperiodic tree lifts and readable grids. Proposition~\ref{prop:contrast} bounds the spatial contrast of any planar reference protected by the stability method of Section~\ref{sec:stability}.
 
-\begin{table}[tbp]
+The planar family uses a single $3\times3$ table and
+promises~\eqref{eq:gapped}~and~\eqref{eq:gapless}.
+\setcounter{mainthm}{5}
+\begin{mainthm}[Robust inseparability on open squares]\label{thm:planar}
+There exist a fixed finite site dimension and a uniformly computable family
+$h_{\rm sq}(n)$ of Hermitian $3\times3$-stencil tables with $\|h_{\rm sq}(n)\|<1$.
+For every common computable Hermitian table $V$ on that stencil with
+$\|V\|<1/16$, no decidable separator distinguishes the gapped indices of
+$h_{\rm sq}(n)+V$ on open squares from its strongly gapless indices.
+The perturbation acts on the entire local space.
+\end{mainthm}
+
+The scope is computable shifts on a fixed $3\times3$ stencil and open
+squares. The per-seed constants $c_*,d_*$ in the sufficient tolerance
+exist and are left unevaluated. The family radius is explicit. The proof
+constructs the seed tables using Sections~\ref{sec:planar-verifier}
+and~\ref{sec:planar-controller}. Proposition~\ref{prop:planar-controller}
+selects the controller word. Proposition~\ref{prop:planar-form} and
+Theorem~\ref{thm:planar-dense-window} protect the two spectral promises.
+Section~\ref{sec:planar-family} passes to a single family.
+
+\paragraph{How the constructions work.}
+In the planar construction, local tests on a hierarchy of verifier boxes
+check a bounded simulation. As the square grows, the bound grows and a
+corner bit eventually tells whether the program has halted. The bit
+selects endpoint pins for two antiferromagnetic paths along the boundary
+(Figure~\ref{fig:planar}). In the bare halting branch the pins admit a unique alternating
+configuration and a gap. In the bare nonhalting branch each path must
+contain a domain wall, a bond where the alternation slips. Each wall
+can hop along one side. The two wall coordinates give a band whose
+levels become dense in an interval above the actual ground energy
+after perturbation (Theorem~\ref{thm:planar-dense-window}).
+
+A few failed tests can change many individual symbols and even the
+simulated answer. Compared with a clean square, the total difference
+in counts of fixed-size patches is at most a size-independent constant
+times the number of failures plus one (Theorem~\ref{thm:planar-count}).
+These counts control sums of local diagonal energies. In a
+quasi-local change of basis, the same estimate yields a bound on the
+whole Hilbert space, including terms that change the verifier symbols
+or the number of walls (Proposition~\ref{prop:planar-form}). Splicing an arbitrary locally admissible pattern
+into a clean square therefore costs at most its perimeter in failed
+tests. Corollary~\ref{cor:strict-boundary} uses this estimate to answer
+Mi\k ekisz's Open Problem~1 \cite[Section~2, Definition~1 and Open Problem~1]{miekisz2026}.
+
+In the bare cubic construction, the computation controls whether two
+static gauge charges lie in the same component. If they do, the lowest state is a unique vacuum.
+If they do not, a screening charge can move down a cube edge. The edge
+levels of this charge become dense above the ground energy. The charge
+and flatness rules follow Kitaev's gauge framework
+\cite[Sections~1, 2 and~4 of the arXiv version]{kitaev}. The local
+reduced-state identities are related to the local ground-space condition
+of Cui and coauthors \cite[Theorem~3.1]{cui}, and are proved here for the
+clipped graph of the construction. Screening by matter and Hamiltonian
+lattice gauge theory give physical precedents \cite{ks,fs}. An isolated
+gapless band on squares (Theorem~\ref{thm:B}) and a stable local readout
+from one defect in a gapped cube (Theorem~\ref{thm:D}) give two further
+consequences of the gauge construction. The latter measures a corner
+observable in anchored finite volumes, with a stabilization size that has
+no computable upper bound as a function of the input.
+
+\begin{table}[H]
 \centering\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.75\linewidth}@{}}\toprule
 Symbols & Meaning\\ \midrule
@@ -84,7 +146,7 @@ $B,Q,P,H_{\rm ch}$ & Reference after source removal, sum of ideal checks, common
 $\kappa,\mu,g,\tau$ & Selector cost per error, occupation mass, reference comparison coefficient and bare hopping amplitude. The positional host has its own mass $\mu_{\rm imp}$.\\ \addlinespace[3pt]
 $\mathcal J,h,M$ & Local perturbation strength, filter cutoff and spatial decay order in the stability proof. The table $h(n)$ always has an argument when it appears beside a cutoff.\\ \addlinespace[3pt]
 $r,\rho,\delta_p$ & Common table radius, prescribed error diameter in the positional result, and matching tolerance at seed $p$.\\ \addlinespace[3pt]
-$\xi_x,\zeta_x,n_x$ & Sampled occupation energy, complex hopping increment and occupation projector. The selector bit is $z_x$.\\ \bottomrule
+\bottomrule
 \end{tabular}
 \caption{Notation and coordinates.}\label{tab:notation}
 \end{table}
@@ -95,7 +157,7 @@ Table~\ref{tab:notation} lists the main symbols and the coordinate conventions.
 \paragraph{Proof of Theorem A at a glance.}
 Figure~\ref{fig:roadmap} shows how the proof's ingredients combine. The next four paragraphs follow its arrows.
 
-\begin{figure}[tbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[every node/.style={font=\small,align=center,inner sep=4pt},x=1cm,y=1cm,>={Stealth[length=2mm]}]
 \node[draw,rounded corners] (f) at (0,0) {finite-square forest\\and charge parity};
@@ -106,7 +168,7 @@ Figure~\ref{fig:roadmap} shows how the proof's ingredients combine. The next fou
 \node[draw,rounded corners] (a) at (4,-3.2) {Theorem~\ref*{thm:A}};
 \node[draw,rounded corners] (t) at (8,-3.2) {parity diagnostic\\and torus cluster};
 \foreach \src in {f,g,b} \draw[->,shorten >=1pt] (\src)--(s);
-\draw[->,shorten >=1pt] (s)--(c);\draw[->,shorten >=1pt] (c)--(a);\draw[->,shorten >=1pt] (t)--(a);
+\draw[->,shorten >=1pt] (s)--([xshift=12pt]c.north);\draw[->,shorten >=1pt] (c)--(a);\draw[->,shorten >=1pt] (t)--(a);
 \end{tikzpicture}
 \caption{Proof of Theorem~\ref{thm:A} at a glance. Each arrow points from an ingredient of the proof to the step that uses it: the first row gives Theorem~\ref{thm:seeds}, which the finite-net argument turns into the inseparability in Theorem~\ref{thm:A}; the parity diagnostic and the torus cluster give its diagnostic and torus clauses.}\label{fig:roadmap}
 \end{figure}
@@ -114,7 +176,7 @@ Figure~\ref{fig:roadmap} shows how the proof's ingredients combine. The next fou
 \paragraph{From the program to two spectra.}
 The input chooses a starting vertex. On a finite square, its successor path ends in one of two drain trees. A complete halting run fits in all large squares. Otherwise every containing square rejects. A flat signed-star vector exists precisely when each tree has even charge. On acceptance the two static charges permit the vacuum. In the bare seed, rejection puts one screening charge at the accept corner and gives a second one $N$ possible positions on the opposite edge.
 \paragraph{From two spectra to a matching radius.}
-The reference comparison controls the whole Hilbert space, including wrong control bits and particles created by the perturbation. Restoring the two static sources isolates the appropriate bottom cluster, the spectral-flow image of the bare one. On rejection the cropped-flow calculation controls deviations from a translated edge matrix. Its end attraction is absorbed by the Dirichlet kinetic energy. This gives a dense window above the actual lowest level. The powers of the selector margin allow a tolerance $\delta_p\ge C^{-1}(1+p)^{-530}$.
+The reference comparison controls the whole Hilbert space, including wrong control bits and particles created by the perturbation. Restoring the two static sources isolates the appropriate bottom cluster, the spectral-flow image of the bare one. On rejection the cropped-flow calculation controls deviations from a translated edge matrix. Its end attraction is absorbed by the Dirichlet kinetic energy. This gives a dense~window above the actual lowest level. The powers of the selector margin allow a tolerance $\delta_p\ge C^{-1}(1+p)^{-530}$.
 \paragraph{From a matching radius to inseparability.}
 For any fixed real shift, a common rational net point matches all seeds in a batch. The number of net points is smaller than the number of binary strings of halting answers in that batch. The interpreter can request a string omitted by a proposed separator. The matched column would then have to produce that very string.
 \paragraph{The other boundary clauses.}

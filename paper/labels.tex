@@ -11,7 +11,7 @@ On a sufficiently large torus the type minimizer is uniformly logical. There are
 
 To enumerate cycles, follow Appendix~\ref{app:roles} with both zero and positive-face predicates false. Table~\ref{tab:cycles} lists the displacements in the infinite lift for one return to the same role, before taking the quotient modulo $L$.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{@{}cc@{}}
 \toprule
@@ -28,7 +28,9 @@ $C_0,C_1,\ldots,C_{\ell-1},H,C_0$ & $(-\ell,1)$\\
 \caption{Recurrent role sequences on the torus and their displacements in the infinite lift for one return to the same role.}\label{tab:cycles}
 \end{table}
 
-Entries route to $J$ because scratch fails its zero test. A suffix has only finitely many steps before an entry. The table therefore exhausts the recurrent orbits, up to cyclic order and repetitions needed to close modulo $L$. For every listed displacement some coordinate advances through an entire circle along the lifted walk before closure. Consequently a box of diameter less than $L/2$ cannot contain a recurrent cycle. Each weak component of a finite successor graph has just one cycle: paths coalesce along any edge and therefore have the same terminal cycle in the same component.
+Entries route to $J$ because scratch fails its zero test. A suffix has only finitely many steps before an entry. The table therefore exhausts the recurrent orbits, up to cyclic order and repetitions needed to close modulo $L$.
+
+For every listed displacement some coordinate advances through an entire circle along the lifted walk before closure. Consequently a box of diameter less than $L/2$ cannot contain a recurrent cycle. Each weak component of a finite successor graph has just one cycle: paths coalesce along any edge and therefore have the same terminal cycle in the same component.
 
 The product of each unicyclic component with the $t$ circle has two independent binary holonomies, so its uncharged flat-star space has rank greater than one. A small induced patch is a forest times an interval. After deleting its edges, an outside full layer carries the horizontal holonomy, and a vertical column outside its horizontal footprint carries the copy-direction holonomy. Such a column exists in each component because its winding horizontal cycle cannot fit in the footprint. The exterior is connected by the same layer-and-column argument as before and carries both holonomies.
 
@@ -50,15 +52,15 @@ Contract a spanning tree of the horizontal component. Transport around its sole 
 
 Opposite sides of the rectangle represent the same cycle coordinates. The two blue loops in Figure~\ref{fig:torus} read both signs entirely in the exterior. Different flat orbits have disjoint exterior restrictions, while their reductions in the small patch agree: locally the connection is pure gauge and the same internal-star fibres describe the density. Cross-orbit local matrix elements vanish and diagonal reductions are equal. The proof of Lemma~\ref{lem:kernels} consequently gives scalar compression and the local support implication for the \emph{whole} periodic ground projection. This establishes the required torus kernel properties without assuming a rank-one space.
 
-For the uniform comparator let $w_T,w_z$ be the numbers of false types and nonzero selector bits. At fixed selectors, restoring types loses at most $(R^3+11)w_T$ in selector energy. The repaired selector terms cost exactly $w_z$. On the ideal torus the unit exclusion charges every occupied site. An exclusion missing on a malformed block belongs either to a false-type site or to a logical site with a false horizontal neighbour (both cheap predicates require a face). At most five sites per wrong type are in this union. Thus with $k$ occupations the exclusion contributes at least $k-5w_T$. The remaining type margin obeys $u_{\rm type}-(R^3+11)-5\ge1$. Pair the unchanged ideal gauge checks as in Lemma~\ref{lem:table}; any false source changes only a star charged to an erroneous control in its fixed stencil. With a fixed incidence bound $d_T$ for both odd and even site rules, this gives
+For the uniform comparator let $w_T,w_z$ be the numbers of false types and nonzero selector bits. At fixed selectors, restoring types loses at most $(R^3+11)w_T$ in selector energy. The repaired selector terms cost exactly $w_z$. On the ideal torus the unit exclusion charges every occupied site. An exclusion missing on a malformed block belongs either to a false-type site or to a logical site with a false horizontal neighbour (both cheap predicates require a face). At most five sites per wrong type are in this union. Thus with $k$ occupations the exclusion contributes at least $k-5w_T$. The remaining type margin obeys $u_{\rm type}-(R^3+11)-5\ge1$. Pair the unchanged ideal gauge checks as in Lemma~\ref{lem:table}; any false source changes only a star charged to an erroneous control in its fixed stencil. With a fixed incidence bound $d_T$ for this site rule, this gives
 \[
 \begin{aligned}
  H_{\rm ch}&\ge(w_T+w_z+k)I+S_{\rm paid},\\
  Q_T&\le (1+d_T)(w_T+w_z+k)I+S_{\rm paid}.
 \end{aligned}
 \]
-Take $g_T=(1+d_T)^{-1}$. Both kernels vanish in a defective block. On the empty ideal block all terms have exactly the flat, invariant kernel already described. No seed-dependent mass was used.\looseness=-1
+Take $g_T=(1+d_T)^{-1}$. Both kernels vanish in a defective block. On the empty ideal block all terms have exactly the flat, invariant kernel already described. The argument uses no seed-dependent~mass.\looseness=-1
 \end{proof}
-The physical residual at every ordinary column satisfies $\|(V-D_j)/\lambda\|<3r/\lambda$, including unmatched columns. Make the maximum programmed hopping strength and $3r/\lambda$ smaller than the fixed threshold of Lemma~\ref{lem:stability}. It gives a lowest cluster of the original rank, greater than one, of width $o(1)$, with a uniform positive gap above. The same statement covers the diagnostic. It also covers the odd columns: their modified accept predicate vanishes on ideal torus controls and changes only boundedly many penalties per wrong bit.
+The physical residual at every ordinary column satisfies $\|(V-D_j)/\lambda\|<3r/\lambda$, including unmatched columns. Make the maximum programmed hopping strength and $3r/\lambda$ smaller than the fixed threshold of Lemma~\ref{lem:stability}. It gives a lowest cluster of the original rank, greater than one, of width $o(1)$, with a uniform positive gap above. This also covers the~diagnostic.
 
 A cluster of rank greater than one and width $o(1)$ (Figure~\ref{fig:spectra}, right column) excludes the gapped promise, even if its finite-volume bottom splits. The gap above this cluster excludes any fixed dense interval: choose a fixed small positive energy below that separation and above the vanishing cluster width. Thus every torus input is neither for every shift in the ball, and both periodic promise sets are empty. This completes the boundary and diagnostic assertions of Theorem~\ref{thm:A}.

@@ -1,0 +1,19 @@
+{
+  "arithmetic": "exact integers and rational numbers",
+  "gauge": {
+    "exterior_reductions_equal": true,
+    "grid_edges": 12,
+    "grid_vertices": 9,
+    "orbit_words": 256,
+    "tree_electric_negative_control": [
+      "1",
+      "-1"
+    ],
+    "wilson_entries": [
+      "1",
+      "1"
+    ]
+  },
+  "selector_words": 5110,
+  "strong_end_rayleigh_quotient": "-212/85"
+}

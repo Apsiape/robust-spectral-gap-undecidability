@@ -1,7 +1,7 @@
 \section{Gauge kernels on clipped boxes}\label{sec:geometry}
 On ideal controls the complex is the disjoint union of $F_A\times[1,N]$ and $F_J\times[1,N]$, with $F_A,F_J$ the two trees. Give a vertex $v$ a potential $g_v\in\mathbb F_2$ and an edge $(v,w)$ the word $(dg)_{vw}=g_v+g_w$. Every flat edge word is of this form: assign potentials on one tree layer, propagate vertically, and use the product-square tests to recover all other horizontal edges. The kernel of $d$ consists of one constant per component.
 
-For a prescribed charge word $c_v\in\mathbb F_2$, the simultaneous flat, signed-star vector is proportional to
+Given a charge word $c_v\in\mathbb F_2$, the flat, signed-star vector is \mbox{proportional to}
 \begin{equation}\label{eq:orbit}
  \sum_{\substack{g\ \mathrm{modulo}\\ \mathrm{constants}}}(-1)^{\sum_v c_vg_v}|dg\rangle.
 \end{equation}
@@ -23,18 +23,21 @@ Enlarge the horizontal footprint to contain the endpoints of every queried slot 
 
 Delete the edges of $\mathscr U$ (Figure~\ref{fig:exterior}). In either basin, all vertices of positive exterior degree lie in one exterior component. To prove this, a layer outside $I$ contains the full horizontal tree. There is a horizontal column outside $U$, because the basin's drain comb visits every coordinate and the small footprint misses some coordinates. That column joins all outside layers, including both slabs when $I$ is interior. An exterior horizontal edge in an $I$-layer has an endpoint outside $U$ and reaches such a column; an exterior vertical edge either belongs to an outside column or reaches an outside slab. Every exterior edge is accounted for. The remaining exterior vertices are isolated. If the enlarged half-width is at most $C(\ell+1)+C'$, take $c<1/(8C)$ and then $N$ large enough that its whole width is less than $N/2$. Clipping only decreases that width. There is then an omitted layer and an omitted horizontal coordinate in either basin even at a face or corner. No horizontal path-length estimate has entered.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.18cm,y=.62cm,every node/.style={font=\small}]
 \fill[red!18] (0,1.74) rectangle (2.18,4.26);
-\foreach \t in {0,...,5}{
-  \draw[black!45] (0,\t)--(4,\t);
-  \foreach \v in {0,...,4} \fill[black!65] (\v,\t) circle (1.3pt);
+\foreach \t in {0,1,5} \draw[black!45] (0,\t)--(4,\t);
+\foreach \t in {2,3,4} \draw[black!45] (2,\t)--(4,\t);
+\foreach \v in {3,4} \draw[black!45] (\v,0)--(\v,5);
+\foreach \v in {0,1,2}{
+  \draw[black!45] (\v,0)--(\v,2) (\v,4)--(\v,5);
+  \draw[red!75!black,dashed,thick] (\v,2)--(\v,4);
 }
-\foreach \v in {0,...,4} \draw[black!45] (\v,0)--(\v,5);
-\foreach \t in {2,3,4} \draw[red!65!black,dashed,thick] (0,\t)--(2,\t);
-\foreach \v in {0,1,2} \draw[red!65!black,dashed,thick] (\v,2)--(\v,4);
+\foreach \t in {2,3,4} \draw[red!75!black,dashed,thick] (0,\t)--(2,\t);
 \draw[blue!65!black,very thick] (0,1)--(4,1)--(4,5)--(0,5);
+\foreach \t in {0,...,5}
+  \foreach \v in {0,...,4} \fill[black!65] (\v,\t) circle (1.3pt);
 \node[right] at (4.12,5) {outside layer};
 \node[right] at (4.12,3) {outside column};
 \node[right] at (4.12,1) {outside layer};
@@ -56,7 +59,33 @@ The relevant exterior is the \emph{nonisolated} exterior. A bounded cut around t
 \subsection{The bare accepting level and rejecting band}
 On correct controls, the static charges sit at $s$ and $A$. If $s$ belongs to $F_A$, they neutralize. There is one empty ground vector of energy zero. Any occupation costs at least $\mu$; any gauge failure costs a unit. Incorrect controls cost more than $8\mu$ after the reserved budget. Thus the next eigenvalue of $H_{\rm ch}$ is at least $\mu$.
 
-If $s$ belongs to $F_J$, both components have odd static charge. No word with at most one particle can neutralize both. A word with two legal particles must put one at the single cheap site $A$ and one at a site $j$ of the $J$ line. For each $j$, \eqref{eq:orbit} gives one gauge vector, so the bottom has precisely $N$ vectors at energy $2\mu$. Any other two-particle word has an exclusion, raw defect or failed check. Three or more particles cost at least $3\mu$. Since $8\mu\le\min(1,\sigma)$, every competitor lies at or above $3\mu$.
+If $s$ belongs to $F_J$, both components have odd static charge. No word with at most one particle can neutralize both. A word with two legal particles must put one at the single cheap site $A$ and one at a site $j$ of the $J$ line. For each $j$, \eqref{eq:orbit} gives one gauge vector, so the bottom has precisely $N$ vectors at energy $2\mu$. Any other two-particle word has an exclusion, raw defect or failed check. Three or more particles cost at least $3\mu$. Since $8\mu\le\min(1,\sigma)$, every competitor lies at or above $3\mu$. Figure~\ref{fig:mechanism} shows the two allocations.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.85,every node/.style={font=\small}]
+\draw[blue!55,thick,rounded corners] (0,0) rectangle (4.8,1.9);
+\node at (2.4,2.52) {accepting case};
+\draw[densely dotted,semithick] (1,.8)--(3.8,.8);
+\fill (.93,.73) rectangle (1.07,.87); \node[above] at (1,.9) {$s$};
+\fill (3.73,.73) rectangle (3.87,.87); \node[above] at (3.8,.9) {$A$};
+\node[align=center] at (2.4,-.65) {two static charges\\empty vacuum};
+\draw[blue!55,thick,rounded corners] (6.15,0) rectangle (8.55,1.9);
+\draw[red!60,thick,rounded corners,dash pattern=on 5pt off 3pt] (8.87,0) rectangle (13.07,1.9);
+\fill (7.28,.93) rectangle (7.42,1.07); \draw[thick] (7.35,1) circle (4.5pt);
+\node[above] at (7.35,1.2) {$A$};
+\node at (7.35,.42) {screened};
+\fill (9.45,.93) rectangle (9.59,1.07); \node[above] at (9.52,1.1) {$s$};
+\draw[thick] (10.37,.65)--(12.37,.65);
+\foreach \x in {10.37,10.87,11.87,12.37} \fill (\x,.65) circle (1.5pt);
+\draw[thick,fill=white] (11.37,.65) circle (3pt);
+\node at (11.37,1.3) {mobile charge};
+\draw[black!60] (6.15,2.07)--(6.15,2.20)--(13.07,2.20)--(13.07,2.07);
+\node at (9.61,2.52) {rejecting case};
+\node at (9.61,-.45) {one forced dispersive band};
+\end{tikzpicture}
+\caption{Component allocation in a bare seed, drawn independently of the spatial embedding. Each frame is one gauge component: the solid blue frames contain the accepting drain and the dashed red frame contains the rejecting drain. Filled squares are the static charges at the input mark $s$ and at the accept site $A$, and the dotted line joins two charges in one component. Rings are occupied screening sites; small dots are the other possible positions of the mobile charge. The accepting and rejecting drains belong to different trees. A marked input joins one of them. Copying both trees through the cube protects the gauge constraint; in the nonhalting case the mobile particle hops along the rejecting drain's boundary line.}\label{fig:mechanism}
+\end{figure}
 
 Denote these normalized band vectors by $|j\rangle$. The accept particle cancels the accept static sign. The remaining gauge phase is $(-1)^{g_s+g_j}$. Multiplication by $Z$ on the edge from $j$ to $j+1$ contributes $(-1)^{g_j+g_{j+1}}$. Therefore the Wilson hop in \eqref{eq:hop} maps $|j\rangle$ exactly to $-\tau|j+1\rangle$ and its reverse. On this ideal band,
 \begin{equation}\label{eq:bareband}
@@ -64,7 +93,7 @@ Denote these normalized band vectors by $|j\rangle$. The accept particle cancels
 \end{equation}
 where $A_{[1,N]}$ is open-path adjacency. Both end diagonals are zero after removing $2\mu I$. This identity is an ideal-control assertion; the whole-space proof below includes hopping among the small perturbation terms. Figure~\ref{fig:spectra} sketches the resulting spectra.
 
-\begin{figure}[tbp]\centering
+\begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=.72cm,every node/.style={font=\small},>={Stealth[length=1.6mm]}]
 \foreach \x/\w/\name in {0/2.6/accept,4.7/3.1/reject,10.2/2.6/torus}{
  \draw[->] (\x,0)--(\x,3.4);
@@ -78,8 +107,8 @@ where $A_{[1,N]}$ is open-path adjacency. Both end diagonals are zero after remo
 \node at (5.95,1.75) {isolated band};
 \draw[<->,shorten >=1pt,shorten <=1pt] (7.35,1.1)--(7.35,2.4);
 \node[right] at (7.4,1.75) {gap};
-\foreach \y in {.2,.26} \draw (10.4,\y)--(12.7,\y);
-\node at (11.6,1.1) {flux cluster};
+\foreach \y in {.2,.31} \draw (10.4,\y)--(12.7,\y);
+\node[above=4pt] at (11.55,.31) {flux cluster};
 \end{tikzpicture}
 \caption{Energy increases upwards in each schematic column, with a separate ground-energy origin. The open accepting ground is simple. The open rejecting band has bare width tending to $4\tau$, and its lowest level $E_0(L)$ (arrow) is the actual ground energy, where the window of the gapless promise starts. Double arrows mark the input-dependent gaps, above the accepting ground and above the rejecting band. On tori there is a gap above the shrinking ground cluster. Vertical spacings are schematic.}\label{fig:spectra}
 \end{figure}

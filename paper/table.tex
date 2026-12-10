@@ -15,7 +15,7 @@ For each role, a finite total decision tree $f_s$ reads the four horizontal neig
  \gamma^{\square}_e(x)&=\gamma_e(x)\gamma_e(x+t)\gamma^{\rm v}_s(x)\gamma^{\rm v}_{s'}(x+v).
 \end{aligned}
 \end{equation}
-Write $Z_{\partial e}$ for the product of Pauli $Z$ on the boundary slots, counting repeated occurrences. In Figure~\ref{fig:product-square} circles are role vertices. The heavy incidences at the lower left belong to its star, which also contains its other enabled edges. The four slots of this product square are $e@x,e@(x+t),s@x,s'@(x+v)$.
+Write $Z_{\partial e}$ for the product of Pauli $Z$ on the boundary slots, counting repeated occurrences. Figure~\ref{fig:product-square} shows the boundary slots and the lower-left star.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=.9cm,y=.8cm,every node/.style={font=\small}]
@@ -42,10 +42,10 @@ Call a site \emph{cheap} if occupation pays the mass alone, with no unit exclusi
 \begin{tikzpicture}[x={(.78cm,0cm)},y={(.34cm,.20cm)},z={(0cm,.57cm)},
                     every node/.style={font=\small}]
 % The collar width in the perspective view is compressed.
-\foreach \t in {-.7,6.7}
-  \draw[black!60,densely dotted] (-.7,-.7,\t)--(6.7,-.7,\t)--(6.7,6.7,\t)--(-.7,6.7,\t)--cycle;
-\foreach \a/\b in {-.7/-.7,6.7/-.7,6.7/6.7,-.7/6.7}
-  \draw[black!60,densely dotted] (\a,\b,-.7)--(\a,\b,6.7);
+\foreach \t in {-.7,6.95}
+  \draw[black!60,densely dotted] (-.7,-.7,\t)--(6.7,-.7,\t)--(6.7,6.95,\t)--(-.7,6.95,\t)--cycle;
+\foreach \a/\b in {-.7/-.7,6.7/-.7,6.7/6.95,-.7/6.95}
+  \draw[black!60,densely dotted] (\a,\b,-.7)--(\a,\b,6.95);
 % The first copy is the selector plane. The front left edge carries J.
 \fill[blue!10] (0,0,0)--(6,0,0)--(6,6,0)--(0,6,0)--cycle;
 \draw[black!55] (0,0,0)--(6,0,0)--(6,6,0)--(0,6,0)--cycle;
@@ -66,7 +66,7 @@ Call a site \emph{cheap} if occupation pays the mass alone, with no unit exclusi
 \fill (3,0,0) circle (2.3pt) node[below=3pt] {$s$};
 \fill (6,6,0) circle (2.3pt) node[right=3pt] {$A$};
 \draw[->] (4,-.8,0)--(5.5,-.8,0) node[right] {$a$};
-\draw[->] (6.6,1,0)--(6.6,4,0) node[right] {$b$};
+\draw[->] (7.0,.45,-.10)--(7.0,3.5,-.10) node[midway,below right=3pt] {$b$};
 \draw[->] (-.6,0,4)--(-.6,0,5.5) node[above] {$t$};
 \begin{scope}[shift={(8.5cm,2.75cm)},x={(.42cm,0cm)},y={(0cm,.42cm)}]
   \draw[black!35,rounded corners=2pt] (-1.3,-2.35) rectangle (8.5,2.85);
@@ -80,7 +80,7 @@ Call a site \emph{cheap} if occupation pays the mass alone, with no unit exclusi
   \draw[<->] (0,-.45)--(4,-.45) node[midway,below=2pt] {4 ghost layers};
 \end{scope}
 \end{tikzpicture}
-\caption{The dotted outer cube bounds the physical lattice. A collar of four ghost sites on every face separates it from the logical cube ($L=N+8$, collar width drawn schematically). The framed inset follows a normal from the physical face across four pinned type-zero sites (grey) to the first type-one centre (hatched). On the first copy face the solid blue diagonals have $z=1$ (shown for $p=3$). The dashed diagonal is the first with $z=0$. Its entry on $b=0$ gives the start mark $s$ at $(a,b)=(p,0)$. The opposite corner of this face carries $A$, and the red edge at $(a,b)=(0,0)$ carries the rejecting wire $J$ along $t$.}\label{fig:cube-selector}
+\caption{The dotted outer cube bounds the physical lattice. A collar of four ghost sites on every face separates it from the logical cube ($L=N+8$, collar width drawn schematically). The framed inset follows a normal from the physical face across four pinned type-zero sites (grey) to the first type-one centre (hatched). On the first copy face the solid blue diagonals have $z=1$ (shown for $p=3$). The first solid diagonal is the origin alone. The dashed diagonal is the first with $z=0$. Its entry on $b=0$ gives the start mark $s$ at $(a,b)=(p,0)$. The opposite corner of this face carries $A$, and the red edge at $(a,b)=(0,0)$ carries the rejecting wire $J$ along $t$.}\label{fig:cube-selector}
 \end{figure}
 
 \subsection{The single-box sum}

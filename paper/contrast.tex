@@ -26,9 +26,9 @@ This is a trial state on the original open square. It translates all registers, 
 
 Fix $x\in A_L$ and let $R_x$ be the product of $I-q_j$ over checks meeting $\supp F_x$. The vector $R_xF_xP_L$ is killed by these checks and by all remaining checks, since the latter commute with $F_x$ and $R_x$. Hence its range lies in $P_L$, and TQO-1 gives $R_xF_xP_L=c_xP_L$. The bounded-support~operator
 \[
-                 O_x=R_xF_xR_x-c_xR_x
+                 O_x=R_xF_xR_x-c_xR_x.
 \]
-therefore annihilates $P_L$. Apply TQO-2 and enlarge once more to contain every check in $R_x$. Write $\Pi_x$ for the resulting local kernel. Kernel inclusion under enlargement gives $\Pi_x\le R_x$ and $O_x\Pi_x=0$, whence
+Thus $O_x$ annihilates $P_L$. Apply TQO-2 and enlarge once more to contain every check in $R_x$. Write $\Pi_x$ for the resulting local kernel. Kernel inclusion under enlargement gives $\Pi_x\le R_x$ and $O_x\Pi_x=0$, whence
 \[
                          \Pi_xF_x\Pi_x=c_x\Pi_x.
 \]
@@ -45,7 +45,7 @@ Take $\phi=U_s\psi$. Whenever $x,y\in A_L$ and $s=x-y$ modulo $L$, the two compl
  =\sum_{x,y\in A_L}(c_x-c_y)^2
  \le32\nu C_0L^3/g_L.
 \]
-Since $|A_L|=L^2-O(L)$, this proves \eqref{eq:contrast}, including for bounded-patch readouts without a seam error term.
+Since $|A_L|=L^2-O(L)$, this proves \eqref{eq:contrast}, including for bounded-patch readouts without a seam~error.
 \end{proof}
 
 \begin{corollary}[Readable words and generated grid lines]\label{cor:contrasted-wiring}
@@ -55,7 +55,7 @@ The three method hypotheses cannot hold with a size-independent positive $g_L$ o
 \begin{proof}
 The quantitative assertions follow by rearranging \eqref{eq:contrast}. Here are the readout hypotheses for the named cases. Suppose a finite orthogonal tile alphabet admits a sharp ground word and its finite matching rules exclude every constant plane word. Choose a fixed $k$ such that every constant $k$-square violates an interior rule. Such a $k$ exists by finiteness of the alphabet and the finite rule stencils. Partition the square into disjoint $k$-blocks. At most $o(L^2)$ blocks contain a matching violation, and only $O(L)$ sites are lost at the edge. Every remaining block contains a site different from any specified letter. Consequently every letter occupies at most $(1-\delta)L^2$ sites for a fixed $\delta>0$ on all sufficiently large sides. Some letter also occupies at least $L^2/a$ sites, where $a$ is the alphabet size. Its projector has total contrast at least $\delta L^2/a$. Choose one such letter on an unbounded subsequence if necessary.
 
-TQO-1 transfers the sharp word to the whole ground space: scalar compression of the letter projector equals its certain value in the given sharp vector, and positivity forces that value in every ground vector. If two different sharp words already minimize, a projector at a differing site violates TQO-1 directly. For the free positive matching reference with an uncharged vacuum over every legal word, restrictions of differently centred plane tilings give precisely this alternative. Boundary selection need not preserve any translated minimum; the trial-state proof only uses its perimeter cost. Projection to the physical tile alphabet ignores all gauge factors, decorations and ribbons. Robinson's hierarchical square tiles \cite{robinson} are the source of the matching layer. Robinson-type matching layers and fixed-point layers retain such an alphabet; the explicit parity markings and macrotile coordinates are described in \cite[Figure~8 and the lemma on cross rigidity (Lemma~46 in the journal numbering, Lemma~39 in arXiv version~5)]{cpw22} and \cite[Section~2.2]{fixedtiles}, respectively.
+TQO-1 transfers the sharp word to the whole ground space: scalar compression of the letter projector equals its certain value in the given sharp vector, and positivity forces that value in every ground vector. If two different sharp words already minimize, a projector at a differing site violates TQO-1 directly. For the free positive matching reference with an uncharged vacuum over every legal word, restrictions of differently centred plane tilings give precisely this alternative. Boundary selection need not preserve any translated minimum; the trial-state proof only uses its perimeter cost. Projection to the physical tile alphabet ignores all gauge factors, decorations and ribbons. Robinson's hierarchical square tiles \cite{robinson} are the source of the matching layer. Robinson-type matching layers and fixed-point layers retain such an alphabet; the explicit parity markings and macrotile coordinates are described in \cite[Figure~8 and Lemma~46 (cross rigidity, arXiv version~5)]{cpw22} and \cite[Section~2.2]{fixedtiles}, respectively.
 
 A nonconstant fixed-period word has two readings of positive limiting frequency; choose the projector onto a differing letter or patch. More generally, two sets of at least $\alpha L^2$ anchors whose readout values differ by at least $\eta>0$ give contrast at least $\alpha^2\eta^2L^2$, by the ordered-pair identity in the proposition. This proves the dense-signal assertion at its stated readout scope. Finally, a grid-line indicator is one on $n_L=\Theta(L^2/w(L))$ sites and zero elsewhere, with an unmarked fraction bounded below. Its total contrast is $n_L(1-n_L/|A_L|)\ge cL^2/w(L)$. A fixed readout collar changes only constants. The asserted grid bound follows.
 \end{proof}

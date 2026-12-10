@@ -1,0 +1,377 @@
+{
+  "sources": [
+    {
+      "usage": "toplevel",
+      "filename": "main.tex"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/.gitignore"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/AXIOMS.txt"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/Challenge/Defs.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/Challenge/DefsC3a.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/Challenge/DefsC3b.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/Challenge.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/comparator.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/lake-manifest.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/lakefile.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/lean-toolchain"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/README.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RECEIPT.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/Analysis.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/Audit.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/AuditC3a.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/AuditC3b.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/C1.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/C2.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/C3a.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/C3b.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/Comp.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/Defs.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/DefsC3a.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/DefsC3b.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/Diag.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/FiniteControl.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/Membership.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/MemTest.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/RegMachine.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/Solution.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/TwoCounter.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/Universal.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/RobustGap/Witness.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/scripts/audit.sh"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/scripts/compare_exports.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/scripts/gen_challenge.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/scripts/targets.txt"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/programs/finite_examples.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/programs/README.txt"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/boxes_exact.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/boxes_raster.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/layout_forward.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/layout_inverse.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/.gitignore"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/AXIOMS.txt"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/Challenge.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Audit.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Consistency.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Controller.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Countershift.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Definitions.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Histogram.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Layout.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Machine.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/PhysicalSeed.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Reduction.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/SeedEncoding.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Selector.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Solution.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/SpectralInputs.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/PlanarGap/Theorem.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/README.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RECEIPT.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/Analysis.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/C2.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/C3a.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/Comp.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/Defs.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/DefsC3a.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/DefsC3b.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/Diag.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/MemTest.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/Membership.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/RegMachine.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/Universal.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/RobustGap/Witness.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/STATEMENT-MISMATCHES.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/comparator.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/lake-manifest.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/lakefile.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/lean-toolchain"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/scripts/audit.sh"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/scripts/check_axioms.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/scripts/compare_exports.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/scripts/gen_challenge.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/scripts/targets.txt"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/boxes_exact.expected.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/boxes_raster.expected.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/layout_forward.expected.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/layout_inverse.expected.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/programs/finite_examples.expected.json"
+    }
+  ],
+  "spec_version": 1,
+  "texlive_version": "2025",
+  "process": {
+    "compiler": "pdflatex"
+  }
+}

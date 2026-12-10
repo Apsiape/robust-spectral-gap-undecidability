@@ -4,7 +4,7 @@ Proposition~\ref{prop:uniform} forces labels to move when the input varies in a 
 \subsection{The forest and the full table}
 Use the clocked two-counter compilation in Lemma~\ref{lem:forest}, with the input register assigned prime~$2$. The start coordinate is $(2^p,0)$ for input $p$ to the fixed interpreter. Move the accepting drain to the negative corner: in \emph{both} drain roles decrease $a$ until zero, then decrease $b$ until zero, and stop at $(0,0)$. Keep the roles distinct. Every intermediate transfer routine still terminates or overflows. At a valid macro entry the positive encoded counter increases strictly on every nonhalting step. Thus every finite-square vertex reaches one stop, each basin is a tree, and each basin contains its own drain comb through every coordinate. We use triples $(a,b,s)$ for a planar machine vertex with role $s$ and triples $(a,b,t)$ for spatial coordinates. Write these trees as $F_A,F_J$.
 
-Here are all terms of the new table; the tables in Section~\ref{sec:table} remain those used for Theorems~\ref{thm:A}--\ref{thm:random}. Set
+Here are all terms of the new table; the tables in Section~\ref{sec:table} remain those used for Theorems~\ref{thm:A} and~\ref{thm:B}. Set
 \[
  R=9,\quad K=\{0,\ldots,8\}^3,\quad k=(4,4,4),\quad
  \mu_{\rm imp}=\frac1{16},\quad x=y+k.
@@ -124,7 +124,10 @@ Let $\Omega$ be the bare ground state and $\psi$ an exact perturbed ground state
  1-|\langle\Omega,\phi\rangle|^2
  &\le\frac{2\eta(E_*+1)+2d_N}{(1-\eta)\mu_{\rm imp}}.\label{eq:imp-infidelity}
 \end{align}
-For the second bound, use $\Omega$ as a trial vector in the upper form bound and use the lower bound on $\phi$. Since $F\Omega=b\Omega$, the positive operator $F$ when $b=0$, or $I-F$ when $b=1$, is bounded above by $I-|\Omega\rangle\langle\Omega|$. Therefore
+For the second bound, use $\Omega$ as a trial vector in the upper form bound and use the lower bound on $\phi$.
+
+\Needspace{5\baselineskip}
+Since $F\Omega=b\Omega$, the positive operator $F$ when $b=0$, or $I-F$ when $b=1$, is bounded above by $I-|\Omega\rangle\langle\Omega|$. Therefore
 \begin{equation}\label{eq:imp-detector}
  |\langle\psi,F\psi\rangle-b|
  \le\frac{2\eta(E_*+1)+2d_N}{(1-\eta)\mu_{\rm imp}}+K_F{\mathcal J}.

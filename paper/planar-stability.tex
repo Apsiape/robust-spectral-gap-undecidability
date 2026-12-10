@@ -1,0 +1,155 @@
+\section{Planar Hamiltonian and stability}\label{sec:planar-spectrum}
+
+\subsection{The bare Hamiltonian}\label{sec:planar-bare}
+
+For now work on the logical square of side $L$. Adjoin two qubits in the classical $0,1$ basis at every site. Use the first on the path northwest--northeast--southeast and the second on northwest--southwest--southeast. Pin all unused qubits to zero. Each path has $2(L-1)$ bonds. Charge a wall when the adjacent bits are \textbf{equal}. The first $m=L-1$ bonds of each path have wall price $w=\kappa/100$. The remaining bonds, unused-spin errors and failed endpoint pins cost $10w$ each. Pin the two final spins to zero and the starting spins to $1-b_0$. At an internal site between two cheap bonds, flip the spin with matrix element $-t$ if its neighbors are different, with $t=w/100$. This is Hermitian and moves a wall by one bond. It preserves both endpoint spins, the numbers of cheap walls and every expensive wall. It never acts at a bend. Add this hopping to the classical controller and spin costs. Each path uses its own corner~qubit.
+
+Denote by $N$ the total number of spin faults, counting all walls, unused flips from zero and pin violations. On every basis word the absolute hopping row sum is at most $2t$ times the number of cheap walls. The inequality $2|uv|\le |u|^2+|v|^2$ therefore bounds the hopping in both form directions. If $b_0=1$ on the correct controller the unique spin minimum has no walls. If $b_0=0$ each correctly pinned path needs an odd number. There is one word for each pair of cheap wall locations, $1\le i,j\le m$, with no other faults. On their span the operator above the controller minimum is
+\begin{equation}\label{eq:planar-2}
+ 2wI-t(A_m\otimes I+I\otimes A_m),
+\end{equation}
+where $A_m$ is path adjacency with the missing end hops simply omitted. The subspace $P$ will mean that span or the unique no-wall line as appropriate. The notation also denotes its projection. The complement is invariant. A different controller costs at least $\kappa$, an expensive fault costs at least $10w$, and with only cheap faults the next allowed wall count exceeds the minimum by at least two. In the one-wall-per-path case $\sup H_0|_P\le 2w+4t$ and $\inf H_0|_{P^\perp}\ge 4(w-2t)$, after scalar subtraction. In the no-wall case the corresponding bounds are 0 and $2(w-2t)$. In both cases the isolation exceeds $w$.
+
+All terms so far are local bulk and fixed open-face rules. Here is an explicit single-table implementation. Pass to physical side $L+2$ and use the center of each $3\times3$ translate as one logical site. Give every site a flag with value 1 for a logical site, 0 for exterior. In each table give value 1 a price $-10M$ at the center and $M$ at each other position. Thus the correct flags are unique with cost at least $M$ per error. At each of the nine positions charge one for a nonblank tuple of remaining registers if the flag is zero, using one specified basis tuple as blank.
+
+The spin, selector, corner transport and letter checks can be anchored at each logical center using its neighbors, inferring the four sides from neighboring flags. Use each bond once. Test the onward antidiagonal, the diagonal predecessor for both channels, and the southeast beam successor within the same square. Hopping uses the centered triple. Missing-neighbor tests use the center's flags as intended. For example use the top rule exactly at a present center with absent north neighbor, and require both horizontal neighbors present for a flip on that row. On inconsistent flag patterns use bounded local rules diagonal in the flags. For instance, omit a term when its prescribed local pattern is inconsistent and keep every allowed centered flip with its Hermitian conjugate. This is a single translated square table.
+
+To compare on arbitrary words, first use the ideal Hamiltonian on the centers and pin every exterior tuple with its actual positive multiplicity, \textbf{independently} of the flags. In a fixed wrong-flag block only a bounded number of bounded terms per wrong flag differ from this comparison apart from the large flag cost. Their total norm is at most $C$ per flag, uniformly in $p$. Take $M>C+2$. This proves the same isolation on the whole space. In subsequent estimates extend $D$ by one per wrong flag and per nonblank exterior tuple. In particular the bare operator after the common scalar subtraction satisfies
+\begin{equation}\label{eq:planar-3}
+ H_0\ \ge\ D+(w-2t)N.
+\end{equation}
+Here $D,N$ always evaluate the ideal geometry on the corresponding basis word, even for wrong flags. They are diagonal. The physical side is henceforth understood to include the fixed collar, and $L$ still denotes the logical side. This use of a fixed collar changes neither eventual definition.
+
+\subsection{Patch estimates for the enlarged words}\label{sec:planar-spin-count}
+
+Choose any basis word $u$ in $P$. For a general basis word $v$, with orientation and physical clipping included as before,
+\begin{equation}\label{eq:planar-4}
+ \|c_r(v)-c_r(u)\|_1\le C Z^d(1+r)^d(1+D(v)+N(v)),\qquad
+ Z=2+a+\kappa^{-1}.
+\end{equation}
+Moreover the number of distinct patches in the union of the words in $P$ is at most $C Z^d(1+r)^d$.
+
+\begin{proof}
+Work against one real patch function bounded by one. First correct the flag, exterior tuple and unused-spin errors. A changed site costs at most $2(2r+1)^2$ in the sum. Use the ideal geometry in all further comparisons, as in \eqref{eq:planar-3}. For centers whose patches miss both paths, the two spin fields seen are blank. Their sum is a translated test of the controller, restricted by the clipped geometry. Formally send each exterior center to the nearest logical center by clamping its two coordinates, retaining its offset in $\{-1,0,1\}^2$. Each possible offset has at most one preimage at a given logical center. A logical patch of radius $r+3$ with exterior marks determines the presence of that preimage, which of its sites are in the collar or beyond it, and whether it meets the logical boundary. This gives at most nine bounded tests to which \eqref{eq:planar-1} applies.
+
+It remains to handle centers whose patches meet a path. Temporarily blank the selector, beam and answer transport on \textbf{both} words, at total cost at most $C(1+r)^2((1+a)^2+1+D/\kappa)$ by Section~\ref{sec:planar-selected-count}. Put $r'=2r+6$ and use Section~\ref{sec:planar-histogram} with this radius. Write $Q=P_{k+1}$ for its odd period. For $L\le10BQ$ with $B$ as in Section~\ref{sec:planar-normal} use the area bound. Otherwise remove the two end intervals of length $BQ+2r'$ per side, counting corner overlaps just once. Each remaining center is in one straight band, at one of at most $r+2$ normal depths including the collar. All required sites of the controller are within depth $r'$.
+
+At each depth remove the tangent coordinates within $r'$ of one of the at most $(1000Q+1)F$ uncertified normal lines of Section~\ref{sec:planar-normal}. Here $F\le D(v)$ counts letter failures. Remove also the coordinates within $r'$ of any wall on this side in \textbf{either} word, including expensive walls. There are at most $N(v)+2$ such walls. Use identical deletions in both sums. Thus the number removed per depth outside the end intervals is at most
+\[
+          (2r'+1)((1000Q+1)F+N(v)+2).
+\]
+The remaining intervals number at most one plus this quantity. On each one, the patches see by Lemma~\ref{lem:planar-strips} a common periodic strip up to tangent phase, with the actual signs of the open faces fixed, and one uninterrupted alternating spin string. The other spin is fixed there. The deleted neighborhoods ensure the same statements throughout the window of each center, up to the two run endpoints. A pin error can choose an orientation but creates no additional change of orientation along an alternating run.
+
+For any tangent phase and either orientation the ordered pairs of array phase and spin parity visit exactly the same $2Q$ possibilities in $2Q$ steps, since $Q$ is odd. This holds for the entire window, whose entries are determined by that pair at the center and the depth. Each run sum differs from its length times the same mean by at most $4Q$ for either word. Adding these costs, the deletions, the end bands of area $O((1+r)(BQ+r'))$ and the earlier blanking costs proves \eqref{eq:planar-4} by $Q\le C(1+r')^3$. Taking the supremum over the initial test finishes the histogram assertion.
+
+For the complexity bound, each clipped controller patch, including those centered in the exterior collar, has polynomially many possibilities by Section~\ref{sec:planar-selected-count} and the clamping description. On either path a window sees at most two intervals of the path, each having length at most $2r+1$. On each such interval the entry orientation and either the single wall position or its absence determine all spins. This adds at most a fixed power of $1+r$ possibilities for the two paths together. The remaining registers are fixed.
+\end{proof}
+
+\subsection{Stability on the whole Hilbert space}\label{sec:planar-stability}
+
+Write $V$ for a common local perturbation of norm $\epsilon$ in the current units and $W$ for its translated sum. We show that for
+\begin{equation}\label{eq:planar-5}
+                    \epsilon<c Z^{-d}
+\end{equation}
+with fixed constants, the lowest $\operatorname{rank}P$ levels stay isolated along $H(s)=H_0+sW$, $0\le s\le1$. The proof also controls the transported operator on the whole space.
+
+We use Nachtergaele, Sims and Young \cite[Theorem~3.1 and equations~(3.23) and~(3.70)]{nsy}. The projection transport is the finite-dimensional spectral-flow argument of Bachmann, Michalakis, Nachtergaele and Sims \cite[Proposition~2.4]{bmns}. We give its filter and the local comparison explicitly, following the cubic stability argument of Section~\ref{sec:stability}.
+
+On any interval from zero with separation above $w/2$ set $h=w/4$. Choose a real even $C^\infty$ function $\phi$ supported strictly inside $(-1,1)$, equal to one near zero. In the eigenbasis of $H(s)$ apply energy-difference multipliers
+\[
+             i(1-\phi(\omega/h))/\omega,\qquad \phi(\omega/h)
+\]
+to each translated $V_x$, getting $G_x(s),B_x(s)$ respectively, with the first multiplier zero at zero and $\omega=E_a-E_b$ in entry $ab$. Both operators are Hermitian. Put $U'=i(\sum_xG_x)U$, $U(0)=I$. Between distinct sides of the band cut the first multiplier is $i/\omega$. Differentiating $[H,P(s)]=0$ gives $P'_{ab}=-(P_{bb}-P_{aa})W_{ab}/\omega$ there, and $P(s)^2=P(s)$ gives zero derivative within each part. The derivative exists by the finite-dimensional contour formula locally along the isolated interval. Thus $P'=i[\sum G_x,P(s)]$ and $P(s)=UPU^*$. The commutator $i[H,G_x]$ cancels $1-\phi$ times $V_x$ entrywise. Hence
+\[
+ (U^*H(s)U)'=\sum_x X_x,\qquad X_x=U^*B_xU,\qquad [X_x,P]=0 .
+\]
+No separation of individual levels inside the band is used.
+
+\begin{lemma}[Locality for a cropped interaction list]\label{lem:planar-crop}
+Use any finite list of the physical translates, each taken at most once. A term has its full declared square support even when its matrix acts trivially on a factor. For a listed term $x$ let $Q_x$ be this support and $Q_x(r)$ its closed distance-$r$ neighborhood in the physical board. Define $X_x^{[r]}$ by repeating \textbf{both} filters at all parameters and the parameter evolution with only the terms whose supports lie in $Q_x(r)$. Tensor identities on unused sites. For any fixed integer $M_1\ge1$, put $\nu=M_1+6$, $q=\nu+6$. There are constants independent of the list, volume, program and $s\in[0,1]$ such that for $K=C_q\epsilon h^{-q-1}$ sufficiently small,
+\begin{equation}\label{eq:planar-6}
+ \|X_x-X_x^{[r]}\|\le K_1(1+r)^{-M_1},\qquad
+ \|X_x^{[0]}\|\le K_1,\qquad K_1=C'_q K\le C\epsilon Z^{d_1}.
+\end{equation}
+Every crop depends only on its translated list, the marked term and the common filter. This lemma needs \textbf{no gap on any list}, even the original one. Only the preceding projection identity uses a gap.
+
+\end{lemma}
+\begin{proof}
+Use the Fourier convention $\widehat b(\omega)=\int b(t)e^{it\omega}\,dt$. Let $\widehat b=\phi$ and put $g(t)=\int_t^\infty b(u)\,du$ for $t>0$, extending oddly to $t<0$. Then $b$ is Schwartz and $g'=\delta_0-b$ in distributions because $\int b=1$. The two filters are time integrals of $e^{itH}V_xe^{-itH}$ against $g(ht)$ and $h b(ht)$. The kernels are integrable, with absolute moments of order $j$ bounded by $C_j h^{-j-1}$ and $C_j h^{-j}$ respectively. This construction gives the filter also at degeneracies and proves continuous dependence on $s$ by dominated convergence.
+
+We recall the precise estimates used from the cited locality theorem. For a weight $F_0$ summable uniformly in the first site and satisfying
+$\sum_z F_0(d(x,z))F_0(d(z,y))\le C_F F_0(d(x,y))$,
+bound an interaction by
+\[
+   J=\sup_{s,u,v}\frac{\sum_{T\ni u,v}\|\Phi_T(s)\|}{F_0(d(u,v))}.
+\]
+Theorem~3.1 of \cite{nsy} gives the commutator bound
+\[
+ C\|A\|\|B\|e^{C J |t-s|}\sum_{u\in D_1,v\in D_2}F_0(d(u,v))
+\]
+for disjoint supports $D_1,D_2$, with an observable evolved from one endpoint to the other and an observable on the other support. For overlapping supports use $2\|A\|\|B\|$. The weights $(1+d)^{-\nu}$ with $\nu>2$ and their products with $e^{-c d}$ qualify on every subregion of the square lattice. In the convolution at least one distance is at least half the separation, the other polynomial factor is summable, and the exponential factors multiply to at most the desired exponential. All interactions here are norm continuous in the evolution variable. In a comparison of evolutions the norm difference on $A$ is bounded by the integral of the sum of commutator norms of individual generator differences with the second evolution of $A$ from the final endpoint to the integration point. This is the comparison identity \cite[Eq.~(3.70)]{nsy}, obtained by differentiating the composition of the two evolutions with a moving intermediate endpoint. The bound is independent of the generator’s sign.
+
+First fix $s$ and use physical time. The finite-range terms have uniformly bounded $J$ for the exponential weight, also on every sublist, since each site lies in at most nine translates and the unscaled table norm is uniformly bounded. For two lists differing only outside the common radius-$r$ crop about $x$, all differing terms have distance at least $r-O(1)$ from $Q_x$. At distance $j$ there are at most $C(1+j)$ centers. The commutator comparison and summation of the exponential tail give
+\[
+ C\epsilon (1+r)^2 e^{v|t|-c r}
+\]
+for the difference of the two physical evolutions of $V_x$, with fixed $c,v>0$ after adjusting constants for small $r$ and the time integral. For $|t|\le cr/(2v)$ this is exponentially small in $r$, and otherwise use $2\epsilon$. Integrate the latter bound by the $q$th moment and the former by the zeroth. For each filter the crop error is at most $K(1+r)^{-q}$, increasing the constant for $r=0$ using $h\le1$. The same bound, with a fixed factor, holds for its shells, defined as crop zero and then differences of consecutive crops. These finite-volume sums telescope exactly. Each shell of index $j$ at $y$ is supported in $Q_y(j)$.
+
+For the evolution in $s$ the generator is a sum of the $G_y$ shells. A fixed pair of sites at separation $d$ is covered by at most $C(1+j)^2$ possible centers at radius $j$, and coverage requires $2j+2\ge d$. Consequently the interaction norm for $(1+d)^{-\nu}$ is bounded by
+\[
+ C K\sup_d(1+d)^\nu\sum_{2j+2\ge d}(1+j)^{2-q}\le C_q K.
+\]
+Aggregate equal supports by addition, or use the triangle inequality. Choose the smallness threshold so this norm is at most one on every list. The parameter interval has length at most one, so the exponential factor of the commutator estimate is uniformly bounded.
+
+Compare the full and radius-$r$ lists for $r\ge64$. Replace $B_x$ in both by the common crop at $\lfloor r/8\rfloor$, at error $C K(1+r)^{-q}$. Call it $A$. Its norm is at most $C\epsilon$ and its support has size $C(1+r)^2$ or less. In the generator comparison, centers at distance $d\le r/2$ from the marked center have identical filtered crops through $\lfloor r/4\rfloor$ since all the underlying lists agree there. Their total norm difference is at most $C K(1+r)^{2-q}$. Absent centers in a list are counted as zero. At $d>r/2$ the shells with $j\ge d/4$ contribute at most
+\[
+ C K\sum_{d>r/2}(1+d)\sum_{j\ge d/4}(1+j)^{-q}
+ \le C_q K(1+r)^{3-q}
+\]
+by the trivial commutator estimate, using $\|A\|\le C$. For $j<d/4$ the separation of supports from $A$ is at least a fixed positive multiple of $d$ since $d>r/2$ and the original support radius is one. Apply the parameter commutator estimate with at most $C(1+j)^2$ sites in a shell support. The remaining integral is bounded by
+\[
+ C K(1+r)^2\sum_{d>r/2}(1+d)^{1-\nu}
+                      \sum_{j\ge0}(1+j)^{2-q}
+ \le C_q K (1+r)^{4-\nu}.
+\]
+These bounds prove \eqref{eq:planar-6}. For the initial radii use the uniform zeroth moment of the $B$ filter and unitarity. One can take $d_1=q+1$ since $h^{-1}\le C Z$. Finally every step defining a crop uses sums, functional calculus by these kernels and a finite initial value problem on its own list. A translation identifying two marked lists intertwines each operation, including all intermediate parameter values. Scalars of the bare operator drop out of physical evolution. Thus there is exact covariance, including clipped lists, independently of a gap.
+\end{proof}
+
+\begin{proposition}[Planar whole-space comparison and isolation]\label{prop:planar-form}
+Take a logical square as in Proposition~\ref{prop:planar-controller}, with $H_0$ scalar-normalized as in \eqref{eq:planar-3}. Let $D$ be the diagonal controller excess and $N$ the diagonal spin fault count, $Z=2+a+\kappa^{-1}$, $w=\kappa/100$, and $P$ the bare lowest projection from Section~\ref{sec:planar-bare}. For any common Hermitian shift of the physical $3\times3$ table satisfying \eqref{eq:planar-5}, there are continuous unitaries $U(s)$ with $U(0)=I$ and real scalars $e(s)$ such that
+\begin{equation}\label{eq:planar-7}
+ \pm\big[U(s)^*H(s)U(s)-e(s)I-H_0\big]\le C\epsilon Z^{d_2}(I+D+N)
+\end{equation}
+as forms for all $s\in[0,1]$. The constants are independent of the seed and size. The lowest $\operatorname{rank}P$ levels remain separated from the rest by more than $w/2$ throughout the path, with projection $U(s)PU(s)^*$.
+\end{proposition}
+
+\begin{proof}
+Work first on the interval from zero on which the separation exceeds $w/2$, so that the filtered transport identity applies. For diagonal matrix elements telescope the crops of \eqref{eq:planar-6}, dephasing in the product basis. Each increment is a single function of the local word and its cropped placement, with norm bounded by $C K_1(1+r)^{-M_1}$. Subtract its summed value in $u$. By \eqref{eq:planar-4} the integrated diagonal error in either form direction is at most $C K_1 Z^d(I+D+N)$ for $M_1$ large enough. Terms may be indexed just at physical centers with a full table, by including that fact in the clipped type.
+
+For the off-diagonal part let $Y_x=X_x-\operatorname{diag}X_x$, and similarly $Y_x^{[r]}$. A good patch is one occurring at this cropped type in a band basis word, with no cheap wall in or touching the operator support. Take a fixed extra one-site collar for inspecting this condition. A strictly local operator on the core cannot then change that word into another band word. Indeed a change of wall location flips the intervening interval whose first or last changed spin touches the old wall. Since $X_x$ reduces $P$, the column of $Y_x^{[r]}$ at every such patch has norm at most $2K_1(1+r)^{-M_1}$. Apply the crop to an actual witnessing word. Its off-diagonal column lies in $P^\perp$ and the exact operator has zero component there. Translation of the crop gives the bound simultaneously on all good local columns. The outside tensor factor is identity. If $G_{x,r}$ projects onto their local span, Cauchy--Schwarz and patch complexity give
+\[
+ \|Y_x^{[r]}G_{x,r}\|\le C K_1 Z^d(1+r)^{d-M_1}.
+\]
+For clarity, take a good patch to include the entire fixed collar just used, with exterior marks wherever clipped. Then $G_{x,r+1}\le G_{x,r}$ as diagonal projections on the full space, by restriction of a witnessing band word. Write
+\[
+ T_{x,r}=(I-G_{x,r})Y_x^{[r]}(I-G_{x,r}).
+\]
+Pinching is norm contractive. The column estimate and its adjoint, together with \eqref{eq:planar-6}, give
+$\|Y_x-T_{x,r}\|\le C K_1 Z^d(1+r)^{d-M_1}$.
+In the telescope $Y_x=T_{x,0}+\sum_{r\ge0}(T_{x,r+1}-T_{x,r})$, the initial term is bounded in both form directions by $\|T_{x,0}\|(I-G_{x,0})$. Each difference annihilates \textbf{$G_{x,r+1}$} on both sides since both of its summands do. Thus
+\[
+ \pm(T_{x,r+1}-T_{x,r})
+ \le C K_1 Z^d(1+r)^{d-M_1}(I-G_{x,r+1}).
+\]
+For a fixed radius $j$ membership in the good list is a function of the translated clipped patch. Use a constant extra collar to specify the presence of the central table and the cheap-bond geometry. In the reference word $u$ at most $C(1+j)^2$ of the listed centers are excluded, because every excluded center must see one of its at most two walls. For any word $v$ the count of exclusions therefore satisfies
+\[
+ \sum_x (I-G_{x,j})(v)
+ \le C(1+j)^2+\|c_{j+c_0}(v)-c_{j+c_0}(u)\|_1
+ \le C Z^{d'}(1+j)^{d'}(1+D(v)+N(v))
+\]
+with a fixed collar $c_0$, by \eqref{eq:planar-4}. This is also a diagonal form inequality. Apply it with $j=0$ and then $j=r+1$. Choosing $M_1>d+d'+3$, increased also for the diagonal sum, makes the norm coefficients times these bounds summable. In a fixed volume the crops eventually contain the whole list and the same column estimates give the limit exactly. Integrating from zero to $s$ and adding the diagonal comparison gives \eqref{eq:planar-7}, with $e(s)$ the integrated scalar. The form estimate uses the entire columns of the local operators. The number of good patches bounds the dimension factor.
+
+By \eqref{eq:planar-3}, $I+D+N\le I+2H_0/w$. Take \eqref{eq:planar-5} strong enough that the coefficient in \eqref{eq:planar-7} is below $w/100$. By min--max and the bounds following \eqref{eq:planar-2}, the band separation then exceeds $w/2$ strictly, with room to spare. The uniform strict margin and continuity extend the transport and comparison to the entire path.
+\end{proof}
+
+When the controller selects the no-wall branch, Proposition~\ref{prop:planar-form} gives a simple ground state with a gap greater than $w/2$. In the two-wall branch it gives the isolated band used in the next section.

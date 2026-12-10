@@ -1,0 +1,59 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "PlanarGap.Solution",
+  "theorem_names": [
+    "PlanarGap.interpreter_spec",
+    "PlanarGap.stoppedWithin_sound",
+    "PlanarGap.stoppedWithin_complete",
+    "PlanarGap.terminalAnswer_correct",
+    "PlanarGap.terminalAnswer_eventually",
+    "PlanarGap.haltingUndecidable",
+    "PlanarGap.register_selects",
+    "PlanarGap.register_answer",
+    "PlanarGap.threshold_primrec",
+    "PlanarGap.selectorGapDen_primrec",
+    "PlanarGap.sizeParam_primrec",
+    "PlanarGap.levelSide_step",
+    "PlanarGap.level_terminates",
+    "PlanarGap.address_in_macro",
+    "PlanarGap.answer_in_macro",
+    "PlanarGap.selectorGap_eq",
+    "PlanarGap.selector_excess",
+    "PlanarGap.computableCountershift",
+    "PlanarGap.decode_checked",
+    "PlanarGap.familyExact",
+    "PlanarGap.familyBound",
+    "PlanarGap.noSeparatorOfReduction",
+    "PlanarGap.indexReduction",
+    "PlanarGap.openSquareInseparability",
+    "PlanarGap.observationPeriod_polynomial",
+    "PlanarGap.histogramConsistency",
+    "PlanarGap.bareTable_hermitian",
+    "PlanarGap.bareTable_entryValue",
+    "PlanarGap.entryDenominator_pos",
+    "PlanarGap.seedDenominator_pos",
+    "PlanarGap.seedNumerators_le",
+    "PlanarGap.seedValue_eq_fraction",
+    "PlanarGap.bareSeed_norm_bound",
+    "PlanarGap.physicalScale_large",
+    "PlanarGap.scaledSeed_hermitian",
+    "PlanarGap.scaledSeed_norm_bound",
+    "PlanarGap.seedCoordinates_primrec",
+    "PlanarGap.seedCoordinates_realizes",
+    "PlanarGap.physicalSeed_verified",
+    "PlanarGap.seedSpectraOfBandInputs",
+    "PlanarGap.namedInputsConsistent",
+    "PlanarGap.inseparabilityFromSpectralInputs",
+    "PlanarGap.inseparabilityFromLocalTable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

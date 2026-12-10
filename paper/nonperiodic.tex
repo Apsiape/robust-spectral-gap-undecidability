@@ -11,7 +11,9 @@ connected subgraph of $C$, and every edge of $C$ joins two vertices of one
 fibre or of two fibres over adjacent tree vertices. An edge of the second
 kind \emph{realizes} that tree edge. Deleting a tree edge splits
 $\mathcal T$ into two subtrees; the union of the fibres over either one
-is a \emph{bank} of that edge. A \emph{chart of resolution $n$} is a tile
+is a \emph{bank} of that edge.
+
+A \emph{chart of resolution $n$} is a tile
 word whose decoded wiring carries the controller on a logical $n$-by-$n$
 square, with its logical rows and columns on $n$ readable horizontal and
 $n$ readable vertical grid lines. Its \emph{logical trial} is the finite
@@ -127,13 +129,12 @@ $|e|\le J$ give
  \tr(H_L\sigma_L)-E_L\le2J(L^2-a_L)+2sL.
 \]
 The trial state $\sigma_L$ bounds the priced minimum, while the
-word $u$ has bare energy at least $E_L$. This is \eqref{eq:line-price}.
+word $u$ has compressed energy at least $E_L$, where $H_L|_u$ means compression to its tile-word block. This is \eqref{eq:line-price}.
 Use $L^2-a_L\le2(R-1)L$ for the chart ceiling.
 Above the displayed threshold the excess is greater than $L$, hence
 greater than $\omega_{\rm win}$ when $L\ge \omega_{\rm win}$.
 
-Block diagonality lets one choose a zero-marker word from $\sigma_L$
-with bare energy no higher than its mean. Its count vector differs
+Dephase $\sigma_L$ in the tile-word blocks. The table energy and the zero marker expectation are unchanged, and the correction changes the energy by at most $2sL$. A zero-marker word in the dephased mixture then has compressed energy no greater than its mean. Its count vector differs
 from that of $t_L$ by at least $M_L(t_L)$ in $\ell^1$ norm.
 Its excess is only $O(L)$, so the pattern-count comparison fails
 when $M_L(t_L)/L$ is unbounded.
@@ -198,8 +199,9 @@ zero-density hypothesis of part \textup{(b)} for the bare charts
 represented within $O(1)$ of the minimum, and part \textup{(b)} gives
 the ceiling $b_{\rm line}+(4J(R-1)+2s+1)/(\lambda a_{\rm line})$.
 For \textup{(c)} fix a computable positive price $\lambda F$ below the tolerance; under it an accepting chart in the window has bounded resolution, and the
-ceiling is then computable. Run the finitely many logical trials of all
-resolutions through the ceiling and answer halting exactly when one
+displayed bound is a computable real. Compute a strict integer upper
+bound by certified approximation. Run the finitely many logical trials
+of all resolutions through that integer and answer halting exactly when one
 accepts. An accepting trial certifies halting, so the answer is correct
 on nonhalting inputs. On a halting input a surviving switch keeps an
 accepting chart within the window at every sufficiently large size; by

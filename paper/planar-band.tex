@@ -1,0 +1,102 @@
+\section{The two-wall band}\label{sec:planar-band}
+
+\begin{theorem}[Two-wall dense spectral window]\label{thm:planar-dense-window}
+There are fixed constants $c,d>0$ such that the following holds for every fixed seed and common Hermitian shift of its physical table satisfying \eqref{eq:planar-5}. On logical squares in the two-wall branch of Proposition~\ref{prop:planar-controller}, put $m=L-1$. The lowest band of $H(1)$ has rank $m^2$ and is separated from the remainder by more than $w/2$. As $L$ tends to infinity along such squares, the spectrum in this band becomes arbitrarily dense on $[E_0(L),E_0(L)+t\gamma/2]$, with $E_0(L)=\min\operatorname{spec}H(1)$ and a fixed $\gamma>0$. Here $t=w/100$ is the bare hopping strength.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:planar-form} gives the isolation and identifies the rank-$m^2$ band with the transported bare span. We prove the asserted density in three steps.
+
+\subsection{What locality gives in wall coordinates}\label{sec:planar-wall-coordinates}
+
+Work in \eqref{eq:planar-2}, identifying a bare band word with $(i,j)$, and divide energies by $t$ after removing scalars. Denote compression to $1,\ldots,m$ by $J_m$ (a principal submatrix, with no wrapping). The transported band, up to a scalar, has the form
+\begin{equation}\label{eq:planar-8}
+ J_m B^{(1)}\otimes I+I\otimes J_m B^{(2)}+E_m .
+\end{equation}
+Here for either edge
+\[
+ B=-A_{\mathbb Z}+\sum_{\ell\ge1}K_\ell .
+\]
+The increments are Hermitian, periodic with nested periods $q_\ell$, and of propagation at most $C(1+\ell)$, with
+\begin{equation}\label{eq:planar-9}
+ q_\ell,\ R_\ell\le C Z^d(1+\ell)^d,\qquad
+ \|K_\ell\|_{\rm row}\le\delta_\ell,\qquad
+ \pm E_m\le\sum_{\ell\ge1}\delta_\ell
+  (D_{m,R_\ell}\otimes I+I\otimes D_{m,R_\ell}).
+\end{equation}
+The row norm here is maximum absolute row sum. $D_{m,R}$ indicates distance at most $R$ from either end. For \textbf{any fixed sufficiently large} exponent $b$ we can arrange $\delta_\ell=C_b\epsilon Z^{d_b}(1+\ell)^{-b}$ by choosing the filter estimate with a correspondingly large fixed exponent. The powers for the periods and end lengths are independent of $b$. The two operators $B^{(1)},B^{(2)}$ are defined once for the program and the perturbation. \textbf{Neither depends on $L$.} We give the construction and the bounds, including the convention for a board shorter than a single period.
+
+Let $W_{x,\ell}$ be the integral over $0\le s\le1$ of $X_x^{[\ell-1]}-X_x^{[\ell-2]}$, starting at $\ell=1$ with the second term zero. Each has norm at most $\eta_\ell=C\epsilon Z^{d_1}(1+\ell)^{-M_1}$ before division by $t$. It acts on a crop of radius at most $\ell+2$ and by Lemma~\ref{lem:planar-crop} is a common operator on each translated identical cropped list. Use longitudinal coordinate increasing from the northwest corner on both paths, with wall $i$ between spin sites $i-1$ and $i$. Before that wall the spin at coordinate $z$ is the pinned starting bit plus $z$ modulo two. From $i$ onward it is its complement. The bend and final pinned section have a fixed continuation, independent of the cheap wall location. In particular the two paths use different factors at the common site.
+
+Set $a_\ell=20(1+\ell)$, take the least $k$ with $P_k>10(a_\ell+1)$ and put $p_\ell=P_{k+1},\ q_\ell=2p_\ell$. By Lemma~\ref{lem:planar-strips} and Section~\ref{sec:planar-selected-count} use the infinite periodic north and west strips to depth $a_\ell$ with their physical collar, unused qubits and fixed geometry. A center in the strip has exactly the list of terms whose declared squares lie in its crop and in the half-plane. The same list occurs at every sufficiently distant ordinary position on every sufficiently large finite board. Enlarge the end allowance to
+\[
+                 R_\ell=100(10^4p_\ell+1+a+d_{\rm ans}+a_\ell+q_\ell)
+\]
+rounded up, where $10^4$ is the band width factor in Section~\ref{sec:planar-normal} and $d_{\rm ans}$ is the answer transport length. This dominates the depth, all support displacements, the end exclusions of Lemma~\ref{lem:planar-strips} with the finite decorations, and the short-board threshold. One can increase the fixed factor to cover any fixed collar convention. The period and radius satisfy \eqref{eq:planar-9} by \eqref{eq:planar-1a}, and divisibility is automatic. For each $\ell$ use the infinite strips even if the particular board under consideration has no ordinary positions at that scale.
+
+\textbf{Off-diagonal entries.} To connect words with different positions $i,i'$ on a path, the crop must contain every spin in the interval $[\min(i,i'),\max(i,i'))$, because the operator outside the crop is identity. Thus $|i-i'|\le 2(\ell+2)+1$, and for each such move at most $C(1+\ell)^2$ centers can contribute. A move on both paths requires the crop to contain changed spins on both perpendicular sides, hence both old and new wall positions on both paths are within $a_\ell$ of the junction. There are at most $C(1+\ell)^2$ displacement pairs from a fixed word.
+
+For one edge alone, extend the above two alternating strings to a wall at any integer $i$ on the infinite strip. Define the $(i',i)$ entry for $i'\ne i$ by summing the finite set of possible local matrix elements of $W_{x,\ell}/t$, evaluated on these strings for the two positions. Sites outside each crop agree for every contributing move. No infinite tensor product is needed. The reverse entry is its conjugate. Translation by $q_\ell$ preserves the background and the two spin words, so the entries are periodic. The propagation bound follows from the interval condition. If the moved wall on the finite board is farther than $R_\ell/2$ from both ends, all contributing terms for that move are present in exactly this geometry and none sees the other path. This proves equality with the compressed infinite entry there. Any discrepancy has both endpoints within the enlarged exceptional set since displacements are at most $a_\ell$. The sum of absolute values per row of all these contributions and discrepancies is at most $C(1+\ell)^4\eta_\ell/t$.
+
+\textbf{Diagonal entries.} Denote the summed, unscaled diagonal of shell $\ell$ on a finite board by $f_m(i,j)$. One step of either coordinate changes one spin. Consequently all first differences are at most $C(1+\ell)^2\eta_\ell$. In an ordinary region the first difference for one edge depends only on its own position. Define its value $g(i)$ on the infinite strip by the same finite sum of changes for a step $i\to i+1$. It is $q_\ell$-periodic. We prove it has exactly zero mean.
+
+Group the terms seeing the path by tangent coordinate $z$ of their center and sum over the finitely many normal coordinates within range. Terms missing the path can be ignored. Write $F_i(z)$ for the resulting grouped diagonal at wall $i$. For $z<i-c$ and $z\ge i+c$ with $c=3(\ell+2)$ it equals respectively $F^-(z)$ and $F^+(z)$ for the two pure backgrounds. Translation by $p_\ell$ interchanges those pure strings because $p_\ell$ is odd, so $F^+(z)=F^-(z+p_\ell)$ and both have period $q_\ell$. Also $F_{i+q_\ell}(z+q_\ell)=F_i(z)$. The sum of $g$ over $q_\ell$ steps equals the finite difference sum of $F_{i+q_\ell}-F_i$, since only finitely many terms change. Truncate both sums at common far endpoints outside the changing region. The middle windows $[i-c,i+c)$ and its translate contribute identical totals. The change in the left pure sum is a full $q_\ell$-period of $F^-$, and the change in the right pure sum is minus a full period of $F^+$. They cancel. This proof does not impose any sign symmetry on a single step.
+
+Let $b_\ell(0)=0$ and take $b_\ell(i+1)-b_\ell(i)=g(i)$ on $\mathbb Z$. It is periodic and bounded by $C q_\ell(1+\ell)^2\eta_\ell$. Use $b_\ell/t$ as the diagonal of $K_\ell$ for the corresponding edge. Subtract the two unscaled primitives from $f_m$. For $m>2R_\ell+2$ the result is constant on the rectangle of positions farther than $R_\ell/2$ from either end, since all internal single-step differences vanish. Remove that scalar. Elsewhere walk to the rectangle in at most $2R_\ell+4$ steps. The one-step bound for the actual diagonal and both primitives bounds the residual by $C(1+R_\ell+q_\ell)(1+\ell)^2\eta_\ell$. For $m\le2R_\ell+2$ every position has distance at most $R_\ell$ from an end, counting distances from sites $1,m$. Remove the value after subtraction at one word and walk at most $2m$ steps. This gives the same bound including this short case. In particular \textbf{no infinite increment is dropped}. The scalars are summable for fixed $m$, since the actual sum is at most the number of centers times $\eta_\ell$ and the primitives have the bounds just given.
+
+Divide the remaining terms by $t$. In a Hermitian matrix supported on exceptional rows and columns, the absolute row-sum bound $c$ gives the form bounds $\pm E\le c$ times the projection on those rows by $2|uv|\le|u|^2+|v|^2$. Here that projection is bounded by the sum of the two coordinate end projections in \eqref{eq:planar-9}. Together the estimates give \eqref{eq:planar-8}--\eqref{eq:planar-9}, absorbing the specified polynomial factors and $t^{-1}$ into $\delta_\ell$. The infinite row sums and the end bounds converge absolutely once $M_1$ is fixed sufficiently large. The choice of the two operators therefore works simultaneously for every volume in the two-wall regime.
+
+\subsection{Periodic approximants, with complex hopping}\label{sec:planar-periodic}
+
+We prove the one-dimensional estimate needed for \eqref{eq:planar-8}. We use ordinary Floquet decomposition on $\mathbb Z$, obtained by Fourier transforming the period-cell index. For a periodic Hermitian operator of propagation $d'$ and period $q$, its spectrum is the union of at most $q$ closed intervals, the ranges of its ordered fiber eigenvalues on the circle. A minimizing Bloch wave exists. We normalize the cell mean of its squared modulus to one.
+
+Write $B_n=-A_{\mathbb Z}+\sum_{\ell\le n}K_\ell$, $e_n=\min\operatorname{spec}B_n$, and $q_0=1$. We prove uniformly in $n$ that
+\begin{equation}\label{eq:planar-10}
+ \tfrac12\le|\psi_i|\le 2,\qquad
+ c_1\sum_i|f_{i+1}-f_i|^2
+ \le \langle\psi f,(B_n-e_n)\psi f\rangle
+ \le c_2\sum_i|f_{i+1}-f_i|^2,
+\end{equation}
+for a minimizing Bloch solution $\psi$ and all finitely supported complex $f$. The cell versions hold with any twisted boundary for $f$ and any multiple of the period. Constants can be taken absolute. We provide the proof, since closeness in operator norm to a free hopping matrix alone would not imply \eqref{eq:planar-10}.
+
+Suppose first that $\psi$ is a minimizing wave with $||\psi_i|-1|$ and $|\psi_{i+1}-\psi_i|$ uniformly small. Put $C_{ij}=-\overline{\psi_i}(B_n)_{ij}\psi_j$ for $i<j$. By the eigenvalue equation the real part of the transformed form contributed by the real coefficients is $\sum_{i<j}\Re C_{ij}|f_j-f_i|^2$. The remaining terms are $2\sum_{i<j}\Im C_{ij}\Im(\bar f_i f_j)$ (the sign convention does not affect the estimate). The oriented imaginary current across every cut is constant by the imaginary part of the eigenvalue equation. To prove it is zero, insert $e^{i\theta i}\psi_i$ in the per-cell Rayleigh quotient and differentiate at zero. This is a minimum among all twists, even if the fiber eigenvalue is multiple. The derivative is twice the mean crossing current, up to sign. Edges of length $d'$ are counted with their full displacement, including multiple cell crossings.
+
+Consequently one may replace each imaginary factor by
+\[
+ \Im(\bar f_i f_j)-\sum_{k=i}^{j-1}\Im(\bar f_k f_{k+1}).
+\]
+Expanding $f_k-f_i$ in increments bounds its absolute value by
+$(j-i)\sum_{k=i}^{j-1}|\nabla f_k|^2$. It vanishes for a nearest neighbor. The real terms of length greater than one obey the same path estimate on $|f_j-f_i|^2$. At a fixed cut the accumulated bound from a perturbing matrix of propagation $d'$ and row norm $\delta$ is at most $C (1+d')^2\delta$ times the local gradient square, using at most $d'$ possible left endpoints and bounded $|\psi|$. The unperturbed real nearest-neighbor weights are near one. This proves \eqref{eq:planar-10}, for example with $c_1=1/4,c_2=4$ when the small constants are chosen sufficiently small. These identities work on a cell for twisted $f$ by extending it to the line and summing per cell. In particular no real-matrix hypothesis is used.
+
+It remains to obtain the waves. At $n=0$ use 1. Given \eqref{eq:planar-10} at $n-1$, take any minimizing wave $\chi$ at $n$ and form $f=\chi/\psi$ over $q_n$ sites. It has some twist because of divisibility. The two minima differ by at most $\delta_n$. Therefore \eqref{eq:planar-10} gives
+\[
+ q_n^{-1}\sum|\nabla f|^2\le 2\delta_n/c_1 .
+\]
+Every pair of its values within the cell, including the next copy of its first value, differs by at most $C q_n\sqrt{\delta_n}$. Its squared modulus has weighted average one with weights $|\psi|^2$ of mean one. Thus, after a constant phase, the ratio is within $C q_n\sqrt{\delta_n}$ of 1 on that cell including the extra endpoint. The supremum deviations of the modulus from one and of the neighboring difference increase by at most $C' q_n\sqrt{\delta_n}$, using the previous modulus bound. The inequalities for these two quantities extend over the whole line by Bloch periodicity in modulus. If $\sum q_n\sqrt{\delta_n}$ and $\sum (1+C(1+n))^2\delta_n$ are sufficiently small, induction gives the hypotheses just used to prove \eqref{eq:planar-10} with the \textbf{same} constants at every step. Both requirements follow from \eqref{eq:planar-5} and \eqref{eq:planar-9} with a sufficiently high fixed power.
+
+For the lowest fiber band, use the twist opposite to that of the minimizing wave. Then $f$ is antiperiodic and $\sum|\nabla f|^2\ge 4q_n^{-2}\sum|f|^2$, by discrete Fourier series or by telescoping to $-f_i$ over $q_n$ steps. The modulus bound and the continuity of the lowest fiber eigenvalue prove
+\begin{equation}\label{eq:planar-11}
+                  [e_n,e_n+\gamma/q_n^2]\subset\operatorname{spec} B_n
+\end{equation}
+for an absolute $\gamma>0$, also for $q_n=1$. Twisted-cell counting with all bonds of their actual length makes this valid even when the hopping range exceeds the period.
+
+\subsection{Filling a true interval and controlling the ends}\label{sec:planar-interval}
+
+Let $e=\inf\operatorname{spec}B$ and translate every approximating spectrum by its own minimum. The translated compact sets $S_n$ converge in Hausdorff distance to $S=\operatorname{spec}B-e$, with consecutive distances at most $2\delta_n$ by the resolvent bound. For $0<x\le\gamma$ take the last $n$ for which $x\le\gamma/q_n^2$. Repeated periods cause no difficulty and $q_n\to\infty$. At this stage $[0,x]\subset S_n$. In passing to $S_j$ from $S_{j-1}$, the length lost is at most $4q_j\delta_j$, because $S_{j-1}$ lies in the $2\delta_j$ neighborhood of at most $q_j$ intervals. Every point outside the limit set is eventually outside the approximants. Hence
+\begin{equation}\label{eq:planar-12}
+ |[0,x]\setminus S|\le 4\sum_{j>n}q_j\delta_j
+            < \frac{\gamma}{4q_{n+1}^2}<x/4 .
+\end{equation}
+For the strict middle inequality use $q_{n+1}\le q_j$ and make $4\sum_j q_j^3\delta_j<\gamma/4$. Intersect the two translated spectra with $[0,x]$ and reflect the second intersection about $x/2$. Their combined length exceeds $x$, so they intersect. Thus $x$ is the sum of two spectral values, and zero belongs to both translated spectra. This proves that their sum contains $[0,\gamma]$. This is an interval at the very bottom.
+
+For a vector $u$ supported on $[1,m]$ extend it by zero and use \eqref{eq:planar-10} with $f=u/\psi$. Telescoping from either zero endpoint gives
+\[
+ \langle u,D_{m,R}u\rangle
+ \le C(R+1)^2\langle u,(J_m B_n-e_n)u\rangle .
+\]
+The constant is independent of $m,n$. Pass to the norm limit. In the two coordinates separately apply this estimate to \eqref{eq:planar-9} and make $C\sum_\ell (R_\ell+1)^2\delta_\ell<1/2$. The complete operator \eqref{eq:planar-8} is bounded \textbf{below} by $(e^{(1)}+e^{(2)})I$, even at the common corner. Attractive cross terms or local wells at the places of termination have been included. This comparison uses the missing hop at the end of the path. A reflecting end with a free constant vector needs a different~estimate.
+
+For the reverse approximation fix tolerance $\xi>0$. Choose a finite truncation so the row-norm tails and the tail end errors are smaller than $\xi$. Every point of the infinite edge spectrum is within $\xi$ of a spectral point of the periodic truncation. Cut a corresponding normalized Bloch wave to many complete cells in the middle third of the finite interval. Only two cut neighborhoods of fixed propagation length contribute to the residual, while the squared norm grows with the number of cells. The normalized residual therefore tends uniformly to zero. The cell normalization bounds every entry by the square root of the period. These bounds are uniform over the Bloch phases of the fixed truncation.
+
+Use the product of two such packets. It misses all the finitely retained end errors, which by \eqref{eq:planar-9} for each shell have no rows or columns off the exceptional set. The residual is $O(\xi)$ for all sufficiently large $m$. By \eqref{eq:planar-12} this works for every target in the interval of width $\gamma$ above the lower bound, including the lower bound itself. The finite-dimensional spectral theorem converts residual to distance. Thus the actual minimum is within $o(1)$ of that lower bound, and the spectra are arbitrarily dense from the actual minimum over, for instance, width $\gamma/2$. Undoing the scalar and scaling gives width $t\gamma/2>0$ in the logical units. The band is the lowest band by Proposition~\ref{prop:planar-form}. All approximations to this interval were made in the compressed band, so the finite-volume statement gives the strongly gapless promise \eqref{eq:gapless}.
+\end{proof}

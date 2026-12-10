@@ -4,7 +4,7 @@ The undecidable machine predicate comes from Turing's universal-machine argument
 \begin{lemma}\label{lem:forest}
 A fixed finite list of vertex roles and bounded-offset successor rules on ${\{0,\ldots,N-1\}^2}$ can be chosen so that its undirected graph consists of two trees, each containing a vertex at every coordinate. There is a start role for which the vertex $(p,0)$ reaches the accepting stop at every sufficiently large $N$ exactly when a fixed universal interpreter halts on seed $p$. Otherwise it reaches the rejecting stop at every size containing the seed. The rules use unit counter moves, finite control and tests of the four open faces.
 \end{lemma}
-\begin{proof}
+\begin{proof}\doublehyphendemerits=1000000\relax
 Fix a universal finite-register interpreter with operations increment, conditional decrement and zero test. For completeness, a tape can be represented by two stacks of base-$b$ digits, with the scanned symbol held in the finite state. Pushing and popping use multiplication or division by fixed $b$, performed by transfer loops and finitely many temporary registers; a fixed interpreter can parse a program stored in another register. Thus a fixed number of registers suffices.\looseness=-1
 
 Encode these registers by distinct prime exponents in a positive counter $a$. Use another physical counter $b$ as scratch. Choose a clock prime $c$ larger than every register prime; distinctness suffices for the simulation, and the size is used for termination below. At every macro entry require $a>0$ and $b=0$. A register increment multiplies $a$ by $c\ell$, where $\ell$ is its prime. A successful decrement divides by $\ell$ and multiplies by $c$; a zero branch multiplies by $c$. Decoding ignores the clock prime.
@@ -17,7 +17,7 @@ Add an accepting drain role that increases $a$ to the positive face and then $b$
 \end{proof}
 
 Add two roles $P_0,P_1$ with the following successors: move in the positive $a$ direction and toggle the role; at the positive face enter the accepting drain from $P_0$ and the rejecting drain from $P_1$. Every such configuration also terminates, so the two-tree conclusion is unchanged. A mark at $(0,0,P_0)$ accepts exactly for odd $N$. This gives the size diagnostic. Figure~\ref{fig:combs} shows the two drain layers.
-\begin{figure}[tbp]\centering
+\begin{figure}[H]\centering
 \begin{tikzpicture}[x=.85cm,y=.8cm,every node/.style={font=\small},
   arr/.style={-{Stealth[length=1.9mm,width=1.5mm]},shorten >=4.4pt,shorten <=3.4pt}]
 \foreach \shift in {0,6.6}{
@@ -35,7 +35,7 @@ Add two roles $P_0,P_1$ with the following successors: move in the positive $a$ 
 \node[anchor=base east] at (2.75cm,-2.1cm) {transfer batch:};
 \node[anchor=base west] at (2.95cm,-2.1cm) {$D_{b,a,1}(0,1)\to I_1(0,0)\to D_{b,a,1}(1,0)$};
 \end{tikzpicture}
-\caption{Two distinct drain roles on the same three-by-three square, with $a$ horizontal and $b$ vertical. Each arrow points from a vertex to its successor. The left comb is the accepting drain, ending at its stop $A$; the right comb is the rejecting drain, ending at $J$. The parity run enters the accepting comb. The transfer batch is one batch of the routine $D_{b,a,1}$ of Appendix~\ref{app:roles}, whose first increment role is $I_1$; its next test exits on $b=0$. The other instruction layers attach by their unique successor.}\label{fig:combs}
+\caption{Two distinct drain roles on the same three-by-three square, with $a$ horizontal and $b$ vertical. Each arrow points from a vertex to its successor. The left comb is the accepting drain, ending at its stop $A$; the right comb is the rejecting drain, ending at $J$. The parity run enters at $A(2,0)$ and goes up twice to the stop $A(2,2)$. The transfer batch is one batch of the routine $D_{b,a,1}$ of Appendix~\ref{app:roles}, whose first increment role is $I_1$; its next test exits on $b=0$. The other instruction layers attach by their unique successor.}\label{fig:combs}
 \end{figure}
 
 \subsection{A local selector for the input}
@@ -50,6 +50,6 @@ All other selectors are pinned to zero. A diagonal of length $j$ with such an en
 \]
 Its minimizer is all one for $j\le p$ and all zero for $j\ge p+1$.
 
-We need a Hamming estimate for arbitrary words, including partial diagonals. For $j\le p$, the all-zero word costs excess $b_{\rm sel}-j\alpha$, and its excess per wrong bit is at least $\alpha/(2p)\ge\kappa$. A mixed word has a wall. If its entry is one and it has $n_0$ wrong zeros, its excess is at least $1-\alpha n_0$; since $n_0\le p$, this exceeds $\kappa n_0$. If its entry is zero, its excess is at least $1+b_{\rm sel}-\alpha n_0$ and the same conclusion holds. For $j\ge p+1$, the all-one excess per bit is $\alpha-b_{\rm sel}/j\ge\kappa$. A mixed word with entry one has a wall paying its bonus, so its energy is at least $\alpha$ times its ones; with entry zero the conclusion is immediate. Diagonals with no bonus have unique all-zero minimizer and cost at least $\alpha$ per wrong one. These arguments include a diagonal clipped at either endpoint.
+We need a Hamming estimate for arbitrary words, including partial diagonals. For $j\le p$, the all-zero word costs excess $b_{\rm sel}-j\alpha$, and its excess per wrong bit is at least $\alpha/(2p)\ge\kappa$. A mixed word has a wall. If its entry is one and it has $n_0$ wrong zeros, its excess is at~least~$1-\alpha n_0$; since $n_0\le p$, this exceeds $\kappa n_0$. If its entry is zero, its excess is at least $1+b_{\rm sel}-\alpha n_0$ and the same conclusion holds. For $j\ge p+1$, the all-one excess per bit is $\alpha-b_{\rm sel}/j\ge\kappa$. A mixed word with entry one has a wall paying its bonus, so its energy is at least $\alpha$ times its ones; with entry zero the conclusion is immediate. Diagonals with no bonus have unique all-zero minimizer and cost at least $\alpha$ per wrong one. These arguments include a diagonal clipped at either endpoint.
 
 For $N>p+1$, the $b=0$ row has ones at $a=0,\ldots,p-1$ and a zero at $a=p$. A local one-to-zero boundary therefore marks $(p,0)$ uniquely. The raw selector never evaluates a computation; it selects the integer seed. In the diagnostic, fix $p=1$ for its scalar energies and replace that start mark by the corner mark at $(0,0,P_0)$.

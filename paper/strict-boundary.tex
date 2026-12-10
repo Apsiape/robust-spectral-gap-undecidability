@@ -1,0 +1,49 @@
+\section{Strict boundary property and zero-temperature stability}\label{sec:strict-boundary}
+
+Mi\k ekisz asks whether a uniquely ergodic finite-type system can be nonperiodic and have the strict boundary property \cite[Section~2, Definition~1 and Open Problem~1]{miekisz2026}. The planar verifier supplies such a system.
+
+\begin{corollary}[Strict boundary property]\label{cor:strict-boundary}
+The bulk matching rule of Theorem~\ref{thm:planar-count} defines a nonempty subshift of finite type $X\subset\mathcal A^{\mathbb Z^2}$ with a unique invariant probability $\mu$, which has full support. Every configuration in $X$ has no nonzero translational period. For every finite pattern $p$ with nonempty support there is a constant $C_p<\infty$ such that for every finite nonempty set $A\subset\mathbb Z^2$ and every locally admissible word $z$ on $A$,
+\[
+  \big|n_p(z)-|A|\mu([p])\big| < C_p\,|\partial A|,
+\]
+where $n_p$ counts the translates whose entire support lies in $A$, and $\partial A$ is the nearest-neighbor edge boundary. Local admissibility means avoidance of the forbidden patterns whose supports lie wholly in $A$. In particular, $A$ may have holes or several components, and $z$ need not extend to any element of $X$.
+\end{corollary}
+
+\begin{proof}
+
+Take the same finite alphabet with the interior unaries (all actual-side bits absent, both copies present) and the two matching tests. These are a finite forbidden list. The rule consists solely of the base letter tests. Take clean open squares of increasing side, extend them by any fixed symbol, and average the point masses on their translates with origin ranging over the square. By compactness a subsequence converges on cylinders to a probability measure $\mu$. Translation by either unit vector changes the average on a bounded cylinder by $O(1/L)$, so $\mu$ is invariant. A fixed bulk failure can occur only within bounded distance of the boundary in these averages. Every translate of every failure has limiting probability zero. Hence $\mu(X)=1$ and $X$ is nonempty.
+
+In any full-plane solution a residual must end within $N_0$ steps and a first or last flag must reach an actual side within $2N_0$ steps. There are no such sides. The frame argument thus gives a unique grid of whole intervals with no exceptional flags. Its contraction is a solution of the analogous full-plane rule at the next level, by the accepted outputs and matching. Repeat at every finite level. Any period vector must preserve the uniquely readable first grid, hence have both coordinates divisible by $N_0$. Division by $N_0$ gives a period of the contracted array since reading the guessed letters commutes with grid translation. Both coordinates must consequently be divisible by every $P_i$. Only the zero vector qualifies. This aperiodicity uses the hierarchy in addition to the count inequality.
+
+Now let $A\subset\mathbb Z^2$ be any finite nonempty set, possibly disconnected or with holes, and let $z$ be any word on it avoiding all bulk forbidden patterns supported in $A$. Write $\partial A$ for the set of nearest-neighbor edges with exactly one endpoint in $A$, and $\delta A=|\partial A|$, the unit-cell perimeter. Counting boundary sites instead changes constants by at most a fixed factor. Translate a nonempty test pattern $p$ so its support $Q$ contains zero and lies in $[-r,r]^2$. Put $A_Q=\{x:x+Q\subset A\}$. We count only these contained occurrences.
+
+Place $A+t$ at distance more than $2r+3$ from the exterior of a large clean square and overwrite it by $z$. All unary tests inside still pass and all matched pairs inside pass. Only crossing edges can fail, at cost at most $C\delta A$. This uses local admissibility alone. Theorem~\ref{thm:planar-count} applied to the indicator of $p$ bounds the change of its total count by $CP^4(1+\delta A)$. Anchors with translates wholly outside the replacement cancel. Any mixed translate has a point in $A+t$ and a point outside. A horizontal-then-vertical nearest-neighbor path between these points inside the translated radius-$r$ square meets an exposed edge. There are at most $2(2r+3)^2\delta A$ such anchors, regardless of connectivity of $Q$. The same bound covers $|A|-|A_Q|$, because $0\in Q$. After increasing a pattern-dependent constant this proves
+\[
+ \left| n_p(z)-\sum_{x\in A_Q}{\bf1}_{p\text{ at }x+t}(u_L)\right|
+ \le C_p\delta A .
+\]
+Here $u_L$ can be the chosen clean square in the averaging subsequence. For fixed $A,Q$ the allowed translations with origin in that square omit a fraction tending to zero. Average the inequality over them and pass to the subsequence. The sum converges in average to $|A_Q|\mu([p])$ by the cylinder convergence and shift invariance. Absorb the difference between $|A_Q|$ and $|A|$. Enlarging $C_p$ strictly gives
+\[
+                   |n_p(z)-|A|\mu([p])|<C_p\delta A .
+\]
+No finite extension of $z$ to a clean square was assumed.
+
+For any other invariant probability on $X$, integrate this estimate over its restrictions to growing squares. The expected contained count is $|A_Q|$ times its cylinder probability. Divide by area and pass to the limit to obtain equality with $\mu([p])$ for every cylinder. This proves unique ergodicity. In fact $\mu$ has full support. Given a radius-$r$ patch occurring anywhere in $X$, use its anchor offset inside a $P_k$ cell and the box address of that cell. In a plane solution all flags of the whole intervals are ordinary. The radius-three raw word at the corresponding cell occurs at least once in every box of that address in every level-$k$ macro, by Section~\ref{sec:planar-boxes} applied with its halo. Descent at the same offset reproduces the physical patch by Section~\ref{sec:planar-descent}. Each side-$P$ macro therefore contains an anchor for it. Tiling a large square except for a width-$2P$ boundary gives a strictly positive lower limiting frequency. Integration gives each cylinder positive~measure.
+\end{proof}
+
+The splice uses the arbitrary-fault estimate: the crossing edges of the splice contribute failed tests.
+
+\begin{corollary}[Stability at zero temperature]\label{cor:zero-temperature}
+Give each failed bulk test unit energy. The invariant measure $\mu$ of Corollary~\ref{cor:strict-boundary} is the unique translation-invariant ground-state measure of this finite-range interaction. For every fixed perturbation range, it remains the unique such measure under every sufficiently small translation-invariant perturbation of that range. The allowed size can depend on the range.
+\end{corollary}
+
+\begin{proof}
+This is the zero-temperature consequence of the strict boundary property in Mi\k ekisz \cite[Section~2, Theorem~1, arXiv version~1]{miekisz2026}, using a diameter cutoff strictly greater than the fixed perturbation range. It also follows directly from the arbitrary-fault estimate. For an invariant measure $\nu$ on the full shift, let $\rho(\nu)$ be its mean number of failed bulk tests per site. For each fixed radius $r$, apply Theorem~\ref{thm:planar-count} to restrictions to squares and take expectations. The open-side tests contribute at most $O(L)$ failures. After division by $L^2$, any sequence of clean reference squares has limiting radius-$r$ patch frequencies $\mu_r$, by compactness and unique ergodicity. Hence
+\[
+       \|\nu_r-\mu_r\|_1\le C(1+r)^{12}\rho(\nu).
+\]
+Write the fixed-range perturbation energy density as the expectation of a radius-$r$ local function $f$. Its change between $\nu$ and $\mu$ is bounded in absolute value by $C(1+r)^{12}\|f\|_\infty\rho(\nu)$. If this coefficient is less than one, the total energy density is strictly larger at every $\nu$ with $\rho(\nu)>0$. If $\rho(\nu)=0$, then $\nu$ is supported on $X$, so $\nu=\mu$.
+\end{proof}
+
+These statements give no aperiodic Gibbs state at any fixed temperature $T>0$.
