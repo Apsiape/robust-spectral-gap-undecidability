@@ -1,6 +1,6 @@
 # Spectral-gap undecidability is not fine-tuned
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 4.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 4.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions). Version 4.0.0 [DOI 10.5281/zenodo.25074458](https://doi.org/10.5281/zenodo.25074458).
 
 *Robustness to translation-invariant perturbations on open squares and cubes*
 
