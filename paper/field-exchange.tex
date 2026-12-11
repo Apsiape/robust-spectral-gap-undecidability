@@ -1,0 +1,222 @@
+\section{Energy splittings from distant charge pairs}\label{sec:field-exchange}
+We bound the contribution of a pair of charges to the low-energy splitting under the allowed errors. The estimates here enter the single-sign flip bound in Lemma~\ref{lem:field-diagonal}.
+
+
+Fix a present station, write $a=a_i$, $k=k_i$, and put $D_*=1000$, $N=D_*k$, $b_*=1024$. Use the part of the volume with anchors at distance at most $4N$ from $(a,0,0)$, including the collar. Its 512-enlargement meets no other station, binary-field junction or rear. It lies in the station slab and has span $<M/20$. Indeed $a>2^{1000k}k$, adjacent positions are separated by the factor $2^{100}$, and successful preflight requires $M\ge 2^{T_i}19^\ell$. By Lemmas~\ref{lem:field-kernels}--\ref{lem:field-geometry} \emph{every} coefficient through order $N$ depending on this station's signs is reproduced by restricting the insertions to this region. In particular general letters include every $uW$ and guarded $\nu{}F$ there. A term zero on the preferred controls can act between two other letters.
+
+Write $s=(s_X,s_Z)$ for the front Bell signs. A Fourier coefficient means the average over the four choices weighted by $1,s_X,s_Z$ or $s_Xs_Z$. Work in sector 0, with every other station's labels fixed. On this region the unmatched pairing sector gives the same diagonal as $s=(+,+)$. The result we prove is that for real parameters the two single-sign \emph{energy} coefficients through order $N$ belong to
+\[
+            [\,2t^{1.1k},\,t^{0.9k}/10\,],
+       \qquad |\text{product-sign coefficient}|\le t^{1.8k}.
+\]
+The lower bound is uniform even when the length far exceeds the reciprocal perturbation bound.
+
+\paragraph{Why the sign is uniform in the separation.}
+Enclose the nondiagonal letters to the left and right in disjoint rectangles as in Figure~\ref{fig:field-cut}. Their exterior links force the same bra and ket potentials there, after fixing the common right constants. A matrix unit that changes both a printer and a matter register inside the left rectangle can constrain the left variables only. The exposed front indices still meet at the Bell line. The common carrier propagator and the two characters at the intervening vertex contract these indices. For a single species the integral per unit time gives $c=2c_Lc_R$ for the coefficient of minus the energy (Lemma~\ref{lem:field-cut}). Two consecutive clean vertices use their shared bond only once.
+
+For the interval sum $Z_j$, Lemma~\ref{lem:field-exchange} gives
+$|Z_j/Z_{j-1}-1|\le3t^{\alpha_{\rm w}}$ independently of $j$.
+Thus the real ratios stay positive even for long rows. The end factors
+give a minus sign in the series for negative energy. Reversing that
+sign yields the positive single-sign interval above, through order $1000k$.
+Lemma~\ref{lem:field-diagonal} also pays for the tail before comparing
+physical sign flips. Section~\ref{sec:field-closure} separately sums
+the discarded weights over all stations.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.82cm,y=.82cm,every node/.style={font=\small}]
+\draw[fill=blue!12] (0,-.6) rectangle (2.1,.8);\draw[fill=blue!12] (5.2,-.6) rectangle (7.3,.8);
+\node at (1,.15) {$P_-$};\node at (6.2,.15) {$P_+$};
+\draw[thick] (2.1,.1)--(5.2,.1);\fill (3.55,.1) circle (2.6pt) node[above] {$j$};
+\fill (4.15,.1) circle (2.6pt) node[below] {$j+1$};
+\node at (3.7,-1.05) {exterior links fix relative potentials};
+\draw (10.9,.1) circle (1.6);\draw[->] (9,.1)--(12.9,.1);\fill (10.9,.1) circle (1.7pt) node[below] {$0$};
+\draw[thick] (11.3,.12)--(11.3,.34)--(11.5,.34)--(11.5,.12);\node[above] at (11.4,.34) {$[1,3/2]$};
+\node at (10.9,-1.9) {$|z|=4$};
+\end{tikzpicture}
+\caption{Left, the sums in the two rectangles share the exposed Bell indices, the carrier and its link characters at the clean vertex. Right, rational samples of the crossing on the marked interval determine its value at zero with the contour bound of Section~\ref{sec:field-query}.}\label{fig:field-cut}
+\end{figure}
+\subsection{Moments, transverse sections and exact cuts}\label{sec:field-moments}
+
+A row bond is a front transmission on the selected sheet from $y=i$ to $i+1$, $0\le i<k$, of either species. The row ends are the intended two end terms at 0 and $k$, of either species. Every other transmission is called outside, including ones on extensions of the row, other sheets and unused controlled ends. General letters are also outside. Use a separate commuting variable per location and species, including the coefficient in the letter when convenient. For repeated occurrences, ordinary power series coefficients include the multiplicity factorials. Equivalently polarize identical copies and divide by these factorials at the end.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[The scalar series]\label{lem:field-scalar}
+For any subset of letters in the stated neighborhood and each fixed bare label vector $\Omega_s$ the energy series from Section~\ref{sec:field-expansion} equals, coefficient by coefficient,
+\begin{equation}\label{eq:field-moment}
+         -\lim_{\beta\longrightarrow\infty}\frac{1}{\beta}
+          \log\langle\Omega_s,e^{-\beta(H_0+Y)}\Omega_s\rangle .
+\end{equation}
+The same identity holds for the probe intervals defined below. In this expression a transmission evolves in bare time only by the prices of its flipped carriers. Every general letter after bare evolution has support within radius 64 of its anchor.
+
+\end{lemma}
+\begin{proof}
+The union of every split support in this calculation remains inside the original region enlarged by 64, even in products of arbitrary degree. Lemma~\ref{lem:field-kernels} therefore makes the compressed block and the compressions of the conjugating product and its inverse diagonal in these labels. This statement uses the spatial rectangle even for orders declared macroscopic for estimates. Write the similarity as $U^{-1}(H_0+Y)U=H_{\rm bd}$. In the matrix element the low part is $a_s e^{-\beta E_s}$ with $a_s(0)=1$. At fixed degree $m$ and volume the complementary exponential has coefficients bounded by $C_m(1+\beta)^m e^{-g\beta}$ by expanding in time-ordered products about $H_0|_{\Pi^\perp}$, whose propagator has norm at most $e^{-g\tau}$. Each time integral has simplex volume at most $\beta^j/j!$, $j\le m$. Endpoint similarities and multiplication by the formal $e^{\beta E_s}$ add only fixed-degree polynomial factors because $E_s(0)=0$. Taking the logarithm leaves $-\beta E_s+\log a_s$ and exponentially decaying coefficient errors. This proves \eqref{eq:field-moment}.
+
+In the time-ordered exponential a letter is $-e^{\tau H_0}Y_\alpha e^{-\tau H_0}$. Commuting bare terms that commute with the letter cancel before any other conjugations, because all bare terms commute with one another. Apply Lemma~\ref{lem:field-commutation} to a transmission. A general letter has radius 32 and every touching check has diameter at most 16, so the stated radius suffices even for a matrix changing types, charge occupations, links and printer slots together. No gauge covariance was assumed of $Y_\alpha$.
+\end{proof}
+
+We use a section between $y=i$ and $y=i+1$ and call it uncovered if no \emph{general} anchor is within $b_*$ in the $y$ coordinate of either endpoint. Outside transmissions do not cover it. A vertex $j$ strictly between the ends is a \emph{clean cut} for a multiset if each of the two adjacent row bonds occurs exactly once, counting the two species together, and no \emph{outside} anchor is within $b_*$ of $j$ in that coordinate. The bond test selects a Fourier character. The vertex test isolates one incoming and one outgoing occurrence so that inserting temporary probe charges factors the coefficient.
+
+Here are the auxiliary intervals used when cutting. A real cut replaces the discarded original charge by a new probe charge at the cut vertex. Keep the distant pair, put a fixed charge there at the probe on enabled A and remove the charge at the discarded front site, with the corresponding unmarked pin. More precisely override the front mark predicate at these two coordinates on A, retaining the ordinary rule elsewhere. Use the overridden representation also in the star.
+
+Use no end letter at the probe. In its unique incident retained row bond replace the carrier flip at the probe by $P$ on the probe charge. Use the same bond sign and link guard, with active enabled A endpoints and the required charge present. A bond between two probes has both replacements. Discard letters on the other side. An original retained end keeps its own guard. Any other retained term whose raw definition would depend on a changed charge is outside the clean buffer or is a selected bond independent of that charge. In particular there are no retained ordinary controlled ends at a removed charge. The two probe matrices have the required conjugation characters on every raw block.
+
+The proof of \eqref{eq:field-syndrome} is unchanged, since the added tests are positive, the ideal invariant tensors exist with the new locations, and the two changed stars and pins obey the same incidence rules. Carrier prices at a probe remain in place. A new bond does not flip its probe carrier. This supplies the probe assertions in Lemma~\ref{lem:field-scalar} and Corollary~\ref{cor:field-region}.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Matrix elements across a strip]\label{lem:field-strip}
+In any fixed time-ordered moment of \eqref{eq:field-moment}, all letters away from the clean strip can be arbitrary matrices on their evolved supports. At a clean cut, after separating the two unique adjacent bonds, the two remaining contractions are independent except for contraction of their exposed front charge indices against the bare Bell line. Within the two adjacent bonds the only common factors are the cut carrier expectation and the two link characters at the cut vertex. This holds on the full physical Hilbert space with the printer factors, binary field and both group factors. The assertion holds also for submultisets with zero or one of the adjacent bonds.
+
+\end{lemma}
+\begin{proof}
+In the strip $|y-j|\le b_*-100$, every non-row evolved support is absent. A row bond there reads its ideal controls and link and acts only on its two carriers, by Lemma~\ref{lem:field-scalar}. In particular the binary gauge link is zero. A row end there reads its ideal flag and acts on its own charge and carrier. Their control factors can be evaluated in the preferred word because every letter changing such a factor is farther than its entire evolved radius from it. The row links in this strip are diagonal. At other locations keep the full evolved matrices, without making any simplification about intermediate syndromes. Expand those matrices in tensor products of matrix units on the site factors. A fixed summand of their ordered product is a product of local factors, possibly zero. If two matrices overlap on one side, use their ordered product on that side. No tensor decomposition with bounded cost is needed in this algebraic identity.
+
+For clarity, we describe exactly the equalities imposed on the \emph{external} bra and ket variables of this product. Away from the diagonal-only portion of the strip, enclose the two sets of possibly nondiagonal edge factors, including endpoints, in rectangles $P_-,P_+$ with common $x,z$ projections and disjoint $y$ intervals ending at most at $j-200$ and starting at least at $j+200$. One may take the projections of the whole neighborhood enlarged by 100 and clip them. In the strip one can leave diagonal links out of both rectangles, even when they touch their boundary. All other links outside the two induced edge sets impose equality, including diagonal-only links. The two connectivity statements below use all exterior links.
+
+\begin{itemize}
+\item In each sheet, $z$ outside the common projection supplies an intact row meeting every column outside the two $y$ intervals. From a vertex outside the rectangles one can reach such a row by its intact column, or is already on an outside row. The outside rows are connected through the separating band. The cubic binary field has the same paths, also with complete sections at $x$ outside the common projection. This exterior contains both prescribed sets away from the region. A vertex inside with a surviving edge reaches the outside at its first such step. In particular every front vertex in the middle of the band reaches the rear by its $z$ column. Only inward edges are used at the front.
+\item For a printer whose copy coordinate is not $y$, take the common copy interval. Outside it the layers are intact. In each tree there is a drain vertex with second coordinate outside the combined projected range of the two rectangles, whose span is strictly less than $M$. Its column joins these layers. Columns outside both projected base sets are intact. For a printer whose copy coordinate is $y$, there are two removed copy intervals over a common base rectangle. All layers outside both intervals, including the intervening layers, are intact and joined by the same choice of an outside drain column. Every exterior vertex again reaches them by a column or layer. A surviving incidence from an interior vertex goes to an exterior vertex since the rectangles are separated by more than one step. This proof is per tree, including the N trees and the reversed far1 axes.
+\end{itemize}
+
+Choose the right constants of bra potentials using this common exterior as in Lemma~\ref{lem:field-kernels}. With ket potential $p_v$ write $p'_v=h_v p_v$. Equality on an edge is
+\[
+       h_v=(p_vp_w^{-1})h_w(p_vp_w^{-1})^{-1}.
+\]
+Thus $h_v=1$ throughout that exterior. In a printer use addition for this equation. A gauge transformation at an internal vertex is shared by its own adjacent links, and occurs only on its side. Any additional equalities imposed by matrix units inside a rectangle constrain only its own $h$ and ket variables. Their sums need not be free or gauge invariant. The exact measure is the uniform product on ket vertex variables and the counting sum on the remaining bra changes, with the printer factor $(-1)^{\sum_v s_v h_v}$ in each bank, using additive bits. This is the normalized formula proved in Lemma~\ref{lem:field-kernels}. All ideal classical slots and pinned ghost factors in the external vectors are fixed, so matrix units on them give local numbers. Intermediate changes to these slots have already been multiplied inside their matrices. Traced matter outside gives identity contractions, leaving just the pair under consideration.
+
+A diagonal row edge wholly within the band now contributes $\chi_P(g_v^1)\chi_P(g_w^1)$ from its link and its two time-evolved flips. Assign every variable at $y<j$ to the left, every one at $y>j$ to the right. Apart from the adjacent bonds the vertex $j$ occurs in no tested link argument of either side in this strip. The only potentially shared \emph{selected} ket variable at $j$ is $g_j^1$ in the two displayed character factors. The rest of the variables at $y=j$ sum to one. The ordered carrier products separate by site, since distinct sites have their own tensor factors and the empty spin state is a product. The left and right external charge indices are the only remaining common tensor contraction. This proves the assertion for each matrix-unit summand, and summing gives it for arbitrary letters. In particular a local failure of a star or a plaquette during the time evolution has not been projected away.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Section character, missing bonds and ends]\label{lem:field-character}
+In a contribution to a Fourier coefficient of a moment at an uncovered section, form the product of the characters of \emph{all occurrences of the selected bond across that section}. The coefficient can be nonzero only for the corresponding sign character, under $1\leftrightarrow1$, $\chi_X\leftrightarrow s_X$, $\chi_Z\leftrightarrow s_Z$, $\chi_X\chi_Z\leftrightarrow s_Xs_Z$. This rule holds for the logarithm as well. If an original end is absent with no general anchor within $b_*$ of it, there is no nonconstant sign coefficient. The statements hold for probe intervals with their required marked bonds.
+
+\end{lemma}
+\begin{proof}
+Consider first a time-ordered moment. In the narrower band about the uncovered section only transmissions can act. Every transmission guard there is evaluated on the ideal controls. Off-front terms vanish. The surviving link factors are diagonal on the front and the bare time evolution changes only carrier matrices. There is one front row per sheet. There may be any number of active rows on \emph{other} sheets. Keep all their variables, including all correlations with the selected sheet due to general matrices outside the band.
+
+Use the same pair of bounding rectangles and exterior equality proof as in Lemma~\ref{lem:field-strip} for the nondiagonal \emph{link} factors. This time the separating band can contain diagonal-only links on arbitrarily many rows. They still impose exterior equality. First cancel traced rear charge matrices by unitarity. Keep the two selected front indices open, producing a matrix $K$ on their tensor product before contraction with $\Phi_s$. For each $d\in D$, right multiply the ket and bra potentials on the selected sheet for \emph{all} $y\le i$ by $((d,1);0)$, in transported coordinates. This is a bijection of the summation variables. It preserves the binary vertex potential, all printer variables and all other sheets. Internal link arguments on either side, even in a gauge-breaking matrix unit, are unchanged. At a crossing link bra and ket agreed before the change, with both endpoint changes $h=1$, and still agree afterwards. Untested crossing links have no other factor. Each tested selected crossing contributes $\chi_P(d)$ because its front binary gauge value is zero. No other row on that sheet crosses in the band. Other sheets' transmissions are unchanged. The retained left end index is conjugated by $\rho(d)$, the right index is unchanged. Thus for $\chi$ the indicated product,
+\[
+       (\rho(d)^*\otimes I)K(\rho(d)\otimes I)=\chi(d)K .
+\]
+One can also change variables on the entire selected sheet, giving simultaneous conjugation invariance. The matrices $I,X,Z,XZ$ form a basis with distinct conjugation characters $1,\chi_X,\chi_Z,\chi_X\chi_Z$. Hence $K$ is a multiple of $P_\chi\otimes P_\chi$ for the corresponding basis member. Its Bell expectation is the stated sign character, including $(XZ)\otimes(XZ)=(X\otimes X)(Z\otimes Z)$. This argument did not factor the unselected rows. It remains valid with one or both crossing endpoints probes, because the probe matrices act on the matter indices and their link factor is unchanged.
+
+With no selected crossing this gives only the constant coefficient. With a missing original end and no general letter in range, the unused end term of the opposite flag vanishes on the actual controls. All other transmissions, including those on the extension, act as identity on that matter register. Its incident links are diagonal in a neighborhood and the transverse column to the rear is untouched there. Thus the two exterior potentials at the charge agree. Its open-index matrix is identity. Tracing it out leaves $I/2$ at the other end, independently of the sign. This proves the end statement even at $y=0$.
+
+Finally a coefficient of the formal logarithm is a sum of products of moment coefficients on submultisets partitioning the occurrences. Every uncovered section remains uncovered in each factor. Multiplying sign functions multiplies their characters, and the resulting product of crossing characters uses exactly the occurrences in the original multiset. An absent end remains absent in each factor. The conclusions therefore survive the logarithm, time integrations and the coefficientwise limit. In particular an uncovered section in a product-sign coefficient requires at least two selected bond occurrences, regardless of what crosses on other sheets.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Cut identity for connected coefficients]\label{lem:field-cut}
+At a clean vertex $j$ the coefficient vanishes if the two bonds have different species. For equal species $P$ only $s_P$ can occur. If $c$ denotes its coefficient for \emph{negative energy}, the exact identity is $c=2c_Lc_R$ for the negative-energy coefficients on the two probe intervals, with the corresponding species and all the indicated multiplicities.
+
+\end{lemma}
+\begin{proof}
+Use two variables $x,y$ for the unique adjacent occurrences. Retain only the other variables of the multiset in question. A single marked occurrence leaves one unpaired flip at $j$ and has zero expectation. Two occurrences give, at times $\tau,\tau'$,
+\[
+          {\bf1}_{P=P'}e^{-|\tau-\tau'|},
+\]
+by propagating the state with one occupied spin at energy one for the intervening time. For equal species the two link factors at $j$ cancel. In a half with a new probe, moving the charge matrix through its potential gives $\rho(g_j^1)^*P\rho(g_j^1)=\chi_P(g_j^1)P$, canceling the one link factor there. The probe carrier is empty throughout. No other matrix touches its site except through the already fixed diagonal predicates. Moving the charge and its idle pin does not change any bare evolution of a general letter, by the buffer, or of an ordinary bond, by Lemma~\ref{lem:field-scalar}.
+
+On the retained side the potential sum, with the original end index open, is therefore exactly the same in the whole and probe contractions. A common right change on that side gives $\rho(d)^*L_P\rho(d)=\chi_P(d)L_P$, by the same calculation as in Lemma~\ref{lem:field-character} with just the half-link leaving the side. Consequently $L_P=lP$, and likewise $R_P=rP$. With no outgoing marked link the corresponding one-index matrices are scalar. The original Bell contraction is $s_P\,l r$ and each probe Bell contraction is its own sign times $l$ or $r$. All signs from the time-ordered exponential and physical couplings belong to their respective halves. This also covers a retained end which is itself an earlier probe.
+
+Write $Z$ for the moment generating series at finite $\beta$. With $x=y=0$ Lemma~\ref{lem:field-strip} and the scalar contractions give $Z=Z_L Z_R$, using the two unmarked probe series. The first derivatives separately vanish there. At the mixed derivative the ordered time integrals on the two sides combine to independent integrals over their own ordered simplices, with fixed marked times. Indeed sorting the union partitions their product into precisely the global orderings, up to measure-zero coincidences. Divide by $Z_L Z_R$ to compute $\partial_x\partial_y\log Z$ at zero. By the contraction just proved the result is
+\[
+ s_P\int_0^\beta\int_0^\beta
+       e^{-|\tau-\tau'|}L_\beta(\tau)R_\beta(\tau')\,d\tau\,d\tau',
+\]
+where each function is the one-marked probe moment density divided by its own unmarked series with the probe sign removed. The remaining variable sets are disjoint, so taking a specified multidegree multiplies the two specified half coefficients. Repeated variables in one half keep exactly their original factorials.
+
+At any fixed multidegree each normalized one-marked density has an interior constant limit. To prove the needed integrated assertion, apply the similarity in Lemma~\ref{lem:field-scalar} for the \emph{unmarked} half on the intervals of lengths $\tau,\beta-\tau$ on either side of the marked matrix. The endpoint similarities and transformed marked matrix compress diagonally by their common support. Factor out $e^{-\beta E_s}$ from the numerator and denominator. With two low propagators the numerator is a constant formal series independent of $\tau$ times the low overlap. A complementary propagator on an interval of length $v$ has coefficients bounded by a polynomial in $1+v$ times $e^{-gv}$ after multiplication by $e^{v E_s}$, by the simplex estimate in Lemma~\ref{lem:field-scalar}. The denominator is the invertible overlap series plus such an error at $v=\beta$. Formal division to fixed degree therefore leaves the interior constant plus a sum bounded by
+\[
+       C_m\{(1+\tau)^{r_m}e^{-g\tau}
+             +(1+\beta-\tau)^{r_m}e^{-g(\beta-\tau)}\},
+\]
+with finite degree-dependent constants in fixed volume. Products of two end errors obey this estimate as well. This bound has uniformly bounded integral and supremum. Integration of a single marked derivative divided by $\beta$ identifies its constant with the half negative-energy coefficient by \eqref{eq:field-moment}. In the double integral each endpoint error gives $O(1)$ since the kernel has integral at most two in either variable. Its full integral is $2\beta-2+2e^{-\beta}$. Division by $\beta$ proves $c=2c_Lc_R$. This proof also applies to consecutive cuts, because a replacement at one end of an adjacent bond leaves its other flip and link character unchanged.
+\end{proof}
+
+\subsection{Missing positions, absolute bounds and resummation}\label{sec:field-resummation}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Length and degree]\label{lem:field-degree}
+Take an interval $[i,j]$ between real cuts or original boundaries, $d=j-i\ge1$, with
+\[
+       b=d+{\bf1}_{i=0}+{\bf1}_{j=k}.
+\]
+Its basic positions are the $d$ bonds and each indicated original end. At a real cut require the one marked adjacent bond with its probe substitution, and forbid outside letters within the clean buffer. Suppose a nonconstant coefficient of the interval has order $m$. Write $G$ for the number of general letters, $o$ for outside transmissions, $r_1$ for occurrences beyond the first at occupied basic positions, and $h_1$ for missing basic positions. Then
+\begin{equation}\label{eq:field-degree}
+   h_1\le C_1 G,\qquad
+   m-b=R_*G+o+r_1-h_1\ge R_*G/2+o+r_1,\qquad C_1=4096 .
+\end{equation}
+If there is no interior clean cut, $d-1\le C_2(m-b)$ with $C_2=16384$. On the full interval the product-sign coefficient vanishes below $m=2k$.
+
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:field-character} a missing required bond must have a general anchor within $b_*$ of one of its endpoints, and a missing original end requires one within $b_*$ of that end. One anchor can account for at most $2b_*+2$ distinct bonds and two original ends. The bound $C_1$ covers them even at an interval boundary. This proves \eqref{eq:field-degree} by counting letters with multiplicity and using $2C_1<R_*$. Every dirty interior cut has an adjacent missing or repeated bond or lies within $b_*$ of an outside anchor. Counting the union of these sets gives
+\[
+        d-1\le 2h_1+2r_1+(2b_*+1)(G+o)
+                \le C_2(m-b).
+\]
+For the product coefficient at least $k-C_1G$ sections are uncovered. Lemma~\ref{lem:field-character} applied to the logarithm requires at least two selected occurrences at \emph{each} such section. Distinct sections use distinct bond positions. Thus
+\[
+               m\ge R_*G+2\max(0,k-C_1G)\ge2k.
+\]
+In particular a general matrix acting simultaneously in several sheets is charged only once, and a transmission in any other sheet pays for none of these selected crossings.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Interval polynomials]\label{lem:field-polynomials}
+Extract $t$ from every transmission and $t^{R_*}$ from every general letter and substitute $v,v^{R_*}$ in their place. The remaining matrices have norm at most one on the stated parameter disks. For either fixed single sign, sum the coefficients of \emph{negative} energy on each interval having no interior clean cut and satisfying its boundary requirements, through degree $N$. Require the species of that sign at every probe. Denote the resulting polynomial by $A_{ij}(v)$. The normalized weights
+\[
+   w_{ij}(v)=\frac{A_{ij}(v)}{
+        (-1)^{{\bf1}_{j=k}}\;2^{{\bf1}_{i=0}+{\bf1}_{j=k}+d-1}\;v^b}
+\]
+are polynomials. For $\alpha_{\rm w}=1/(16(C_2+1))$ and $|v|\le\sqrt t$ they satisfy
+\begin{equation}\label{eq:field-weights}
+  |w_{i,i+1}-1|\le t^{\alpha_{\rm w}},\qquad
+  |w_{ij}|\le t^{\alpha_{\rm w} d}\quad(d\ge2).
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+The general norm bound uses $|\nu|\le t^{2R_*}$ and $|u|\|W\|_\infty\le8t^{4R_*}$. The restricted auxiliary calculation meets every hypothesis of Corollary~\ref{cor:field-region}. Its geometric argument works for a probe at distance one from the other charge, since the pair count was a site count independent of their separation. Give each possible letter its own variable, with radius $z$ or $z^{R_*}$ as in that corollary. At order $m$ the absolute sum of the Fourier coefficients is at most $C_3^m$ after removing those radii. This is a bound on the sum over \emph{all} locations and multiplicities. A restriction on occupied positions, species, buffers or absence of a clean cut discards monomials, so the same bound applies to the restricted sum. Equation~\eqref{eq:field-moment} identifies these coefficients with the ones being cut. Bare matrix-unit expansions in Lemmas~\ref{lem:field-strip}--\ref{lem:field-cut} incur no norm loss in this estimate.
+
+By \eqref{eq:field-degree} all coefficients below $b$ vanish. Equality requires exactly one occurrence at every basic position, no general letter and no outside transmission. Every interior cut would then be clean, so only $d=1$ remains. Between two probes its single bond has negative-energy coefficient $v$ times its sign, by the link and charge cancellation. At an original end the bond and end flip one common carrier. The two ordered time integrals divided by $\beta$ have limit 2 by the kernel in Lemma~\ref{lem:field-cut}. Mismatched species have expectation zero. The coefficient is $2v^2$ on the left and $-2v^2$ on the right. Thus the constant term in a normalized unit weight is one. If both original ends occur the interval is the full row, whose length is at least $2^{32}$.
+
+For the other terms put $r=m-b$. Then $r\ge r_0=\max(1,\lceil(d-1)/C_2\rceil)$ and $b+r\le(C_2+4)r$. Since $(C_2+4)\log_2 C_3<J/16$, the absolute normalized error for $|v|\le\sqrt t$ is at most
+\[
+       \sum_{r\ge r_0} C_3^{b+r}t^{r/2}
+          \le 2t^{7r_0/16}.
+\]
+The denominator's factors of two only reduce the bound. For $d\ge2$ use $r_0\ge d/(2C_2)$, and for $d=1$ use $r_0=1$. The fixed value of $J$ makes both inequalities in \eqref{eq:field-weights} strict.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Uniform exchange]\label{lem:field-exchange}
+The three Fourier coefficient bounds stated at the beginning of Section~\ref{sec:field-exchange} hold for arbitrary Hermitian fields of the indicated local norm.
+
+\end{lemma}
+\begin{proof}
+For any multiset with clean cuts sort all of them in increasing order. A contributing multiset for $s_P$ must use species $P$ on both incident bonds of each such cut by Lemma~\ref{lem:field-cut}. Different cut species cannot contribute to the same coefficient. Assign an outside occurrence to the part on its side of each cut, assigning all extensions beyond the original ends to the adjacent exterior part. No outside occurrence lies in a cut buffer. An exterior occurrence assigned across a bounding cut is farther than the buffer from every interior vertex of the current part. Therefore the condition of no clean cut inside a part is determined by that part alone. Conversely concatenating parts with the stated probe restrictions gives exactly the asserted cut list. At a shared cut the two adjacent bonds are \emph{different} occurrences, one on each side. At consecutive cuts the bond between them is a single two-probe occurrence. Thus no position, variable or factorial is duplicated. Iteration of Lemma~\ref{lem:field-cut} multiplies the part coefficients by 2 for every real cut, including the case of no cut where the original polynomial is used.
+
+For a partition into $l$ parts the sum of their $d-1$ is $k-l$, and the cut factors give $2^{l-1}$. Including both original ends gives the same pure factor $-2^{k+1}v^{k+2}$ for every normalized partition. Define
+\[
+                  Z_0=1,\qquad Z_j=\sum_{0\le i<j}Z_iw_{ij}.
+\]
+Through degree $N$, the negative-energy coefficient of $s_P$ on the full row is exactly the truncation of $-2^{k+1}v^{k+2}Z_k$. Truncating each part through $N$ cannot affect these degrees since all unnormalized degrees are nonnegative.
+
+Put $\epsilon=t^{\alpha_{\rm w}}<1/100$. We show inductively on $j$ that every ratio $Z_j/Z_{j-1}$ exists and differs from one by at most $3\epsilon$ on $|v|\le\sqrt t$. The unit term contributes error at most $\epsilon$. For $d\ge2$ the earlier ratios bound $|Z_{j-d}/Z_{j-1}|$ by $(1-3\epsilon)^{1-d}$. Hence the remaining error is at most $\sum_{d\ge2}\epsilon^d(1-3\epsilon)^{1-d}<2\epsilon$. This proves the assertion, starting from $Z_0=1$. At real physical parameters the coefficients are real because they are derivatives of real diagonal energies in independent real Hermitian strengths. The ratios at $v=t$ are positive. Thus $(3/4)^k\le Z_k(t)\le(5/4)^k$.
+
+The normalized polynomial $Z_k$ is bounded by $2^k$ on the circle of radius $\sqrt t$ by the ratio estimate. This bound applies to the \emph{product of truncated parts}. The individual coefficient majorant in Lemma~\ref{lem:field-polynomials} was $C_3^m$ and is not replaced by $2^k$. Cauchy's estimate bounds the spurious normalized terms above degree $N-(k+2)$ at $v=t$ by
+\[
+       \frac{2^k(\sqrt t)^{\,N-(k+2)+1}}{1-\sqrt t}<4^{-k}.
+\]
+Reversing the negative-energy sign gives a positive coefficient with bounds
+\[
+\begin{aligned}
+\text{lower bound}&=2^{k+1}t^{k+2}((3/4)^k-4^{-k}),\\
+\text{upper bound}&=2^{k+1}t^{k+2}((5/4)^k+4^{-k}).
+\end{aligned}
+\] These are respectively at least $2t^{1.1k}$ and at most $t^{0.9k}/10$, since $k\ge2^{32}$ and $J>1000$. For the product sign use Lemma~\ref{lem:field-degree} and Corollary~\ref{cor:field-region} directly on the full row. Its absolute value is bounded by $\sum_{m\ge2k}(C_3t)^m\le2t^{1.9k}<t^{1.8k}$, using $\log_2 C_3<J/20$. This proves the estimates without taking a fixed-order approximation relative to a quantity that vanishes with $k$.
+\end{proof}

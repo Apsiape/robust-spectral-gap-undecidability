@@ -1,0 +1,49 @@
+\Needspace{8\baselineskip}
+\subsection{Finite checks for the field construction}\label{sec:field-programs}
+In \texttt{anc/local-field} run
+\begin{verbatim}
+python -I -B generate.py
+python -I -B check_table.py
+\end{verbatim}
+Run the remaining files below
+the same way, one at a time. The generator writes
+\texttt{table.run.json}, the factored side-65 interaction. Each test
+writes a JSON record bearing its own name and the suffix
+\texttt{.run.json}. Compare the integer outputs exactly and the
+numerical residuals with the indicated tests. The finite calculations
+do not establish convergence or the quantifier over fields.
+
+\paragraph{Table and arithmetic.}
+The generator and decoder use the Python standard library. The decoder
+reads the table alone. It checks the 98 operator schemas, 19 banks,
+16 graphs and 85 families of site factors. Its 112 parsed source blocks contain 3\,281 instructions. The decoder also runs 536 register-block checks. It parses 31\,587 unit rows, checks 9\,837
+clocked steps and tests 94\,749 starts inside templates.
+The programs \texttt{routing.py} and \texttt{arith\_check.py} compare integer formulas for the addresses, projections and valuations. Appendix~\ref{sec:field-lean} proves the logical routing and settling of the emitted graphs. Identifying these data with the packed physical operators remains a premise.
+The files \texttt{g1\_check.py}, \texttt{g1\_mul\_residues.py},
+\texttt{g1\_pipeline.py} and \texttt{g1\_terms.py} test graph ranks,
+overflow and restoration, register operations and the rational price
+bounds. The graph test uses NumPy. It finds no cycles in the enumerated
+template states. Of the 1\,760 register cases, 880 start with nonzero
+temporaries. The named outputs and successors agree in all cases.
+
+\paragraph{Local identities.}
+The standard-library programs \texttt{fusion.py} and \texttt{sheet.py}
+compare group traces and explicit contractions. They recover ranks four
+and one for the two pairing sectors and 384 matrix-element comparisons, including zeros, on a
+$5\times3$ sheet. The exact calculations in \texttt{exchange.py},
+\texttt{blocks.py} and \texttt{cut\_identity.py} test exchange in two
+prime fields, the two low trace moments through degree nine modulo
+$1\,000\,000\,007$, and the two probe contractions, including negative
+controls. The leading exchange coefficients at distances one to four
+are $4,8,16,32$.
+
+\paragraph{Reduced numerical models.}
+With NumPy, \texttt{fusion\_check.py}, \texttt{exchange\_rs.py} and
+\texttt{sheet2d\_check.py} test the charge spaces, perturbative
+coefficients and a two-dimensional cut. The last uses one $D$ factor
+on a $3\times2$ sheet. Its allowed contractions agree to numerical
+precision. The cut-column vertical link, joint left/right vertical links and joint adjacent bonds break the cut identity. The crossing top link and nondiagonal row bond preserve a deformed cut.
+The program \texttt{ring\_sign.py} uses NumPy, SciPy and mpmath to
+compare a one-species model with direct diagonalization at small
+sizes. The stronger uniform field of $1.5t$ changes sign in the reduced model. With mpmath, \texttt{readout\_check.py} tests bisection and
+extrapolation, including both answers at a tie.

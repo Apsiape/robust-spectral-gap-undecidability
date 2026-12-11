@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "logical_injection_amplitudes": 64,
+  "partial_corrections": 12,
+  "one_qubit_views_per_prefix": 21,
+  "physical_basis_triples_per_prefix": 4096,
+  "checks": "Direct conditional amplitudes and punctured CSS word sums vs ideal logical signs and binary parity-check kernel."
+}

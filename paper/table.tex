@@ -1,5 +1,7 @@
-\section{The finite interaction table}\label{sec:table}
-We now specify the table on every raw configuration. Logical edges have immutable endpoints; their activity is a Boolean coefficient. This distinction ensures that malformed controls still give commuting gauge tests.
+\section{The local interaction on cubes}\label{sec:table}
+We specify the Hamiltonian of Theorem~\ref{thm:A}, including its action on failed control tests.
+
+Logical edges have immutable endpoints; their activity is a Boolean coefficient. This distinction ensures that malformed controls still give commuting gauge tests.
 
 \subsection{Registers, activity and signs}
 Write the physical directions as $a,b,t$. Let $\mathcal R$ be the fixed role set of Lemma~\ref{lem:forest}, including the parity roles, and let $E$ be the deduplicated list of all possible transitions $(s,s',v)$, with $v\in\{0,\pm a,\pm b\}$. At each site store a type bit $T_x$, selector $z_x$, hard-core occupation $n_x$, one gauge qubit for every slot in $E$, and one vertical gauge qubit for every $s\in\mathcal R$. Thus
@@ -25,7 +27,7 @@ Write $Z_{\partial e}$ for the product of Pauli $Z$ on the boundary slots, count
 \draw[line width=1.6pt] (0,0)--(-.8,-.45);
 \foreach \x/\y in {0/0,0/2,3/0,3/2} \draw[fill=white] (\x,\y) circle(2.4pt);
 \end{tikzpicture}
-\caption{One product square. Circles are role vertices and the four sides are the slots $e@x$, $e@(x+t)$, $s@x$ and $s'@(x+v)$. The heavy incidences belong to the star of the lower-left vertex; the short heavy stub stands for its other enabled edges.}\label{fig:product-square}
+\caption{One machine transition $e$ joins roles $s,s^\prime$ across displacement $v$ in the two-counter plane. Copying this edge along the third axis $t$ gives the square. Circles are role vertices and the four sides are the slots $e@x$, $e@(x+t)$, $s@x$ and $s'@(x+v)$. The heavy incidences belong to the star of the lower-left vertex; the short heavy stub stands for its other enabled edges.}\label{fig:product-square}
 \end{figure}
 
 Take $R=9$ and $K=\{-4,\ldots,4\}^3$. This contains the center, every incidence endpoint and the neighbor tests at an incoming tail. For $i=a,b,t$ put $b_i^\pm(x)=1-T_{x\pm i}$, and define
@@ -43,9 +45,9 @@ Call a site \emph{cheap} if occupation pays the mass alone, with no unit exclusi
                     every node/.style={font=\small}]
 % The collar width in the perspective view is compressed.
 \foreach \t in {-.7,6.95}
-  \draw[black!60,densely dotted] (-.7,-.7,\t)--(6.7,-.7,\t)--(6.7,6.95,\t)--(-.7,6.95,\t)--cycle;
+  \draw[black!76,semithick,densely dotted] (-.7,-.7,\t)--(6.7,-.7,\t)--(6.7,6.95,\t)--(-.7,6.95,\t)--cycle;
 \foreach \a/\b in {-.7/-.7,6.7/-.7,6.7/6.95,-.7/6.95}
-  \draw[black!60,densely dotted] (\a,\b,-.7)--(\a,\b,6.95);
+  \draw[black!76,semithick,densely dotted] (\a,\b,-.7)--(\a,\b,6.95);
 % The first copy is the selector plane. The front left edge carries J.
 \fill[blue!10] (0,0,0)--(6,0,0)--(6,6,0)--(0,6,0)--cycle;
 \draw[black!55] (0,0,0)--(6,0,0)--(6,6,0)--(0,6,0)--cycle;
@@ -80,10 +82,10 @@ Call a site \emph{cheap} if occupation pays the mass alone, with no unit exclusi
   \draw[<->] (0,-.45)--(4,-.45) node[midway,below=2pt] {4 ghost layers};
 \end{scope}
 \end{tikzpicture}
-\caption{The dotted outer cube bounds the physical lattice. A collar of four ghost sites on every face separates it from the logical cube ($L=N+8$, collar width drawn schematically). The framed inset follows a normal from the physical face across four pinned type-zero sites (gray) to the first type-one center (hatched). On the first copy face the solid blue diagonals have $z=1$ (shown for $p=3$). The first solid diagonal is the origin alone. The dashed diagonal is the first with $z=0$. Its entry on $b=0$ gives the start mark $s$ at $(a,b)=(p,0)$. The opposite corner of this face carries $A$, and the red edge at $(a,b)=(0,0)$ carries the rejecting wire $J$ along $t$.}\label{fig:cube-selector}
+\caption{The dotted outer cube bounds the physical lattice. A collar of four pinned boundary sites on every face separates it from the logical cube ($L=N+8$, collar width drawn schematically). The framed inset follows a normal from the physical face across four pinned type-zero sites (gray) to the first type-one center (hatched). On the first copy face the filled marks on solid diagonals have $z=1$ (shown for $p=3$). The first solid diagonal is the origin alone. The open marks on the dashed diagonal are the first with $z=0$. Its entry on $b=0$ gives the start mark $s$ at $(a,b)=(p,0)$. The opposite corner of this face carries $A$, and the heavy vertical edge at $(a,b)=(0,0)$ carries the rejecting wire $J$ along $t$.}\label{fig:cube-selector}
 \end{figure}
 
-\subsection{The single-box sum}
+\subsection{Collecting the terms in one block}
 For an edge qubit let $Z_0=(I-Z)/2$. Use these elementary contributions at the center $x$ of one table.
 \begin{enumerate}
 \item A type field

@@ -1,8 +1,8 @@
-\section{Verification for the three-dimensional controller}\label{sec:application}
-We verify the hypotheses of the two abstract lemmas for this construction.
+\section{The gap and the edge band on cubes}\label{sec:application}
+We apply the stability and band estimates to the cubic Hamiltonian. Together they protect both outcomes of the computation and give an accuracy for each input.
 
 \subsection{Reference, geometry and isolation}\label{sec:cubic-reference}
-For a matched column write $V_{\rm res}=(V-D_j)/\lambda$ in table units. Its finite-range strength $\epsilon$ is bounded by a fixed incidence constant times its table norm. Table~\ref{tab:hypotheses} gives the comparisons. The open-cube reference has one flat vacuum by \eqref{eq:orbit}, and orthogonal states exist, so its kernel is nonempty and proper. On tori Lemma~\ref{lem:torus-ref} gives a nonempty flat cluster of rank greater than one, and the excited sectors give a proper complement.
+For a matched copy write $V_{\rm res}=(V-D_j)/\lambda$ in table units. Its finite-range strength $\epsilon$ is bounded by a fixed incidence constant times its table norm. Table~\ref{tab:hypotheses} gives the comparisons. The open-cube reference has one flat vacuum by \eqref{eq:orbit}, and orthogonal states exist, so its kernel is nonempty and proper. On tori Lemma~\ref{lem:torus-ref} gives a nonempty flat cluster of rank greater than one, and the excited sectors give a proper complement.
 \begin{table}[H]
 \centering\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.62\linewidth}@{}}\toprule
@@ -42,12 +42,12 @@ Indeed $128>48+d+2$, so summing the generator shells in the weighted interaction
 \]
 All exceed the required decay order $24$. The low-pass tail costs $C{\mathcal J}h^{-128}$ before spatial decay. The generator terms have prefactor at most $C {\mathcal J}({\mathcal J}h^{-129})e^{C\theta}\le C'{\mathcal J}h^{-129}$ for ${\mathcal J}\le1$. Rotation of a fixed source costs $C_{\rm fix}\theta$. The two cutoff errors in Lemma~\ref{lem:stability} cost $C{\mathcal J}h^{-129}(1+\ell_*)^{d+1-24}$ per check and $C{\mathcal J}h^{-129}N^d(1+\ell_*)^{-24}$ in total norm, respectively.
 
-In the reference flow $h=g/4$, the form coefficient is $C{\mathcal J}g^{-129}$ (comparator power $a=129$), the bootstrap requires ${\mathcal J}\le cg^{130}$, and source restoration costs one more inverse power through $Q\le(H_{\rm ch}+2I)/g$. Hence $\eta\le C{\mathcal J}g^{-130}$ (source-restored power $a+1=130$). Choose fixed sufficiently small positive rationals $c_1,c_2$ and put
+In the reference flow $h=g/4$, the form coefficient is $C{\mathcal J}g^{-129}$ (inverse form-gap exponent $a=129$), the bootstrap requires ${\mathcal J}\le cg^{130}$, and source restoration costs one more inverse power through $Q\le(H_{\rm ch}+2I)/g$. Hence $\eta\le C{\mathcal J}g^{-130}$ (exponent after restoring the sources $a+1=130$). Choose fixed sufficiently small positive rationals $c_1,c_2$ and put
 \begin{equation}\label{eq:powers}
  \tau=c_1\mu g^{132},\qquad
  \epsilon\le c_2\tau\mu^{132}.
 \end{equation}
-These ensure the reference threshold and $\eta\le\mu/32$. For the second flow take $h=\mu/4$. Then \mbox{$\varepsilon_{\rm band}\le C\epsilon\mu^{-129}\le Cc_2\tau\mu^3$}, which makes the end and symbol errors as small relative to $\tau$ as needed.
+These ensure the reference threshold and $\eta\le\mu/32$. For the second flow take $h=\mu/4$. Then \mbox{$\varepsilon_{\rm band}\le C\epsilon\mu^{-129}\le Cc_2\tau\mu^3$}, making the end and symbol errors sufficiently small relative to $\tau$.
 
 For clarity, the remaining series lose only spatial powers: the form sum has summands $(1+\ell)^{d-24}$; discarding the band tail costs $N^{d+1-24}$; the end-row tail has power $d+2-24$; the two-derivative Fourier sum has summands $(1+\ell)^{d+3-24}$. All converge with the stated margins. In particular the global remainder and end-row errors vanish at the required rates.
 
@@ -57,7 +57,13 @@ Both $\mu$ and $g$ are fixed positive multiples of $\kappa$, and
 \]
 The permitted residual in \eqref{eq:powers} is a fixed multiple of $\kappa^{265}$. A single fixed rational normalization therefore permits $\delta_p=1/[C_{\rm seed}(1+p)^{530}]$ for a sufficiently large fixed integer $C_{\rm seed}$. For $p=1$, direct substitution gives $\alpha=1/6$, $\kappa=1/24$, $\mu=1/1536$ and $g=1/[3072(d_0+1)]$. Equivalently at the first disfavored diagonal length two, the all-one excess per bit is $1/6-(1/4)/2=1/24$. The hopping is $c_1g^{132}/1536$ before normalization by $\lambda$. Neither $c_1$ nor $\lambda$ needs a numerical value in this example. The exponent is only a loose proof bound. No numerical value of its prefactor or of the physical ball radius is inferred from it. Existence of sufficiently small fixed rational prefactors and sufficiently large fixed integer majorants is enough: a Turing machine can hard-code these choices. This proves the existence and computability assertion of Theorem~\ref{thm:seeds}.
 
-\subsection{The square-sheet result}\label{sec:square}
+For the normalization in \eqref{eq:columns} these moment choices allow
+$d_{\rm seed}=530$. The input-selection margin and the unperturbed mass
+are fixed multiples of $(p+1/2)^{-1}(p+1)^{-1}$. The size needed to
+contain a halting run can depend on its duration. The interaction
+coefficients do not depend on that duration.
+
+\subsection{The stable edge band on open squares}\label{sec:square}
 \begin{proof}[Proof of Theorem~\ref{thm:B}]
 Use the same center/ghost type construction in two dimensions, with no selector or machine roles. On the logical square take one horizontal path crossing the width, copied through the vertical interval, with a gauge qubit on each horizontal and vertical edge. Impose all star and square tests and pin inactive slots. Put one static negative star sign at the lower right corner. At each site put one hard-core particle of fixed mass $\mu>0$, and a further unit exclusion away from the left-side wire. An occupied legal wire site toggles its star. Add Wilson hopping of amplitude $-\tau$ along that wire, with zero end diagonals. All these tests fit one fixed table and use only the type flags for the open faces.
 

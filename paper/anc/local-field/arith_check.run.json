@@ -1,0 +1,73 @@
+{
+ "A_section_2_3": {
+  "M_values": 70,
+  "rows_total": 420,
+  "max_rows": 8,
+  "stationary_d_by_i": {
+   "1": 7,
+   "2": 49,
+   "3": 343,
+   "4": 2401,
+   "5": 117649,
+   "6": 823543,
+   "7": 5764801,
+   "8": 40353607
+  }
+ },
+ "B_section_2_4_congruences": [
+  {
+   "l": 1,
+   "least_T": 4
+  },
+  {
+   "l": 2,
+   "least_T": 5020
+  },
+  {
+   "l": 3,
+   "least_T": 193600
+  },
+  {
+   "l": 4,
+   "least_T": 3530500
+  },
+  {
+   "l": 5,
+   "least_T": 497965000
+  },
+  {
+   "l": 6,
+   "least_T": 13967575000
+  },
+  {
+   "l": 7,
+   "least_T": 104725375000
+  },
+  {
+   "l": 8,
+   "least_T": 2685650312500
+  }
+ ],
+ "C_minus_projection": {
+  "random_configurations": 300
+ },
+ "D_section_2_2_hamming": {
+  "face": [
+   5,
+   3
+  ],
+  "targets": [
+   [
+    0,
+    1
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "pairs_checked": 5832704,
+  "min_slack": 0
+ },
+ "agreement": true
+}

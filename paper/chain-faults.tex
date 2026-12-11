@@ -1,0 +1,244 @@
+\section{Counting errors across levels}\label{sec:chain-faults}
+
+A perturbation series contains products of arbitrary local errors interspersed with ideal tests. We track the action of every such product, including its intermediate states outside the code.
+
+\subsection{Coordinates for products of local operators}\label{sec:chain-coordinates}
+
+Fix an admissible static component and the set of available groups at the two ends in Section~\ref{sec:chain-pieces}. Call its complete, available groups the reference groups. In a matrix element of a word we start and finish in these coordinates, with all reference packets valid. Initial and final clock vertices need not be the same. Positive-cost insertions are away from artificial ends by a collar of at least $20b$ for this single step. The following analysis tracks the reference registers also at intermediate times, when static fields and clocks may be malformed.
+
+One may expand in the classical symbol basis at every step. Refine kinetic terms into their two directions and diagonal blocks for this calculation. The diagonal on the image side of birth involves the initial-head projection, for which we keep the image and complement separate. Split full active histories into initialized and complementary fibers in the coordinates obtained by undoing the prefix. A complete request here means an actual named request with its whole footprint, both turns and the local guards available, on ordinary groups with the indicated addresses. A request in full sweeps with such a footprint occupies the entire interval even on the complement. The complement cannot retract. If a required part of the footprint is missing or fixed, use the cut description of Section~\ref{sec:chain-pieces}. This decomposition never requires a decision about the energy of a surrounding quantum state.
+
+The following more explicit rules for keeping registers are useful.
+
+\begin{itemize}
+\item Track a reference group only while its ordinary address string is present in the original position, with the tape slots present and the core usable. A frozen core or a permanent occupation of a core site by a broken data path or by an initialization complement makes it unavailable. Full proper requests are undone in the tracking coordinates. An incomplete attempt with access only to acquisition and the data-free guards makes no change to the tape. Its minimum footprint, if obstructing a core, can be counted as a permanent obstruction. Use the minimum, not the instantaneously occupied length. Neither the size of that minimum nor the broken-path status changes under a permitted move. The obstructing fixed sites, turns and any missing parts lie within the length of the named request plus its guards. A mobile attempt elsewhere can always be retracted to its own minimum and cannot create a new fixed obstruction. In this definition count the entire minimum footprint as blocked. No decision about extra space that might become available after a future expansion is needed.
+\item In the resulting coordinates split each available tape by its packet projection. Track the valid summand as a usable logical register. All other summands and the remaining degrees of freedom are auxiliary. A temporarily wrong mark, mode, context or group-end bit does not by itself authorize any special quantum operation. In particular there is no check on a good neighbor activated by a fabricated end. A context transmission, even with the wrong parameter, measures just a diagonal projection of the next context.
+\item Any ordinary complete request using tape in a tracked group has to be aligned with it. Indeed the relative position in each occupied symbol prescribes the ordinary address, and the whole core is traversed. Each of its other groups in the reference interval has the correct alignment as well. An aligned request cannot reach a new group past a true end: the final tail has length less than $b$. At an artificial end the frozen components and the missing slots are unchanged in the protected collar. Thus none of the extra auxiliary end tapes can be an operand in a full test with a tracked site. An unaligned request acts entirely on untracked tapes. A cut path capable of a tape operation cannot release \textbf{any} occupied part under ideal moves. All reference groups whose core it touches are then unavailable. No data-bearing step uses tape in an exterior guard.
+\end{itemize}
+
+These rules are local in the following sense. To tell whether a given core is blocked it suffices to inspect the requests meeting it, their possible named footprints, the incident guards and the fixed symbols therein. In particular a prefix still connected to its start can always shrink by a step when the step back is not itself fixed. The freed site simply becomes idle. It does not require any other request to expand or move away. For a prefix cut off from its start the retractable portion ends at the first fixed symbol or missing guard. A full admissible sweep needs no outside vacancy to return to acquisition.
+
+For a cut sweep it suffices to follow the head toward the two possible turns until the first missing step. After at most one turn it is either in the data-free part attached to a prefix, or permanently occupying the same positions. This proves the locality assertion also between two violations of the grammar, including a frozen head and a frozen headless trail. If a core is permanently obstructed, no complete initialized request touching that core can be present at the same time.
+
+A static fault in a control can change these decisions only for requests whose footprints or incident guards meet the changed region.
+
+Under ideal operations the usable set stays fixed. In fact an initialized birth, a prefix step and its reverse have identity action in decoded coordinates. A failed check on an invalid packet acts trivially on the valid operands, including at terminal time. Successful full terminal checks act by their named higher projectors. Individual static and grammar checks are scalar after the classical refinements. Thus, between insertions, every matrix coefficient on the auxiliary degrees of freedom is a word in the next ideal algebra on the usable sites. No generator acts jointly on a usable logical site and an unavailable tape. A check of code membership has scalar action on its valid summand. This is the point of testing all inputs before using them, and of keeping the improperly initialized component occupied.
+
+\subsection{One localized insertion}\label{sec:chain-insertion}
+
+Consider an arbitrary operator on $r_*$ consecutive sites with fixed classical configurations on its two sides in the product. The configurations agree outside those sites. All decisions just described can change only within a bounded number of groups of that interval. The following gives the action on sites that stay usable.
+
+First consider a full initialized request performing tape operations. Its unaltered labels on every participant include a long stretch of its name, relative positions and pass labels. If it is lost by the insertion, every surviving such stretch is in a permanently occupied cut piece or an initialization complement. Consequently \textbf{all} participants lose availability, unless the request is still a proper full request. To see this, use the empty traversals before tape access. Every nonhead label during tape processing is separated from the acquisition trail and the first return pass. No fragment with such a label can get back to acquisition with at most one turn. Even a group meeting the modified interval has more than $r_*$ untouched core sites. If an untouched domain belongs instead to another full path, its name, origin, extent and sweep labels force the same path. The same reasoning applies backwards to an arriving request. It is harmless to include one full empty sweep before data access in this argument.
+
+Two full configurations on this same path that agree outside the changed interval are either identical in time or differ by a bounded local run of steps. In one sweep the intervening sites record every head advance. In adjacent sweeps the only common uniform pass label is the label at their shared turn: the two deviations from it extend from the same endpoint to the respective heads. For agreement outside the changed interval any noncommon portions and the two differing head positions must lie in that interval. Sweeps further apart have disjoint nonhead labels. This gives at most $2r_*+\bigO(1)$ intervening steps, including the turn. One can therefore move the two times to a common time in the compressed matrix element by appending these local gate operations to the insertion on one side. This adds at most a constant times $r_*+1$ operands. If the head is away from the changed interval and not changed at all, the same-time comparison suffices. For an acquisition or a data-free guard which becomes a different such attempt the tape is unchanged in both coordinate systems.
+
+Choose $s$ in Section~\ref{sec:chain-gateset} larger than this constant and the number of exposed carried data qubits, for example by bounding the contribution of each intervening elementary step by the fixed maximum arity, plus all tape positions in the two-step neighborhoods and the head operands. The number of counter bits need not enter $s$. Now examine the common-time matrix element.
+
+\begin{enumerate}
+\item Before information processing, the syndrome calculation of Section~\ref{sec:chain-gateset} has scalar compression on all the packets valid on both sides. This includes a change of syndromes on other packets. More explicitly expand the exposed tape action in Paulis and evaluate the completed syndrome controls on the initial syndrome values of the two sides separately. Only the unfinished generator can introduce a string on either side. If the changed packet is the one being checked, there is no restriction on its factor. On any packet valid on both sides the string argument gives scalar compression. During the work-zero checks no logical data are needed.
+\item During processing the two parked flags distinguish pass from fail outside the altered region. The local shift of time in the preceding paragraph cannot bridge the empty passes between depositing the flags and processing. One copy remains untouched. Hence a successful and a failed branch have zero cross term. On two failed branches the data processing is identity. On successful branches \textbf{all} the participants are valid. Simulatability, including swaps into and out of the head, gives scalar compression during encoded operations. During resource preparation only fixed ancillary states are being changed. During output decoding and exposure, expand \eqref{eq:chain-readout} on both sides. Compression on the unchanged encoded data is scalar by distance, and $(1-A)A=0=A(1-A)$. The result is a linear combination of $1$ and $A$, both allowed. This argument applies also when an arbitrary matrix element is taken on the spectator and counter factors.
+\item If several disjoint paths meet the insertion, expand it in tensor products over them. Plain unused packet positions satisfy the distance bound directly. The preceding arguments on each factor show that the only nontrivial permitted actions on unchanged usable sites are checks wholly on those sites. Such a check can be put on either side of the event. A map to or from an untracked register is unrestricted.
+\end{enumerate}
+
+This proves the single-event hypothesis of Lemma~\ref{lem:chain-cover}. In particular it rules out counting an arbitrary change of a head carrying data as an automatically harmless clock error. The computation uses privacy of intermediate gates, not just the distance of the stored code.
+
+\subsection{Higher-level tests and contraction}\label{sec:chain-lifts}
+
+Allow a second kind of insertion. Given a local operation on a specified interval of next-level sites, choose an absolute start for that many consecutive groups. On the required ordinary alignment with all target groups available and valid, act by the given operation on the decoded packets and return to the physical coordinates. Otherwise act by zero. This is diagonal in the schedule. In defining it, check the full proposed alignment in the declared support and inspect every request meeting a target core, with enough extra space for its named extent and guards. For an initialized, complete active request undo its circuit, act on the target registers and redo it. For an overlapping complement or permanently blocked target use zero. During an ordinary acquisition there is no data operation to undo. These instructions give a local linear operator of norm at most the original norm, because in each classical and invariant fiber they are a compression followed by isometric conjugation. They also preserve adjoints. A lift across $l$ sites requires at most $(l+C)b$ sites, including the guard information.
+
+More precisely a permitted lift includes in its declared interval the full groups of the \textbf{whole declared upper support}, including any upper inspection margins, and 20 additional group lengths on both sides. It is used only with this entire interval present, at level one inside the nominal data region. Require this recursively for nested lifts. An aligned lift retained by contraction thus has the original upper support in the available interval: the extra 20 groups exceed every end loss, even before using the untouched artificial collar. A temporary change of pad types cannot supply a new upper operand. The only lifts required are the interior coordinate readers and interior trial operations, which have ample room for these margins. Operations on the ends themselves at the microscopic level may still be arbitrary elementary faults. The lifts are proof operators, absent from the prescribed perturbation.
+
+Here is the behavior of a lift in a temporary malformed component. Its schedule, addresses and obstructions are unchanged. Its action preserves every target packet space and does not change validity or the initialization sector of a neighboring participant. In particular the undoing and redoing of a shared full request is the identity on the decoded spectator registers.
+
+If its proposed alignment disagrees with the reference alignment, a target ordinary group cannot contain any portion of a reference usable core: the overlapping positions would have two different ordinary addresses. A data-bearing full request needed for the undoing would force the same alignment wherever it touched usable data. Thus in this case the action concerns only auxiliaries, up to the conditions on classical labels.
+
+If aligned, every actual target within the reference region passes exactly the usability tests above. In the protected artificial collars there is no insertion, and no additional aligned group fits past a true end. So in this case the action on usable registers is the specified next-level operation itself or zero. These properties would not hold for a reader defined solely by its matrix elements on the ground state and extended arbitrarily elsewhere.
+
+Take a fixed bound $D_*$ on the number of reference groups whose status can change in Section~\ref{sec:chain-insertion} and on the length of the interval containing them. For example the modified region meets at most two groups, each request has extent at most four groups, and the inspection of a fixed obstruction requires at most a further request length and its guards on either side. The bound 100 suffices, within $r_*$. Put
+\[
+                  \alpha=D_* /(D_*+1),\qquad w=\alpha^{-1}.
+\]
+Ordinary insertions have cost 1. Lifts of iterated insertions have cost $w$ times their previous cost. Take the span of words with total cost at most $m$, allowing all ideal generators at zero cost. This gives the filtration, with the indicated support conventions. A product expansion of matrix units on single sites gives degree at most $l$ to an arbitrary $l$-site operator.
+
+\Needspace{5\baselineskip}
+\paragraph{Following a damaged request.}
+Undo the prefix carried by each proper history to identify its input. A cut can remove an operand from this comparison. The remaining operands form the intersection $S$ in \eqref{eq:chain-tensor}. One event changes availability only in the window of Figure~\ref{fig:chain-cuts}. The disabled intervals then have two endpoints, which Lemma~\ref{lem:chain-cover} uses to reduce the number of arbitrary insertions one level up.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=.75cm,every node/.style={font=\small}]
+\foreach \y/\txt in {2/{proper full sweep},1/{cut prefix},0/{trapped sweep}}{
+ \node[anchor=east] at (0,\y) {\txt};\draw[thick] (.3,\y)--(5,\y);}
+\draw[<->,blue!70!black] (.4,2.15)--(4.9,2.15);
+\draw[<-,blue!70!black] (.4,1.15)--(2.7,1.15);
+\foreach \x/\y in {3/1,1/0,4/0}{\draw[very thick,red!65!black] (\x-.08,\y-.18)--(\x+.08,\y+.18);}
+\foreach \i in {0,...,17}{\draw[fill=blue!10] (.38*\i,-1.05) rectangle (.38*\i+.36,-.6);}
+\draw[decorate,decoration={brace,mirror,amplitude=3pt}] (.25,-1.13)--(6.66,-1.13);
+\node[anchor=north] at (3.45,-1.25) {affected interval: at most $17b$};
+\end{tikzpicture}
+\caption{Slashes mark fixed obstructions. A proper sweep can return to birth. A truncated prefix shrinks to its first obstruction. A sweep disconnected from acquisition keeps its occupied part. The initialization complement of a complete sweep also keeps its footprint. The insertion and its incident requests have total reach at most $17b$ before alignment to length-$b$ groups. The bracket meets at most 18 such groups.}\label{fig:chain-cuts}
+\end{figure}
+\begin{lemma}[Contraction across one level]\label{lem:chain-contraction}
+In the initial and final components above, each matrix coefficient
+on the clock and auxiliary factors of a word of degree at most $m$
+belongs, in decoded coordinates, to the next-level span of degree at
+most $\alpha m$. If all positive-cost letters lie in $J$, the higher
+insertions lie in the groups meeting $J$ with a fixed number of extra
+groups on either side.
+\end{lemma}
+\begin{proof}
+The single-event assertion used here is proved in
+Lemmas~\ref{lem:chain-reach}--\ref{lem:chain-tensor} below.
+Lifts preserve the set of disabled registers. For aligned lifts retain the corresponding higher insertion of cost divided by $w$. For ordinary insertions apply Lemma~\ref{lem:chain-cover}, using the fact that an intervening lift also avoids every disabled register. All arbitrary factors assigned to one covering event together fit in a single next-level elementary interval. The clock and auxiliary sums are finite. A zero-cost generator away from $J$ can be retained.
+
+The contraction also applies to a local compression between perfect history vectors. For this application take the entire declared support in the interior of a sufficiently large correct interval, with any genuine physical end kept, and perform the same expansion. It is important that the contraction bound is a statement about a vector space. No estimate of norms by the sum of the absolute values of the coefficients in this expansion is used.
+\end{proof}
+
+\subsection{The operator identity at one event}\label{sec:chain-event}
+
+Here is the fiber-wise version of the argument. It specifies which status checks can appear in proof operators. No projection onto the result of a partially executed computation is allowed for free.
+
+Fix the reference intervals once, independently of the nearest current marker. Use the following barriers at a classical configuration.
+
+\begin{itemize}
+\item A slot with a site violation or incident to a violated pair, a missing physical type, or a slot whose static fields forbid motion, including a true or claimed idle end.
+\item An extreme slot at which the necessary exterior control is absent, and a slot whose change would require an invalid site as exterior control.
+\end{itemize}
+
+An occupied neighbor with a compatible free adjacency is an admissible guard. To make the convention literal, guard every move by site validity of both exterior controls and by the static, site and pair tests incident to each changed position. Use no unrelated tests on the far sides of the controls. Violations, including invalid padding, cannot change under these moves, and a statically forbidden vacancy cannot be acquired. Thus barriers are invariant in an ideal word. For a malformed static mode use its fixed local operating predicate, with inconsistent adjacent modes a pair violation. Checks on the prescribed context from the parent are costs on static fields, not motion rules.
+
+Between barriers follow the occupied strings as in Section~\ref{sec:chain-pieces}. For an acquisition prefix, mark as permanently occupied exactly the sites remaining when it is retracted toward its own start until the last allowed reverse step. No other prefix needs to advance. A reverse step shortens the right edge, freeing a site which is compatible with the following free left edge. It is blocked only by the fixed portion at the other side or a missing required control.
+
+When a whole sweep is present with both turns, split its activation fiber into the proper image and its orthogonal complement by transporting the birth projection through the actual unitary prefix. In the first case the entire request can retract. In the second case mark its entire footprint.
+
+For a truncated sweep follow the path on the accessible part. If connected to acquisition, do the same birth split when applicable and use the minimum prefix on the proper summand. Otherwise mark the occupied portion between the cuts. A fixed head and fixed domains keep all their sites. These tests involve at most the named extent and its incident guards on each side. The result is invariant under every allowed step, since it describes the minimum of that same path component. In particular whether an attempt could later expand past several other attempts is never part of the test.
+
+Use an ordinary reference group if it has exactly its original ordinary addresses and tape slots, with \textbf{no} barrier or permanently occupied site in its core. Undo any full proper prefix on it before testing its packet space. A data-free truncated attempt needs no such tape operation. Every gate touching its tape in a complete returnable sweep must use all its core positions and the same grouping. A neighboring guard may be frozen without blocking a core. If its incident rule forbids a needed move at the core, that core position is itself a barrier. This gives a decision for each register without any spectral test.
+
+Let $\lambda$ include the classical labels, the orthogonal activation splits and the valid/invalid splits of the available groups. Let $S_\lambda$ be the usable reference sites. In each summand there is an isometric identification
+\[
+ V_\lambda:\quad
+       \bigotimes_{i\in S_\lambda}\mathcal Q_{n+1,i}\otimes\mathcal D_\lambda
+                   \longrightarrow \mathcal Q_n^{\otimes l},
+\]
+with any extra selector factors included at level one. Encode each valid packet, retain arbitrary vectors in the invalid complements and cut factors, insert the initial head states for proper active paths and apply their unitary prefixes. On improper regions use the entire indicated complementary subspaces in $\mathcal D_\lambda$. Such regions do not share usable tape. This is an orthogonal direct sum exhausting the space, since the classical labels split it first, the full active circuits are disjoint, and in inverse coordinates the packet projections act on distinct tensor factors. Only a register's packet membership, never its encoded logical label, is used for this split.
+
+For a set $S$ let $\mathcal G(S)$ be the linear span of words in the named upper tests supported within $S$ and the upper diagonal context algebra there.
+
+For the next three lemmas put $S=S_\lambda\cap S_{\lambda'}$. A surviving operand is a reference logical factor in this intersection. The interval supporting an insertion and the insertion map itself will both be denoted by $E$ when the meaning is unambiguous.
+
+\Needspace{5\baselineskip}
+\begin{lemma}[The reach of one event]\label{lem:chain-reach}
+Take $b\ge 20r_*+100$ at every level. If a matrix coefficient of an arbitrary insertion on $E=[a,c]$, $|E|\le r_*$, is nonzero, the symmetric difference of the two usable sets lies in an interval of at most \textbf{18 consecutive reference groups}. The same interval contains every register disabled or restored at this event. The count is independent of the size of the circuit, the number of different names, and the number of previously broken~paths.
+\end{lemma}
+
+\begin{proof}
+Resolve all classical labels, including the live-factor layout. On any untouched factor the matrix used between physical coordinates is the identity. Unequal exterior labels therefore give zero. A changed barrier can be at distance at most two from $E$ by the tests above. We give the inspection argument in site units because maliciously changed addresses need not follow the reference division.
+
+A request incident to a position has an origin obtained by subtracting its relative position minus one, and an extent $ub-2\le4b$. For an occupied piece use the consecutive part with this name and origin up to the first barrier, incompatible adjacency, or its named end. For a current head of acquisition compute the minimum by walking left, testing the reverse steps. At the right edge of a reversed step the freed site can always be idle. The unchanged next site was absent, idle, or a free left edge. A missing mandatory guard prevents that reverse step. At the left edge the new head agrees with the preceding trail or is at its own legal start. Thus no test depends on a future relocation of a different prefix. The same argument at the chooser uses its one-site moves and the current slot-1 control. A fixed trail without a head cannot initiate a move.
+
+In sweeps the internal sites remain occupied, with the same relative positions. At both extremities a legally free adjoining edge remains free throughout the sweep. A head moving toward a turn either reaches it or encounters a fixed barrier. With one turn missing it cannot reach the other twice. Trace back to acquisition, if reachable, then use the preceding minimum-prefix rule. If it cannot reach acquisition, the footprint in the movable segment is permanent. The only further choice for a complete return is the transported birth projection. These are all possibilities because every off-diagonal term moves the indicated head or chooser or creates the first chooser. In particular an outside rod that \emph{could expand} is never a blocking test.
+
+One can implement this inspection by expanding an interval twice by $4b-1$ sites at both ends. The first expansion from $[a-2,c+2]$ includes the whole possible strings meeting a changed symbol or barrier, on \textbf{either} side of the event. Include two sites for their controls.
+
+For a position in one of these strings the second expansion includes the whole named string needed for the test there, including an old or new proper circuit used to identify the data coordinates. Allow four more sites for controls. This dominates even an inspection that first identifies a permanent occupation and then checks the request on the opposite side. There is no iteration of this rule through a third string. A condition on an adjoining occupied symbol tests only its free edge and incident labels. Failure of such a test fixes its location. Successful release never asks what lies beyond that edge. A transported activation test is a projection on its own footprint. After undoing disjoint proper prefixes, packet tests are projections on individual cores. Therefore if a core misses the expanded set, its static eligibility, barriers and permanent occupation agree, and its activation and packet projections agree through the insertion. Distinct values of an identical orthogonal projection give zero. This last argument counts changes produced by quantum matrix elements, even with no change in the classical~word.
+
+The resulting interval has length at most $r_*+2(2(4b-1)+8)\le17b$. An interval of that length intersects at most 18 members of a fixed division into length-$b$ groups, including partial overlaps at the two ends. Truncation to the actual reference groups cannot increase the count. We retain the slack choice $D_*=100$ in the cost recursion.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Matching the late parts of two paths]\label{lem:chain-matching}
+A full proper request at or beyond the first inspection of tape, on either side of a nonzero event, has no participant in $S$ unless the other side contains a full proper request of the identical origin, extent and name. For a matched pair the two sweep times can be compared at the earlier one by absorbing at most $2r_*+1$ consecutive steps into the tested operator.
+\end{lemma}
+
+\begin{proof}
+Each participant contains a core of $b-2$ sites. Delete the event interval, the two adjacent sites at either end of that interval, and the head. Some nonhead core sites remain in \textbf{every} participant. A late nonhead records a pass label at least 4. At that position subtract the encoded relative position from the absolute location, with the one-site correction for indexing. This fixes the start, even when another request has exactly the same type and parameter one group away. The group index, address and name fix the remaining itinerary. If this letter belongs to a returnable full sweep on the other side it therefore belongs to that very request. If the sweep is improper, all its core sites are unavailable. Otherwise the surviving late letter is frozen, is headless in its segment, or belongs to a clipped sweep. To return to acquisition from a domain numbered at least 4 requires crossing more than one turn, impossible in the clipped segment. Its position stays occupied. This argument applies separately to all the participants, including those next to a missing guard. It also applies with the roles of the two sides reversed. It proves the first assertion, including damage solely to exterior controls. In particular an interface with an end fragment cannot donate a newly initialized head to a surviving late operand.
+
+For identical paths two different head positions must both be in the altered interval, since a head label cannot equal a nonhead. If the positions coincide and the pass numbers differ, that position must also be in the interval. Within a pass the time difference is the intervening travel. For adjacent passes the common nonhead label is the label at their turn. The deviations from it on the two sides extend from that endpoint to the heads, and wherever either deviates the two labels disagree. The total travel to and from the turn is at most $2(r_*-1)$, plus one turn step. Nonadjacent passes have disjoint sets of nonhead labels and cannot agree on an untouched stretch. Four empty traversals prevent a late history from being matched directly to an acquisition or newborn vertex. A matched early guard sweep adjacent to the first inspection is compared at the guard. A terminal test uses the final head vertex itself.
+
+In a matrix element at times $t'\ge t$ replace its left inverse prefix by the inverse prefix at $t$ times the intervening adjoint gates. For reversed times use the right prefix instead. All these operations involve only visited head locations, their transitions and the carried factors. Enlarge the test to include the complete head registers encountered. Besides syndrome, flag and spectator bits each move involves at most three data operands and the incident tape positions. A bound $s=100(r_*+10)$ on the number of examined data and resource qubits of \textbf{one procedure} suffices, counting the original tape positions and even six new wires per intervening step. The large counter is treated separately below. This manipulation is a product of operators inside one matrix element. It does not grant extra ideal operations in the contracted algebra.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Tensor identity at a single event]\label{lem:chain-tensor}
+With the isometries just defined, for \mbox{$S=S_\lambda\cap S_{\lambda'}$}, the following inclusion holds for every linear $E$ on the indicated interval, with unrestricted spectators:
+\begin{equation}\label{eq:chain-tensor}
+ V_{\lambda'}^* E V_\lambda \ \in\
+ \mathcal G(S)\otimes {\rm Hom}\!\left(
+   \mathcal Q_{S_\lambda\setminus S}\otimes\mathcal D_\lambda,\
+   \mathcal Q_{S_{\lambda'}\setminus S}\otimes\mathcal D_{\lambda'}\right).
+\end{equation}
+Here $\mathcal Q_X$ is the product of upper registers in $X$. In particular the ideal action in this formula never needs a disabled neighbor.
+\end{lemma}
+
+\begin{proof}
+We give the partition used in the calculation. A component descriptor below concerns the operand being followed. For a matched full pair first use Lemma~\ref{lem:chain-matching} to align the time. Code 0 includes idle data, 1 a chooser, 2 acquisition, 3 an empty guard sweep or proper birth, 4 the absence of the operand as an available geometric register (including a permanently blocked tape). Codes 5, 6, 7 are generator extraction, work or count or membership readout, and pass formation or parking. Codes 8 and 9 are successful encoded processing and answer exposure. Code 10 is the failed branch at either of these last stages. Include identity steps in the adjacent stage, choosing the earlier at boundaries. A code 4 on one operand removes only that operand. Apply the late-path rule also to all other operands of any affected procedure. An invalid packet on an otherwise complete path still uses the path's scheduled descriptor, with its invalid register in the auxiliary factor. Table~\ref{tab:chain-events} gives the order. Remove each row before applying the next.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{0.09\linewidth}>{\RaggedRight\arraybackslash}p{0.45\linewidth}>{\RaggedRight\arraybackslash}p{0.38\linewidth}@{}}
+\toprule
+Row & Test on the two sides & Contribution on surviving data\\
+\midrule
+A & Exterior labels differ & zero\\
+B & At least one 4 & this wire belongs to the second factor\\
+C & A late descriptor (5--10) without a matching late path after alignment & no surviving participant\\
+D & Both in 0--3, any names & scalar\\
+E & Both 5 & scalar\\
+F & Both 6 & scalar\\
+G & Both 7 & scalar\\
+H & 10 against 8 or 9 in either order & zero\\
+I & Both 10 & scalar\\
+J & Both 8 & scalar\\
+K & Both 9 & span of $1,A$\\
+X & Other different stages of a matched late path at common time & impossible\\
+\bottomrule
+\end{tabular}
+\caption{Contributions at one event. Apply the first matching row in table order.}\label{tab:chain-events}
+\end{table}
+
+For example take a local matrix unit $|1\rangle\langle0|$ on the head
+tensored with a matrix unit on a damaged local spectator, during processing.
+Compare a passing history with a failing history at the aligned time.
+The insertion can meet at most one parked outcome copy. The other
+contributes $\langle0|1\rangle=0$ to the cross term (row H), even if the
+two local matrix units have a nonzero coefficient. On two failed histories
+processing leaves the surviving input unchanged (row I). On two successful
+output histories the unaltered encoding compresses a short observation to a
+scalar, so the surviving data see only $1$ and the entire tested projector
+$A$ (row K). If a break disables two operands, take their matrix indices
+into the Hom factor of \eqref{eq:chain-tensor} (row B) before applying
+the remaining cases to the surviving operands. No arbitrary matrix unit
+on a discarded wire thereby acts on a surviving one.
+
+
+
+\textbf{A.} The exterior identity pairs orthogonal classical spaces to zero. This includes inactive padding resolved as classical status. No quantum payload of a live register has been resolved by a grammar test.
+
+\textbf{B.} On the missing side the wire has no free encoded tensor factor. On the other side take its input or output matrix index into the displayed Hom space. An obstructed clipped or headless late region has no usable site among its occupied cores. If a proper late request is broken or replaced by its transported initialization complement, Lemma~\ref{lem:chain-matching} removes every one of its participants, even if the only changed bit was in the head. An improper birth branch has its full head complement available to the auxiliary coefficient. In contrast, the proper side at birth inserts the fixed zero state isometrically. Their mutual matrix element can be arbitrary on the discarded factors. A truncated data-free branch on a free portion of tape inserts no data operation. This covers both directions at a birth and at a physical or artificial boundary, including a terminal projection on an isolated fixed head.
+
+\textbf{C.} Apply Lemma~\ref{lem:chain-matching} on the late side. Losing its name, its origin, its parameter, a guard, a whole turn or proper initialization removes a core position in each of its groups from availability on the other side. A different alignment with the same name is detected by the retained relative position. No new data action remains to be evaluated on $S$.
+
+\textbf{D.} The only quantum maps apart from the test itself are insertion of fixed blank registers, changes of their location and identity on tape. A change of chooser vertex, a change of slot 1 while slot 2 is occupied, and a change of the transmitted parameter are covered as follows. The chooser selects a fixed exit index. The outgoing type-2 name there is checked against slot 1 on creation and at every incident occupied start. Changing just one of inconsistent labels leaves a barrier. Changing both consistently can relabel a short prefix, still independent of tape. An already processing name would leave the long unaffected stretch of C. Any new complete later context test measures a member of the upper diagonal context algebra, even for a fabricated parameter. A change of a selector bit or selector head acts on an auxiliary factor here. Expand the observed tape action in products of Paulis. Each surviving code block sees at most $s<d$ positions, so its compression is scalar. This argument includes a proper newborn head against an empty attempt and a head with only fixed spectator operations.
+
+\textbf{E.} Resolve all commuting input syndromes on each auxiliary packet, separately on the bra and the ket. On a surviving packet these syndromes are zero. At the beginning of one generator extraction all previous extractions have restored their data, leaving a function of these values in the head. For a controlled Pauli string $g$, after any initial segment the two branches of the control apply $1$ and $g_{\rm pre}$. During the reverse extraction the remaining string has the same description up to the full generator, which has a fixed eigenvalue on this summand. At the increment, during a head basis change, and at the completed extraction the head matrices merely form linear combinations of the two branches. Thus arbitrary entries on \textbf{all} counter bits, carries, syndrome controls and spectators require no distance charge. On a surviving block the remaining matrix is a linear combination of $P g_{\rm pre}^e$ up to signs, $e=0,1$, for observed Paulis $P$ of weight at most $s$. This follows by commuting the two identical-time prefixes through $P$ and canceling equal copies. On code input the suffix can replace the prefix. The resulting weight is at most $s+2d/3<d$. Its compression is scalar. On an auxiliary block no weight conclusion is needed. Linearity over both syndrome resolutions includes changes of another participant's syndrome.
+
+\textbf{F.} A work check controls on work bits alone. Resolve the work strings on both sides. At a finished count, a zero test, a carry computation or packet readout, the head depends only on the resolved commuting input eigenvalues. No logical datum has been transferred. The observed action on valid blocks is therefore a sum of Pauli tests of weight at most $s$, as in D. This also covers an arbitrary error of the count itself and either value of the membership~answer.
+
+\textbf{G.} Before processing, pass is a function of precisely the values in F. Copying it, splitting off a factor, passing a spectator, and parking it are isometries or permutations on those head and stationary factors with no action on encoded data. Resolve their unrestricted matrix indices after fixing the two syndrome and work strings. This gives the same scalar conclusion even if a deposit operation is part of the retiming. No appeal to orthogonality of two completed copies is made in this row.
+
+\textbf{H.} The two parked copies are separated by more than $10r_*+100$. After the second split at $E+6$ the path makes six empty passes, $E+7$ through $E+12$, before processing starts at $E+13$. A retiming within processing acts on neither stationary factor. Visiting their slots leaves those factors untouched. At least one copy lies outside the error, so its inner product between pass and fail is zero. A retiming across the beginning of processing can instead be evaluated before processing by G. Retiming cannot bridge parking and computation traversals.
+
+\textbf{I.} In a failed branch all transfers of operands and all computation gates, including resource preparation, are bypassed. Work, counter, spectator and pass factors may contribute matrix entries as in F. The surviving data see only the short observation. Their compression is scalar.
+
+\textbf{J.} On two successes every participant is valid. The whole path is proper, unblocked and aligned if it has any surviving operand. Its full traversal forces that same division of all its other groups. An aligned full traversal cannot extend beyond a true end or through the fixed cut collar (Section~\ref{sec:chain-coordinates}). Hence all its operands are in $S$. The counter is now fixed, the pass copies are fixed, and the Hadamard spectator has a predetermined state because all physical gates in the successful schedule are prescribed. Swap transfers only permute wires. In the preparation of a resource the resource state is independent of the input. In transversal layers the observed columns remain in the same columns on pullback. In an injection correction the untouched encoded copy argument of Section~\ref{sec:chain-gates} removes cross terms in the copied outcome and adds at most one data column on pullback within a fixed outcome. The argument there applies with $s$ observed qubits counting carried qubits as well as stationary ones. Thus the compression is scalar for every matrix index on the other registers. This also covers circuit reversal and the coherent computation of the projector before decoding its answer.
+
+\textbf{K.} During answer-only decoding, transport and exposure the isometry has the form $\sum_{i=0,1} C P_i\otimes v_i$, up to wire permutation, where $C$ encodes the unchanged data, $P_0=1-A$, $P_1=A$ and $v_i$ includes the partially decoded answer, its head and the remaining fixed work. For any product term of the observation the data factor gives $P_i C^* O C P_j=c P_i P_j$. Orthogonality eliminates $i\ne j$, leaving $1,A$ in the stated span. The upper projector is the \textbf{whole} named test, including its matched controls, or a diagonal context condition. By J its support is in $S$. In particular flipping an output does not implement an arbitrary upper map.
+
+\textbf{X.} The common initial endpoint, extent, type, parameter and pass time fix the scheduled stage without reference to the operand values. Only the pass/fail distinction splits the schedule, already treated by H--K. Other unequal descriptors at the aligned time are impossible.
+
+To assemble these calculations, first set aside the matched late intervals with surviving operands. Each occupies the same full set of sites on both sides, and these sets are mutually disjoint. The remaining early attempts on any surviving core act identically on its data. All unmatched late or permanently occupied pieces have no remaining operand there. Expand the short operator in tensor products across these intervals, the remaining surviving storage blocks and the other factors, retaining arbitrary matrix units on the latter. Inverse prefixes of untouched disjoint histories cancel. For each matched pair absorb its own short time difference and apply its row. Each product on $S$ belongs to $\mathcal G(S)$, and each other coefficient is an arbitrary linear map of the displayed type. Summing proves \eqref{eq:chain-tensor} without a separability assumption on any state.
+\end{proof}
+
+Table~\ref{tab:chain-events} lists the cases in the tensor identity. Appendix~\ref{sec:chain-programs} describes finite tests of the partition and of the reach calculation.
+
+For ideal letters the same calculation has $S_\lambda=S_{\lambda'}$ for nonzero entries. For a lift the nonzero aligned entry instead has its designated upper operation on a subset of $S$ and identity on the other usable registers, with an auxiliary coefficient. Undoing a shared proper request before applying the lift and redoing it afterwards gives precisely that tensor identity, also on a failed branch with an invalid spectator. On an unaligned entry only the auxiliary coefficient remains. This verifies that between the endpoints of a disabled interval every retained upper operation avoids that wire. Equation~\eqref{eq:chain-tensor} is exactly the tensor statement permitting placement at either endpoint in Lemma~\ref{lem:chain-cover}.

@@ -1,0 +1,97 @@
+\section{Uniform perturbations on open chains}\label{sec:chain-family}
+We use an accuracy computable from the program to choose a corrected copy. We then show what happens to the same chain construction without these copies.
+
+
+\subsection{Effective bounds at fixed input}\label{sec:chain-constants}
+
+Call the physical four-site table at input $k$ in Section~\ref{sec:chain-selector} $T(k)$. We show why the small-norm allowance in Theorem~\ref{thm:chain-stability} can be taken to be a computable function of $k$. The construction of the radius uses only finite bounds available before the computation halts.
+
+All fixed code, program and layout constants are single integers or finite strings used in every table. They can be fixed once. Existence of a sufficiently large fixed integer independent of $k$ suffices for computability, but mere existence of an integer for each separate $k$ would not. The following majorants distinguish the two cases.
+
+\begin{enumerate}
+\item Compute $p=B_k$ and $t$ by \eqref{eq:chain-price}. Include $p$, $1/t$, the fixed cap charges, the initialization and before-selection bounds, the inverse of the slack in \eqref{eq:chain-ratio}, and $C(k+2)B_{k+1}$ in an input bound. The explicit determinant bound in Section~\ref{sec:chain-source} fixes the price. The gap computation may take arbitrarily long. Only termination matters.
+\item For short bare intervals up to the last length bound in item 1 plus the bounded selector and pad widths, take the minimum positive eigenvalue over all needed local interval sums. These are finite algebraic matrices. There are only finitely many variants at fixed length: away from the two end neighborhoods the bare interaction is constant, and near an end use all offsets through its range, treating both ends when they both fit. The length-dependent transported coefficients are \textbf{not} bare terms. Include reciprocals of nonempty positive minima, and the corresponding selector-piece estimates through length $p$. Increase the input bound to include the finite-range bare interaction strength, range and initial charging widths, degrees, and initial strengths in the two descriptions. For \eqref{eq:chain-charge} these are bounded directly by the number of local terms in the two windows, their overlap counts and their finite matrix norms, or any rational upper bounds on those. This is a finite computation uniform in $k$.
+\item Beyond these short intervals the tree, cut and clock estimates at level $n$ have loss at most $C(n+n_0)^C$ with \textbf{fixed} $C$. The exponents in the scan, comparison and path estimates of Lemma~\ref{lem:chain-clock} involve only the number of groups touched and the constant test list. The rule for computing a local test gives a fixed polynomial time bound for every bounded-time branch. Product bounds \eqref{eq:chain-product}, and the analogous bounds on reader size and on the cost of a lift, follow regardless of when freezing occurs, by allowing every level up to the prescribed depth. For example $h(m)\le k+C(1+\log(m+2))$ and $\log B_{h(m)+2}\le C(h(m)+2)\log(h(m)+n_0+2)$. These supply \eqref{eq:chain-moderate}, \eqref{eq:chain-enlargement} with fixed polynomial exponents and computably bounded coefficients. Even the cost factor $w^{k+3}$ in the degree of a reader can be included in the input bound.
+\item The locality constants can also be chosen effectively. For a finite-range sum $\Phi$ with per-site strength $J$ and range $R_0$, the matrix $2\sum_{X\ni x,y}\|\Phi_X\|$ has exponentially weighted row sum at exponent $1/R_0$ bounded by $2eR_0J$. The commutator iteration follows by separating the terms meeting a support from those disjoint, integrating the resulting interaction-picture commutator inequality and iterating over successive overlapping supports. Summing over an intersection site at each step gives the stated matrix powers, with the first and last sites in the two tested sets. Multiplication of weighted row sums and the factorial time denominators give an exponential in $2eR_0J |t|$. This gives a direct choice of light-cone constants in \eqref{eq:chain-cone} by taking the spatial buffer larger than a fixed multiple of $R_0[(1+R_0 J)|t|+z]$. The estimates involving the infinite dressed interaction are used only \textbf{after} the radius has been obtained.
+\end{enumerate}
+
+For further detail on uniform domination, enlarge a computable integer $Q_k\ge 2$ by the above finite bounds, replacing inverse slacks and small positive gaps by larger integers, and include $k,n_0$ and the constants of \eqref{eq:chain-moderate}--\eqref{eq:chain-enlargement}. In \eqref{eq:chain-growth} use $i$ for the iteration number, $h=1+i+\log(2+A_0)$. The degree recursion first gives $\log(2+d_i)\le C Q_k^C h^2$ by summing $\log(C Q_k^C(1+2^i+(A_0 2^i)^2))$. The range recursion obtained by substituting in \eqref{eq:chain-length} then has the form
+\[
+ x_{i+1}\le x_i+C Q_k^C h^C+C Q_k^C\log(2+x_i),
+                   \qquad x_i=\log(2+s_i).
+\]
+A polynomial $C' Q_k^{C'} h^{C'}$ dominates it by induction, increasing $C'$ to dominate the logarithm of the proposed majorant. In \eqref{eq:chain-local-form}, \eqref{eq:chain-inverse-error} and \eqref{eq:chain-bracket} all remaining logarithms of linear costs are again bounded by a fixed polynomial of this kind. The powers used here may be fixed \textbf{independently of the input}: \eqref{eq:chain-product} permits a quadratic exponent in $1+\log(m+2)$ before enlarging constants, and each later change in the power is a fixed finite composition. The loss $1/(1-a)$ and the lower bound $|\log a|\ge1-a$ have already been included. It therefore suffices to choose $A_0$ large enough that
+\[
+         C' Q_k^{C'}(1+i+\log(2+A_0))^{C'}
+                 \le \frac{A_0 2^i}{100(i+2)^2}\quad(i\ge0).
+\]
+Choose the fixed constant on the left to cover all the estimates including the geometric sums. This is effective by the large-constant estimate in Section~\ref{sec:chain-iteration}. For example \mbox{$A_0=\lceil\exp((2+Q_k)^{C''})\rceil$} with a sufficiently large fixed exponent, or an integer upper bound by powers of two, works. One can take an integer power-of-two choice from the start to avoid equality questions. A rational $\epsilon_k$ with $0<4\epsilon_k e^{2A_0}<1$ suffices for the initial order-one bound of Section~\ref{sec:chain-iteration}. This establishes the required uniformity without finding a gap on the infinitely many future lengths.
+
+\subsection{Proof of the chain theorem}\label{sec:chain-reduction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chain}]
+For the program at index $k$ the conclusions are
+\begin{equation}\label{eq:chain-radius}
+ \|E\|<\epsilon_k\quad\Longrightarrow\quad
+ \begin{cases}
+ T(k)+E\ \text{is gapped},&\text{machine } k\text{ halts},\\
+ T(k)+E\ \text{is strongly gapless},&\text{machine } k\text{ does not halt}.
+ \end{cases}
+\end{equation}
+Here $E$ is an arbitrary Hermitian four-site table. It need not be computable for this individual implication. For the first branch apply \eqref{eq:chain-stability} and Section~\ref{sec:chain-bare}. For the second apply Section~\ref{sec:chain-excitation} and Lemma~\ref{lem:chain-window}. Both arguments use ordinary open lengths including the six prescribed outside positions. All scalar subtractions and unitary conjugations in the proof preserve the actual gap labels.
+
+As in the planar reduction of Section~\ref{sec:planar-family}, we include rational correction terms. Here the chain estimate \eqref{eq:chain-radius} provides the matching tolerance.
+
+Enumerate all rational complex Hermitian four-site tables $D_j$ with norm strictly below one, for example by exact positivity of $1\pm D_j$. At a paired natural-number index use the bounded uniformly computable family
+\begin{equation}\label{eq:chain-family}
+                          h(k,j)=T(k)-D_j .
+\end{equation}
+For each fixed computable Hermitian $V$ with $\|V\|<1/2$, search for $j=j(k,V)$ with $\|V-D_j\|<\epsilon_k$. This is a terminating computation by dovetailing strict upper-bound tests, using the fixed program for $V$. A total computable separator for the two index sets after that common shift would, on $(k,j(k,V))$, decide the blank-input halting problem by \eqref{eq:chain-radius}. The separator can take either value off the two promises.
+
+In these units $\|T(k)\|\le M_{\max}$ for a fixed $M_{\max}>1$, so
+$\|h(k,j)\|<M_{\max}+1$. In particular the all-$S$ word in \eqref{eq:chain-pads} has pad energy $J_*$, so the bare pad scale $J_*=2^{50}$ makes the radius at most $2^{-51}$ of the seed norm.
+There is also a normalized family. With $d=2+2^{688387}$ put
+$\lambda_{\rm ch}=(2\cdot2^{54}d^8)^{-1}$. The four-site table has
+$d^4$ rows and columns and entries bounded by $2^{54}$ by the term count
+in Section~\ref{sec:chain-selector}. The entrywise sum bound gives
+$\|\lambda_{\rm ch}T(k)\|\le1/2$. Subtract the same rational list from
+this scaled seed, giving family norm $<3/2$ and common radius $1/2$.
+Search to accuracy $\lambda_{\rm ch}\epsilon_k$ and divide the residual
+by $\lambda_{\rm ch}$ in \eqref{eq:chain-radius}. The resulting positive
+energy rescaling preserves both promises. Both $V$ and the original interaction act on precisely four sites. The larger intervals used to bound errors occur only in the proof.
+\end{proof}
+
+The search in \eqref{eq:chain-family} also runs with approximations supplied by an oracle for $V$. Corollary~\ref{cor:uniform-cone} applies this observation to both families.
+
+\subsection{Why the chain needs correction copies}\label{sec:chain-bare-fails}
+
+\Needspace{5\baselineskip}
+\begin{proposition}[A fixed mark field defeats the bare family]\label{prop:chain-mark}
+For every rational $0<\eta<1/2$, the table $\eta P_{\mathrm{data},M}\otimes1^{\otimes3}$ makes $T(k)$ gapless in the sense \(\mathsf{Gl}\) for all sufficiently large $k$. Thus the bare sequence loses inseparability under an arbitrarily small common computable field.
+\end{proposition}
+
+\begin{proof}
+Take $2^{-k}<\eta$ and add $6J_*$ to the energy. On the intended site types all data positions see the first slot. The fixed price is $tL'/p$. A first mark adds $\eta$ and each further mark adds $\eta-t>0$. Missing the initial mark costs at least the first-bit penalty, greater than one. The remaining terms are positive. A wrong-type sector with $a>0$ wrong sites costs at least
+\[
+ tL'/p+(J_*-t/p-t)a.
+\]
+Indeed each missing intended datum can remove at most $t/p$ of its site price. Each negative reward has a distinct right-hand marked datum, with total offset weight at most one. It is paid for by the new field except possibly in the last three positions, where each such datum is a wrong site. All other terms outside the pad field and these prices are nonnegative. Take $J_*>4$.
+
+The word $MN^{L'-1}$ attains $tL'/p+\eta$. Its single open selector interval has zero energy in its kernel. At every nonempty simulator level continue searching. The first address is 1, the only mark is first, and if any groups survive, exactly the first forwarded site is marked. This choice is legal even at a singleton. Length strictly decreases until a tail is reached. Lifting back gives a common zero of every simulator term. No uniqueness assertion is needed.
+
+Fix that simulator vector and the marks and types. At interior head positions the first component of the single legal selector head has the scalar Laplacian with diagonal 2 and off-diagonals $-1$. The reason is that the only contributing propagation pairs are the two incident to the head, and each replacement stays in the one-head span. Put amplitude $e^{i\theta j}/\sqrt{q}$ on $q=\lfloor L'/2\rfloor$ consecutive positions centered in the interior, zero elsewhere, in that component. For large $L'$ the initial line penalty annihilates the vector, and the open right side has no final line penalty. Subtraction of the ground energy just found and $2-2\cos\theta$ leaves at most four residual components of magnitude $1/\sqrt q$. The spectral theorem gives distance at most $2/\sqrt q$ for each energy in $[0,4]$, uniformly in the parameter $\theta$. This is \(\mathsf{Gl}\) on the full sequence of lengths. A finite set contains all possible remaining \(\mathsf G\) indices, proving the last assertion.
+\end{proof}
+
+The radii in \eqref{eq:chain-radius} may be taken below $2^{-k}$. For each fixed computable $V$ the choice $k\mapsto j(k,V)$ is computable, and the residual at that index lies in the corresponding ball.
+
+\subsection{Marks, cuts and local excitations}\label{sec:chain-structure}
+
+The mechanism uses a check that leaves each tested eigenspace intact. In particular a high-level readout has no effect on its common zero space. A microscopic error that merely observes such an outcome does not supply an arbitrary field on the logical input. A lasting change of a logical register instead requires a period in which access to it by other ideal checks is disabled. Counting the two ends of such periods is what gives the strict contraction. The growing length scale is needed for the uniform computation of the following level, and the quantitative point is that its costs through $\bigO(\log m)$ levels are still moderate in $m$.
+
+\textbf{Cuts.} In the physical reference the actual pad vacancies in the interior have positive cost. Before adding the correction term, \eqref{eq:chain-charge} and \eqref{eq:chain-pads} charge at least $(1-a_0)J_*$ per misplaced interior pad above the scalar vacuum energy. This applies to any pattern of misplaced pads. In particular making such vacancies repeat does not attain zero excess per vacancy. A mark constrains the search at one address. An upper request can traverse both sides of that address on the same tape line. On a nonhalting input, \eqref{eq:chain-radius} itself precludes any accessible decomposition whose arbitrarily small price applied to the same translates eliminates \(\mathsf{Gl}\), by applying that price within its radius.
+
+There is also a simple direct check for a common conserved cut in \eqref{eq:chain-family}. Differences of the tables at the same $k$ span all Hermitian four-site terms. If any projection in the interior on a fixed finite block commutes with every full-chain Hamiltonian in that family, it commutes with every translated sum of $X\otimes Y\otimes1\otimes1$. Take traceless $Y\ne0$ and look at the coefficient of $Y$ immediately to the right of the block. Only the bond crossing that boundary contributes to the commutator, so the projection commutes with every $X$ at its rightmost site. It is identity there times a projection on the other sites. Repeat to obtain a scalar. This argument allows any fixed blocking. It does not identify a non-translation-invariant price on blocked cells with a permitted perturbation.
+
+\textbf{Matrix products and point defects.} At a fixed halting input the undressed whole ground vectors have bounded Schmidt rank uniformly in length. The selector is a product over bounded tiles. At a given operating level the uniform allowed clock vector has a finite-state matrix-product description: retain the choices in the last $w$ positions and give each allowed successor amplitude one, with the specified end vectors. The packet encoding is blockwise. The controlled-prefix map of Section~\ref{sec:chain-compression} has bounded range and depth at that fixed level, multiplying rank across any cut by a finite factor. There are only finitely many levels before freezing. This argument gives no computable bound on how many levels a halting input will use. A perturbed gapped state needs no assertion of exactly finite bond dimension.
+
+The nonhalting low-energy trial changes a \textbf{single} context at a high level. On the physical chain it occupies a finite region that grows with depth. The controlling quantity is the number of local operations needed to disturb the protected information. The multiple-copy construction of Lemma~\ref{lem:chain-window} takes place in different regions of one chain, with the actual physical spectrum as readout.

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "counts": {
+    "production_directed_edges": 382,
+    "invalid_exterior": 40,
+    "wrong_address": 40,
+    "active_H_pairs": 4,
+    "birth_terminal": 14,
+    "exact_H_entries": 64,
+    "production_end_idleness": 2,
+    "production_tape_swap": 1,
+    "small_words": 2833,
+    "small_forward_edges": 2832,
+    "small_directed_local_pairs": 5664,
+    "small_inactive_tests": 70827,
+    "unused_color_rows": 386,
+    "physical_selector_columns": 64,
+    "pad_columns": 16
+  },
+  "stencil": 4,
+  "actual_dimension": "2 + 2^688387",
+  "small_specialization": "One b=5 group, m=32, 4 empty passes, zero tape and head, actual 402 exits and all colors.",
+  "production": "Full parameters. Sampled guards, physical columns, H projector, birth, tape, parking, true ends; no dense enumeration."
+}

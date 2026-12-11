@@ -1,5 +1,7 @@
 \Needspace{26\baselineskip}
-\section{Unit-move roles of the finite-square compiler}\label{app:roles}
+\section{Counter-machine transitions on a finite square}\label{app:roles}
+This list specifies the elementary moves used to realize the two trees in Section~\ref{sec:machine}.
+
 Fix the finite register interpreter in Lemma~\ref{lem:forest}. Table~\ref{tab:roles} is an indexed list: make disjoint copies of the indicated roles for each instruction, residue, batch and return address in the finite program. $A,J$ denote drain roles. A test and a change of role without counter motion use displacement zero. The table uses the zero face and the positive face of the indicated counter. An attempted increment on its positive face goes to $J$ with zero displacement. Branch on zero before a decrement. When both faces are present (side one), these tests retain this order. At a macro entry test $a=0$ and then $b\ne0$ before decoding. The same tests, on the same four flags, are used at incoming and outgoing incidences. Guards not selected by these clauses default to $J$.\looseness=-1
 
 \begin{table}[H]

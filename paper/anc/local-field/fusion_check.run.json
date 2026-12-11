@@ -1,0 +1,73 @@
+{
+ "frame0_rank": 4,
+ "frame1_rank": 1,
+ "all_assignments": {
+  "(0, 0, 0, 0)": 4,
+  "(0, 0, 0, 1)": 0,
+  "(0, 0, 1, 0)": 0,
+  "(0, 0, 1, 1)": 1,
+  "(0, 1, 0, 0)": 0,
+  "(0, 1, 0, 1)": 1,
+  "(0, 1, 1, 0)": 1,
+  "(0, 1, 1, 1)": 0,
+  "(1, 0, 0, 0)": 0,
+  "(1, 0, 0, 1)": 1,
+  "(1, 0, 1, 0)": 1,
+  "(1, 0, 1, 1)": 0,
+  "(1, 1, 0, 0)": 1,
+  "(1, 1, 0, 1)": 0,
+  "(1, 1, 1, 0)": 0,
+  "(1, 1, 1, 1)": 4
+ },
+ "characters_by_sign": {
+  "(1, 1)": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "(1, -1)": [
+   1,
+   1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "(-1, 1)": [
+   1,
+   1,
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "(-1, -1)": [
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   1,
+   1
+  ]
+ },
+ "front_pair_compression_offdiag_max": 0.0,
+ "single_charge_compression_error": 9.930136612989092e-16,
+ "covariant_one_charge_matrices": {
+  "I": "1-dimensional, spanned by I",
+  "X": "1-dimensional, spanned by X",
+  "Z": "1-dimensional, spanned by Z",
+  "XZ": "1-dimensional, spanned by XZ"
+ },
+ "agreement": true
+}

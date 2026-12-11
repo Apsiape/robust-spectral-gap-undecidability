@@ -1,6 +1,6 @@
 # Verification receipt for the shipped planar Lean core
 
-This run certifies the planar Lean source shipped with *Spectral-gap undecidability is not fine-tuned* at `paper/anc/planar-lean/`. It covers the 43 named targets in `scripts/targets.txt`. The README describes the scope of the formalization and the computable-shift restriction.
+This run certifies the planar Lean source shipped with *Spectral-gap undecidability does not require fine-tuning* at `paper/anc/planar-lean/`. It covers the 43 named targets in `scripts/targets.txt`. The README describes the scope of the formalization and the computable-shift restriction.
 
 ## Run and pins
 
@@ -29,11 +29,13 @@ The Solution export contains only `propext`, `Classical.choice` and `Quot.sound`
 | Challenge | 164,807,442 | `8b97ccf7abf3beadd35c5cc49a5617d217790f5ea85a712965a1029c6d207724` |
 | Solution | 230,044,388 | `e744f7f07b99c196a048d10ce81398ffcbe08847c122a033e3298109fd5b5220` |
 
-## Shipped source manifest
+The original staged acceptance manifest has SHA-256 `a579854ed20afffa1a2a6bb62f74e50ea6068fea087539130cc0bf15c717f440`. Only distribution documentation has changed.
 
-All 43 shipped files were copied byte for byte and verified before and after acceptance. The staged input manifest has SHA-256 `a579854ed20afffa1a2a6bb62f74e50ea6068fea087539130cc0bf15c717f440`. The only publication edits after acceptance were the README locator and title corrections and this receipt.
+Companion 3D field re-check report SHA-256: `f8998469ac374e0159a4c15a9aaefdaf615868af4bcdf52a4b7eb6aefbe2ca94`.
 
-The following sorted SHA-256 manifest covers the 42 shipped files other than this self-referential receipt. It includes the refreshed README and the exact files used as build and audit inputs. SHA-256 of the manifest, including its final newline, is `822b818fa98bde29eedab7b58526a1729de167769dcc9e77a3ba9dd415e7ec92`.
+## Distribution manifest
+
+42 shipped files, excluding this receipt. SHA-256 of the following UTF-8 list with final LF is `e4513a886f0f731803f23b7f52910a5271562245dfad250d7d0474c8828f8d82`.
 
 ```text
 fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3  .gitignore
@@ -54,7 +56,7 @@ d91867d91e58c85006684df16d42406f3d1e8b1855d603457bff0d2a00596930  PlanarGap/Sele
 668a338832a42ea01542be614e49f2118abb132233c6f9887ac5e40e63420b1d  PlanarGap/Solution.lean
 69a4689b83a6cbf5e5434c826c098b4b32968d72d45d4ae294c3010ed7dffd45  PlanarGap/SpectralInputs.lean
 8838708560065e34a002f206a8eddf8d58bd961bd63091b2698580b4bdd2f4d7  PlanarGap/Theorem.lean
-0f65c7cd37e408924bec15da137eb7b74379fcd386311877dfaa3ec0f0de8e7e  README.md
+e0c19babb49a7208ca949ec2e25e5b2acecac3878414c99824ed7a08e4c34963  README.md
 7b7af7a3f68506076baa6ee1bba92e5827eb75d9e970843e9795d5f79ae8d36f  RobustGap/Analysis.lean
 075ca9e2710c75926ad42622e34abb4f5a3b62f782c72c34b2300dc0608fb06a  RobustGap/C2.lean
 6fd53b6db0d2b02a860fff2a509b011c9bd22ada9acb2d74042aac0afd2649ca  RobustGap/C3a.lean
@@ -68,7 +70,7 @@ acf9d7c5f2b399cb76d7430844ebc010ff7ad00aca88ddf08e7db827245d614e  RobustGap/Defs
 c31020de36f5ee104c1f1311c788abea1dac11e4351136d898511eb1f5dfab14  RobustGap/RegMachine.lean
 9c01054057602dc4768803b1ba19c963cb1a2fe737fd43a76aa63871bf301c6e  RobustGap/Universal.lean
 7e61295e75d7dbdafdde4bea5277f015eace6c690930ec5b2371f580d4463d92  RobustGap/Witness.lean
-3bf9010204d76381e3581b5401fb5ed4320fac2ebb2cd5e3fd747dafb2d55472  STATEMENT-MISMATCHES.md
+f6f5498a398a3de805300935728e12a64b8733720aa230a2dc93a69b2848d957  STATEMENT-MISMATCHES.md
 6fef202add169d237b51a38d82a7ac530ade6aae32494099320027605d40e969  comparator.json
 11b02bab06a315566868ae1912f6713b3be71e592eeb26c40ebfb1064331fd6f  lake-manifest.json
 b476f6ccbda7295366a0be5e331541fc3552e8b7b3ca8b2e5f1e5b96b55981e1  lakefile.lean

@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "word_histogram": [
+    1,
+    3459,
+    3178,
+    285,
+    666,
+    569,
+    496,
+    465,
+    287,
+    2,
+    3125,
+    224
+  ],
+  "full_table_word_count": 12757,
+  "self_literal_address": 704,
+  "self_literal_physical_turn_columns": 4,
+  "native_vs_unaccelerated": 7,
+  "production_native_vs_word_machine": [
+    [
+      2094,
+      188
+    ],
+    [
+      1911,
+      176
+    ],
+    [
+      1640,
+      162
+    ],
+    [
+      2900,
+      242
+    ],
+    [
+      6727,
+      513
+    ],
+    [
+      6729,
+      513
+    ],
+    [
+      4933,
+      383
+    ],
+    [
+      1308,
+      95
+    ],
+    [
+      2981837,
+      797
+    ],
+    [
+      2981843,
+      799
+    ],
+    [
+      3669144,
+      1187
+    ],
+    [
+      3669150,
+      1189
+    ]
+  ],
+  "reversible_slices": 96,
+  "forward_nonidentity_gates": 106872,
+  "reverse_checked": true,
+  "scope": "All opcodes, literal ROM, independently decoded instruction simulations. Full traces are not enumerated."
+}

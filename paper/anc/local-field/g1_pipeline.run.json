@@ -1,0 +1,61 @@
+{
+ "problems": [],
+ "A_rom_lowering": {
+  "source_instructions": 112,
+  "code_instructions": 3281,
+  "cases": 1760,
+  "mismatches": 0,
+  "cases_with_nonzero_temporaries_at_entry": 880,
+  "temporaries_left_nonzero": {
+   "$A": 437,
+   "$B": 623,
+   "$C": 557,
+   "$D": 689,
+   "$F": 696,
+   "$G": 664,
+   "$E": 633
+  }
+ },
+ "B_job_expansion": {
+  "job0": {
+   "interpreter_macros": 6578,
+   "cleanup_start": 6578,
+   "total_macros": 6630,
+   "mismatched_instructions": 0
+  },
+  "job1": {
+   "interpreter_macros": 6578,
+   "cleanup_start": 6578,
+   "total_macros": 6634,
+   "mismatched_instructions": 0
+  },
+  "job2": {
+   "interpreter_macros": 6578,
+   "cleanup_start": 6578,
+   "total_macros": 6635,
+   "mismatched_instructions": 0
+  }
+ },
+ "C_job_tails": {
+  "cases": 36,
+  "mismatches": 0,
+  "peak_exceeds_entry": 0
+ },
+ "D_count": {
+  "cases": 400,
+  "mismatches": 0
+ },
+ "E_move": {
+  "cases": 600,
+  "mismatches": 0
+ },
+ "F_bin": {
+  "phase1_cases": 300,
+  "phase1_mismatches": 0,
+  "scan_rank_cases": 600,
+  "scan_rank_violations": 0,
+  "scan_outputs_checked": 300,
+  "scan_output_mismatches": 0
+ },
+ "verified": true
+}

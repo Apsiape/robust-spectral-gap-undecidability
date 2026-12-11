@@ -1,0 +1,136 @@
+# Verification receipt for the open-chain Lean core
+
+The snapshot certifies the packed layouts, the emitted getter and its integer semantics, the decoded matching adapter and class assembly, and the raw-table headline under the actual matching obligations. It also proves a counterexample to the unrestricted Python correspondence. The word-to-decoded matching and the integer correspondence on physical packed columns remain open. [Proof boundary](STATEMENT-MISMATCHES.md)
+
+## Environment
+
+Acceptance ran from 2026-12-11T12:44:12-08:00 through 2026-12-11T12:51:46-08:00 in the `lean-comparator` WSL distro, staged at `/opt/chain-gap-lean-2026-12-10/.lake/completion4/stage/`. Lean is version 4.35.0 at commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. Lake is version 5.0.0-src+eb6cafb. Mathlib is pinned to `56a005855ea17e0b0958f73ec801ae140b0a1679`. The dependency manifest SHA-256 is `11b02bab06a315566868ae1912f6713b3be71e592eeb26c40ebfb1064331fd6f`.
+
+Elaboration used `-j1 -M6144` and `LEAN_NUM_THREADS=1`. The project-local Mathlib root olean had one hard link. The acceptance steps checked for at least 8 GiB available before build, export and replay work. bubblewrap 0.9.0 enclosed the comparator and independent exports.
+
+## Checks
+
+| Check | Result |
+|---|---|
+| Library build | PASS, 2,861 jobs. |
+| Table reproducibility | PASS, 12,757 words with packed-word SHA-256 `062ee82cb044834983cbf6c173aecbed2b8730ec8f6a310036b51185f5006b07`. |
+| Generated certificates and statements | PASS, all six generators reproduce their outputs. |
+| Emitted getter | PASS, 20 literal instructions checked. The symbolic execution uses `4 * (offset + width) + 14` VM instructions. |
+| Guarded move diagnostics | PASS, 5,959 reversal checks and 288 head-bit replacement checks on selected turn and sweep columns. |
+| Overflow witness | PASS, Lean proves inequality for every integer evaluator fuel. The independent literal-ROM interpreter returns zero. |
+| Challenge build | PASS, 2,860 jobs with the intentional challenge stubs. |
+| Axiom audit | PASS, 142 targets. [AXIOMS.txt](AXIOMS.txt) |
+| Independent structural comparison | PASS, 142 target signatures and 32,700 non-target declarations. |
+| Independent Lean replay | PASS, `leanchecker --from-export` accepted the solution export. |
+| Independent nanoda replay | PASS, nanoda accepted that export. |
+| Official comparator | PASS, both kernels accepted the solution. |
+
+The solution export uses exactly `propext`, `Classical.choice` and `Quot.sound`. Acceptance logs are in `.lake/completion4/final/`. Independent exports and replay logs are in `.lake/completion4/stage/.lake/audit/` in WSL.
+
+| Independent export | Bytes | SHA-256 |
+|---|---:|---|
+| Challenge | 175,171,655 | `93b148b74fa828e74e4aa8ead8599b24a031296f9b7aab43d0198ce72c214670` |
+| Solution | 293,781,127 | `0376f0695d007b10e9375e202808584d31e7937640f894ba3b633007641a8e71` |
+
+## Distribution manifest
+
+All 95 entries in the upstream source manifest were checked by SHA-256. The accepted upstream manifest digest is 825deff1cf6948d2d7f79a3a30f502ee7e8e161b1bfeb74661ba13aeacd418a5. The formal source and generator files match the accepted bytes. The distributed documentation uses the manuscript numbering.
+
+94 shipped files, excluding this receipt. SHA-256 of the following UTF-8 list with final LF is f1d437846601aa13d14be378a6fee28dafc4d66ab55bdc2ba4f5ceb5c775e48e.
+
+```text
+fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3  .gitignore
+7a8470dc4c4edd0042cea2f99bbdfc7535a497c4e37836b991ca994c2112bcb3  AXIOMS.txt
+44ae1f6ba82b41aee18d1fc12851903e12d3652039100679ab37c59fc21577a1  ChainGap/Affine.lean
+0e1af429222fe2edc119fe765d44d5596e377a7df790f1805cc60411b8df823a  ChainGap/Audit.lean
+861853c491e290f148bf06f83da144aa4b20b62a26e5d0c27ea2d52011158fea  ChainGap/Budgets.lean
+b295ab6b9d013a6cacb784082b6d5c93032cdee0ad7ec2513d949a392740c38c  ChainGap/CheckedCompilerImage.lean
+9a236409b6abe7a497468f1fd1cf7ef0d161da04e4cb892a541cfa193e61088d  ChainGap/CheckedGet.lean
+875226b2f28b9b56e61e62b23327c7c2ab3ddcabbf0641550b9c220fb38e37bf  ChainGap/CheckedSource.lean
+2d872e1b14041586ecaec129255d8561e1fa6451b9c93a3522ff1da955d43bbc  ChainGap/CompilerExecution.lean
+94f69829c0fa3464468dd1104f5797297d6099ab8d9eb8ba215d918db1e5fd8c  ChainGap/CompilerGet.lean
+6f549a604f7a57e90837703c806e702d5a71f7d888f797cc7aa99c216455825d  ChainGap/CompilerIR.lean
+c9826cad5210f7e55f12661bb63633a2d98a5e501cf6668adbd1ce8f11167f7d  ChainGap/CompilerShift.lean
+554cac15de6b68ac51ff4fc9d3c6d66ddcd3a6f97c05437612819a8623afde90  ChainGap/Consistency.lean
+81e33410b6640f166b3cc14108848972d9b314dff7d1d5a1cd507857634d234b  ChainGap/Definitions.lean
+cd71bebf92789b2db83d14eb6bb92552695775521f7942e809b9c1bea8ef1699  ChainGap/DescriptorEncoding.lean
+ce95896ec70b795df798c2f50a0e34e92d8f91eb9bfed20cbf458449c57566fe  ChainGap/Expressions.lean
+6569e298665100fa17e6e8a4c5c2f661193df101556512c50f378bc29bc09568  ChainGap/Finite.lean
+9bbdd93b3a3204fed58393b91a03665bdb41902ed1577fbb688abf8028645e69  ChainGap/GetterCorrespondence.lean
+e4ea7f94a8262f5c07ae71c0b9ff2c6fed1fd1ccf29e82be26b62665e6d16413  ChainGap/HeadPair.lean
+195ed4eb9ccb823e74ea5edc5393c7bf50af09e405f5410494fb2b661b09aa0f  ChainGap/IntegerOverflow.lean
+baf6ad136e1877900ac44519e2cd64fdbcbc57e7ddff03a22970606e7110003c  ChainGap/LevelOneClassChecks.lean
+0ef7fd35a9a77ae0226fdb65b2c5462a54d663b2d56243d08ef1c779f0d94511  ChainGap/LevelOneExamples.lean
+d956c64f23d997c69f805bdf45f32b25b9f103fb9b0402ccd7ac24da0645cbb7  ChainGap/LevelOneSource.lean
+f5d300bf4f2fc65f22f34ea8d43040f80a9f3eae2e6e0ee44ed6ced1745c9b84  ChainGap/LocalAlgebra.lean
+ce2b09adf76c0b2daba69e53fd314af6e9fa663270d6ab44c2987fa641b4c800  ChainGap/Machine.lean
+86e247a00f43ccea17657be2dc0d51cee964a977fa453e8530655ef99483fec3  ChainGap/Numbering.lean
+4b80e521be66827de2aa7aab8d1687f4be84ff95757fe07c271d4b1f6b5175f0  ChainGap/PackedLayout.lean
+838c28b4b841c2360f0faae2b3c9225482b1e9b63e02d80089c5f81a89c7f2ef  ChainGap/PackedMatching.lean
+3a542fe1e7892382ba79d7a230dd8218c9bd25dcc8f3f905a0f9f0e5f2330be4  ChainGap/Physical.lean
+1749e1092c6da6ac585d68f59d8f4d5efaf49fe49e015f2cc6c79bca9c10f5ea  ChainGap/QueryLifting.lean
+c396231c94d70fda70b584862aa8fffb1fb5af76e2d489d702c2ccacbdc4e920  ChainGap/ROM.lean
+7c27c76b879a03c5313f6a9bc2a6d4e661e76067a4a5701e82c21365911b171c  ChainGap/Radii.lean
+29bb3bf1479aa5b7d58e845f76cd0a24c78a7aa23a907a8e5a44688990c47b66  ChainGap/RawHeadline.lean
+3fef367c2c43e8aa6a1bfcfbd5ae6bc46b5e0f548ddeb7da9fdab3224265cc0e  ChainGap/Reduction.lean
+6833b3e5d5e1e0729c6820058c40f9749b6e5466e199d0fe13bd9bd7e5559e85  ChainGap/RegisterFile.lean
+acf174eef335fe3e0fd7deac0b8550612cdedbc60d5895fd5b9da50dd4ad4808  ChainGap/RendererSymmetry.lean
+148c1022216abbc77d246a30078c13bf9cdf3a1e1e6ccd7e1a6689cc444dd9b7  ChainGap/SeedBounds.lean
+6879973135b92e551ac8bdf381eeee8428979ec48fdea006254e6945f4dd8bd1  ChainGap/SeedEncoding.lean
+345edbb01771a67f60c1949651fad9d820a68a0c00cfe91f3e864553848fc3c9  ChainGap/Selector.lean
+be3a619e0e235d2cb70fff6863e94f09900ec0a6893fcc674eab2bed1a4a4742  ChainGap/Simulation.lean
+d563cf815ea13ad44f088474548413d8a80bc9317e88f08250a3e612203cf054  ChainGap/SizeBounds.lean
+533c782f582284465c5e8608c66fffcb11b23e2992bcf3cc51a583c89dfce28e  ChainGap/SlotActions.lean
+4b93c51e0cf709949edae3834ddd4c37e1bfeae82f6a3e2c7aab22ab58c62237  ChainGap/Solution.lean
+05cbbcebbf40e002f3501c9baa9d9eb1fc9cdef8ee77a47533060ff7529f2c34  ChainGap/SourceCompiler.lean
+17e756781462516760bde1ffeae5c6fd2e3d1a8634c86a41e29a9a6015b5b3ad  ChainGap/SourceEvaluation.lean
+90b20810f0339024aa276cd9f60c15639bf26137e5fe3956c61e84f1fba8bee1  ChainGap/SourceMoves.lean
+1cfefee3726b14456e93c9cb83a67242e8844452744c1d0c2cc3a262d566bd01  ChainGap/SourceSemantics.lean
+b375ad1bd7a79428941159f8062e02ee98f1a6e511895134d8e9a29fe3769e6b  ChainGap/SpectralInputs.lean
+d25de3d5f88f60d1f767272b738f4e129e4e4436d6829450abf0587e710eab55  ChainGap/Theorem.lean
+853ec4b17adbc2f82089c3c1556043da3cbd67d93da484d5f89b7f97cc941a84  ChainGap/Undecidable.lean
+7468c411ac326ba4b46f4a1a845bb8f31b8e68201989d155fd4c6e655f41c142  ChainGap/WindowEncoding.lean
+e75095cbb24f8c4de4ef89e8fe32bb972ba9928dbc052f29762ba46daaa42c69  ChainGap/WordRange.lean
+7f743425eaa88b00db795d08aa4927c55939e8b4d6d03b8e4c63914e99af3622  ChainGap/WordVM.lean
+fe1a2f87749445c75418df47fa340e5fb688cf2f23382dd12d96f588cdb427d7  Challenge.lean
+36317602f7528cab84118172c4fb3010759644830003b1790e9b5e485bb1f089  README.md
+7b7af7a3f68506076baa6ee1bba92e5827eb75d9e970843e9795d5f79ae8d36f  RobustGap/Analysis.lean
+075ca9e2710c75926ad42622e34abb4f5a3b62f782c72c34b2300dc0608fb06a  RobustGap/C2.lean
+6fd53b6db0d2b02a860fff2a509b011c9bd22ada9acb2d74042aac0afd2649ca  RobustGap/C3a.lean
+1d33ea23623888ce96f9482455fd694d7cc1d38c76a67bfbf467feec9b1eba0e  RobustGap/C3b.lean
+3770e85e8e48c9c5070bfe80d34d130d1680f4e6779159322494784614e0d914  RobustGap/Comp.lean
+acf9d7c5f2b399cb76d7430844ebc010ff7ad00aca88ddf08e7db827245d614e  RobustGap/Defs.lean
+4ca8a844839885f7301b35e33ad09190377d5e522798af2b4d41e25f1ae0cde4  RobustGap/DefsC3a.lean
+7d3b85c8efa173164ddc6f1380e8c38d90ccb0bc538c4792173216715677646c  RobustGap/DefsC3b.lean
+88c974b1c3de2391f5a0f6ecabd3366b8bfd11a176c1dd04996802f4e28827b9  RobustGap/Diag.lean
+d32ff7f3ec8bf2560e42261a71360c2b454a145e2123aff3b116e9f5100baec6  RobustGap/FiniteControl.lean
+3b895cf0623fb269b3c5dfaa9eb46510f690dd1dfa4f7f2837c29588898d6918  RobustGap/MemTest.lean
+7cce9c4f84590ac5c19f041672fad8150e2bc60103ba2f810703c2e239206339  RobustGap/Membership.lean
+c31020de36f5ee104c1f1311c788abea1dac11e4351136d898511eb1f5dfab14  RobustGap/RegMachine.lean
+00a00403c39d1355b33d483af0a21980ffdf650dfa012c2ea8e9c36c04e1f65d  RobustGap/TwoCounter.lean
+9c01054057602dc4768803b1ba19c963cb1a2fe737fd43a76aa63871bf301c6e  RobustGap/Universal.lean
+7e61295e75d7dbdafdde4bea5277f015eace6c690930ec5b2371f580d4463d92  RobustGap/Witness.lean
+61a8c997337a2a1eb287c857d5672fc194ce4f2d722fd8c4dadff86011624a47  SOURCE.sha256
+839cee9746efacc1d516689381b2d077ba79845640e02bd4b48a0cfd262feaab  STATEMENT-MISMATCHES.md
+1addc7cee7143eb797a21661dc25bc784be9d2c5474dbef7c32ec747324ae224  comparator.json
+a8b9a6d4fb92bdc21bb4d05a91dd965dbecf9d995b0b87106d4cb5cb370837ed  data/level_compile.py
+0ad597789880ba4a8b502d753c65ac68c871f100d968a52f57311306c4c5ec41  data/level_one.table.json
+f4d4d7d7849c2eef387ea8b788f1e2d05c52956c9557821cb36df583760a937f  data/level_rule.py
+224e72896fc04c5cd3272ef3265e419cea3213b623f1af43e88d1beafe768a8f  data/level_table.py
+967d7f8251c6c5b45896f276d0129541ade7892ecc5fffb5003f6cee53ed40d5  data/words.hex
+11b02bab06a315566868ae1912f6713b3be71e592eeb26c40ebfb1064331fd6f  lake-manifest.json
+c008657e9762c0d2f3efb6fc90f007fcec54ce02efc46506998f9ea2303f725a  lakefile.lean
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+726c161907b6e86e77cebcbac00fbfca6c2a79b9745a93a9910a5d3f3bd55c7d  scripts/audit.sh
+11a36f7032ba4a8af716fbdc9a8364e3a066e71c216f71fb2a97656e596901d6  scripts/check_axioms.py
+e24911d7a6a7a9c66288a8ffed6e4abf5f01670585ab476ef8c00088571af6a0  scripts/check_integer_overflow.py
+c34c7b64ffe8df85716e56462a65ecc9f2e2005c995f4190d63990cca3311fb5  scripts/check_table.py
+a82e8674a77120fe53cb8cba15e5456acb8c04de9b85c6a02bc96234bf215ff8  scripts/compare_exports.py
+67b61956c8f355e15d6689b2c73dd572804f3c5925a16abe3adde6f99ec84e49  scripts/gen_challenge.py
+f92fcfdbaaa724ffa31557d0747ec353ba695879348f6ab75acde66606374e03  scripts/gen_compiler_certificate.py
+1822fdc18e0340e2e264ea76ccc6205f78f1898fbc6d00b583f1fb96c93fcd5e  scripts/gen_get_certificate.py
+fe45dff845dce5f90fff9807d0ba5a204e78a2297dad9f0ae7bee2d748529306  scripts/gen_level_one_examples.py
+683af878989c94f01d75e3f692efadc2f14997a6d46ff32535e1fe7c91a05c83  scripts/gen_match_assembly.py
+3932d34d45e6bc3fc3d0991532dc133c56d41dccbcf2e0b3525a2fba4d5bb81f  scripts/gen_source_certificate.py
+259946f75c2af97f6dff6035868c78bc7bb85bbad60874959722930e40d559c5  scripts/targets.txt
+```

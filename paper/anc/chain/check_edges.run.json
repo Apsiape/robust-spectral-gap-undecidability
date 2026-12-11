@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "engines": [
+    "adjugate, root cancellation, initial Taylor coefficients",
+    "direct stable tails and first-row equations"
+  ],
+  "cases": 1000,
+  "zero_mode_counts": {
+    "0": 846,
+    "1": 150,
+    "2": 4
+  },
+  "exact": true,
+  "scope": "two-component chain, singular outer hopping, arbitrary tested real symmetric corner"
+}

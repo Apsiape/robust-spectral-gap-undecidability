@@ -1,52 +1,141 @@
-\subsection*{Related work and conventions}
+\subsection*{Questions this paper answers}\label{sec:questions}
+Quoted clauses follow the cited versions. The first four rows concern classical existence and stability.
 
-Cubitt, P\'erez-Garc\'ia and Wolf proved spectral-gap undecidability for
-translation-invariant nearest-neighbor spin systems on the square lattice
-\cite[Theorem~3 and Definitions~1--2]{cpw22}. Bausch, Cubitt, Lucia and
-P\'erez-Garc\'ia proved undecidability on chains \cite[Theorem~1]{bclpg}.
-For that chain family, Castilla-Castellano and Lucia give an arbitrarily
-weak common rank-one on-site perturbation that makes the gap problem
-decidable \cite[Theorems~6 and~18]{ccl}. Table~\ref{tab:landscape} places
-the robustness results alongside those undecidability theorems.
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}
-                   >{\raggedright\arraybackslash}p{.34\linewidth}
-                   >{\raggedright\arraybackslash}p{.38\linewidth}@{}}
+\medskip
+\noindent\begingroup\fontsize{9.3}{10.3}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.184\linewidth}
+ >{\raggedright\arraybackslash}p{.369\linewidth}
+ >{\raggedright\arraybackslash}p{.405\linewidth}@{}}
 \toprule
-Geometry & Undecidability result & Interaction or perturbation scope\\
+Source and locator & Question or stated problem & Answer and scope\\
 \midrule
-Open squares & Cubitt, P\'erez-Garc\'ia and Wolf \cite[Theorem~3]{cpw22}
-  & Nearest-neighbor families with specified couplings.\\ \addlinespace
-Open chains & Bausch, Cubitt, Lucia and P\'erez-Garc\'ia \cite[Theorem~1]{bclpg}
-  & Nearest-neighbor families with specified couplings.\\ \addlinespace
-Open squares & This paper, Theorem~\ref{thm:planar}
-  & Every common computable Hermitian shift on the fixed $3\times3$ stencil with operator norm below $1/16$.\\ \addlinespace
-Open cubes & This paper, Theorem~\ref{thm:A}
-  & Every common Hermitian shift on the fixed stencil within a positive norm radius, including shifts with noncomputable coefficients.\\ \addlinespace
-Open cubes & Disorder companion \cite[Theorem~A]{gapdisorder}
-  & Almost surely for every iid law supported in a fixed ball of Hermitian tables on the cubic stencil.\\
+Mi\k ekisz (1999) \cite{miekisz1999}, \S4, Open Problem~3, p.~846
+& ``To construct a nonfrustrated lattice model with a unique nonperiodic ground state which satisfies the strict boundary condition for all finite arrangements of particles.''
+& \textbf{Planar realization.} Corollaries~\ref{cor:strict-boundary}--\ref{cor:zero-temperature} give a two-dimensional nonfrustrated model with a unique invariant ground-state measure and the strict boundary bound for every finite pattern.\\ \addlinespace[3.25pt]
+Mi\k ekisz (2025) \cite{miekisz2025}, arXiv v1, \S5, question~1, p.~9
+& ``Does there exist a uniquely ergodic non-periodic tiling system which satisfies the Strict Boundary Condition?''
+& \textbf{Fully.} Corollary~\ref{cor:strict-boundary} includes locally matching patches that cannot extend to a tiling of the plane.\\ \addlinespace[3.25pt]
+Mi\k ekisz (2025) \cite{miekisz2025}, arXiv v1, \S5, question~2, p.~9
+& ``Does there exists a a [sic] classical lattice-gas model with finite-range interactions and with a unique non-periodic ground-state measure which is stable with respect to small perturbations of interactions?''
+& \textbf{Fully.} Corollary~\ref{cor:zero-temperature} preserves the unique invariant ground-state measure for small translation-invariant perturbations at each fixed finite range. The bound can depend on that range.\\ \addlinespace[3.25pt]
+Mi\k ekisz (2026) \cite{miekisz2026}, arXiv v1, \S2, Open Problem~1, p.~4
+& ``Does there exists a uniquely ergodic non-periodic system of finite type with Strict Boundary Property?''
+& \textbf{Fully.} Corollary~\ref{cor:strict-boundary} gives a planar example. Regions may have holes or several components.\\
+\midrule
+Cubitt, P\'erez-Garc\'ia and Wolf (2015) \cite{cpw15}, Discussion, p.~211
+& ``We do not know how stable the results are to small deviations from this.'' The authors mean their Hamiltonians\textquoteright{} special form.
+& \textbf{In part.} Theorem~\ref{thm:A} covers every small uniform shift on the new cubes. On the new squares and chains, a shift permitting a separator would have to encode halting. Almost every shift avoids this exception (Corollary~\ref{cor:uniform-cone}).\\ \addlinespace[3.25pt]
+Bausch, Cubitt and Watson (2021) \cite{bcw}, arXiv v2, \S3, p.~17
+& ``Stability of undecidability under arbitrary local perturbations to the Hamiltonian remains a challenging but important topic for future research''
+& \textbf{In part.} Theorem~\ref{thm:field} covers the discrete gap problem on corner-fixed cubes in three dimensions under one shared static field. Persistence of a continuous phase diagram is a different question.\\ \addlinespace[3.25pt]
+Perales-Eceiza et al.\ (2025) \cite{perales}, arXiv v2, \S5.1.4, p.~37
+& ``what remains undecidable (if anything) at finite temperature, or under other sources of noise such as disorder in the interactions''
+& \textbf{In part.} Theorem~\ref{thm:field} treats every Hermitian field on side-65 blocks with sup norm below its stated radius. One field is used at the same block anchors for all indices and all open cubes grown from a fixed corner. The finite-temperature correlation question remains open here.\\ \addlinespace[3.25pt]
+Perales-Eceiza et al.\ (2025) \cite{perales}, arXiv v2, \S6.3, p.~53
+& ``which undecidability results are stable under natural sources of noise''
+& \textbf{In part.} A covers every small uniform shift. F and G with Corollary~\ref{cor:uniform-cone} cover almost every such shift and every computable one. Theorem~\ref{thm:field} covers a shared bounded site-dependent field on corner-fixed cubes. Section~\ref{sec:chain-fragility} gives decidability for two restricted chain classes.\\ \addlinespace[3.25pt]
+Castilla-Castellano and Lucia (2026) \cite{ccl}, arXiv v1, \S4, p.~16
+& ``the extent to which this phenomenon is generic remains an open question.'' The phenomenon is sensitivity to perturbations.
+& \textbf{In part.} Theorem~\ref{thm:chain} and Proposition~\ref{prop:chain-mark} show both outcomes. Corollary~\ref{cor:uniform-cone} gives typical robustness for these corrected families. Typicality across families remains open.\\ \addlinespace[3.25pt]
+Bausch et al.\ (2020) \cite{bclpg}, \S IX, p.~031038-21
+& ``whether the construction obeys some form of stability with respect to perturbations.'' They expect that ``no form of stability should hold in the encoded phase.''
+& \textbf{In part.} Theorem~\ref{thm:chain} gives robust families. Each new bare input has a positive radius $\epsilon_k$ (eq.~\eqref{eq:chain-radius}). A weak rank-one onsite field destabilizes the 2020 family~\cite[Theorem~6]{ccl}. No radius fixes all labels (Proposition~\ref{prop:uniform}).\\
+\bottomrule
+\end{tabular}\par\endgroup
+
+\clearpage
+\subsection*{Comparing the constructions}
+A local term acts on one block. We add it at every position where the
+block fits. In \eqref{eq:gapped} the eventual ground state is simple with a positive lower gap.
+In \eqref{eq:gapless}, there is an interval of fixed positive width starting at each sample's own ground energy. For each prescribed accuracy, every sufficiently large sample has an eigenvalue within that accuracy of every energy in its interval. The width can depend on the index and error.
+
+\begingroup\setlength{\intextsep}{7pt}\setlength{\defaultaddspace}{3pt}\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.18\linewidth}>{\RaggedRight\arraybackslash}p{.245\linewidth}>{\RaggedRight\arraybackslash}p{.232\linewidth}>{\RaggedRight\arraybackslash}p{.28\linewidth}@{}}
+\toprule
+Open sample or class & Error and block & Radius and scale\newline Site dimension & Correction accuracy\newline or conclusion\\
+\midrule
+Chain (\ref{thm:chain}) \newline pp.~\pageref{thm:chain}, \pageref{sec:chain-reduction}
+ & Uniform, four sites & $1/2$ against $3/2$\newline $2+2^{688387}$ & Bare $\epsilon_k$ or normalized $\lambda_{\rm ch}\epsilon_k$, computed from~$k$\\ \addlinespace
+Square (\ref{thm:planar}) \newline pp.~\pageref{thm:planar}, \pageref{sec:planar-family}
+ & Uniform, $3\times3$ & $1/16$ against $1$\newline $8|\mathcal A_{\rm cl}|$ & $\lambda\tau_p$, with $\log(1/\tau_p)=\Theta(p^2)$\\ \addlinespace
+Uniform cube (\ref{thm:A}) \newline pp.~\pageref{thm:A}, \pageref{sec:family}
+ & Uniform, arbitrary entries, side $9$ & $0<r<1/8$ against $3/4$\newline $2^{3+|E|+|\mathcal R|}$ & $\delta_p$ from \eqref{eq:columns}, with exponent $530$ sufficient\\ \addlinespace
+Corner-fixed cube (\ref{thm:field}) \newline pp.~\pageref{thm:field}, \pageref{sec:field-query}
+ & Site-dependent, arbitrary entries, side $65$ & $2^{-8192}t^{8\cdot2^{20}}$ against $1$\newline $2^{34\,926\,830}$ & No corrections. The index gives two rational couplings.\\ \addlinespace
+Edge band (\ref{thm:B}) \newline pp.~\pageref{thm:B}, \pageref{sec:square}
+ & Uniform Hermitian, side $R_2$ & $r_2$ against $\|h_2\|$ & Isolated transported band with \eqref{eq:gapless}.\\ \addlinespace
+Impurity (\ref{thm:D}) \newline pp.~\pageref{thm:D}, \pageref{sec:impurity}
+ & Host and defect of side nine; error diameter at most $\rho$, possibly size-dependent & $r_\rho$ against defect norm $1$ (host norm $\|h\|$) & Simple ground, gap at least $1/32$ and stable corner bit.\\ \addlinespace
+Cut chains (Thm~\ref{thm:chain-cuts}) & Bounded computable family in the cut-preserving space & Arbitrarily small common computable shift in that space & All three labels decidable if $\sigma\le0$ on the closure (pointwise for exact algebraic input).\\ \addlinespace
+Quadratic chains (Thm~\ref{thm:chain-quadratic}) & Bounded computable, fixed modes and range, full Fock space & Arbitrarily small common computable quadratic shift & All three labels decidable. Exact algebraic input needs no shift.\\
 \bottomrule
 \end{tabular}
-\caption{Spectral-gap undecidability on open lattices. Theorems~\ref{thm:planar} and~\ref{thm:A} use a common shift. The disorder result allows independent shifts at different blocks.}\label{tab:landscape}
-\end{table}
+\caption{Pages give statement and proof. G, F, A and H fix one Hermitian error across indices and sizes. In F and G a separator requires a shift encoding halting. Almost every shift preserves inseparability (Corollary~\ref{cor:uniform-cone}). A covers the whole ball. Radii are strict and use one block, except D sums incident norms per site. Theorem~\ref{thm:field} defines $t$. On the square $|\mathcal A_{\rm cl}|$ counts the classical register tuples apart from the flag and two spins (Section~\ref{sec:planar-bare}). In the cube $E$ lists transitions and $\mathcal R$ lists machine states. The edge-band radius $r_2$, the uniform-cube radius and tolerance prefactor, the planar tolerance constants, and the bounds $r_\rho,N_\rho$ in Theorem~\ref{thm:D} are existential. The iid result belongs to the companion paper~\cite[Theorem~A]{gapdisorder}.}\label{tab:landscape}
+\end{table}\endgroup
 
-A shift can mix local degrees of freedom. The square proof computes approximations
-to the shift to find a matching family member (Section~\ref{sec:planar-family}).
+\noindent\textbf{Reading guide.}
+For the reductions read Sections~\ref{sec:chain-family} (chains),
+\ref{sec:planar-family} (squares), \ref{sec:family} (cubes) and
+\ref{sec:field-branches}--\ref{sec:field-query} (local fields).
+Appendices~\ref{sec:lean} and~\ref{sec:programs} list the hypotheses
+of the Lean proofs and the finite computations. Figures~\ref{fig:planar}--\ref{fig:spectra} show the square walls, cubic charges and their spectra.
 
-The decision problem has two promises. In the gapped case all sufficiently
-large samples have a unique ground state and a gap bounded below by a
-positive constant. In the strongly gapless case the energy levels become
-dense in a fixed-width interval that starts at the ground energy. A decision
-algorithm may give either answer on an input that meets neither promise.
-For each allowed shift, Theorems~\ref{thm:planar} and~\ref{thm:A} rule out
-an algorithm that gives the correct answer on both promises.
+\smallskip\noindent\textbf{Three consequences.}
+The square construction gives planar answers to Mi\k ekisz's strict-boundary questions, including for locally admissible patches that cannot be extended (Section~\ref{sec:strict-boundary}).
+Theorem~\ref{thm:B} isolates a gapless edge band without a protecting symmetry.
+In Theorem~\ref{thm:D} the gap stays open while a local answer can take
+longer to settle than any computable bound allows.
 
-The planar proof begins in Section~\ref{sec:planar-verifier}. The count
-estimate and its classical consequences are in Sections~\ref{sec:planar-histogram}
-and~\ref{sec:strict-boundary}. The proof for cubes begins in
-Section~\ref{sec:machine}. The steps that turn the two constructions into
-undecidability proofs are in Sections~\ref{sec:planar-family} and~\ref{sec:family}.
-The Lean scope and finite computations are in
-Appendices~\ref{sec:lean} and~\ref{sec:programs}.
+\clearpage\begingroup\setlength{\intextsep}{5pt}\setlength{\abovecaptionskip}{4pt}\input{planar-figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.85,every node/.style={font=\small}]
+\draw[blue!55,thick,rounded corners] (0,0) rectangle (4.8,1.9);
+\node at (2.4,2.52) {accepting case};
+\draw[thin] (1,.8)--(3.8,.8);
+\fill (.93,.73) rectangle (1.07,.87); \node[above] at (1,.9) {$s$};
+\fill (3.73,.73) rectangle (3.87,.87); \node[above] at (3.8,.9) {$A$};
+\node[align=center] at (2.4,-.65) {accept tree $F_A$\\empty vacuum};
+\draw[blue!55,thick,rounded corners] (6.15,0) rectangle (8.55,1.9);
+\draw[red!60,thick,rounded corners,dash pattern=on 5pt off 3pt] (8.87,0) rectangle (13.07,1.9);
+\fill (7.28,.93) rectangle (7.42,1.07); \draw[thick] (7.35,1) circle (4.5pt);
+\node[above] at (7.35,1.2) {$A$};
+\node at (7.35,.42) {$F_A$};
+\fill (9.45,.93) rectangle (9.59,1.07); \node[above] at (9.52,1.1) {$s$};
+\draw[thick] (10.37,.65)--(12.37,.65);
+\foreach \x in {10.37,10.87,11.87,12.37} \fill (\x,.65) circle (1.5pt);
+\draw[thick,fill=white] (11.37,.65) circle (3pt);
+\node at (11.37,1.3) {reject tree $F_J$};
+\draw[black!60] (6.15,2.07)--(6.15,2.20)--(13.07,2.20)--(13.07,2.07);
+\node at (9.61,2.52) {rejecting case};
+\node at (9.61,-.45) {one forced dispersive band};
+\end{tikzpicture}
+\caption{The solid frames are accept components and the dashed frame is a reject component. Squares mark static charges, rings mark screening particles and filled circles on the reject path mark possible particle positions. The line joining the two accepting charges is a tree path. Acceptance puts both static charges in one tree. Rejection forces one screening particle at $A$ and one free to hop on the boundary of $F_J$.}\label{fig:mechanism}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=.72cm,every node/.style={font=\small},>={Stealth[length=1.6mm]}]
+\foreach \x/\w/\name in {0/2.6/accept,4.7/3.1/reject,10.2/2.6/torus}{
+ \draw[->] (\x,0)--(\x,3.4);
+ \fill[black!12] (\x+.15,2.4) rectangle (\x+\w,3.0);
+ \node at ({\x+.075+\w/2},2.7) {bulk levels};\node[anchor=base] at ({\x+.075+\w/2},-.65) {\name};}
+\draw[thick] (.2,.2)--(2.5,.2);
+\draw[<->,shorten >=1pt,shorten <=1pt] (1.1,.2)--(1.1,2.4);
+\node[right] at (1.15,1.3) {gap};
+\foreach \y in {.2,.31,.48,.85,.98,1.08,1.18} \draw[semithick] (4.9,\y)--(7.7,\y);
+\draw[<-] (7.8,.2)--(8.35,.2) node[right] {$E_0(L)$};
+\node[font=\scriptsize] at (5.75,1.75) {band to rest};\draw[thin] (7.70,.48)--(7.99,.48) (7.70,.85)--(7.99,.85);
+\draw[<->,>={Stealth[length=.8mm,width=.7mm]}] (7.89,.48)--(7.89,.85);
+\node[right,font=\scriptsize] at (7.99,.69) {level spacing};\node[rotate=90] at (-.35,1.9) {energy};
+\draw[<->,shorten >=1pt,shorten <=1pt] (7.35,1.18)--(7.35,2.4);
+\node[right] at (7.4,1.75) {gap};
+\foreach \y in {.2,.31} \draw (10.4,\y)--(12.7,\y);
+\node[above=4pt] at (11.55,.31) {flux cluster};
+\end{tikzpicture}
+\caption{Energy increases upward from a separate minimum in each panel. The accepting ground state is simple. The rejecting bare band has limiting width $4\tau$ in \eqref{eq:bareband}, or $4\lambda\tau$ in physical units. Its perturbed image stays isolated while levels fill an interval from $E_0(L)$. The torus cluster shrinks below a positive gap.}\label{fig:spectra}
+\end{figure}
+\endgroup

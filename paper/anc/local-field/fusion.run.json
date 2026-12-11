@@ -1,0 +1,8 @@
+{
+  "four_charge_assignments": 16,
+  "matched_rank": 4,
+  "unmatched_rank": 1,
+  "unrestricted_matrix_unit_tests": 1024,
+  "cut_network_tests": 64,
+  "agreement": true
+}

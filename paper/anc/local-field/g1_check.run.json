@@ -1,0 +1,749 @@
+{
+ "problems": [],
+ "role_counts": {
+  "bin": 3629,
+  "count": 1543,
+  "direct": 3,
+  "job0": 3878839,
+  "job1": 3878945,
+  "job2": 3878952,
+  "minus0": 3,
+  "minus1": 4,
+  "minus2": 5,
+  "move0": 102,
+  "move1": 103,
+  "move2": 104,
+  "plus0": 3,
+  "plus1": 4,
+  "plus2": 5,
+  "take_y": 3
+ },
+ "templates_total": 109,
+ "templates_used": 109,
+ "unit_rows_total": 31587,
+ "unit_rows_used": 31587,
+ "site_factor_families": 85,
+ "qubits_sum_of_site_factors": 34926830,
+ "template_all_M_certificates": {
+  "templates": 109,
+  "all_certified": true,
+  "potentials_used": [
+   "(-1, 0)",
+   "(1, 0)"
+  ],
+  "nontrivial_sccs_total": 314
+ },
+ "template_exhaustive_termination": {
+  "M_values": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   17,
+   24
+  ],
+  "templates": 109,
+  "states": 55845816,
+  "cycles": 0
+ },
+ "template_semantics": {
+  "cases": 389003,
+  "mismatches": 0,
+  "max_coordinate_exceeds_inputs_and_result": 0
+ },
+ "macro_all_M_certificates": {
+  "bin": {
+   "nontrivial_sccs": 6,
+   "certificates": {
+    "log a strictly decreases on every cycle": 3,
+    "None": 1,
+    "log a strictly increases on every cycle": 2
+   }
+  },
+  "count": {
+   "nontrivial_sccs": 3,
+   "certificates": {
+    "log a strictly decreases on every cycle": 2,
+    "log a strictly increases on every cycle": 1
+   }
+  },
+  "direct": {
+   "nontrivial_sccs": 0,
+   "certificates": {}
+  },
+  "job0": {
+   "nontrivial_sccs": 110,
+   "certificates": {
+    "log a strictly decreases on every cycle": 50,
+    "log a strictly increases on every cycle": 60
+   }
+  },
+  "job1": {
+   "nontrivial_sccs": 112,
+   "certificates": {
+    "log a strictly increases on every cycle": 62,
+    "log a strictly decreases on every cycle": 50
+   }
+  },
+  "job2": {
+   "nontrivial_sccs": 112,
+   "certificates": {
+    "log a strictly increases on every cycle": 61,
+    "log a strictly decreases on every cycle": 51
+   }
+  },
+  "minus0": {
+   "nontrivial_sccs": 1,
+   "certificates": {
+    "b strictly decreases on every cycle": 1
+   }
+  },
+  "minus1": {
+   "nontrivial_sccs": 1,
+   "certificates": {
+    "b strictly decreases on every cycle": 1
+   }
+  },
+  "minus2": {
+   "nontrivial_sccs": 1,
+   "certificates": {
+    "b strictly decreases on every cycle": 1
+   }
+  },
+  "move0": {
+   "nontrivial_sccs": 1,
+   "certificates": {
+    "log a strictly increases on every cycle": 1
+   }
+  },
+  "move1": {
+   "nontrivial_sccs": 1,
+   "certificates": {
+    "log a strictly increases on every cycle": 1
+   }
+  },
+  "move2": {
+   "nontrivial_sccs": 1,
+   "certificates": {
+    "log a strictly increases on every cycle": 1
+   }
+  },
+  "plus0": {
+   "nontrivial_sccs": 1,
+   "certificates": {
+    "b strictly decreases on every cycle": 1
+   }
+  },
+  "plus1": {
+   "nontrivial_sccs": 1,
+   "certificates": {
+    "b strictly decreases on every cycle": 1
+   }
+  },
+  "plus2": {
+   "nontrivial_sccs": 1,
+   "certificates": {
+    "b strictly decreases on every cycle": 1
+   }
+  },
+  "take_y": {
+   "nontrivial_sccs": 1,
+   "certificates": {
+    "b strictly decreases on every cycle": 1
+   }
+  }
+ },
+ "macro_sccs_needing_hand_argument": [
+  {
+   "graph": "bin",
+   "size": 26,
+   "min_node": 68,
+   "max_node": 99,
+   "ops": [
+    "DIV",
+    "DOWN",
+    "MUL",
+    "UP"
+   ],
+   "certificate": null
+  }
+ ],
+ "full_exhaustive_small_M": {
+  "bin": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 278145,
+   "template_row_states": 9607923,
+   "nonterminating": 0
+  },
+  "count": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 116556,
+   "template_row_states": 4082109,
+   "nonterminating": 0
+  },
+  "direct": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 13245,
+   "template_row_states": 2649,
+   "nonterminating": 0
+  },
+  "job0": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13
+   ],
+   "macro_and_drain_states": 2275462,
+   "template_row_states": 1330441091,
+   "nonterminating": 0
+  },
+  "job1": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13
+   ],
+   "macro_and_drain_states": 2276834,
+   "template_row_states": 1330477449,
+   "nonterminating": 0
+  },
+  "job2": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13
+   ],
+   "macro_and_drain_states": 2277177,
+   "template_row_states": 1330479850,
+   "nonterminating": 0
+  },
+  "minus0": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 13245,
+   "template_row_states": 2649,
+   "nonterminating": 0
+  },
+  "minus1": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 15894,
+   "template_row_states": 5298,
+   "nonterminating": 0
+  },
+  "minus2": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 18543,
+   "template_row_states": 7947,
+   "nonterminating": 0
+  },
+  "move0": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 18543,
+   "template_row_states": 264900,
+   "nonterminating": 0
+  },
+  "move1": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 21192,
+   "template_row_states": 267549,
+   "nonterminating": 0
+  },
+  "move2": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 23841,
+   "template_row_states": 270198,
+   "nonterminating": 0
+  },
+  "plus0": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 13245,
+   "template_row_states": 2649,
+   "nonterminating": 0
+  },
+  "plus1": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 15894,
+   "template_row_states": 5298,
+   "nonterminating": 0
+  },
+  "plus2": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 18543,
+   "template_row_states": 7947,
+   "nonterminating": 0
+  },
+  "take_y": {
+   "M_values": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    24,
+    40
+   ],
+   "macro_and_drain_states": 13245,
+   "template_row_states": 2649,
+   "nonterminating": 0
+  }
+ },
+ "banks": {
+  "count": 19,
+  "tiers": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "max_reads_of_one_bit_at_one_tier": 3,
+  "reads": {
+   "1": {
+    "0": 1
+   },
+   "count": {
+    "1": 2
+   },
+   "bin": {
+    "2": 3
+   },
+   "rear_point": {
+    "3": 3,
+    "4": 1
+   },
+   "move0": {
+    "3": 1
+   },
+   "move1": {
+    "3": 1
+   },
+   "move2": {
+    "3": 1
+   },
+   "ordinate": {
+    "5": 1
+   },
+   "turn": {
+    "6": 1
+   },
+   "seed": {
+    "7": 3
+   },
+   "front_point": {
+    "8": 3
+   },
+   "job0": {
+    "8": 1,
+    "9": 1
+   },
+   "job1": {
+    "8": 1
+   },
+   "job2": {
+    "8": 1
+   },
+   "far0": {
+    "10": 1
+   }
+  },
+  "rows": [
+   [
+    0,
+    "count",
+    "count",
+    "xyz",
+    "+0M",
+    [
+     "1"
+    ],
+    null,
+    "M",
+    "M"
+   ],
+   [
+    1,
+    "bin",
+    "bin",
+    "xyz",
+    "+0M",
+    [
+     "count",
+     "count@x+1"
+    ],
+    null,
+    "M",
+    "M"
+   ],
+   [
+    2,
+    "move0",
+    "move0",
+    "xyz",
+    "+0M",
+    [
+     "bin"
+    ],
+    null,
+    "M",
+    "M"
+   ],
+   [
+    2,
+    "move1",
+    "move1",
+    "xyz",
+    "+0M",
+    [
+     "bin"
+    ],
+    null,
+    "M",
+    "M"
+   ],
+   [
+    2,
+    "move2",
+    "move2",
+    "xyz",
+    "+0M",
+    [
+     "bin"
+    ],
+    null,
+    "M",
+    "M"
+   ],
+   [
+    3,
+    "up0",
+    "plus0",
+    "xyz",
+    "**M",
+    [
+     "rear_point"
+    ],
+    "move0",
+    "M",
+    null
+   ],
+   [
+    3,
+    "up1",
+    "plus1",
+    "xyz",
+    "**M",
+    [
+     "rear_point"
+    ],
+    "move1",
+    "M",
+    null
+   ],
+   [
+    3,
+    "up2",
+    "plus2",
+    "xyz",
+    "**M",
+    [
+     "rear_point"
+    ],
+    "move2",
+    "M",
+    null
+   ],
+   [
+    4,
+    "ordinate",
+    "take_y",
+    "yxz",
+    "**M",
+    [
+     "rear_point"
+    ],
+    null,
+    "M",
+    "M"
+   ],
+   [
+    5,
+    "turn",
+    "plus1",
+    "xyz",
+    "0*M",
+    [
+     "ordinate"
+    ],
+    null,
+    "M",
+    "M"
+   ],
+   [
+    6,
+    "seed",
+    "direct",
+    "xyz",
+    "*0M",
+    [
+     "turn"
+    ],
+    null,
+    "0",
+    "M"
+   ],
+   [
+    7,
+    "job0",
+    "job0",
+    "xyz",
+    "+00",
+    [
+     "seed"
+    ],
+    null,
+    "0",
+    "M"
+   ],
+   [
+    7,
+    "job1",
+    "job1",
+    "xyz",
+    "+00",
+    [
+     "seed"
+    ],
+    null,
+    "0",
+    "M"
+   ],
+   [
+    7,
+    "job2",
+    "job2",
+    "xyz",
+    "+00",
+    [
+     "seed"
+    ],
+    null,
+    "0",
+    "M"
+   ],
+   [
+    8,
+    "down0",
+    "minus0",
+    "xyz",
+    "**0",
+    [
+     "front_point"
+    ],
+    "job0",
+    "0",
+    null
+   ],
+   [
+    8,
+    "down1",
+    "minus1",
+    "xyz",
+    "**0",
+    [
+     "front_point"
+    ],
+    "job1",
+    "0",
+    null
+   ],
+   [
+    8,
+    "down2",
+    "minus2",
+    "xyz",
+    "**0",
+    [
+     "front_point"
+    ],
+    "job2",
+    "0",
+    null
+   ],
+   [
+    9,
+    "far0",
+    "direct",
+    "xyz",
+    "*00",
+    [
+     "job0"
+    ],
+    null,
+    "M",
+    "M"
+   ],
+   [
+    10,
+    "far1",
+    "direct",
+    "xZy",
+    "*00",
+    [
+     "far0"
+    ],
+    null,
+    "M",
+    "M"
+   ]
+  ]
+ },
+ "verified": true
+}

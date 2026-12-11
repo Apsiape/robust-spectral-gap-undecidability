@@ -1,0 +1,145 @@
+\Needspace{10\baselineskip}
+\subsection{The formal implication for open chains}\label{sec:chain-lean}
+In \texttt{ChainGap.Theorem}, the result
+\texttt{ChainGap.inseparabilityFromLocalTable} uses the sum over all
+four-site translates in an open chain. Fix a basis, an exponent and a
+computable radius majorant. Given the spectral inputs below for the
+canonical uncorrected term, Lean constructs an exactly encoded Hermitian family
+of norm below $3/2$. For each Hermitian shift of norm below $1/2$
+given by a computable norm-Cauchy name, it constructs a total
+computable index map. This map sends halting programs to the gapped
+set and nonhalting programs to the strongly gapless set. It follows
+that no decidable separator exists. The accepted chain core checks 142 targets.
+
+\paragraph{Finite statements.}
+The machine simulation proves undecidability of blank-input halting for
+the chain's instruction format. The finite proofs also cover the graph
+bound for interrupted access, reach and slot arithmetic, port restoration,
+the two-output identity in aligned coordinates, selector arithmetic
+given the determinant and eigenvalue hypotheses, word and sweep bounds,
+and the translation of arithmetic expressions to instructions.
+The correction term search and the dyadic tolerance calculation use the
+supplied majorant.
+
+\paragraph{Which local term is checked.}
+Let $d=2+2^{688387}$. The formal interaction reads one ordered triangle of
+the sparse table, completes the opposite triangle by conjugation and
+uses the divisor $2\cdot 2^{54}d^8$. Lean proves its exact coordinate
+encoding, Hermiticity and norm bound $1/2$. The spectral inputs refer
+to this normalization. For the raw renderer, Lean proves the symmetry of the pad and selector
+terms, support and packing of simulator entries, and transpose agreement
+for ordinary and paired-Hadamard coefficients under a decoded matching.
+Lean checks the site and packed-window round trips, the guarded splice bound and preservation of fields disjoint from the two Hadamard bits. The decoded reversal and bit-replacement properties imply packed matching. Fourteen query classes suffice for \texttt{LevelOneMoveChecks}. Each actual word query must still implement the decoded move or clear its active bit: this requires the site and pair guards, slot action, range, opposite side and Hadamard conditions on every active packed label. Given these checks and the spectral inputs, \texttt{inseparabilityFromRawTable} proves the headline for the scaled raw table.
+
+The 200 page checks, 99 shift fragments and 350 statement checks identify the structured word evaluator with the literal ROM, including self-lookup on malformed columns. For the emitted getter, Lean verifies 20 instructions, the integer result under the word bounds and the required fuel. The 32 production-width examples cover all 14 nonzero requests and all four head-bit assignments at a Hadamard turn.
+
+The full Python integer program can disagree with the word machine. At level one, request one and parameter zero, the label $2^{11014140}$ gives the Python result $2^W$ for word width $W=11014144$. The word result is strictly smaller, and no source-depth budget gives equality. The witness exceeds the physical column width of $2753536$ bits. Agreement on packed columns still requires control-flow correspondence, intermediate bounds and sufficient fuel. The selector estimate takes a positive eigenvalue list and a cleared determinant at least one. Applying the graph count to registers still requires the tensor inclusion for arbitrary insertions and validity of the decoded geometry.
+
+\paragraph{Spectral hypotheses.}
+The interface \texttt{ChainInputs} takes register contraction, selective
+gap and phase compression, together with the relative form comparison,
+the gapped transfer and the dense-window transfer. See Theorem~\ref{thm:chain-stability}, Lemmas~\ref{lem:chain-window}
+and~\ref{lem:chain-clock}, and Sections~\ref{sec:chain-pieces}--\ref{sec:chain-event}.
+The selective gap and compression are treated in
+Sections~\ref{sec:chain-selective} and~\ref{sec:chain-compression}.
+Deriving the computable majorant from the interval estimates
+(Section~\ref{sec:chain-constants}) is also outside the core.
+The joint model \texttt{chainInputsSatisfiable} uses a substitute
+volume map with finite diagonal matrices.
+
+\Needspace{10\baselineskip}
+\subsection{The formal implication for site-dependent fields}\label{sec:field-lean}
+In \texttt{LocalField.Spectral}, the theorem
+\texttt{LocalField.everyLocalField} takes a bounded Hermitian
+computable material family and the spectral inputs below. It rules out a decidable separator on corner-fixed open cubes for each
+Hermitian field in the ball. One field is fixed before all volume and
+index queries. The field core checks 154 targets. The formal coordinates start at zero.
+The computable enumeration uses paired fraction codes with repetitions.
+The identity for rescaling the perturbed sum and the approximation
+of entries from fixed rational table coordinates have separate proofs.
+
+\paragraph{What the reduction proves.}
+The theorem \texttt{movingInput} checks the constant-$G$ obstruction
+in Proposition~\ref{prop:field-moving}, including a noncomputable center.
+The two fixed subsets and the per-index rounding argument are outside
+that statement. The readout proofs turn strict spectral signs into
+closed-interval bisection, allowing either answer at a tie. They verify
+the rational interpolation weights, propagation of sampling errors,
+the contour error bound $(\nu_0/2)(3/5)^{n+1}$ on $|z|=4$ and the decoding of halting
+bits from effective cuts. The finite proofs include instruction
+encoding and decoding, growth of the clock, soundness at bounded macro
+steps, eventual success for a successful unbounded run, and the
+projected triple for a given output~exponent.
+
+\paragraph{From logical graphs to physical operators.}
+The distinction between the two halting languages matters here.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item The abstract headline uses \texttt{blankCodeHalts}.
+For the actual tape the core proves a computable many-one reduction
+from that language. This proves undecidability of the exact tape language and discharges the premise in the physical readout theorem. For the 112 source instructions, Lean verifies lowering to the 3\,281-row ROM, including acceptance and output valuations from the actual seed. The seed recovers the station index and length. The cursor chooses the least admissible CRT exponent, the optional interpreter halts exactly on the selected tape, and the three jobs give the bounded outputs and synchronized eventual columns. FLOOR gives the quotient and clears its scratch on normal inputs.
+\item All 19 bank bindings and 167 nonstation macro rows agree with the table. Count, bin, move and transfer derive the pure-power seeds from source parity. Projection and price give the rear and front placements. The 13 nonstation graphs and three station jobs terminate from every emitted role, even with malformed register contents. Each component with an emitted vertex is a tree with one designated stop. In each fixed logical box the ideal bits, Y occupations, signs, domain tests and instructions settle together. The variable N occupations leave along the prescribed faces.
+\item Connecting this logical result to the physical operators requires the packed role and branch indices, owner slots, type and collar rules, and local operator rows. These identifications must give physical settling for the full lists of checks and their coefficients. The incidence inequality follows from the demand cover and the cascade debit from per-tier error counts. The character algebra and the two fusion ranks are checked.
+\item The full rational factored table and its headline hypotheses still
+require a physical construction. The commuting reference and its invariant spaces, frame transport and the front and rear charge factors remain to be identified. Verifying commutation, incidence and energy comparisons must give the tier error counts and demand cover on correct and wrong types, and the whole-space syndrome bound with mass-pattern and collar terms. Local extension, kernels, graded elimination,
+word bounds and convergence require the physical tables.
+\item Root existence, real monotonicity of the branch difference and
+identification of the root from the physical expansion are inputs.
+The interface \texttt{PerturbationExpansion} supplies the bounded
+holomorphic root on $|u|<5$, its reality on the real axis, the root
+identity and strict increase in the real price.
+\item The spectral input \texttt{LongDistanceExchange} supplies the
+strict sign implications for the two promises and a field-independent
+clean value with effective cuts. The exact-tape version uses the same
+signs and clean identity with \texttt{PhysicalCalibration}. It derives
+the cuts from the series~\eqref{eq:field-clean}, given the weight
+bounds, computable approximations and tail estimates. The raw
+Hamiltonian, whole-space comparison, convergent expansion, exchange
+bounds and their physical spectral consequences in
+Sections~\ref{sec:field-material}--\ref{sec:field-readout} remain
+mathematical inputs. These include the scalar energy series, clean-strip contraction and generator covariance, interval resummation and quantitative exchange bounds, physical flip costs, anchored branch convergence and min--max~transfer.
+\end{enumerate}
+
+The theorem \texttt{interfacesSatisfiable} gives a finite-matrix
+consistency model with an affine branch, a diagonal spectral grid and
+a substitute volume map. It establishes joint consistency of the
+hypotheses. The corner-fixed physical volume requires the estimates above.
+
+\paragraph{Reproducing all four cores.}
+From the ancillary directory on a Linux system with the pinned toolchain,
+Mathlib cache access and bubblewrap, run the following in a shell. The
+Challenge library contains intentional templates. The default libraries
+supply proofs. The accepted exports use \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+\begin{verbatim}
+set -eu
+export LEAN_NUM_THREADS=1
+export COMPARATOR_BWRAP="$(command -v bwrap)"
+export AUDIT_BWRAP="$COMPARATOR_BWRAP"
+for core in lean planar-lean chain-lean local-field-lean; do
+  ( cd "$core"
+    lake exe cache get
+    lake build
+    python3 -I -B scripts/gen_challenge.py --check
+    lake build Challenge
+    lake comparator --config comparator.json
+    bash scripts/audit.sh
+  )
+done
+( cd chain-lean
+  python3 -I -B scripts/check_table.py
+  python3 -I -B scripts/gen_compiler_certificate.py --check
+  python3 -I -B scripts/gen_source_certificate.py --check
+  python3 -I -B scripts/gen_level_one_examples.py --check
+  python3 -I -B scripts/gen_get_certificate.py --check
+  python3 -I -B scripts/gen_match_assembly.py --check
+  python3 -I -B scripts/check_integer_overflow.py )
+\end{verbatim}
+\noindent\begin{minipage}{\linewidth}
+\begin{verbatim}
+( cd local-field-lean
+  table=../local-field/table.run.json
+  python3 -I -B scripts/gen_source_rom.py "$table" --check
+  python3 -I -B scripts/gen_banks.py "$table" --check
+  python3 -I -B scripts/check_printer.py "$table" )
+\end{verbatim}
+\end{minipage}\par

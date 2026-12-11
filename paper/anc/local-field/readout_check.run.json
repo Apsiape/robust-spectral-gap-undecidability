@@ -1,0 +1,172 @@
+{
+ "A_scale_query": {
+  "linear_origin_shift": [
+   {
+    "n": 4,
+    "adversary": 0,
+    "error": "2.049e-18",
+    "bound": "3.888e-5"
+   },
+   {
+    "n": 4,
+    "adversary": 1,
+    "error": "2.049e-18",
+    "bound": "3.888e-5"
+   },
+   {
+    "n": 8,
+    "adversary": 0,
+    "error": "5.5326e-22",
+    "bound": "5.0388e-6"
+   },
+   {
+    "n": 8,
+    "adversary": 1,
+    "error": "5.5326e-22",
+    "bound": "5.0388e-6"
+   },
+   {
+    "n": 12,
+    "adversary": 0,
+    "error": "7.8609e-10",
+    "bound": "6.6087e-7"
+   },
+   {
+    "n": 12,
+    "adversary": 1,
+    "error": "7.8609e-10",
+    "bound": "6.6087e-7"
+   }
+  ],
+  "exp_and_q_coupling": [
+   {
+    "n": 4,
+    "adversary": 0,
+    "error": "2.6437e-9",
+    "bound": "3.888e-5"
+   },
+   {
+    "n": 4,
+    "adversary": 1,
+    "error": "2.6437e-9",
+    "bound": "3.888e-5"
+   },
+   {
+    "n": 8,
+    "adversary": 0,
+    "error": "3.0252e-14",
+    "bound": "5.0388e-6"
+   },
+   {
+    "n": 8,
+    "adversary": 1,
+    "error": "3.0252e-14",
+    "bound": "5.0388e-6"
+   },
+   {
+    "n": 12,
+    "adversary": 0,
+    "error": "2.1352e-9",
+    "bound": "6.6087e-7"
+   },
+   {
+    "n": 12,
+    "adversary": 1,
+    "error": "2.1352e-9",
+    "bound": "6.6087e-7"
+   }
+  ],
+  "oscillating": [
+   {
+    "n": 4,
+    "adversary": 0,
+    "error": "3.8262e-10",
+    "bound": "3.888e-5"
+   },
+   {
+    "n": 4,
+    "adversary": 1,
+    "error": "3.8262e-10",
+    "bound": "3.888e-5"
+   },
+   {
+    "n": 8,
+    "adversary": 0,
+    "error": "3.9845e-14",
+    "bound": "5.0388e-6"
+   },
+   {
+    "n": 8,
+    "adversary": 1,
+    "error": "3.9845e-14",
+    "bound": "5.0388e-6"
+   },
+   {
+    "n": 12,
+    "adversary": 0,
+    "error": "7.683e-10",
+    "bound": "6.6087e-7"
+   },
+   {
+    "n": 12,
+    "adversary": 1,
+    "error": "7.683e-10",
+    "bound": "6.6087e-7"
+   }
+  ],
+  "nonpolynomial_tail": [
+   {
+    "n": 4,
+    "adversary": 0,
+    "error": "2.3622e-9",
+    "bound": "3.888e-5"
+   },
+   {
+    "n": 4,
+    "adversary": 1,
+    "error": "2.3622e-9",
+    "bound": "3.888e-5"
+   },
+   {
+    "n": 8,
+    "adversary": 0,
+    "error": "1.0995e-11",
+    "bound": "5.0388e-6"
+   },
+   {
+    "n": 8,
+    "adversary": 1,
+    "error": "1.0995e-11",
+    "bound": "5.0388e-6"
+   },
+   {
+    "n": 12,
+    "adversary": 0,
+    "error": "4.6478e-10",
+    "bound": "6.6087e-7"
+   },
+   {
+    "n": 12,
+    "adversary": 1,
+    "error": "4.6478e-10",
+    "bound": "6.6087e-7"
+   }
+  ]
+ },
+ "B_covering": {
+  "trials": 400,
+  "lengths": [
+   4,
+   8,
+   16
+  ],
+  "m": {
+   "4": 8,
+   "8": 64,
+   "16": 4096
+  },
+  "c": 0.18946457081379972,
+  "worst_residue_over_U_K": 0.10867500646465977
+ },
+ "agreement": true
+}

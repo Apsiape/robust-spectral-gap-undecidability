@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "complete": [
+    {
+      "b": 4,
+      "groups": 2,
+      "sweeps": 4,
+      "vertices": 191,
+      "edges": 330
+    },
+    {
+      "b": 4,
+      "groups": 3,
+      "sweeps": 5,
+      "vertices": 4717,
+      "edges": 12396
+    },
+    {
+      "b": 5,
+      "groups": 2,
+      "sweeps": 6,
+      "vertices": 645,
+      "edges": 1190
+    },
+    {
+      "b": 6,
+      "groups": 2,
+      "sweeps": 7,
+      "vertices": 1361,
+      "edges": 2576
+    }
+  ],
+  "clipped": [
+    {
+      "v": 3,
+      "sweeps": 5,
+      "cuts": 5
+    },
+    {
+      "v": 3,
+      "sweeps": 6,
+      "cuts": 5
+    },
+    {
+      "v": 5,
+      "sweeps": 5,
+      "cuts": 14
+    },
+    {
+      "v": 5,
+      "sweeps": 6,
+      "cuts": 14
+    },
+    {
+      "v": 8,
+      "sweeps": 5,
+      "cuts": 35
+    },
+    {
+      "v": 8,
+      "sweeps": 6,
+      "cuts": 35
+    },
+    {
+      "v": 13,
+      "sweeps": 5,
+      "cuts": 90
+    },
+    {
+      "v": 13,
+      "sweeps": 6,
+      "cuts": 90
+    }
+  ]
+}

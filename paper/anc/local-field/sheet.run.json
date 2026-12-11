@@ -1,0 +1,19 @@
+{
+  "grid": [
+    5,
+    3
+  ],
+  "plaquettes": 8,
+  "networks": 6,
+  "comparisons": 384,
+  "accepted_bra_words": 13824,
+  "rejected_bra_words": 17280,
+  "nonzero_matching": [
+    24,
+    24,
+    24,
+    24
+  ],
+  "mixed_nonzero": 0,
+  "verified": true
+}

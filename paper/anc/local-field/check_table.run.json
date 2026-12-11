@@ -1,0 +1,28 @@
+{
+  "table_sha256": "7ba2a735f4c377d8f025d1012218becfec2b1b8ddc0a28304e5ffa2589203cc5",
+  "verified": true,
+  "inventory": {
+    "qubits": 34926830,
+    "banks": 19,
+    "slots": 85
+  },
+  "checks": {
+    "unit_rows": 31587,
+    "primitive_examples": 1152,
+    "injected_trajectories": 94749,
+    "clocked_steps": 9837,
+    "complete_trajectories": 20048,
+    "parsed_source_blocks": 112,
+    "parsed_instructions": 3281,
+    "register_blocks": 536
+  },
+  "all_size_certificates": [
+    "unit loop ranks",
+    "clock domination",
+    "restoring scan",
+    "valuation descent",
+    "projection drains",
+    "DAG tiers",
+    "structured ROM decomposition"
+  ]
+}

@@ -1,4 +1,8 @@
-\section{The two-wall band}\label{sec:planar-band}
+\section{The spectrum of two moving domain walls}\label{sec:planar-band}
+
+Isolation leaves two questions about the bottom of the band. We bound the missing length of each one-wall spectrum near its minimum and reflect one set of energies to find sums in a full interval. A separate endpoint estimate excludes a lower bound state.
+When the computation forces a domain wall onto each path, their joint motion gives many low-energy states. We prove that after perturbation these states still fill an interval above the actual ground energy.
+
 
 \begin{theorem}[Two-wall dense spectral window]\label{thm:planar-dense-window}
 There are fixed constants $c,d>0$ such that the following holds for every fixed seed and common Hermitian shift of its physical table satisfying \eqref{eq:planar-5}. On logical squares in the two-wall branch of Proposition~\ref{prop:planar-controller}, put $m=L-1$. The lowest band of $H(1)$ has rank $m^2$ and is separated from the remainder by more than $w/2$. As $L$ tends to infinity along such squares, the spectrum in this band becomes arbitrarily dense on $[E_0(L),E_0(L)+t\gamma/2]$, with $E_0(L)=\min\operatorname{spec}H(1)$ and a fixed $\gamma>0$. Here $t=w/100$ is the bare hopping strength.
@@ -19,10 +23,10 @@ Here for either edge
 \]
 The increments are Hermitian, periodic with nested periods $q_\ell$, and of propagation at most $C(1+\ell)$, with
 \begin{equation}\label{eq:planar-9}
- q_\ell,\ R_\ell\le C Z^d(1+\ell)^d,\qquad
- \|K_\ell\|_{\rm row}\le\delta_\ell,\qquad
- \pm E_m\le\sum_{\ell\ge1}\delta_\ell
-  (D_{m,R_\ell}\otimes I+I\otimes D_{m,R_\ell}).
+ \begin{aligned}
+ q_\ell,\ R_\ell&\le C Z^d(1+\ell)^d,\qquad \|K_\ell\|_{\rm row}\le\delta_\ell,\\
+ \pm E_m&\le\sum_{\ell\ge1}\delta_\ell(D_{m,R_\ell}\otimes I+I\otimes D_{m,R_\ell}).
+\end{aligned}
 \end{equation}
 The row norm here is maximum absolute row sum. $D_{m,R}$ indicates distance at most $R$ from either end. For \textbf{any fixed sufficiently large} exponent $b$ we can arrange $\delta_\ell=C_b\epsilon Z^{d_b}(1+\ell)^{-b}$ by choosing the filter estimate with a correspondingly large fixed exponent. The powers for the periods and end lengths are independent of $b$. The two operators $B^{(1)},B^{(2)}$ are defined once for the program and the perturbation. \textbf{Neither depends on $L$.} We give the construction and the bounds, including the convention for a board shorter than a single period.
 

@@ -1,6 +1,31 @@
-\section{A configuration forest in two coordinates}\label{sec:machine}
+\section{A counter machine represented by two trees}\label{sec:machine}
+
+The input is a coordinate, although every translate uses the same local term. A diagonal unary ruler counts across the boundary face to select $(p,0)$. A drain carries a terminating run to its designated vertex. A slot is the register reserved for a possible edge even when that edge is inactive. The two drains record where the marked path ends. Table~\ref{tab:notation} gives the notation.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.21\linewidth}>{\RaggedRight\arraybackslash}p{.74\linewidth}@{}}
+\toprule
+Symbols & Meaning in the uniform cube construction\\ \midrule
+$L,N,R$ & Sample side, side of the cube of block centers, and block side.\\ \addlinespace
+$p,j,D_j,V$ & Machine input, copy index, rational correction and uniform perturbation. In the units of $T_p$ the remaining error is $(V-D_j)/\lambda$.\\ \addlinespace
+$a,b,t$ & Two counter coordinates (starting at zero) and the direction along which the graph is copied. Band positions start at one.\\ \addlinespace
+$A,J,s,F_A,F_J$ & Accept and reject machine states, marked input vertex and the two corresponding trees. A coordinate can carry several distinct state vertices.\\ \addlinespace
+$B,Q,P,H_{\rm ch}$ & Reference Hamiltonian with the sources removed, sum of ideal checks, projection onto their common kernel, and unperturbed charged Hamiltonian.\\ \addlinespace
+$\kappa,\mu,g,\tau$ & Energy cost per input-selection error, particle mass, comparison coefficient and hopping amplitude. The impurity construction uses $\mu_{\rm imp}$.\\ \addlinespace
+$\mathcal J,h,M$ & Local perturbation strength, filter cutoff and decay order. The interaction $h(n)$ has an argument.\\ \addlinespace
+$r,\rho,\delta_p$ & Family perturbation radius, error diameter in Theorem~\ref{thm:D}, and accuracy needed for the correction at input $p$.\\
+\bottomrule
+\end{tabular}
+\caption{Notation for the proofs of A, B and D.}\label{tab:notation}
+\end{table}
+
+
+We represent a bounded computation by a path on a square. The tree in which the path ends records whether the machine accepted within the available space.
+
 The undecidable machine predicate comes from Turing's universal-machine argument \cite[Sections~6 and~8]{turing}. We use Minsky's two-counter simulation \cite[Sections~1.2 and~1.3]{minsky61} with the G\"odel prime encoding of \cite[Section~14.1, Theorem~14.1-1]{minsky}. Our finite-square version also guarantees termination from arbitrary states.
 
+\Needspace{11\baselineskip}
 \begin{lemma}\label{lem:forest}
 A fixed finite list of vertex roles and bounded-offset successor rules on ${\{0,\ldots,N-1\}^2}$ can be chosen so that its undirected graph consists of two trees, each containing a vertex at every coordinate. There is a start role for which the vertex $(p,0)$ reaches the accepting stop at every sufficiently large $N$ exactly when a fixed universal interpreter halts on seed $p$. Otherwise it reaches the rejecting stop at every size containing the seed. The rules use unit counter moves, finite control and tests of the four open faces.
 \end{lemma}
@@ -38,7 +63,7 @@ Add two roles $P_0,P_1$ with the following successors: move in the positive $a$ 
 \caption{Two distinct drain roles on the same three-by-three square, with $a$ horizontal and $b$ vertical. Each arrow points from a vertex to its successor. The left comb is the accepting drain, ending at its stop $A$; the right comb is the rejecting drain, ending at $J$. The parity run enters at $A(2,0)$ and goes up twice to the stop $A(2,2)$. The transfer batch is one batch of the routine $D_{b,a,1}$ of Appendix~\ref{app:roles}, whose first increment role is $I_1$; its next test exits on $b=0$. The other instruction layers attach by their unique successor.}\label{fig:combs}
 \end{figure}
 
-\subsection{A local selector for the input}
+\subsection{Selecting the input by a local energy term}
 Use one raw bit $z$ on the negative copy-direction face. Couple nearest neighbors in direction $(-1,+1)$ on that face with unit mismatch penalty. A one costs $\alpha$, and a one at the $b=0$ entry of a diagonal receives bonus $b_{\rm sel}$, where
 \begin{equation}\label{eq:selector}
  b_{\rm sel}=\frac14,\qquad \alpha=\frac{b_{\rm sel}}{p+1/2},\qquad

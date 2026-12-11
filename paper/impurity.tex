@@ -1,7 +1,7 @@
-\section{A positional impurity with a stable corner response}\label{sec:impurity}
-Proposition~\ref{prop:uniform} forces labels to move when the input varies in a bounded finite-dimensional table space. Theorem~\ref{thm:D} places the input in the position of one defect instead. Each input then keeps its own corner answer under one radius for each prescribed error diameter. The answer belongs to the anchored open-cube procedure in the theorem. The octant interaction itself has both corner sectors.
+\section{Reading a computation at the corner of a gapped cube}\label{sec:impurity}
+We place the input in the position of one defect. A corner measurement reveals the eventual answer under small errors of any prescribed finite diameter.
 
-\subsection{The forest and the full table}
+\subsection{The two trees and their local interaction}
 Use the clocked two-counter compilation in Lemma~\ref{lem:forest}, with the input register assigned prime~$2$. The start coordinate is $(2^p,0)$ for input $p$ to the fixed interpreter. Move the accepting drain to the negative corner: in \emph{both} drain roles decrease $a$ until zero, then decrease $b$ until zero, and stop at $(0,0)$. Keep the roles distinct. Every intermediate transfer routine still terminates or overflows. At a valid macro entry the positive encoded counter increases strictly on every nonhalting step. Thus every finite-square vertex reaches one stop, each basin is a tree, and each basin contains its own drain comb through every coordinate. We use triples $(a,b,s)$ for a planar machine vertex with role $s$ and triples $(a,b,t)$ for spatial coordinates. Write these trees as $F_A,F_J$.
 
 Here are all terms of the new table; the tables in Section~\ref{sec:table} remain those used for Theorems~\ref{thm:A} and~\ref{thm:B}. Set
@@ -58,7 +58,7 @@ Its single translate has anchor $y_p=(2^p,0,0)$. The start role has no host sign
 \node[right] at (6.5,1.7) {lower dots: physical anchors};
 \draw[<->] (0,-1.1)--(3,-1.1) node[midway,below] {$2^p$};
 \end{tikzpicture}
-\caption{Anchored positional host (schematic). Each star center is displaced from its physical anchor by $k=(4,4,4)$ (arrows). Both drains decrease the two counters to the negative corner and stop at the same coordinate in distinct role slots. Their two screening occupations sit at the physical origin, where $F=n_J(0)$ is read. The input star is at the displaced defect.}\label{fig:host-corner}
+\caption{Corner-fixed impurity construction (schematic). In this projection the upper dots represent interior points. Each star center is displaced from its physical anchor by $k=(4,4,4)$ (arrows). Both drains decrease the two counters to the negative corner and stop at the same coordinate in distinct role slots. Both screening occupation registers sit at the physical origin, where $F=n_J(0)$ is read. Both are empty on acceptance and occupied on rejection. The input star is at the displaced defect.}\label{fig:host-corner}
 \end{figure}
 
 Let $m_z$ be the number of full boxes covering a physical site $z$. The type coefficient is
@@ -71,7 +71,7 @@ Subtract the scalar minimum of the type field and call the bare charged Hamilton
 
 There is one further malformed case. A wrong type one at a physical site outside the logical cube can enable an edge into a vertex whose star has no translated table. Charge can escape through this vertex without screening. The wrong type still costs at least one. Such a block therefore has energy at least one, independently of its charge assignment. This cost will also pay for the changed check in the reference comparison below.
 
-\subsection{The bare spectrum and the reference}
+\subsection{The unperturbed spectrum and the reference Hamiltonian}
 On ideal types the active complex is $(F_A\sqcup F_J)\times[0,N-1]$. Formula~\eqref{eq:orbit} applies to these two trees: a flat signed-star vector exists precisely when each component has even total charge, and then it is unique. The product of \emph{all} stars of each component is the identity, including at open faces.
 
 If the start reaches $A$, the static signs cancel in parity. The unique ground state has both corner occupations empty, $E_*=0$, and $F=0$. If it reaches $J$, both component parities are odd. Below unit energy the only available occupations are the two corner bits. Both must be occupied, giving a unique ground state with $E_*=2\mu_{\rm imp}=1/8$ and $F=1$. Every other type block costs at least one. On ideal types the next levels are
@@ -101,7 +101,9 @@ For the assignment, compare an ideal gauge check with the term at its own anchor
 \end{equation}
 where $P$ has rank one by the uncharged orbit formula.
 
-Lemma~\ref{lem:kernels} holds for this $Q$, including at the physical origin. To check the changed geometry, take its induced horizontal footprint and vertical interval after fixed collars. A small patch misses a horizontal coordinate and a complete copy layer. Each modified drain comb visits every coordinate, so each basin has an intact column outside the footprint connecting the outside slabs. Every surviving exterior edge reaches one of these slabs. Hence the nonisolated exterior is connected in each basin. Internal flat words extend by potentials, and two extensions agreeing outside differ exactly by internal stars and removable component constants. At any fixed exterior word the remaining ket potentials range over the internal stars. The corresponding local ket sum is uniform on that orbit; every internal flat word occurs by extension. These sums span the reduced support of the single uncharged vacuum. Every local-kernel vector has its reduced support in that span by the internal stars and pins. Sandwiching $O^*O$ by the checks touching $O$ now gives \eqref{eq:normlift} with the enlarged collar. The two drain roles remain distinct at their common coordinate, and the displaced occupation changes only a fixed collar.
+Lemma~\ref{lem:kernels} holds for this $Q$, including at the physical origin. To check the changed geometry, take its induced horizontal footprint and vertical interval after fixed collars. A small patch misses a horizontal coordinate and a complete copy layer. Each modified drain comb visits every coordinate, so each basin has an intact column outside the footprint connecting the outside slabs. Every surviving exterior edge reaches one of these slabs. Hence the nonisolated exterior is connected in each basin. Internal flat words extend by potentials, and two extensions agreeing outside differ exactly by internal stars and removable component constants.
+
+At any fixed exterior word the remaining ket potentials range over the internal stars. The corresponding local ket sum is uniform on that orbit; every internal flat word occurs by extension. These sums span the reduced support of the single uncharged vacuum. Every local-kernel vector has its reduced support in that span by the internal stars and pins. Sandwiching $O^*O$ by the checks touching $O$ now gives \eqref{eq:normlift} with the enlarged collar. The two drain roles remain distinct at their common coordinate, and the displaced occupation changes only a fixed collar.
 
 \subsection{Spatial errors, the gap and the detector}
 Fix $\rho$ before all locality constants. Attach each complete term $w_X$ to its least site. These terms have bounded radius and strength ${\mathcal J}\le\|W\|_{\rm loc}$, and scalar terms may be discarded. Lemma~\ref{lem:stability}, with error order two and the fixed $g$ in \eqref{eq:imp-comparator}, gives constants $r_0,K_1,K_2>0$ and a geometric threshold $N_\rho$, independent of $p$ and of the coefficient field. The comparison has $\beta\le K_1{\mathcal J}$ and $d_N\le K_2{\mathcal J}N^{-2}$. Its proof uses local strength and clipped supports throughout; translation invariance enters only in the separate band lemma. Here $\operatorname{rank}P=1<\dim\mathcal H_N$ by \eqref{eq:imp-comparator} and the uncharged orbit formula. Rank one gives $(X_x-\tr(PX_x))P=0$ exactly in its scalar subtraction.
@@ -156,6 +158,14 @@ $J$ & $1/8$ & $955/16384$ & $2111/16368$\\
 Both gaps exceed $1/32$ and both detector errors are below $1/4$. A positive gap with eigenvalues counted with multiplicity proves simplicity. These estimates hold separately at every eligible size, with a new error field allowed at each size, including before a halting crossover.\looseness=-1
 
 \subsection{Stabilization and the octant sectors}
+The following size conditions specify when the estimates apply and when a halting computation fits.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule Condition & Logical side $N$ & Physical side $L=N+8$\\\midrule
+Diameter estimate applies & $N\ge N_\rho$ & $L\ge N_\rho+8$\\
+Defect fits & $N>2^p$ & $L>2^p+8$\\
+Complete halting run fits & $N>M(p)$ & $L>M(p)+8$\\\bottomrule
+\end{tabular}\end{center}
+The first two tests specify eligible cubes. On each one the threshold bit agrees with its unperturbed value. The third condition guarantees the final bit for a halting input.
 The bit $b(p,N)$ is computable by following the finite successor graph from $(2^p,0,s)$. A halting run lies in every square with $N>M(p)$; a nonhalting run overflows every containing square. An eventual physical side valid for every admissible error is
 \[
  L_*(p,\rho)=

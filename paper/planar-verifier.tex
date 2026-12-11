@@ -1,9 +1,22 @@
-\section{Balanced verifier boxes}\label{sec:planar-verifier}
+\section{Computation blocks with fixed pattern counts}\label{sec:planar-verifier}
+
+\begin{center}\small\begin{tabular}{@{}ll@{}}\toprule\multicolumn{2}{@{}l}{\textbf{Notation for the square construction}}\\\midrule
+$S$ & Side of an elementary computation box\\
+$L$ & Logical side of the open square\\
+$p$ & Positive program input\\
+$c_r$ & Counts of windows of radius $r$\\
+$D$ & Penalty count, including failed tests\\
+$N$ & Total spin-fault count (walls, unused-spin flips and pin violations)\\
+$w,t$ & Wall cost and hopping amplitude\\
+$P$ & Lowest unperturbed spin subspace\\\bottomrule\end{tabular}\end{center}
+We build the local rule used on the square. With the geometry fixed, a full block has the same counts of small windows for every legal choice of signals (Lemma~\ref{lem:planar-balance}).
+
 
 Here and below an array rule consists of finite alphabet tests at sites, nearest-neighbor pair tests, and tests at the four open sides. Side memberships can equivalently be recorded by bits with the usual checks against a present or absent neighbor. Any local unaries at an intersection of sides are permitted. We first describe a device used in these rules.
 
 \subsection{From circuits to straight lines}\label{sec:planar-circuits}
 
+An error can reward any pattern on its support. We compile the Boolean circuit into straight equality wires so that changing a legal signal leaves its local counts unchanged. First we balance one box. Later the failed tests pay for the boxes that cannot be balanced.
 Fix six colors, one called $T$, another $F$, and four others $a_1,\ldots,a_4$. Use finite lists of allowed colors and tests of equality and inequality. Each Boolean has list $\{F,T\}$. Negation is inequality on this list. To enforce exactly one true among $b_1,\ldots,b_m$, $1\le m\le4$, make copies $y_i$ with lists $\{a_i,T\}$, true precisely for $b_i=T$. For this, put $\neg b_i,y_i,z_i$ on a triangle of inequalities with $z_i$ on $\{F,a_i\}$. If $\neg b_i=T$ the other two must be $a_i,F$. If $\neg b_i=F$ they must be $T,a_i$. Impose pairwise inequality on the $y_i$ and give an additional vertex the list $\{a_1,\ldots,a_m\}$ with inequalities to all $y_i$. The inequalities forbid two true and the additional vertex must choose the unique unused $a_i$. These extensions are unique.
 
 For $z=x\mathbin{\mathrm{AND}}y$ introduce \textbf{four} Boolean variables $d_{00},d_{01},d_{10},d_{11}$. Write $E$ for the exactly-one gadget just proved. Impose all four relations
@@ -17,10 +30,32 @@ The first constraint selects one of the four outcomes. The next two equations fi
 \]
 The last is available for an unrestricted color. Fixed unused circuit positions use a singleton, never an unconstrained free bit.
 
-\subsection{Primitive boxes, complete local rules and balance}\label{sec:planar-boxes}
+\subsection{Blocks with equal local pattern counts}\label{sec:planar-boxes}
 
-\textbf{Convention.} A box is $S\times S$, $S=7\cdot281=1967$. A straight segment is a union of \textbf{whole boxes} along a row or column. Each occupied lane runs from the first site of a box through its last site, inclusive. Only the link across a box cut may be absent. No instruction has an interior on/off location. An equality turn consists of two full through-lines, with their ends extended to separate caps. Even a logical line used just once has a check, a list and straight overhangs. A tap is an observation of an existing through-line in a verifier predicate, not an endpoint, colored dot or new raw field.
+\textbf{Convention.} A box is $S\times S$, $S=7\cdot281=1967$ (Figure~\ref{fig:planar-period}). A straight segment is a union of \textbf{whole boxes} along a row or column. Each occupied lane runs from the first site of a box through its last site, inclusive. Only the link across a box cut may be absent. No instruction has an interior on/off location. An equality turn consists of two full through-lines, with their ends extended to separate caps. Even a logical line used just once has a check, a list and straight overhangs. A tap is an observation of an existing through-line in a verifier predicate, not an endpoint, colored dot or new raw field.
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},>={Stealth[length=2mm]}]
+\draw[fill=black!13] (0,0) rectangle (.60,.43);
+\foreach \i in {0,...,6}{
+  \draw[fill=black!68] (.60+1.4*\i,0) rectangle (.80+1.4*\i,.43);
+}
+\foreach \i in {0,...,5}{
+  \draw[fill=black!13] (.80+1.4*\i,0) rectangle (2+1.4*\i,.43);
+}
+\draw[fill=black!13] (9.2,0) rectangle (9.8,.43);
+\foreach \x in {0,9.8} \draw[densely dashed,thick] (\x,-.2)--(\x,.87);
+\draw[<->] (0,.74)--(9.8,.74) node[midway,above]{seven periods};
+\node[below] at (0,-.18) {$119\,|\,120$};
+\node[below] at (9.8,-.18) {$119\,|\,120$};
+\draw (2.1,.02)--(2.1,-.33) node[below]{channel: 41 sites};
+\draw (4.25,.02)--(5,-.33) node[below]{solid: 240 sites};
+\end{tikzpicture}
+\caption{Each period has 240 solid sites followed by 41 channel sites. The two-dimensional box is the product of two such axes, with each boundary halfway through solid zero. }\label{fig:planar-period}
+\end{figure}
+
+A symbol is the data stored at one site. A lane is a line of sites carrying a signal. A port is the matching position at a box edge. At an ordinary crossing one of seven tracks in each direction pulses. Of the 49 crossing centers, one sees two pulses, six see each single pulse and 36 see none, independently of the signal.
 Here is the raw alphabet specification as field tests. A field with no prescribed use is blank, and every integer field uses its canonical fixed-width encoding. A copied datum in the following instructions has one value at each of the specified sites, constant by pair tests, with equality to its prescribed value at the sending end. Endpoint checks are imposed wherever specified, not alternatives. Horizontal distances increase to the east and vertical distances to the south.
 
 \begin{enumerate}
@@ -39,9 +74,9 @@ Here is the raw alphabet specification as field tests. A field with no prescribe
 \centering\small
 \renewcommand{\arraystretch}{1.08}
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.185\linewidth}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.405\linewidth}>{\raggedright\arraybackslash}p{.115\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.243\linewidth}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.405\linewidth}>{\raggedright\arraybackslash}p{.057\linewidth}@{}}
 \toprule
-Raw type & All data choices & Uses and cut conditions & Balance case\\
+Raw type & All data choices & Uses and cut conditions & Case\\
 \midrule
 I & none & empty, reserved lane, guard without a line, unused layout position, idle outer margin & i, v\strut\\
 \addlinespace[2.5pt]
@@ -67,7 +102,7 @@ Margin facing padding or missing neighbor & none toward the cut & at least two i
 \addlinespace[2.5pt]
 First, last, first-and-last, northwest full macro & same types I through N, seam, tap and guards & coefficients and missing-side flags fixed, all variable bits on ordinary lines & i--v\strut\\
 \addlinespace[2.5pt]
-Residual region & no complete boxes & literal clocks, terminal site handled separately & Section~\ref{sec:planar-controller}, Section~\ref{sec:planar-histogram}\strut\\
+Residual region & no complete boxes & literal clocks, terminal site handled separately & \S\ref{sec:planar-controller}, \S\ref{sec:planar-histogram}\strut\\
 \bottomrule
 \end{tabular}
 \caption{Primitive verifier boxes, their data, and the cases of the balance proof.}\label{tab:planar-boxes}
@@ -93,7 +128,9 @@ On horizontal lines the count at a single exposed track need not agree between l
 
 \item In CV take a fixed vertical gap and a fixed local offset in its double gaps. Each of the seven horizontal residues enters once. All seven advance at the occupied gap and none advance at each of the six others. Every window there is determined by its offsets, incoming residue and advancement bit. This includes windows on either side of the crossing and the incoming/outgoing record at the crossing. The vertical line's single-line parts give (ii). In each complete solid interval between two successive candidate vertical gaps a horizontal counter is constant. The seven counters there have all seven residues exactly once. For each fixed residue the track argument of (ii) applies across that entire solid, independently of the counter's lane. At the two cut halves each individual counter is already fixed, respectively before any update and after all updates. The exposed counter endpoint values are therefore harmless. This proves CV. Interchanging the two axes in the rule and the counting partition proves CH.
 
-\item Within $\rho$ of a cut, orthogonal signals are too far away to enter the same window as a transmitted pulse. A pulse at a cut is at least 140 from the perpendicular box sides. There is no track near the cut. For each fixed transverse and longitudinal offset the possible changing pattern is therefore a string of bits with fixed before/after instructions, empty on a prescribed side at a cap. It occurs on the one chosen lane, with identical surrounding labels on every eligible lane. A list exposed from the neighboring box has the same allowed value on every choice. Counter endpoint strips are fixed and are prohibited from meeting a pulse on their own axis. If the box is unoccupied on the axis, the outer pulse contributes the same change on whichever lane enters the halo. Distinct cuts give disjoint changing neighborhoods near their ends. At a seam the two sides may have unrelated constant address fields. The ordered pair of those fields is fixed across the lanes, which proves the same assertion for anchors on either side separately. There is no transmitted pulse on a missing face. The first, last and northwest flags only specialize the fixed instructions and the presence of ports. This exhausts the partition for the primitive cases.
+\item Within $\rho$ of a cut, orthogonal signals are too far away to enter the same window as a transmitted pulse. A pulse at a cut is at least 140 from the perpendicular box sides. There is no track near the cut. For each fixed transverse and longitudinal offset the possible changing pattern is therefore a string of bits with fixed before/after instructions, empty on a prescribed side at a cap. It occurs on the one chosen lane, with identical surrounding labels on every eligible lane. A list exposed from the neighboring box has the same allowed value on every choice. Counter endpoint strips are fixed and are prohibited from meeting a pulse on their own axis. If the box is unoccupied on the axis, the outer pulse contributes the same change on whichever lane enters the halo. Distinct cuts give disjoint changing neighborhoods near their ends.
+
+At a seam the two sides may have unrelated constant address fields. The ordered pair of those fields is fixed across the lanes, which proves the same assertion for anchors on either side separately. There is no transmitted pulse on a missing face. The first, last and northwest flags only specialize the fixed instructions and the presence of ports. This exhausts the partition for the primitive cases.
 \end{enumerate}
 
 For the other rows of Table~\ref{tab:planar-boxes}, partition the windows into those that miss changing data and those that meet a changing line. The former are fixed. For the latter, the seam port has the straight $111$ geometry. Use the primitive cut case with the ordered pair of the two adjacent static labels substituted on the corresponding sides of the cut. In a first, last, or northwest macro, the address, first and last flags, and instruction (including which links are present) are fixed for each box. Missing links use the primitive cap or collar case, as appropriate. A window that sees a margin facing a missing neighbor or rigid padding is independent of the data, because the outer two boxes are idle in the normal direction and other ports are separated from that face. A tap is an ordinary vertical $111$ case. Its absent orthogonal line is fixed, and reading the tap introduces no raw field.
@@ -156,7 +193,11 @@ Different coordinate groups separate all these prescriptions. They meet actual i
 
 \subsection{One uniform program and one raw alphabet per level}\label{sec:planar-alphabet}
 
-There is a raw rule on a level board, using fields just specified and the axis and terminal tests of Section~\ref{sec:planar-controller}. It has unaries and horizontal and vertical pair tests. Store actual board-side flags in the raw symbols, checked against absent neighbors at the sides and forbidden toward any present neighbor. Use the following single conversion to edge matching at each level. A \textbf{letter} consists of a raw symbol and the east and south raw symbols or an absent code. Its unary test checks valid syntax, its own raw unaries, its side flags against the supplied sides, absence exactly when required, and the two outgoing raw pair tests for present neighbors. Require on an edge that the copied symbol equal the actual neighbor's own raw symbol. Thus west and north export one's own raw symbol, east and south the respective copies. The conversion has a unique filling of the copies. No copy contains another copy. A spatially valid square of letters restricted to radius two is read from radius three of raw symbols. The base Hamiltonian can use the converted alphabet with its matching checks. In the recursion the additional messages of Section~\ref{sec:planar-controller} are \textbf{computed inside the representing macros}, not raw fields added to the represented letter.
+There is a raw rule on a level board, using fields just specified and the axis and terminal tests of Section~\ref{sec:planar-controller}. It has unaries and horizontal and vertical pair tests. Store actual board-side flags in the raw symbols, checked against absent neighbors at the sides and forbidden toward any present neighbor. Use the following single conversion to edge matching at each level.
+
+A \textbf{letter} consists of a raw symbol and the east and south raw symbols or an absent code. Its unary test checks valid syntax, its own raw unaries, its side flags against the supplied sides, absence exactly when required, and the two outgoing raw pair tests for present neighbors. Require on an edge that the copied symbol equal the actual neighbor's own raw symbol. Thus west and north export one's own raw symbol, east and south the respective copies. The conversion has a unique filling of the copies. No copy contains another copy. A spatially valid square of letters restricted to radius two is read from radius three of raw symbols. The base Hamiltonian can use the converted alphabet with its matching checks.
+
+In the recursion the additional messages of Section~\ref{sec:planar-controller} are \textbf{computed inside the representing macros}, not raw fields added to the represented letter.
 
 Use a width $n^2$ raw binary word. In a fixed order take the two actual-side flag pairs, the two axis records, the two pitch records, the instruction, the local track, comparison, list, endpoint, pulse and counter fields, and the terminal record. For definiteness use $n+16$ unsigned bits for each axis integer (box number, residual or padding position), and $n+1$ for the terminal integer, with a presence bit and answer bit. Finite alphabets may be numbered by the order of the alternatives in the rules, using fixed-width unsigned fields with blank a separate symbol. Two copies of an axis record denote the two directions, not alternate possible encodings. All unused fields and trailing bits must be zero. Range, presence, transition and equality checks are mandatory. This takes $\bigO(n)$ bits, hence fits for large $C_0$. Use one additional presence bit on each copied raw word and a canonical empty code. The top-level integer need never be as large as the linear size. In particular the universal machine's work tape is not a raw field.
 
@@ -171,7 +212,7 @@ The first part is hard-wired, the second consists of independent Boolean input v
 
 For explicit random access to the graph use the following algorithm. Fix the universal transition table once. Encode a tape site by the tape symbols and either a head state or no head. A cell at time $s+1$ is a finite Boolean function of the three previous cells at positions $z-1,z,z+1$. A head at the center writes and leaves or stays according to its instruction. Heads on the two sides send their new states if moving into the cell. Inconsistent triples can map to a fixed reject symbol. The initial row has one head, so induction forces the genuine unique computation. Make each output bit by OR of the minterms of this fixed local truth table in lexicographic order, using binary AND, NOT and De Morgan, with an empty OR false. Allocate fresh occurrence vertices for incoming bits. Use Section~\ref{sec:planar-circuits} for each gate.
 
-Use rows $0\le s\le T_n$ and columns $-2T_n\le z\le2T_n$, with fixed blank outside. The input length and output area are each less than $T_n/4$ for large $C_0$. Before the final row no head can reach an outside boundary. Take a fixed block size $g$ at least the maximum of the numbers of graph vertices in a transition cell, an initial cell and a forced-output cell with their occurrence variables. Number a cell by
+Use rows $0\le s\le T_n$ and columns $-2T_n\le z\le2T_n$, with fixed blank outside. The input length and output area are each less than $T_n/4$ for large $C_0$. Before the final row no head can reach an outside boundary. Take a fixed block size $g$ at least the maximum of the numbers of graph vertices in a transition cell, an initial cell and a forced-output cell with their occurrence variables. Number vertex $a$ of the cell at $(s,z)$ by
 \[
             g\big(s(4T_n+1)+z+2T_n\big)+a,\qquad 0\le a<g.
 \]
@@ -211,4 +252,6 @@ Verify(d, C0, h, sides, letter, auxiliary)
 
 An unsuccessful require or check rejects. In the initial-row text line, the tuple means the fixed fields of the \textbf{upper} tableau input. Its free fields are inputs of that graph, whose values are never requested to decide an instruction. A copy used in a pair supplies its raw fields only. Its own outgoing pairs are tested at its own represented site. For the base rule take the same raw-address procedure at height zero, using exponent $C_0$ and initial text $(e,e,C_0,1,\text{derived faces})$, followed by the base unaries and matching tests. Do not ask for a representing macro below zero.
 
-The choices of transition table, string field order and finite Boolean compilation can be fixed once in the following order. Fix a deterministic universal interpreter with polynomial overhead for each fixed program, for example one that stores a simulated finite transition list and a marked tape on tracks and scans them for each step. A scan returning to the head takes linear time in the used length plus table length. Hard-code its finite three-site transition truth table in the graph description used by the predicate. The predicate is subsequently written in the interpreted language. It need not derive that truth table from $d$. In particular $d$ can be copied literally even when the queried vertex belongs to a minterm used to process $d$ itself. Every table block has a bounded number of input and gate positions independent of $h$. The initial input, including any malformed guess, has $\bigO((n+1)^2+|e|+\log(C_0+2))$ bits for fixed text. The five output areas together have $5(n+1)^4$ bits. The only variable loops needed in a site test are scans of these fields, bit arithmetic on indices, a loop of linear length over register tap indices, and a bounded simulation for $h$ steps with at most the input length plus $h$ used tape sites. Every test over the fixed permutations, grammar or truth table has a constant upper bound on its number of entries. Binary arithmetic by school algorithms and the stated scan overhead give a polynomial in $n$ with fixed coefficients once the interpreter and $e$ are fixed. Parsing uses the declared field widths, never an unverified integer as an unbounded time or allocation request. Exponential time budget $T_n$ and then the vertex and geometric capacities in Section~\ref{sec:planar-layout} dominate these costs simultaneously for all $n\ge C_0$ after one enlargement of $C_0$. This establishes uniformity without specifying a numerical universal-machine encoding.
+The choices of transition table, string field order and finite Boolean compilation can be fixed once in the following order. Fix a deterministic universal interpreter with polynomial overhead for each fixed program, for example one that stores a simulated finite transition list and a marked tape on tracks and scans them for each step. A scan returning to the head takes linear time in the used length plus table length. Hard-code its finite three-site transition truth table in the graph description used by the predicate. The predicate is subsequently written in the interpreted language. It need not derive that truth table from $d$. In particular $d$ can be copied literally even when the queried vertex belongs to a minterm used to process $d$ itself.
+
+Every table block has a bounded number of input and gate positions independent of $h$. The initial input, including any malformed guess, has $\bigO((n+1)^2+|e|+\log(C_0+2))$ bits for fixed text. The five output areas together have $5(n+1)^4$ bits. The only variable loops needed in a site test are scans of these fields, bit arithmetic on indices, a loop of linear length over register tap indices, and a bounded simulation for $h$ steps with at most the input length plus $h$ used tape sites. Every test over the fixed permutations, grammar or truth table has a constant upper bound on its number of entries. Binary arithmetic by school algorithms and the stated scan overhead give a polynomial in $n$ with fixed coefficients once the interpreter and $e$ are fixed. Parsing uses the declared field widths, never an unverified integer as an unbounded time or allocation request. Exponential time budget $T_n$ and then the vertex and geometric capacities in Section~\ref{sec:planar-layout} dominate these costs simultaneously for all $n\ge C_0$ after one enlargement of $C_0$. This establishes uniformity without specifying a numerical universal-machine encoding.

@@ -1,6 +1,8 @@
-\section{Planar Hamiltonian and stability}\label{sec:planar-spectrum}
+\section{Protecting the gap and the lowest band on squares}\label{sec:planar-spectrum}
+Two spin paths turn the computed bit into an energy spectrum. We show that a small perturbation preserves the isolated ground level in one case and the isolated lowest band in the other.
 
-\subsection{The bare Hamiltonian}\label{sec:planar-bare}
+
+\subsection{The unperturbed Hamiltonian}\label{sec:planar-bare}
 
 For now work on the logical square of side $L$. Adjoin two qubits in the classical $0,1$ basis at every site. Use the first on the path northwest--northeast--southeast and the second on northwest--southwest--southeast. Pin all unused qubits to zero. Each path has $2(L-1)$ bonds. Charge a wall when the adjacent bits are \textbf{equal}. The first $m=L-1$ bonds of each path have wall price $w=\kappa/100$. The remaining bonds, unused-spin errors and failed endpoint pins cost $10w$ each. Pin the two final spins to zero and the starting spins to $1-b_0$. At an internal site between two cheap bonds, flip the spin with matrix element $-t$ if its neighbors are different, with $t=w/100$. This is Hermitian and moves a wall by one bond. It preserves both endpoint spins, the numbers of cheap walls and every expensive wall. It never acts at a bend. Add this hopping to the classical controller and spin costs. Each path uses its own corner~qubit.
 
@@ -8,9 +10,17 @@ Denote by $N$ the total number of spin faults, counting all walls, unused flips 
 \begin{equation}\label{eq:planar-2}
  2wI-t(A_m\otimes I+I\otimes A_m),
 \end{equation}
-where $A_m$ is path adjacency with the missing end hops simply omitted. The subspace $P$ will mean that span or the unique no-wall line as appropriate. The notation also denotes its projection. The complement is invariant. A different controller costs at least $\kappa$, an expensive fault costs at least $10w$, and with only cheap faults the next allowed wall count exceeds the minimum by at least two. In the one-wall-per-path case $\sup H_0|_P\le 2w+4t$ and $\inf H_0|_{P^\perp}\ge 4(w-2t)$, after scalar subtraction. In the no-wall case the corresponding bounds are 0 and $2(w-2t)$. In both cases the isolation exceeds $w$.
+where $A_m$ is path adjacency with the missing end hops simply omitted. The subspace $P$ will mean that span or the unique no-wall line as appropriate. The notation also denotes its projection. The complement is invariant. A different controller costs at least $\kappa$, an expensive fault costs at least $10w$, and with only cheap faults the next allowed wall count exceeds the minimum by at least two. After scalar subtraction the two comparisons are
+\[
+\begin{array}{lcc}
+ &\sup H_0|_P\ \text{at most}&\inf H_0|_{P^\perp}\ \text{at least}\\
+\text{one wall on each path}&2w+4t&4(w-2t)\\
+\text{no walls}&0&2(w-2t)
+\end{array}
+\]
+Since $t=w/100$, both separations exceed $w$.
 
-All terms so far are local bulk and fixed open-face rules. Here is an explicit single-table implementation. Pass to physical side $L+2$ and use the center of each $3\times3$ translate as one logical site. Give every site a flag with value 1 for a logical site, 0 for exterior. In each table give value 1 a price $-10M$ at the center and $M$ at each other position. Thus the correct flags are unique with cost at least $M$ per error. At each of the nine positions charge one for a nonblank tuple of remaining registers if the flag is zero, using one specified basis tuple as blank.
+All terms so far are local bulk and fixed open-face rules. Here is an explicit single-table implementation. Pass to physical side $L+2$ and use the center of each $3\times3$ translate as one logical site. Give every site a flag with value 1 for a logical site, 0 for exterior. In each table give value 1 a price $-10M$ at the center and $M$ at each other position. Thus the correct flags are unique with cost at least $M$ per error. At each of the nine positions charge one for a nonblank tuple of remaining registers if the flag is zero, using one basis tuple as the blank.
 
 The spin, selector, corner transport and letter checks can be anchored at each logical center using its neighbors, inferring the four sides from neighboring flags. Use each bond once. Test the onward antidiagonal, the diagonal predecessor for both channels, and the southeast beam successor within the same square. Hopping uses the centered triple. Missing-neighbor tests use the center's flags as intended. For example use the top rule exactly at a present center with absent north neighbor, and require both horizontal neighbors present for a flip on that row. On inconsistent flag patterns use bounded local rules diagonal in the flags. For instance, omit a term when its prescribed local pattern is inconsistent and keep every allowed centered flip with its Hermitian conjugate. This is a single translated square table.
 
@@ -22,12 +32,15 @@ Here $D,N$ always evaluate the ideal geometry on the corresponding basis word, e
 
 \subsection{Patch estimates for the enlarged words}\label{sec:planar-spin-count}
 
+\begin{lemma}[Patch counts with the boundary collar]\label{lem:planar-collar}
 Choose any basis word $u$ in $P$. For a general basis word $v$, with orientation and physical clipping included as before,
 \begin{equation}\label{eq:planar-4}
  \|c_r(v)-c_r(u)\|_1\le C Z^d(1+r)^d(1+D(v)+N(v)),\qquad
  Z=2+a+\kappa^{-1}.
 \end{equation}
 Moreover the number of distinct patches in the union of the words in $P$ is at most $C Z^d(1+r)^d$.
+\end{lemma}
+
 
 \begin{proof}
 Work against one real patch function bounded by one. First correct the flag, exterior tuple and unused-spin errors. A changed site costs at most $2(2r+1)^2$ in the sum. Use the ideal geometry in all further comparisons, as in \eqref{eq:planar-3}. For centers whose patches miss both paths, the two spin fields seen are blank. Their sum is a translated test of the controller, restricted by the clipped geometry. Formally send each exterior center to the nearest logical center by clamping its two coordinates, retaining its offset in $\{-1,0,1\}^2$. Each possible offset has at most one preimage at a given logical center. A logical patch of radius $r+3$ with exterior marks determines the presence of that preimage, which of its sites are in the collar or beyond it, and whether it meets the logical boundary. This gives at most nine bounded tests to which \eqref{eq:planar-1} applies.
@@ -65,6 +78,8 @@ to each translated $V_x$, getting $G_x(s),B_x(s)$ respectively, with the first m
 \]
 No separation of individual levels inside the band is used.
 
+A crop keeps the original interaction terms whose labels fall inside a neighborhood. Evolving with that list at two successive radii and subtracting gives a shell contribution. The crop itself needs no spectral gap.
+\Needspace{9\baselineskip}
 \begin{lemma}[Locality for a cropped interaction list]\label{lem:planar-crop}
 Use any finite list of the physical translates, each taken at most once. A term has its full declared square support even when its matrix acts trivially on a factor. For a listed term $x$ let $Q_x$ be this support and $Q_x(r)$ its closed distance-$r$ neighborhood in the physical board. Define $X_x^{[r]}$ by repeating \textbf{both} filters at all parameters and the parameter evolution with only the terms whose supports lie in $Q_x(r)$. Tensor identities on unused sites. For any fixed integer $M_1\ge1$, put $\nu=M_1+6$, $q=\nu+6$. There are constants independent of the list, volume, program and $s\in[0,1]$ such that for $K=C_q\epsilon h^{-q-1}$ sufficiently small,
 \begin{equation}\label{eq:planar-6}

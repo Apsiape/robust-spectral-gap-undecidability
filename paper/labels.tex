@@ -1,8 +1,10 @@
-\section{The diagnostic and periodic volumes}\label{sec:labels}
-\subsection{One fixed neither input}
-At the reserved diagnostic index use the normalized parity-role table from Section~\ref{sec:machine}, with fixed scalar selector parameter $p=1$ and no countershift. Decrease $r$ below its fixed residual allowance. On all sufficiently large odd logical sizes the marked role lies in the accepting tree, so the ground is simple with a uniform positive gap. On all sufficiently large even logical sizes it lies in the rejecting tree and the actual-ground dense-window estimate applies. The positive gap on the odd subsequence excludes gaplessness: choose an energy strictly between zero and both the gap and any proposed fixed window. The dense window on the even subsequence forces the gap counting multiplicity to tend to zero there and excludes gappedness. Hence this index is neither for every $\|V\|<r$.
+\section{When neither spectral promise holds}\label{sec:labels}
+We prove the two remaining clauses of Theorem~\ref{thm:A}. One fixed member alternates between different spectra on odd and even open cubes. On periodic cubes every member satisfies neither promise.
 
-\subsection{Every torus input is neither}
+\subsection{A fixed input satisfying neither promise}
+At the reserved diagnostic index use the normalized parity-role table from Section~\ref{sec:machine}, with fixed scalar selector parameter $p=1$ and no correction term. Decrease $r$ below its fixed residual allowance. On all sufficiently large odd logical sizes the marked role lies in the accepting tree, so the ground is simple with a uniform positive gap. On all sufficiently large even logical sizes it lies in the rejecting tree and the actual-ground dense-window estimate applies. The positive gap on the odd subsequence excludes gaplessness: choose an energy strictly between zero and both the gap and any proposed fixed window. The dense window on the even subsequence forces the gap counting multiplicity to tend to zero there and excludes gappedness. Hence this index is neither for every $\|V\|<r$.
+
+\subsection{Why neither promise holds on tori}
 \begin{lemma}[Periodic reference]\label{lem:torus-ref}
 For all sufficiently large periodic sides the source-free ideal configuration has a flat-star ground projection of rank greater than one. It satisfies both local tests \eqref{eq:tqo} on clipped boxes of radius $cL$. On every control and occupation block $H_{\rm ch}\ge g_T Q_T$ with the same kernel and with $g_T>0$ independent of the seed.
 \end{lemma}
@@ -42,8 +44,12 @@ Contract a spanning tree of the horizontal component. Transport around its sole 
 \draw (0,0) rectangle (6,4);
 \fill[red!18] (1.7,1.4) rectangle (3.5,2.8);
 \node at (2.6,2.1) {patch};
-\draw[blue!70!black,thick,->,shorten >=3pt] (0,.7)--(6,.7);
-\draw[blue!70!black,thick,->,shorten >=3pt] (4.7,0)--(4.7,4);
+\draw[blue!70!black,thick] (0,.7)--(6,.7);
+\draw[blue!70!black,thick,->] (2,.7)--(3.2,.7);
+\foreach \x in {0,6} \draw[thick] (\x-.12,.55)--(\x+.12,.85);
+\draw[blue!70!black,thick] (4.7,0)--(4.7,4);
+\draw[blue!70!black,thick,->] (4.7,1.4)--(4.7,2.6);
+\foreach \y in {0,4} \draw[thick] (4.5,\y) circle (1.4pt);
 \node[right] at (6.1,.7) {outside layer: cycle flux};
 \node[above] at (4.7,4.1) {intact column: copy flux};
 \end{tikzpicture}
@@ -61,6 +67,6 @@ For the uniform comparator let $w_T,w_z$ be the numbers of false types and nonze
 \]
 Take $g_T=(1+d_T)^{-1}$. Both kernels vanish in a defective block. On the empty ideal block all terms have exactly the flat, invariant kernel already described. The argument uses no seed-dependent~mass.\looseness=-1
 \end{proof}
-The physical residual at every ordinary column satisfies $\|(V-D_j)/\lambda\|<3r/\lambda$, including unmatched columns. Make the maximum programmed hopping strength and $3r/\lambda$ smaller than the fixed threshold of Lemma~\ref{lem:stability}. It gives a lowest cluster of the original rank, greater than one, of width $o(1)$, with a uniform positive gap above. This also covers the~diagnostic.
+The physical residual at every ordinary copy satisfies $\|(V-D_j)/\lambda\|<3r/\lambda$, including unmatched copies. Make the maximum programmed hopping strength and $3r/\lambda$ smaller than the fixed threshold of Lemma~\ref{lem:stability}. It gives a lowest cluster of the original rank, greater than one, of width $o(1)$, with a uniform positive gap above. This also covers the~diagnostic.
 
 A cluster of rank greater than one and width $o(1)$ (Figure~\ref{fig:spectra}, right column) excludes the gapped promise, even if its finite-volume bottom splits. The gap above this cluster excludes any fixed dense interval: choose a fixed small positive energy below that separation and above the vanishing cluster width. Thus every torus input is neither for every shift in the ball, and both periodic promise sets are empty. This completes the boundary and diagnostic assertions of Theorem~\ref{thm:A}.

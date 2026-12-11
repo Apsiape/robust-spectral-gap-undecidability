@@ -1,0 +1,89 @@
+\section{How marker spacing selects a program}\label{sec:chain-selector}
+
+A price here is a local energy coefficient, and a reward has negative coefficient. For example, the proposed left-end bit is part of a static context. Testing that bit projects onto its value before the head attempts a quantum operation.
+We encode the input in the distance between marker sites and compare the energy of the intended spacing with its competitors.
+
+
+\subsection{A periodic input source}\label{sec:chain-source}
+
+Write $p=B_k$ for the chosen positive integer input $k$. In the data region of the level-one chain take a separate static mark/blank bit at each position. Require the first site to be marked. Marked sites start intervals, and the last interval is open on its right. On each interval use a separate quantum register with basis letters $l,r$ and a two-component moving head. The zero-energy letter words are
+\[
+                         l^*\,{\rm head}\, r^* .
+\]
+Allow the pairs $ll,l\,{\rm head},{\rm head}\,r,rr$ inside each interval, forbidding $r$ on the first and $l$ on the last site. Include the right letter condition also at the physical end. An isolated site then has to be a head. Check the letter conditions with positive diagonal terms. The head is moved by the positive pair form imposing
+\[
+               v_{i+1}=\operatorname{diag}(1,1/2)v_i
+\]
+on the two vector amplitudes of $\mathrm{head}\,r$ and $l\,\mathrm{head}$. Explicitly use the squared norm of their difference with the stated diagonal multiplier on the first vector, and zero on the other pair patterns. At the first site impose the line $(1,1)$ on a head. At the last site of a \textbf{closed} interval impose the line $(1,2^{-(p-1)})$ on a head. Line tests are orthogonal projections onto the complements. The right line check is absent for the last interval of the material. The adjacent mark or the physical end supplies all these controls. These quantum registers are independent of the simulator given the mark bits.
+
+Write $J_l$ for the sum on a length-$l$ closed interval, excluding all prices. The letter constraints allow only one head, and the propagation fixes all amplitudes from the first. Thus $J_l$ has kernel dimension 1 at $l=p$ and dimension 0 otherwise. The open version has kernel dimension 1 at every length. This proof uses the intersection of kernels of positive terms and does not require the legal letter span to be invariant under each separate summand. Norms and local dimensions are uniformly bounded, and the matrices are rational.
+
+Pay $-t$ for each mark after the first and add $t/p$ per data site, with $t>0$ rational and small. Let $K_0=4p$. Choose $0<t<2^{-k}$ sufficiently small that
+\begin{equation}\label{eq:chain-price}
+               J_l/2\ge 4t\,1\quad(1\le l\le K_0,\ l\ne p).
+\end{equation}
+In the indexed table use the exact rational
+\[
+           z=2^{1-p},\qquad t=2^{-\,2^{20p+k+10}}.
+\]
+To verify \eqref{eq:chain-price} without a spectral search, set $Q=4(1+2^{2p-2})$. Every entry of $QJ_l$ is integral, by the two line projections and the squared-difference pair form. On a wrong length it is positive definite, so its determinant is an integer at least one. Each summand has norm at most two and $\|J_l\|\le20(l+1)$. With $d_l=4^l$ the least eigenvalue is at least $Q^{-d_l}[20(l+1)]^{-(d_l-1)}$. For $l\le4p$ the binary logarithm of its reciprocal is bounded by $2^{8p}(2p+3+\log_2(20(4p+1)))<2^{20p+k+10}-3$. This proves \eqref{eq:chain-price} and $t<2^{-k}$. The sparse column stores these scalars symbolically. A key $(\mathrm{row},a,b,c)$ with rational coefficient $r$ means $r\,t^a z^b/(1+z^2)^c$ in that row. Sum all keys for a row. In particular the closed line on the head is tested by the matrix with rows $(z^2,-z),(-z,1)$ divided by $1+z^2$. This representation specifies exact numbers even when printing their denominators would be impractical.
+
+Here is an exact normalization into a positive reference and a transported end term. Use units of $t$ for the scalar prices in this paragraph. Put
+\[
+ u=1/p,\quad a_*=1-u/2,\quad q_*=a_*/2,\quad
+ \zeta=u^2/16,\quad h_*=(p-1)u/2.
+\]
+Pay the \textbf{positive} local charges of Table~\ref{tab:chain-prices} in the reference, writing $M,N$ for mark and blank.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{0.47\linewidth}>{\RaggedRight\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+Pattern & Charge\\
+\midrule
+$MN^{l-1}M$, $1\le l<p$ & $a_*$\\
+$MN^p$ & $q_*$\\
+$N^p M$ & $q_*$\\
+$N^p$ & $\zeta$\\
+\bottomrule
+\end{tabular}
+\caption{Positive charges for the selector, in units of the mark reward $t$.}\label{tab:chain-prices}
+\end{table}
+
+Let the data length be $L'$ and define $F_i$ on the last at most $p$ symbols through $i$. If the last visible mark is $j$, set $F_i=u((L'-j)\bmod p)$. If none is visible use $h_*$. The scalar price of a closed tile of length $l$ is $lu-1$. The scalar price of a final tile of length $f$ is $fu$. Subtract an overall constant $u$ and the right-end value $F_{L'}$ from the latter. The remaining open price is zero for $f\le p$, and $(f-1)u-h_*$ for $f>p$.
+
+After deducting the pattern charges the residual for a closed tile is
+\[
+             lu-1-a_*1_{\{l\ne p\}}-\zeta(l-p)_+.
+\]
+It vanishes at $p$. At wrong lengths through $K_0$ combine it, multiplied by $t$, with half $J_l$ on that exact closed pattern. The result is positive by \eqref{eq:chain-price}. Always retain at least the other half of every unpriced local quantum term. On the final tile longer than $p$ the residual is $(f-1)u-h_*-q_*-\zeta(f-p)$, positive already at $p+1$ and increasing. These short-tile assignments all use bounded windows for fixed $p$.
+
+On tiles longer than $K_0$ allocate $u-\zeta$ to each site. On the last $K_0$ sites subtract $(1+a_*-p\zeta)/K_0$ per site for a closed tile, or $(u+h_*+q_*-p\zeta)/K_0$ for an open tile. These are nonnegative allocations, with exactly the preceding residual sums. The length test and the last-$K_0$ test for a site are determined within $K_0+1$ slots on each side, with the end included when encountered. For the other half of an unpriced quantum term simply keep it when not included in a grouped short-tile term. This yields a local positive decomposition of range $\bigO(p)$ \textbf{only for the reference used in the proof}. The physical terms just specified involve at most two adjacent sites including the mark controls, or the corresponding end tag. No physical interaction of length $p$ is added.
+
+The value $F_1$ is a constant at a forced initial mark. The difference $F_{i+1}-F_i$ is zero unless a premature mark appears, a mark leaves without replacement, or a mark enters after a blank window. In the first case it is bounded in absolute value by $1-u$ and in the other two by $(1-u)/2$. Thus the telescoping sum for $t F_{L'}$ obeys \eqref{eq:chain-charge} with form factor
+\begin{equation}\label{eq:chain-ratio}
+                            (1-u)/a_*<1 .
+\end{equation}
+Each difference is charged to its own occurrence of the indicated pattern. Near the left end use a virtual mark at the first data site even on a wrong first-bit sector, and keep a separate large positive penalty for a wrong first bit. This makes $F_1$ constant everywhere. The change to the physical first-site convention, if present, is local and controlled by that penalty. The end representation of $F_{L'}$ itself only uses the final $p$ symbols and has no dependence on the absolute position of the right edge.
+
+In the reference every zero-energy mark pattern on a local interval is the restriction of a period-$p$ pattern, with some choice of phase. Indeed the charges forbid a run of $p$ blanks and a short pair of marks. The same assertion holds at a physical end, which need not be a mark on the right. A violation costs at least a positive computable constant. Within a permitted pattern the visible quantum pieces have length at most $p$, with possibly missing conditions at artificial cuts. The retained halves of the unpriced terms already give a computable gap above their common kernel by a finite minimum over the pieces. Extra positive terms of the decomposition on such words annihilate this kernel: grouped wrong closed patterns and long allocations are absent, and any further unpriced terms are copies under classical controls. The first bit pins the phase in the full material, where all closed tiles and the last open one have unique quantum kernels. In the bulk these registers are a product over the tiles. The site contexts at level one are prescribed by one-site or boundary tests to be in search mode with the given mark bit and the correct physical end bits.
+
+\subsection{The physical sum of translates}\label{sec:chain-translates}
+
+Here are details eliminating end instructions from the physical specification. Use the same data space at each position and adjoin two one-dimensional pad symbols $S,T$. In a four-site table include, with a large common positive coefficient $J_*$, the field
+\begin{equation}\label{eq:chain-pads}
+                 -P_{S,1}+2P_{S,4}-P_{T,4}+2P_{T,1}.
+\end{equation}
+On $L\ge 7$ sites, after adding $6J_*$ to the sum, this penalizes every wrong site type by at least $J_*$. The first three sites should be $S$, the last three $T$, and all others data. This follows by collecting the first-slot and fourth-slot coefficients of each projection, with the identity shifts at the six outside positions. In particular interior occurrences of either pad are charged. The data length in the intended sector is $L'=L-6$.
+
+Place every shorter bulk term in all possible offsets within the four-site table, divided by the number of offsets. A term involving data is zero off those required data types. Physical left and right conditions can be supplied by the pairs $S,\text{data}$ and $\text{data},T$. For example fix each site's prescribed end bits by comparing to whether its predecessor is $S$ and whether its successor is $T$. The rule for the marker price can charge a mark only when preceded by data. Supply the first-site penalty and the last letter test with the same end controls. A bulk term involving the next mark for an internal boundary condition uses that adjacent bit, including for the right letter test. A first-site head line is imposed at every marked site. All terms on the intended pads and data now have their full multiplicities, even those touching the innermost pad. The only term of maximal required length comes from changing a pair with two exterior guards. This defines one translation-invariant four-site Hermitian table.
+
+For precision about the other sectors, form the positive reference on the geometrically prescribed data interval as in Sections~\ref{sec:chain-rules}--\ref{sec:chain-source} plus the exact shifted field \eqref{eq:chain-pads}. Use the specified context and boundary conditions there. Extend each simulator term by zero on a wrong type in its support. For selector identities at missing data sites one can compress onto a fixed product replacement for those coordinates, separately in each static type sector. Use the same replacement for every term, so sums, inequalities and telescoping identities survive as linear compressions. This is a local prescription since the replacement is a product. At a wrong first bit the ideal selector uses the virtual initial mark just described. Retain the actual first-bit penalty on the nominal data space. All these changes give the intended positive reference, with genuine bare terms at each support. In particular its kernel on an interval excludes every wrong site type there.
+
+The actual shifted table sum equals this reference plus the transported correction, a scalar and a sum of uniformly local error terms vanishing on the correct site types in their supports. To see locality, first undo the selector decomposition by its exact identity on each type sector. Then compare the short physical terms to the short reference terms site by site, including any missing offset multiplicities at the two ends. The only discrepancy on correct types is the virtual first mark when its bit is wrong. That difference has a fixed norm bound independent of $p$, and is diagonal in that bit. Each other discrepancy requires a wrong site type within a bounded distance. All preserve the type sectors.
+
+Consequently their absolute forms are bounded by a fixed constant times the sum of wrong-type projections and a fixed constant times the first-bit violation. Choose the first-bit penalty sufficiently large and $J_*$ sufficiently large \textbf{after} that choice. These constants need not depend on $k$. Use separate budgets, say half the corresponding penalty, for these discrepancies. The ratio \eqref{eq:chain-ratio} on different selector terms can approach one without affecting these choices. The resulting $D_0$ satisfies \eqref{eq:chain-charge} with $a_0=\max(1/2,(1-u)/a_*)<1$ on every charging interval. Assign a charging interval large enough to include the indicated penalty sites.
+
+Here are explicit constants and a count for this prescription. Use $2^{20}$ for the first-bit penalty and $J_*=2^{50}$. The one-site comparison is $1_{\{c_x\ne M\}}$ and on each edge incident to data compare the left datum's right flag with the indicator that the right neighbor is $T$, and the right datum's left flag with the indicator that its left neighbor is $S$. The first-bit penalty uses the pair $S,\mathrm{data}$. In comparing short physical and reference terms, after the exact selector cancellation a wrong first bit changes only the start, line and incident selector tests. There are fewer than 32 unit or norm-two terms there, charged to that bit.
+
+For type discrepancies group the comparison by the original short terms before the positive regrouping. There are 14 nonzero simulator colors in total, fewer than 32 other short tests and prices per anchor, at most four offsets for each and at most eight possible adjacent anchors through a fixed wrong site, including an end placement. Even allowing two copies and bounding each norm by $2^{20}+2$, their sum per wrong type is below $2^{34}$. Product replacement has norm one as a contraction. In a fixed type sector assign any discrepancy to the wrong sites in this short neighborhood by the inequality $1_{\rm any\ wrong}\le\sum 1_{\rm wrong}$. These two budgets are below half their respective penalties as required. The actual tables are uniformly bounded and computable. The enlarged proof windows and the values of the input-specific radii do not enter the interaction range.

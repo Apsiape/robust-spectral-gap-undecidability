@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "counts": {
+    "basis_counter_and_two_answers": 4384,
+    "encoder_basis_cases": 368,
+    "syndrome_address_triples": 492,
+    "injection_correction_addresses": 162,
+    "cubic_identities": 64,
+    "controlled_H_columns": 16,
+    "relabel_columns": 5,
+    "pass_fail_transfers": 8
+  },
+  "scope": "Exact specialized counter runs; production encoder, syndrome, resource, logical and tape address probes. Not an enumeration of full verifier histories."
+}

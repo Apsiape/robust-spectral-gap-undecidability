@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "engines": [
+    "reduced-edge unit-step finite automaton with cycle detection",
+    "direct variable-duration dynamic programming with integer counts"
+  ],
+  "tested": "ground energy, multiplicity capped at two, gap to next distinct level capped at four",
+  "seed": 17037,
+  "graphs": 72,
+  "comparisons": 14328,
+  "nonconstant_cycles": 23,
+  "largest_period": 4,
+  "latest_repeat_start": 25
+}

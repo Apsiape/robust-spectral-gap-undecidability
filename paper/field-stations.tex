@@ -1,0 +1,284 @@
+\section{Placing charge pairs on cubes grown from a fixed corner}\label{sec:field-stations}
+
+Theorem~\ref{thm:field} needs a new source of low-energy states. A local error can trap the
+particle that supplied the low energies in Theorem~\ref{thm:A}.
+For example, on the integer line with hopping $-t$ a well of depth
+$v>0$ at zero has a state proportional to $e^{-\alpha|j|}$ with
+$2t\sinh\alpha=v$ and energy $-\sqrt{4t^2+v^2}$. If the well recedes
+from both ends of a finite path, the truncated state has vanishing
+residual. Rank-one interlacing puts the second level at or above $-2t$.
+A well sufficiently far from a fixed end also works, by truncating a
+trial vector. A single mobile particle can therefore lose its dense
+window under a spatially varying field.
+
+\paragraph{A different source of low energies.}
+A station is a sheet carrying two charges close together at the front of the cube and two far apart at the back (Figure~\ref{fig:field-station}). A binary gauge field determines how the front and rear charges are paired.
+One pairing sector gives a single state. In the other, each front pair can
+transform according to any of four one-dimensional representations,
+called channels. Either front charge alone has reduced density matrix $I/2$ in all four channels. Two weak interactions split the four energies by amounts that
+decrease rapidly with the separation.
+
+The smaller splittings must fill the gaps left by the larger ones,
+yet their total must stay small enough for one corner interaction to
+select the pairing sector. At each separation we therefore arrange many
+ordinary stations and a possible extra station, present if a program
+halts. Section~\ref{sec:field-material} gives the interaction.
+Sections~\ref{sec:field-expansion} and~\ref{sec:field-exchange} control
+the sign and size of the splittings under arbitrary errors. Finally,
+Section~\ref{sec:field-readout} varies the strength of the material
+relative to the same field, so that the crossing price at the corner
+reveals the extra stations.
+
+The notation in Sections~\ref{sec:field-stations}--\ref{sec:field-readout}
+is local to this construction. The field index $v$ is always the lower
+corner of a translate. Geometric estimates use its center, displaced
+by $(32,32,32)$. Constants and size thresholds in the two spectral
+promises can depend on both the field and the index.
+
+A translation-invariant table must place classical bits at specified addresses and charge a uniform energy per erroneous bit. We call this part of the interaction the printer. All logical coordinates $x,y,z$ run from $0$ to $M$. Physical packing is given below. All algorithms in a role graph are finite programs on two unit-move coordinates with finite control and structural end~tests.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule\multicolumn{2}{@{}l}{\textbf{Notation for the corner-fixed cube}}\\\midrule Symbol or term & Meaning on the corner-fixed cube\\\midrule
+$M=L-65$ & Largest logical coordinate in each direction\\
+Printer bank & Local classical and gauge checks routing one output bit\\
+Station $i$ & One selected sheet with two front and two rear marks\\
+$k=2^\ell$ & Separation of the front charges\\
+$m_k$ & Number of ordinary stations of length $k$\\
+$\sigma_e$ & Binary link variable that swaps the two group factors\\
+Channel, carrier & A Bell sign sector, and a boundary matter register\\
+$u,\nu$ & Rational scale and corner price\\\bottomrule
+\end{tabular}\end{center}
+
+The moving outer face supplies workspace for finding powers. Only fixed
+differences of the printed positions reach the front face. Three copies
+make the same capacity test before emitting an address. Thus an unfinished
+job can leave marks on a receding face while every fixed front region
+eventually has its intended local data (Lemma~\ref{lem:field-stationary}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=.84cm,every node/.style={font=\small},>={Stealth[length=1.5mm]}]
+\draw[black!55] (0,0) rectangle (5,2.6);
+\draw[black!60] (1.3,.95) rectangle (6.3,3.55);
+\draw[very thick] (0,0)--(1.3,.95);
+\draw (0,2.6)--(1.3,3.55) (5,0)--(6.3,.95) (5,2.6)--(6.3,3.55);
+\foreach \a/\style in {1.55/solid,3.65/dashed}{
+ \draw[fill=blue!7,thick,\style] (\a,0)--(\a,2.6)--(\a+1.3,3.55)--(\a+1.3,.95)--cycle;
+ \foreach \y in {0,.8} \fill (\a,\y) circle (2.5pt);
+ \foreach \y in {.95,3.55} \draw[thick,fill=white] (\a+1.3-.065,\y-.065) rectangle ++(.13,.13);
+}
+\draw[<->] (1.25,0)--(1.25,.8) node[midway,left] {$k$};
+\node[above] at (.55,2.61) {$A$}; \node[above] at (5.7,3.55) {$B$};
+\fill (0,0) circle (2pt);
+\draw[->] (0,-.35)--(1,-.35) node[right] {$x$};
+\draw[->] (-.25,0)--(-.25,1.15) node[above] {$y$};
+\draw[->] (-.12,2.85)--(.58,3.36) node[above] {$z$};
+\node[anchor=west,align=left] at (6.65,1.75) {Solid outline: ordinary sheet\\Dashed outline: optional sheet\\Filled circles: front charges\\Open squares: rear charges};
+\end{tikzpicture}
+\caption{Boundary arithmetic selects sheets at fixed $x$ coordinates. At a given length the $m_k$ ordinary sheets are followed by one optional sheet, present eventually exactly when its program halts. Each front pair is separated by $k$ along $y$. The rear marks move with the upper faces. $A$ is the front face. $B$ consists of the rear face and the heavy corner edge away from the origin. Positions are schematic.}\label{fig:field-station}
+\end{figure}
+
+\subsection{Sending a bit through a bank of registers}\label{sec:field-bank}
+
+Take a functional graph on roles times a coordinate square. Every walk stops. Drains of distinct types keep the first coordinate, reduce the second to zero, and stop. Thus every component is a tree containing a full drain column. Cross with the third coordinate interval. Store a binary edge qubit per possible forward slot, pin disabled slots, check flatness by a $Z$ product around each product square and average the binary flips on edges incident at each vertex. A minus sign can be inserted in this star according to a classical predicate. Occupation bits at the stops on one copy face can supply a second sign. Other occupation slots are pinned. A prescribed source at a graph vertex on a copy face thereby sends its bit to its destination, modulo two. A comparison bank can instead use prescribed signs at both ends and no free bit.
+
+Indeed the checks commute. Flat strings are gradients, by integration on a tree and then in the copy direction. The character sum over vertex potentials is a unique normalized vector up to phase when each component has even total sign, and vanishes otherwise. Multiplying the stars shows that each incorrect parity costs at least one failed check in that component. A bank with a free stop therefore computes all its output bits with total Hamming error at most the number of failed checks and bad pins, relative to its actual starts. Changing one start changes at most one output. A rejected start can be drained to a separate garbage role with its free occupation on the far copy face. No garbage output is used. A prescribed zero on a failed computation is implemented by sending the start to garbage, even if many starts arrive there. Full drain columns are provided also for garbage. A fixed number of cascaded banks, each reading a bounded number of times per bit, has a uniform linear bound on total wrong bits by total violations, by induction.
+
+Banks may be rotated and can transfer a whole axial row to the opposite copy face by the identity job. A row on one axis is copied to a perpendicular axis by a transfer of $(a,0)$ to $(0,a)$ and a drain along the first coordinate. A bank can start at all $(x,y)$ on a face and send to column $x+jy$, or $x-jy$, by consuming $y$ and adding or subtracting $j$ per unit. Out-of-range values go to garbage. Branches that are required to satisfy a comparison must also pay for overflow, as specified next.
+
+The local rules cannot read binary coordinates directly. Powers of two on the boundary provide the input to three arithmetic projections. Their residues select the separation, and the shared capacity test makes the outputs agree about whether a station fits.
+\subsection{Three projections}\label{sec:field-projections}
+
+On a face put a bit at every $(x,y)$. The desired occupied points are $(a_i,k_i)$, where the three lists $a_i+j k_i$, $j=0,1,2$, are in range and injective within each list. Assume the only arithmetic progressions across the ordered lists are the three entries for the same $i$. The same rule works with minus in place of plus. Send each occupied bit to each projection using comparison banks with the printed lists at their stops. Give each occupied bit price one and each failed comparison check price 16. In a perfect configuration every parity is even.
+
+Let $h$ intended points be missing and $w$ unintended ones be present. Each wrong point hits at most two intended entries. The $3h$ missing entries are distinct within their banks. If $f$ is the number of failed checks and $e$ the number of errors in the supplied lists, $3h\le 2w+f+e$. This counts only intended entries and allows arbitrary overflow. Thus $w-h+16f\ge w/3+(16-1/3)f-e/3$, which also pays a fixed fraction of $h$ after increasing the coefficient on $e$. One can give the overflow drain a free garbage bit. Alternatively leave it unsigned and allow a failed check there. In the latter case ideal overflow is empty. This proves the Hamming bound on the whole Hilbert space after taking upstream prices sufficiently high. Sending the resulting points to a bank draining at $y$ prints their second coordinates, with XOR in case of coincidence.
+
+\subsection{Pure powers at fixed positions}\label{sec:field-powers}
+
+Take $Q=11$, $p=7$ and $P=22$. For $i\ge1$ set
+\[
+   r_i=1+P\left\lfloor (M/Q^{16i}-1)/P\right\rfloor .
+\]
+Print $(r_i-1)/P$ when positive. To do so start once at each $u\ge1$ and compute the parity $c(u)$ of positive indices with $(1+Pu)Q^{16i}\le M$. Failure to form $1+Pu$ yields zero. Otherwise multiply by $Q$ to saturation, retaining the number of successes modulo 32. Its high bit is the required parity. Since $1+Pu$ is prime to $Q$, stripping all factors $Q$, subtracting one and dividing by $P$ restores $u$. Give the Y sign only in the odd case. The XOR $c(u)\oplus c(u+1)$ counts modulo two the thresholds in $[1+Pu,1+P(u+1))$. This interval has ratio of endpoints less than two and distinct thresholds have ratio at least $Q^{16}$. Thus there is at most one, and these are exactly the desired positive bins. The count beyond the last column is zero.
+
+At such a bin,
+\[
+       r_i\le M/Q^{16i}<r_i+P<2r_i .
+\]
+Multiply $r_i$ by $Q$ to saturation and undo the incomplete group of sixteen. Exactly $i$ full groups remain. Replace every factor $Q^{16}$ by 2, then each factor 2 by $Q^{15}$. The initial $r_i$ is also odd, so precisely $i$ of each exchange occur. The first phase decreases, and the second increases only to $u'=r_iQ^{15i}\le r_iQ^{16i}\le M$. We have $u'\le M/Q^i<2u'$ and $Q^i\le M^{1/16}$, hence $u'>M^{15/16}/2$ uniformly. Start the scan at $\lfloor(u'-1)/P\rfloor$ and compare successive count parities with exponent stride one. The previous smaller inverse threshold $M/Q^{i+1}$ is below $2u'/Q<u'-P$ for all sufficiently large $M$. Even the lower edge of the starting bin is greater than $u'-P$. Thus no smaller threshold can be encountered. The first occupied bin is exactly
+\[
+                 b_i=\lfloor(M/Q^i-1)/P\rfloor.
+\]
+Both affine calls at every scan position fit since $1+P(b_i+1)\le M/Q+P$. Every bin encountered has endpoint ratio less than two. The counted powers have ratio $Q$, so no two distinct $i$ yield the same positive scan result.
+
+Put $B_i=1+P b_i$, $l_i=\lfloor\log_p Q^i\rfloor$, $d_i=p^{l_i}$. Compute $l_i$ by integer comparison. For $j=0,1,2$ multiply $B_i+j$ by $p$ to saturation. Neither $d_i$ nor $p d_i$ equals $Q^i$. Thus $d_i\le Q^i-1$ and $p d_i\ge Q^i+1$. As $|B_i+j-M/Q^i|\le P+2$, the error at either of these two powers is at most $(P+2)pQ^i$. This is strictly smaller than $M/Q^i$ for all large $M$ uniformly in $i$. Hence the last successful value is exactly $(B_i+j)d_i$.
+
+The three lists have leading positions $M d_i/Q^i$ with absolute errors at most $(P+2)M^{1/16}$. For any indices not all equal let $I$ be their maximum. In the combination of the three leading ratios with coefficients $1,-2,1$, multiply by $Q^I$ and reduce modulo 11. Only maximal indices survive. The sum of their coefficients is one of $1,-2,2,-1$ and their common numerator is a power of 7. The result is nonzero modulo 11. The same argument with coefficients $1,-1$ applies to distinct indices within one list. Thus the leading positions differ in the tested combination by at least $M/Q^I\ge M^{15/16}$, larger than the total error $4(P+2)M^{1/16}$. Equal indices give the desired exact progression. Section~\ref{sec:field-projections} now prints $(B_i d_i,d_i)$, and the ordinate bank gives their second coordinates. Since $Q>p$, successive $l_i$ increase by at least one, so there is no XOR cancellation among these powers. Each fixed $i$ occurs at all $M\ge(1+P)Q^{16i}$ once the uniform bounds above apply. The temporary points move away while the positive differences stay fixed.
+
+All arithmetic here uses loops consuming one coordinate into the other with fixed multiples and finite remainders. A failing multiply can undo completed batches and the partial batch, retaining the old value, by division and a bounded remainder in the control. A failed initial affine map sends its start to N, which gives a zero Y contribution. Tests at the positive face and a missing successor use the specified zero case. A scan increments between tests, each of which restores the scanned value. Every inner transfer decreases its source, saturation strictly increases a positive argument, and extraction decreases a prime valuation. Reject zero at every multiplicative loop. These ranks give termination even for a walk injected halfway through a procedure, since a partial transfer first finishes or faults and thereafter loop entries are normal. Return addresses for these fixed-depth routines can be inlined. These conventions recur below.
+
+\subsection{Placing charge pairs according to halting bits}\label{sec:field-list}
+
+Use $J=2^{2^{64}}$, $t=2^{-J}$, and let $k$ run through $2^\ell$ for $\ell\ge\ell_0=32$. Put
+\[
+                         m_k=2^{3J k/4}.
+\]
+Assign the positive integers $i$ consecutively to $m_k$ ordinary stations followed by one optional station at each $k$, in increasing order. The optional station is selected only when machine $\ell-\ell_0$ in a fixed universal enumeration halts on blank input. Thus a nonhalting attempt can consume the entire available counter space. Every fixed successful attempt fits eventually. At every finite size there are at most $m_k+1$ selected stations of length $k$.
+
+Here are details ensuring that a successful attempt places all of its addresses together. A fixed register program on input $l_i$ recovers $i$ by enumerating the strictly increasing exponents using integer power comparisons. It finds $k$ and the optional flag by the indicated count, and calculates an integer $T_i$ satisfying
+\[
+ T_i\equiv4\,5^{\ell-1}\pmod{4\,5^\ell},\qquad
+ T_i\equiv1+3\,7^{\ell-1}\pmod{3\,7^\ell}.
+\]
+These moduli are coprime. Take successive least solutions above $\max(1000 k, T_{i-1}+100)$, starting with $T_0=0$, computing earlier lengths without any halting calls. Perform the optional simulation last. At success produce $D=2^{T_i}$ in the physical counter.
+
+For clarity, encode the nonnegative registers by prime valuations, with input prime 7 and output prime 2. Finite-register increment, test and conditional decrement suffice, by the usual two stacks in a fixed base with transfer registers. Each simulated instruction multiplies by a fresh clock factor, the same prime larger than all register primes at every instruction. A successful decrement divides before the clock multiplication. Testing divisibility empties one counter into the other, recording the remainder, and restores or divides as required. Every normal macro entry requires a positive integer and zero scratch. Its value strictly increases until success or overflow. A success routine removes the clock and work primes, reserving 2 and the auxiliary prime 19 for the final transfer. It terminates on arbitrary entries by divisibility descent. This explicitly enforces finite termination also for runs from stray control states. Unused states drain. Every normal computation from the printed pure power is exact up to the first overflow. The input valuation is at the fixed prime 7 and all other register valuations start at zero. Use an auxiliary prime distinct from the clock and erase only a finite fixed list of factors at the exit. Faults have no YES output.
+
+The value $D$ determines the three addresses $(D-j)2^\ell$, $j=0,1,2$. For $j=1$ the valuation of $D-1$ at 5 is exactly $\ell$, and there is no factor 7. For $j=2$ the valuation of $D-2$ at 7 is exactly $\ell$, and there is no factor 5. Indeed $2^4-1=15$, $2^3-1=7$, and raising $1+q^a u$ with $q\nmid u$, $a\ge1$, to an odd prime $q$ increases the valuation of its difference from 1 by one, by the binomial formula. A power coprime to $q$ keeps the valuation. The nondivisibilities follow from $T_i=1\bmod 3$ and $T_i=0\bmod 4$. To scale $D-1$, exchange every 5 for 7 and then every 7 for 10. For $D-2$ exchange 7 for 5 and then 5 for 14. For the unshifted power keep an auxiliary prime exponent until the last transfer, as follows.
+
+In the implementation, three copies execute identical code through preflight. Specifically, at the common success exit retain output valuation $T_i$ and an auxiliary exponent $\ell$ at a prime greater than 17. Both have been prepared by the common register program. At its exit the encoded value is at least $D\,17^\ell$. Each of the three jobs begins at the same marked column. In all copies strip the clock and work factors. For $j=0$ exchange the auxiliary prime for 2, and in the other two copies remove it before the indicated exchanges. None of the final peak values or intermediate transfers exceeds the successful preflight bound. Cleaning by finitely many prime divisions is exact. Thus a failure leaves no partial triple. The replicas have identical peak tests and overflow rules through exit.
+
+Put $a_i=D2^\ell$. Apply the minus version of Section~\ref{sec:field-projections}. The rows $a_i-jk$ are separated across $i$ by the factor of at least $2^{100}$ between successive $a_i$ and the much smaller offsets $2k$. In a putative progression with unequal indices the contributions at the largest index have nonzero coefficient sum, of magnitude at least one, and dominate everything else. Consequently the stationary front bits are exactly $(a_i,k,0)$. The $j=0$ list also supplies $(a_i,0,0)$. Transfer this last bit to $(a_i,0,M)$ by the copy axis and thence to $(a_i,M,M)$ by the other copy axis, reflecting the second graph coordinate so its drain stops at $z=M$. Use a fixed cascade with separate registers. Every fixed front region has eventually settled data.
+
+More explicitly, the back-face count, compression, three-list and point-output banks use $z$ as copy coordinate. A drain retaining $y$ sends the points to $(0,d_i,M)$, then the axis transfer sends them to $(d_i,0,M)$, and an identity bank sends just that list to $(d_i,0,0)$. Replicate the register job three times starting there, with YES occupations at the three projected front columns. At a correctly marked start its intended arithmetic output is unique. The three comparison banks at the front therefore use precisely those lists. No projected point feeds back into a job that generates its own list. In particular an output at a fixed column has only finitely many possible station sources, and the precursor tests at any fixed column that use the moving boundary must be treated as follows.
+
+\paragraph{Placement of temporary bits.} Put the raw parity counts and their XOR comparisons, including unselected small columns, on the back copy face. Make the marked transfers and the high-address three-list calculation there. The moving projection points may also be on the back face. Only the resulting pure power marks are sent forward. On the front one may perform the stationary jobs and the minus projection. All unused and failed stop outputs go to a receding face, including the $x$-to-$y$ axis conversion garbage. A bank that swaps axes can have one drain along each of the two axes with different roles. Use the back $z$ face for intermediate work on the $x,y$ square, and use simple identity or unit-transfer banks for the two far corners. In such transfers there is no unbounded computation on a fixed front neighborhood. The flags at their fixed ends are precisely the stationary data or fixed zeros.
+
+The front sources for counting all columns, if used, are structural constants. In particular an oscillating parity of a count at a fixed column is never exposed at bounded distance from the front origin. This placement matters for an arbitrary fixed perturbation.
+
+\subsection{The finite local interaction and its register program}\label{sec:field-rom}
+
+We now specify the complete family of tables. The file \texttt{table.run.json} is its factored form, including the register instructions, the macro and unit transition lists, bank bindings, site factors and box summands. The generator is \texttt{generate.py}. The separate verifier \texttt{check\_table.py} reads the JSON alone. No oracle values, truncations of the halting language or choices at run time enter the table. In particular the register program that a walk executes is part of a \emph{finite graph rule}. The variable size of an integer stored during a walk is provided by the two spatial coordinates. We use
+\[
+ h=64,\quad \ell_0=32,\quad J=2^{2^{64}},\quad t=2^{-J},\quad
+ R=65,\quad R_*=2^{20},\quad \lambda=2^{-8192}.
+\]
+The very large powers in the coefficient specification are straight-line integer expressions. Section~\ref{sec:field-expansion} gives bounds for this choice. These values fix the constants in the preceding arithmetic. A sufficiently large \emph{cube} can still depend on a finite computation.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Register program]\label{lem:field-program}
+The register ROM in the table, entered with input $l_i$ and zeros elsewhere, reaches success with valuations $T_i$ at 2 and $\ell$ at 19 exactly for the stations prescribed in Section~\ref{sec:field-list} in the absence of a capacity bound. With capacity $M$ a normal success always gives this answer. A fixed successful case succeeds at every sufficiently large $M$.
+
+\end{lemma}
+\begin{proof}
+The JSON keys under \texttt{register\_machine} are source, labels, entry, primes, clock and code. Source rows have zero-based addresses. SET assigns a literal, COPY assigns a value, ADD, SUB, MUL, DIV, MOD and POW use captured unsigned operands, with truncated subtraction, floor division and remainder, and $0^0=1$. JZ tests zero without changing the operand. JMP transfers and HALT succeeds. The prime map in the file is injective, with input at 7. The source program is given line for line also in the PROGRAM string. We prove the lowering and the program semantics separately.
+
+In the instruction array, I increments, D takes one unit and branches to its first successor on success and to its second on zero, J jumps and H succeeds. A repeat is a D with its zero edge at the first instruction after the loop and a J back from the body. All repeat bodies leave their loop counter alone except for the D. In a clear or move the number of units remaining plus the number consumed equals the original value. In a clone from $x$ to a different cleared $y$, the loop increments both $y$ and temporary H for each unit taken from $x$. The move back from H restores $x$ and leaves H zero. H starts zero and its only other uses are such completed clones. The file prefixes temporary names with a dollar sign. Only the clone
+helper \texttt{\$H} must return to zero. The temporaries
+\texttt{\$A} through \texttt{\$G} need not be reset on exit. They may
+retain nonzero values because each block clears a temporary before
+capturing a new operand in it.
+
+A source instruction first captures its arguments into A and B, before clearing the destination. Thus aliasing source and destination is harmless. Addition moves B to A. Subtraction consumes B, making one attempted decrement of A per unit, with both targets of that decrement the next loop step. Product clears the output, consumes the first operand, and adds a fresh copy of the second to the output each time. After $j$ repetitions the output is $j$ times the second operand. Power initializes C to one and replaces C by its product with A through D once per unit of B. The extra copy register G is emptied after each addition.
+
+Division keeps the invariant $a=bC+A$ at the outer header. It tries to take a copy of $b$ units from A, counting successes in E. A complete take increments C. An incomplete take restores E units and exits with $0\le A<b$. Every actual divisor is positive. The two output choices are C and A. SET clears and increments the stated number of times. A JZ takes one unit on the nonzero branch and restores it on that branch. The entry array resolves every source target to the start of its code. These arguments check the scratches used at every nesting depth, including a zero multiplier, a zero exponent and a failed final subtraction.
+
+The first loop finds the least $i\ge1$ with $11^i\ge7^{l_i}$, since $11^{i-1}<7^{l_i}\le11^i$. The next two powers produce $J$. At newlength the counter remain is set to $m_k+1$. At nextstation the value lower is the maximum in Section~\ref{sec:field-list}, by adding the positive part of the second argument minus the first. Starting at the first positive representative of the first residue, the loop advances by its modulus until strictly above lower and satisfying the second congruence. The two opposite truncated differences sum to zero exactly at equality. Coprimality gives termination. Each such station decrements the remaining station index and remain exactly once. Reaching zero index with zero remain selects precisely the optional station. The next length starts only when the index is still positive. Thus previous optional tests never delay this choice.
+
+For completeness the blank-input enumeration used in the source is the following universal one. A tape integer zero ends the list. A positive tape of the form $2^a(2b+1)$ has current instruction $a$ and remaining tape $b$. Starting anew from the code, skip pc entries in this way, stopping on exhaustion. Instruction zero halts. For a positive instruction split its predecessor into quotient and residue modulo four. Residues 0 and 1 increment counters A and B respectively and jump to the quotient. Residues 2 and 3 test/decrement A and B respectively. Decode the quotient plus one as $2^u(2v+1)$ and take target $u$ on zero or $v$ on a successful decrement. The source loops peel and targets divide a positive even number by two until odd and count the divisions. The code, pc and the two data counters are preserved except for the specified update. Consequently the interpreter implements exactly this enumeration, with out-of-program targets halting.
+
+Every finite two-counter program can be encoded from the last instruction backwards. To see universality, use two finite-base stacks for a tape, storing the current symbol in finite control. Push is a fixed multiplication and addition, pop is division with finite remainder, achievable by transfers to scratch registers. This gives a finite-register program. Encode all registers by distinct prime exponents in the first counter initialized to one, using the second for scratch. Multiplication and division with nondivisibility restoration as proved below simulate increments and conditional decrements. An unconditional jump can be made by incrementing and immediately decrementing the same register. These operations compile effectively to the enumerated instructions.
+
+A halting decider on this blank enumeration would decide halting on encoded program-input pairs by first writing the fixed input. Diagonalizing a program that loops on exactly those own-code inputs pronounced halting gives a contradiction.
+
+For actual stations the job graph multiplies by prime $p_r$ then by 251 on I. On D it tries division by $p_r$ then multiplies by 251 on either branch. On J it multiplies by 251. H jumps to the cleanup. All prime and clock multiplications must fit. The clock is larger than every register prime and has no effect on the register tests. For admitted inputs there is no other prime factor. The three jobs have the same instruction prefix and the same preflight peak. Cleanup divides out all factors on the specified list, terminating when each fails its divisibility test. The last scaling operations are those of Section~\ref{sec:field-list}. They attain at most $2^{T_i}17^\ell$ after removal of the work exponents and auxiliary prime for variants 1 and 2, since even the intermediate ratios are bounded by $2^\ell$ or $(7/5)^\ell$. Variant 0 decreases the number by $2/19$ at each exchange. The preflight register contains at least $2^{T_i}19^\ell$. All steps of a fixed terminating computation, including the clock, have finite maximum. This proves the assertion.
+\end{proof}
+
+\subsection{Machine states and termination from every state}\label{sec:field-graph}
+
+A graph uses registers $(a,b)$ in $[0,M]^2$. Each macro row is $(\text{op},d,y,n)$, each unit row is $(\text{axis},s,p,f)$. A role is a pair (macro index, local unit index) or one of Y,N. The unit list is obtained at key op:d. In a move row attempt displacement $s\in\{-1,1\}$ along the specified local axis. Use $p$ on success, or stay in place and use $f$ at a blocked face. Z,W test the zero face of $a,b$ respectively and J always succeeds, all with zero displacement. An integer target stays in the macro at that local index. The tokens $+,-$ transfer to the macro successors $y,n$ with local index zero, or to a named drain. Token ! always goes to N. In each drain, decrease $b$ one step if possible and otherwise stop. The start is $(0,0)$ in \emph{role indices}, at the spatial coordinate specified by the source domain. Branch 0 is success and branch 1 is failure. Drains use branch 0. This definition and the arrays give every edge including its owner and sign location without ever instantiating a large cube. Within a graph enumerate the pairs lexicographically, then Y and N. If $u_i$ is the number of unit rows of macro $i$, the index of $(i,j)$ is $\sum_{s<i}u_s+j$. Table~\ref{tab:field-roles} gives the sizes.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Graph & Macro rows & Roles including drains\\
+\midrule
+count & 40 & 1,543\\
+bin & 101 & 3,629\\
+direct and \texttt{take\_y}, each & 1 & 3\\
+plus $j$ and minus $j$, each & $1+j$ & $3+j$\\
+move $j$ & $3+j$ & $102+j$\\
+job0 & 6,630 & 3,878,839\\
+job1 & 6,634 & 3,878,945\\
+job2 & 6,635 & 3,878,952\\
+\bottomrule
+\end{tabular}
+\caption{Sizes of the role graphs, counting each of the two drains once.}\label{tab:field-roles}
+\end{table}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Unit templates]\label{lem:field-units}
+Every entry into any unit template leaves it in finite time for every side, including an injection at an internal unit row. On positive $a$ with zero scratch the three arithmetic templates implement multiplication with restoration on overflow, division with restoration on nondivisibility, and floor division. Each normal return has zero scratch.
+
+\end{lemma}
+\begin{proof}
+The two initial tests in each arithmetic kernel dispatch to the fault drain on nonempty scratch or zero input. ID, UP, DOWN and BDEC are single rows. In MUL with factor $d$ the take cycle removes one unit of $a$ and attempts $d$ increments of $b$. After $r$ completed batches the state is $(a_{\rm in}-r,rd)$. Exhaustion at a take transfers $b$ to $a$ one unit at a time and exits by $+$. A blocked increment after $s<d$ partial increments removes $s$ units from $b$, increments $a$ once to replace the partially processed unit, and divides $b$ back into whole batches of $d$, increasing $a$ once per batch. Exhaustion at a batch boundary now exits by $-$.
+
+In DIV and FLOOR a take cycle removes $d$ units of $a$ before increasing $b$ once. Exhaustion after $s$ units in a new batch leaves $(0,\lfloor a_{\rm in}/d\rfloor)$. FLOOR and the $s=0$ case transfer $b$ back one for one. DIV with $s>0$ first puts $s$ on $a$ and then adds $d$ units per unit of $b$. These rules include $d=1$. In normal restorations no intermediate coordinate exceeds the larger of the input and the largest successful partial result. Unexpected blocked moves in the restoration go to !.
+
+From a stray row each straight segment ends, the only returning take cycle strictly decreases $a$, and every returning transfer or rollback cycle strictly decreases $b$. No edge leads from a rollback or transfer to take. This is a proof for all internal rows, without a valid-entry assumption on their initial coordinates.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[All walks]\label{lem:field-walks}
+For every $M\ge0$ the functional graph of Section~\ref{sec:field-graph} on the square is a forest directed towards the stated stops, even on malformed initial role and coordinate combinations. The operator on wrong type words will be controlled by comparison in Lemma~\ref{lem:field-syndromes}, which needs no forest assumption on those words.
+
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:field-units} first. An injection at a macro boundary with dirty scratch either enters an arithmetic kernel and faults or follows the ordinary unit branches. The following is the complete list of cycles above the kernel level, with indices starting at zero.
+
+\begin{itemize}
+\item In count the phase counter has 32 positions multiplying by 11. The successful edges strictly increase a positive value. A failure restores it and selects one of the two division loops, each strictly decreasing on success. The inverse affine map subtracts one and divides by 22. Its only normal return is at the original column. The parity is the number of complete groups of sixteen modulo two. A zero or out-of-range affine argument produces no YES output. This realizes the saturated count in Section~\ref{sec:field-powers}. In each move graph the final self-loop multiplies a positive integer by 7 until failure.
+\item In bin, rows 2--17 multiply by 11 cyclically until a blocked multiplication. Rows 18--32 undo exactly the incomplete group by division. Rows 33--49 take sixteen factors 11 and insert one 2, a strict decrease at each return. A failed first division enters row 50 and a failed interior division drains. Rows 50--65 remove one 2 and multiply by $11^{15}$, decreasing the 2-adic valuation on each completed return. Rows 66--67 form the starting floor. Rows 68--77, 79--88 and 90--99 are the parity-count procedures with stride one. The first restores $u$, and either row 78 or 89 advances to $u+1$. The second count restores $u+1$. A change of parity returns via row 100 at $u$. Equality goes to 68 with strictly larger input. An overflow in either affine call faults. For the intended positive bin the scan never reaches such an overflow since $1+22(b_i+1)\le M/11+22$ for large $M$. From any interior row a first incomplete scan can set an arbitrary next header value, but all subsequent returns satisfy this strict rank. The saturation and division loops inside the scan have the preceding independent ranks. This reasoning includes the case of a stray failed exact division or zero quotient.
+\item In plus and minus and \texttt{take\_y} every completed cycle decreases $b$. The short string of $a$ steps between decreases either completes or faults. Direct has no return.
+\item In a job every normal simulated instruction except H strictly increases its positive encoded counter, by a factor at least $251/\max_r p_r>1$. The two possible destinations of a D both go through the clock. Zero or nonempty scratch at an arithmetic entry faults. An injection partway through the expansion completes at most one incomplete instruction before this rank applies. H has only an exit. In cleanup every returning loop either divides by a prime or strictly lowers the valuation at 19, 5 or 7, as appropriate. In the two last exchanges the inserted factor is coprime to the removed prime. No cleanup edge returns to the interpreter. The two drains terminate by the $b$ rank.
+\end{itemize}
+
+The header graph in this list is exhaustive. The program \texttt{check\_table.py} first decodes every register block, recognizing loops by a backward jump, an exit target and the absence of a branch escaping its body. It checks the separate two-exit division loop by both its absolute targets, and compares each decoded block with the named source operation. It parses the unit rows by their two transfer loop lengths, checks both outgoing targets of every row, verifies each bin and count segment and branch by its offsets, parses each job against all ROM instruction boundaries and checks the strictly increasing clock step, the cleanup prime list and both valuations. It uses no test-size inference for this certificate. The bounded injections are extra tests. A finite graph with outdegree one away from stops and no infinite walk has one terminal vertex per weak component, by propagation of the terminal vertex across each edge. Its edge count is one less than the vertex count. This covers all roles, including stray ones.
+\end{proof}
+
+\subsection{Connecting the registers and fixing positions near the corner}\label{sec:field-settling}
+
+Local axes are $(a,b,c)=(x,y,z)$ except where listed. A domain uses 0 and M as face tests, + for positive, and * for unrestricted. Y outputs sit at $b=0$ on the specified copy face. Every ordinary N output is on $b=0,c=M$ \emph{in the listed axes}. Comparison banks have no free output at either drain. Each row uses its own qubits, also when its graph is shared. Table~\ref{tab:field-banks} enumerates all 19 banks, with triples expanded at $j=0,1,2$.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}cllc@{\hspace{1.1em}}l@{\hspace{1.1em}}l@{}}
+\toprule
+Tier & Bank & Graph & Domain & Source & Y output or test\\
+\midrule
+0 & count & count & \texttt{+0M} & 1 & M\\
+1 & bin & bin & \texttt{+0M} & count XOR right & M\\
+2 & move $j$ & move $j$ & \texttt{+0M} & bin & M\\
+3 & up $j$ & plus $j$ & \texttt{**M} & rear point & compare move $j$ at M\\
+4 & ordinate & \texttt{take\_y}, $(y,x,z)$ & \texttt{**M} & rear point & M\\
+5 & turn & plus 1 & \texttt{0*M} & ordinate & M\\
+6 & seed & direct & \texttt{*0M} & turn & 0\\
+7 & job $j$ & job $j$ & \texttt{+00} & seed & 0\\
+8 & down $j$ & minus $j$ & \texttt{**0} & front point & compare job $j$ at 0\\
+9 & far0 & direct & \texttt{*00} & job 0 & M\\
+10 & far1 & direct, $(x,M-z,y)$ & \texttt{*00} & far0 & M\\
+\bottomrule
+\end{tabular}
+\caption{Connections of the 19 banks. Each row indexed by $j$ represents the
+three choices $0,1,2$. The last column gives the copy face or the
+comparison at a Y stop.}\label{tab:field-banks}
+\end{table}
+
+Here an unqualified bank read means its Y occupation. The right-neighbor read is zero past the face. The three characters of a domain are evaluated in the listed local axes. Each source sign is placed at the entry role in that domain, independently of how many other coordinates are in its tree. A comparison sign is inserted on its Y stop at the same face by reading the specified list, even if no source reaches it. The N stop has zero sign. The point bits are independent classical slots priced by their respective comparison tier. In particular a failed comparison cannot move an odd parity to a free N bit.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Stationary local data]\label{lem:field-stationary}
+In every fixed finite physical box relative to the anchor, each ideal classical bit, every local test including its sign and coefficient, and each local instruction of the reference eventually agree at all larger sizes. This includes a box at a possible optional station whose program fails to halt.
+
+\end{lemma}
+\begin{proof}
+The type of each fixed site settles at the specified center or collar value. Unit transitions use only bounded offsets and face tests, so in a fixed box all sufficiently distant positive faces are absent. Roles exist independently of visits to them. No bit records a visited role, execution time, or termination cause. The only variable classical outputs apart from the point bits are Y,N occupations on authorized stops. Tiers 0 through 5 are entirely backed by output planes $z=M$. The count and the rear point are there too. The seed Y list at the front consists of the distinct increasing $7^{l_i}$, each eventually present. Its N list is at the back. The support statements in Section~\ref{sec:field-powers} exclude any additional points on large cubes. The turn transfer and the reversed ordinate convention put the list on the correct axis.
+
+In tier 7 a given positive Y coordinate can receive a successful sign only from the finitely many indices with $a_i-2k_i$ no larger than that coordinate. In fact the three sequences are strictly increasing. A successful station receives its eventual values by Lemma~\ref{lem:field-program}. For a nonhalting optional run the positive clock grows up to an overflow at each finite eligible size. Even an overflow halfway through multiplication follows restoration and then the N edge of that simulated operation. It can never enter cleanup.
+
+All such N stops sit at $z=M$. The N occupation can change parity arbitrarily there. At a front vertex of an N drain the only sign is its local prescribed source or the zero sign. No occupation is authorized there. In particular a charge in a moving overflow component cannot be read by examining a classical fault flag on the front. Section~\ref{sec:field-expansion} below also proves the corresponding assertion for the quantum reduction of that component.
+
+The three synchronized lists imply the desired and unique front points by Section~\ref{sec:field-projections}, with only finitely many possible indices in any fixed box. Both far Y lists sit at $z=M$, and far1 garbage would sit at $y=M$. This exhausts the table. Wrong-bit checks use only the just settled values. The assertion holds for any fixed enlargement of the box, since the proof quantifies over all finite boxes.
+\end{proof}

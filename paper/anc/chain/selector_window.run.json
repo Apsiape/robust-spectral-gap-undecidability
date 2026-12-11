@@ -1,0 +1,31 @@
+{
+  "check": "Exact tile price vs local charges, open endpoint, short corrections and long per-site residuals. Local transport domination checked separately.",
+  "status": "PASS",
+  "rows": [
+    {
+      "period": 2,
+      "cases": 1128,
+      "max_length": 25
+    },
+    {
+      "period": 3,
+      "cases": 1170,
+      "max_length": 36
+    },
+    {
+      "period": 4,
+      "cases": 1212,
+      "max_length": 47
+    },
+    {
+      "period": 5,
+      "cases": 1254,
+      "max_length": 58
+    },
+    {
+      "period": 6,
+      "cases": 1296,
+      "max_length": 69
+    }
+  ]
+}

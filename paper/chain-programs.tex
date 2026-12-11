@@ -1,0 +1,39 @@
+\subsection{Finite checks for chains}\label{sec:chain-programs}
+In \texttt{anc/chain} run \texttt{python -I -B level\_table.py}
+first. It reads \texttt{level\_rule.py} and \texttt{level\_compile.py}
+and writes \texttt{level\_one.table.json}, the indexed rule of
+Section~\ref{sec:chain-index}. Expect 400 row names, 12\,757 instruction
+words and 5\,826 registers. Run each program below with the same Python
+flags in that directory. Each writes a JSON record with suffix
+\texttt{.run.json}. The tests use integer, rational or symbolic
+arithmetic. Only \texttt{check\_edges.py} requires SymPy.
+
+\begin{itemize}
+\item \texttt{level\_machine.py} compares instruction execution with
+the local rule, including a query about the instruction's own bits.
+It tests 12 full-size calls and reverses 96 slices.
+\item \texttt{level\_verify.py} samples 382 directed moves, the exterior
+guards, true ends, parking, the Hadamard pair and physical selector
+and pad columns. In a five-site group with a shortened schedule it
+keeps all 402 chooser exits. The local grammar and whole paths give
+the same 2\,833 words and 2\,832 forward edges.
+\item \texttt{level\_circuit.py} tests 4\,384 counter and answer cases,
+the encoder, syndrome addresses, injection corrections and transfers.
+The processing cycle begins at $E+13$ (Section~\ref{sec:chain-schedule}).
+\item \texttt{event\_cases.py} partitions 968 descriptors by
+Table~\ref{tab:chain-events} and checks the reach of 18 groups.
+The tensor calculation is Lemma~\ref{lem:chain-tensor}.
+\item \texttt{rod\_grammar.py} compares path packings and local moves.
+\texttt{rod\_boundaries.py}, \texttt{rod\_intervals.py} and
+\texttt{rod\_damage.py} test the end rules, clipped paths and changes
+of one or two clock sites, respectively, on small layouts.
+\item \texttt{gate\_privacy.py} checks 64 logical amplitudes and
+one-qubit restrictions at 12 correction prefixes.
+\texttt{selector\_window.py} compares the physical prices with
+the sum of local charges and end contributions.
+\item \texttt{check\_walks.py} compares the finite graph algorithm
+with direct enumeration by duration on 72 graphs.
+\texttt{check\_edges.py} compares the half-line root test with
+direct tail equations on 1\,000 examples with singular hopping.
+\end{itemize}
+The finite enumerations test the indicated instances. In Appendix~\ref{sec:chain-lean} the word semantics is verified for all columns. The unrestricted Python integer correspondence fails on an oversized label. Agreement on physical packed columns remains open. The bounds for arbitrary products, lengths and depths are proved in the text.

@@ -6,11 +6,511 @@
     },
     {
       "usage": "ignore",
+      "filename": "anc/chain-lean/.gitignore"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/AXIOMS.txt"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Affine.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Audit.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Budgets.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/CheckedCompilerImage.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/CheckedGet.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/CheckedSource.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/CompilerExecution.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/CompilerGet.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/CompilerIR.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/CompilerShift.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Consistency.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Definitions.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/DescriptorEncoding.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Expressions.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Finite.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/GetterCorrespondence.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/HeadPair.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/IntegerOverflow.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/LevelOneClassChecks.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/LevelOneExamples.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/LevelOneSource.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/LocalAlgebra.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Machine.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Numbering.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/PackedLayout.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/PackedMatching.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Physical.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/QueryLifting.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Radii.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/RawHeadline.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Reduction.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/RegisterFile.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/RendererSymmetry.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/ROM.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/SeedBounds.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/SeedEncoding.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Selector.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Simulation.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/SizeBounds.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/SlotActions.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Solution.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/SourceCompiler.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/SourceEvaluation.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/SourceMoves.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/SourceSemantics.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/SpectralInputs.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Theorem.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/Undecidable.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/WindowEncoding.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/WordRange.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/ChainGap/WordVM.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/Challenge.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/comparator.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/data/level_compile.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/data/level_one.table.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/data/level_rule.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/data/level_table.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/data/words.hex"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/lake-manifest.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/lakefile.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/lean-toolchain"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/README.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RECEIPT.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/Analysis.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/C2.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/C3a.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/C3b.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/Comp.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/Defs.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/DefsC3a.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/DefsC3b.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/Diag.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/FiniteControl.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/Membership.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/MemTest.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/RegMachine.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/TwoCounter.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/Universal.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/RobustGap/Witness.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/audit.sh"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/check_axioms.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/check_integer_overflow.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/check_table.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/compare_exports.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/gen_challenge.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/gen_compiler_certificate.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/gen_get_certificate.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/gen_level_one_examples.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/gen_match_assembly.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/gen_source_certificate.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/scripts/targets.txt"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/SOURCE.sha256"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain-lean/STATEMENT-MISMATCHES.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/check_edges.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/check_edges.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/check_walks.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/check_walks.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/event_cases.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/event_cases.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/gate_privacy.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/gate_privacy.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/level_circuit.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/level_circuit.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/level_compile.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/level_machine.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/level_machine.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/level_one.table.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/level_rule.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/level_table.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/level_table.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/level_verify.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/level_verify.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/rod_boundaries.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/rod_boundaries.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/rod_damage.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/rod_damage.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/rod_grammar.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/rod_grammar.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/rod_intervals.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/rod_intervals.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/selector_window.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/chain/selector_window.run.json"
+    },
+    {
+      "usage": "ignore",
       "filename": "anc/lean/.gitignore"
     },
     {
       "usage": "ignore",
       "filename": "anc/lean/AXIOMS.txt"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/lean/Challenge.lean"
     },
     {
       "usage": "ignore",
@@ -23,10 +523,6 @@
     {
       "usage": "ignore",
       "filename": "anc/lean/Challenge/DefsC3b.lean"
-    },
-    {
-      "usage": "ignore",
-      "filename": "anc/lean/Challenge.lean"
     },
     {
       "usage": "ignore",
@@ -154,27 +650,563 @@
     },
     {
       "usage": "ignore",
-      "filename": "anc/programs/finite_examples.py"
+      "filename": "anc/lean/STATEMENT-MISMATCHES.md"
     },
     {
       "usage": "ignore",
-      "filename": "anc/programs/README.txt"
+      "filename": "anc/local-field-lean/.gitignore"
     },
     {
       "usage": "ignore",
-      "filename": "anc/planar/boxes_exact.py"
+      "filename": "anc/local-field-lean/AXIOMS.txt"
     },
     {
       "usage": "ignore",
-      "filename": "anc/planar/boxes_raster.py"
+      "filename": "anc/local-field-lean/Challenge.lean"
     },
     {
       "usage": "ignore",
-      "filename": "anc/planar/layout_forward.py"
+      "filename": "anc/local-field-lean/comparator.json"
     },
     {
       "usage": "ignore",
-      "filename": "anc/planar/layout_inverse.py"
+      "filename": "anc/local-field-lean/lake-manifest.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/lakefile.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/lean-toolchain"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/ArithmeticDestinations.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Audit.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankComponents.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankCompression.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankCounting.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankForest.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankInstructions.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankLocalData.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankParity.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankPointPlacement.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankProjectionWalks.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankRowsGenerated.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankSeedRouting.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankSettling.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankSpecification.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankTermination.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/BankWalks.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Calibration.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Consistency.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Contour.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/DCharacter.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Decoder.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/DigitSeries.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/EffectiveTable.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Fields.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Interpolation.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/LoweringBlocks.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/LoweringDivision.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/LoweringMachine.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/LoweringSource.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Material.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Moving.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/PhysicalReadout.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/PurePowerRouting.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Queries.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Rational.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Readout.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/RearProjections.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Solution.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/SourceROM.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/SourceROMGenerated.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/SourceTape.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/Spectral.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationArithmetic.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationBounds.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationCleanup.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationCorrespondence.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationJob.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationJobTermination.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationMachine.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationPrinter.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationRegisters.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationResidues.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationROM.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationSelection.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationSourceExec.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationSourceSelection.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationSourceTape.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/StationTermination.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/TapeCompiler.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/LocalField/TapeUniversality.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/README.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RECEIPT.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/Analysis.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/Audit.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/AuditC3a.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/AuditC3b.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/C1.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/C2.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/C3a.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/C3b.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/Comp.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/Defs.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/DefsC3a.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/DefsC3b.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/Diag.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/FiniteControl.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/Membership.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/MemTest.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/RegMachine.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/Solution.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/TwoCounter.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/Universal.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/RobustGap/Witness.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/scripts/audit.sh"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/scripts/check_axioms.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/scripts/check_printer.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/scripts/compare_exports.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/scripts/gen_banks.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/scripts/gen_challenge.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/scripts/gen_source_rom.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/scripts/printer_table.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/scripts/source_manifest.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/scripts/targets.txt"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/SOURCE.sha256"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field-lean/STATEMENT-MISMATCHES.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/arith_check.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/arith_check.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/blocks.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/blocks.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/check_table.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/check_table.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/cut_identity.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/cut_identity.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/exchange.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/exchange.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/exchange_rs.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/exchange_rs.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/fusion.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/fusion.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/fusion_check.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/fusion_check.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/g1_check.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/g1_check.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/g1_mul_residues.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/g1_mul_residues.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/g1_pipeline.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/g1_pipeline.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/g1_terms.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/g1_terms.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/generate.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/readout_check.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/readout_check.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/ring_sign.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/ring_sign.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/routing.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/routing.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/sheet.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/sheet.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/sheet2d_check.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/sheet2d_check.run.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/local-field/table.run.json"
     },
     {
       "usage": "ignore",
@@ -187,6 +1219,22 @@
     {
       "usage": "ignore",
       "filename": "anc/planar-lean/Challenge.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/comparator.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/lake-manifest.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/lakefile.lean"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/lean-toolchain"
     },
     {
       "usage": "ignore",
@@ -290,11 +1338,11 @@
     },
     {
       "usage": "ignore",
-      "filename": "anc/planar-lean/RobustGap/MemTest.lean"
+      "filename": "anc/planar-lean/RobustGap/Membership.lean"
     },
     {
       "usage": "ignore",
-      "filename": "anc/planar-lean/RobustGap/Membership.lean"
+      "filename": "anc/planar-lean/RobustGap/MemTest.lean"
     },
     {
       "usage": "ignore",
@@ -307,26 +1355,6 @@
     {
       "usage": "ignore",
       "filename": "anc/planar-lean/RobustGap/Witness.lean"
-    },
-    {
-      "usage": "ignore",
-      "filename": "anc/planar-lean/STATEMENT-MISMATCHES.md"
-    },
-    {
-      "usage": "ignore",
-      "filename": "anc/planar-lean/comparator.json"
-    },
-    {
-      "usage": "ignore",
-      "filename": "anc/planar-lean/lake-manifest.json"
-    },
-    {
-      "usage": "ignore",
-      "filename": "anc/planar-lean/lakefile.lean"
-    },
-    {
-      "usage": "ignore",
-      "filename": "anc/planar-lean/lean-toolchain"
     },
     {
       "usage": "ignore",
@@ -347,6 +1375,34 @@
     {
       "usage": "ignore",
       "filename": "anc/planar-lean/scripts/targets.txt"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar-lean/STATEMENT-MISMATCHES.md"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/boxes_exact.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/boxes_raster.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/layout_forward.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/planar/layout_inverse.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/programs/finite_examples.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/programs/README.txt"
     },
     {
       "usage": "ignore",

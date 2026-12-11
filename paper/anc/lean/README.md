@@ -129,3 +129,7 @@ python3 -I -B scripts/gen_challenge.py --check
 
 Run one Lean process at a time. `RECEIPT.md` lists every command of a fresh-clone run with its exit
 code, the axioms, the export hashes and both kernel verdicts.
+
+Current manuscript: *Spectral-gap undecidability does not require fine-tuning*. Robustness to shared perturbations on open lattices in one, two and three dimensions.
+
+The accompanying 3D field re-check report has SHA-256 `f8998469ac374e0159a4c15a9aaefdaf615868af4bcdf52a4b7eb6aefbe2ca94`.

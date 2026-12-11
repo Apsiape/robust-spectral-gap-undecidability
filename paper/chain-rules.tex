@@ -1,0 +1,361 @@
+\section{Recursive tests in a four-site interaction}\label{sec:chain-rules}
+We specify the four-site Hamiltonian used in Theorem~\ref{thm:chain}. Its local tests check successively shorter encoded chains.
+
+
+We use a deterministic machine enumeration, with the input $k\ge1$ denoting the computation of machine $k$ on a fixed blank input. Bounded-time simulation for $n$ steps, with $k\le n$, can use a fixed polynomial in $n+2$ operations. The discussion below specifies matrices by finite algorithms. The large block sizes in the algorithm are \textbf{internal to the construction}. At level one there will be just one fixed interaction length, four, and a fixed number of spin states. No perturbation is restricted to respect the rules (Figure~\ref{fig:chain-rods}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},>={Stealth[length=2mm]}]
+\foreach \j in {0,...,11}{\draw[fill=blue!10] (.78*\j,0) rectangle (.78*\j+.74,.35);}
+\foreach \j in {0,4,8}{\fill (.78*\j+.36,.18) circle (2.5pt);\draw[decorate,decoration={brace,amplitude=4pt}] (.78*\j,.5)--(.78*\j+3.05,.5);}
+\foreach \j in {0,1,2}{\draw[fill=blue!20] (3.12*\j+1,1.05) rectangle (3.12*\j+2,1.4);}
+\foreach \j in {0,1,2} \draw[->] (3.12*\j+1.5,.68)--(3.12*\j+1.5,1);\draw[<->,very thick] (3.25,-.45)--(6.1,-.45) node[midway,below]{checking head};
+\end{tikzpicture}
+\caption{Grouping sites produces a shorter encoded chain. Dots mark the selected spacing schematically. A request can pass a mark and carry an operand to a gate. Each gate slot has eight passes (Table~\ref{tab:chain-passes}). Braces group sites, with group size set by the level.}\label{fig:chain-rods}
+\end{figure}
+
+A packet stores the qubits encoding one upper register. A properly initialized request starts with a blank head. To compare two histories we undo their executed gates and align their clock positions. An unavailable register is omitted from the set on which the next operation may act.
+\subsection{Levels, contexts and geometric tests}\label{sec:chain-levels}
+
+At depth $n\ge1$ let $b_n=(n+n_0)^D$ with large fixed integers $D,n_0$, and $B_j=\prod_{i=1}^j b_i$, $B_0=1$. Use a binary site register of $\bigO(\log(n+n_0))$ bits. Its individual fields are listed below. Add forbidden basis strings to pad to a power of two. A forbidden string is penalized and all moves involving it as a changed site or required neighbor are disabled. In particular an unused quantum register has just one legal value. The static fields are conserved at the indicated level. At a lower level the entire register, including static fields, is quantum data.
+
+One field is a \textbf{context}. It has bits for a left end and a right end, and either a search label with one mark bit or an already selected integer $k<n$. The allowed test list includes one-site projections onto wrong contexts, specified separately for each site by the parent. The other tests are universal at a given level. In an interval they occur at all supports that fit. In particular they do not use the knowledge that an artificial cut is present. We allow the algebra of the ideal tests also to contain the diagonal context projections at each site. On a correctly prescribed context they are scalars.
+
+Use a static mode checked for equality across adjacent sites. In a search context either continue searching or select $k=n-1$ (only for $n\ge2$). Selection requires a mark at every site. With selected context use the specified $k$. In either selected case a bounded-time test determines whether machine $k$ has halted within $n$ steps. If it has, require a frozen site, one prescribed basis state for all fields except the context, with no moving procedures. Otherwise use the operating layout below. Store the operating choice, including any selected integer, in the static mode. Enforce these tests by diagonal projections. In search mode before selection every marked site must have address 1, including in the tail.
+
+In the operating layout ordinary groups count $1,\ldots,b_n$ in order, cycling back to 1. A final special tail can instead start at 1 and continue through at most $b_n-1$, with no return from a tail to ordinary sites. Require address 1 at a true left end. A true right end must be at the end of an ordinary group or in a tail. The tail is static with all remaining noncontext registers fixed as appropriate for its address.
+
+\textbf{At either true end require the clock slot to be idle} by a diagonal site test of its own context and label. On an ordinary group the first and last physical end positions, when present, are exterior guards. This rule forbids a headless sweep entering from a missing group and does not remove any complete request. It also holds on a tail or a frozen site by construction.
+
+Keep a pair of group-end bits constant on each ordinary group. At its first position the left bit must equal the site's left-end bit. At its last position the right bit must be 1 at a true right end, 1 before a tail and 0 before another ordinary group. There is no test against an absent neighbor at an artificial cut. Away from the outside groups the bits are therefore zero. These rules use only site and adjacent pair tests. Site end bits, when needed to distinguish an absent neighbor, are supplied by the context, not inferred by deleting a penalty.
+
+With both real ends and length $l$ in the operating layout there are exactly $\lfloor l/b_n\rfloor$ ordinary groups followed by the uniquely determined remainder. Without one or both end pins the interval can begin or finish partway through a group. In particular the local rules do not treat a missing neighbor as evidence of termination.
+
+A full group has one tape qubit per position $2,\ldots,b_n-1$. The two outside positions have no tape data. The tape stores an encoded level-$(n+1)$ site and work qubits. Each logical bit has its own fixed quantum code packet. All remaining work qubits must initially be zero. These conditions define the packet space of the group. The word ``initially'' refers to coordinates \textbf{before} undoable local circuits. They are not extra diagonal conditions during a~circuit.
+
+There are three kinds of procedures starting at a group.
+
+\begin{enumerate}
+\item Verify its packet space.
+\item Verify the context of its encoded site. The desired end bits are its group-end bits. When still searching, forward the mark at the first address. Otherwise forward $k$. The desired context is obtained at the first position. It can be copied as a classical parameter into the name of the procedure. A nearest-neighbor test between slots 1 and 2 validates this name at the start. If the context is taken from the first address, this test applies for the entire occupancy of slot 2 by that procedure.
+\item For each universal test on $u\le4$ consecutive sites at the next level verify that projector on the $u$ consecutive packets starting here. These procedures have \textbf{no dependence} on the desired contexts, the current machine state or a signal from an exterior site.
+\end{enumerate}
+
+On an invalid packet the first test reports failure. The other procedures report zero if any participant has an invalid packet. On valid packets they perform a nondemolition test of the specified projector. The details below are important. Invalid packets have to be detected before logical processing, including on superpositions and in the middle of a history.
+
+\subsection{Rules for the paths of the checking heads}\label{sec:chain-grammar}
+
+A chooser is the line of branch-selection steps at which a request starts. A parked factor is an outcome register temporarily detached from the moving head. Here is a precise local way of scheduling these procedures. Write $b=b_n$. A request on $u$ groups occupies, at most, the interval from slot 2 of the first to slot $b-1$ of the last. It passes through both guard slots at internal group boundaries. It has a fixed itinerary, independent of the tape contents. Assign a separate name to every type and parameter. Type 2 may equivalently have the desired parameter determined on exiting the chooser by a reversible slot-1 control, leaving exactly one outgoing option for that type. Use this convention, so the shape and size of the chooser and each padded path are independent of the parameter.
+
+The following descriptions of symbols specify nearest-neighbor allowed pairs by projection of the indicated strings. To avoid an ambiguity about unseen parts of a string, each occupied symbol includes the name and the index of the current group in the request. Together with the ordinary address this gives its relative position between 1 and its fixed extent $v=ub-2$. Adjacent positions of the same request must have consecutive relative positions with the appropriate change of group index. Owner identification is relative, so a translated independent request can have the same name. Only ordinary positions of the prescribed address can be occupied. Invalid address steps cannot be used to extend a request.
+
+\begin{itemize}
+\item At slot 2, in addition to idle there is a line of one-site chooser vertices, one exit per procedure. Link idle to its first vertex and consecutive vertices to one another. Each exit starts the indicated acquisition at relative position 1. A chooser can have no continuation as an occupied request on its right.
+\item During acquisition the occupied prefix is a string of passed symbols followed by a single acquisition head. Its length is between 1 and $v$. A head at $a<v$ may annex an idle next position, leaving a passed symbol at $a$ and the head at $a+1$. The move can be reversed. A partial acquisition head is a valid right edge of an occupied string, including next to a different request. Passed symbols require a continuation.
+\item At $v$ a change of the head starts full sweeps, first to the left, then alternating. At this change only, a new quantum head register is born in state $|0\cdots0\rangle$. After birth the first several sweeps are data-free, with at least four complete traversals before even the first tape operation. In sweep $j$ the sites behind the head have the uniform passed label $j$ and the sites ahead have label $j-1$ (label 0 is the acquisition trail). The head label records $j$. On reaching an endpoint, it changes there to the head of sweep $j+1$ without changing the other labels. Use a final head state at a fixed endpoint for the readout. There is no forward move from the terminal state. All sweep numbers are distinct along this path, including during any uncomputation.
+\item More explicitly, at a head the label on either side is forced if that side belongs to the occupied string. Two nonheads in one string must have equal labels. In label $j$ the only possible adjacent heads are that of sweep $j$ in front or of sweep $j+1$ behind, using their indicated directions. Their permitted left and right sides are the ones in the preceding bullet. At an actual start or finish of the request use exactly the endpoint labels occurring there in these sweeps. A nonhead label is allowed at that position only if the head could be elsewhere in the string. A free left edge of an occupied string must have relative position 1. A free right edge must be the acquisition head, a chooser or position $v$. Within the observed line do not allow an unrelated juxtaposition unless both incident edges can be free. A condition on a missing outside neighbor is simply omitted. Retain the independent true-end idleness test of Section~\ref{sec:chain-levels}, whether or not a neighbor is present. Head register and parked-bit locations are specified by the progress labels as described below.
+\end{itemize}
+
+For clarity about this last implementation, a sweep can be described as a left domain of one pass label and a right domain of an adjacent pass label separated by its head. For each pass label $j$, the two possible transitions involving that label, finishing $j$ and starting $j+1$, place a head on the \textbf{same} side of the domain, because the direction reverses. Thus two heads cannot flank a domain. A headless uniform domain for a whole request is excluded at the turn endpoint, where that pass label can only be represented by a head. For the initial trail the analogous endpoint is the far end of acquisition. The terminal state can just be the last sweep's head at its exit. If a separate terminal color is used it has precisely those same neighbors. This gives the claimed single-head paths using only site and pair tests. A segment cut by an artificial boundary can be headless.
+
+All elementary moves change one or two adjacent sites. Include the immediate exterior neighbor on \textbf{each} side of the changed sites in the support. Enable a move only when the site and pair rules incident to the changed symbols hold before and after it. A missing required neighbor means the term does not fit. Enforce site validity also on all required controls.
+
+The Hamiltonian term for a move $a\to b$ with isometry $V$ from its initial fiber into the final fiber is the orthogonal projection onto the span of $(|a,\psi\rangle-|b,V\psi\rangle)/\sqrt2$. Here the letters in the ket denote classical labels and $\psi$ includes all quantum registers affected by the move.
+
+At birth also penalize the orthogonal head-initialization complement at the newborn vertex. Everywhere else the map between fibers is unitary. Terminal tests are projections on the single answer qubit at a terminal head. The penalty on the wrong initial head and the terminal projection are imposed at their respective head labels even if some other part of the request is missing. No readout is placed at intermediate times. The idle true-end slot is admissible as an unchanged exterior control of a move immediately inside it. The end bit never enables any extra move.
+
+Site and pair violations of static or path grammar are conserved by the moves. In implementing this use the site and pair tests on \textbf{all} incident changed labels as guards, including tests against a starting parameter. If a rule on static fields alone fails, moving a head cannot change that violation. One can freeze either endpoint of such a violation by the same guard. There is no guard checking quantum input data or the zero-energy condition of a moving test. The only special quantum edge is the birth isometry. The controls just described can all be checked in a window of length at most four.
+
+The number of projector types per anchored support can be bounded by an absolute constant independent of the size of the next test list. Group disjoint classical pairs of transitions as direct sums. For example use separate types for chooser entrance, the two parities of chooser steps, exit, acquisition step, birth, each direction of sweep step and each direction of turn. For a sweep step at a given pair, the two head positions distinguish its two sides. Consecutive turns at one end are separated by a full return trip, and can also be separated by sweep parity. Keep diagonal site tests, pair tests, initialization and terminal tests in separate types. Every color is a matching on the local classical configurations with the outside control labels included. If necessary split by the two possible changed-support offsets. This description permits a fixed oversized list, with unused types zero. In particular there is \textbf{one} exit color for arbitrarily many chooser vertices. The number of types does not satisfy a recursion requiring a new color for every upper-level color. The algebraic analysis may refine a color by conditioning on its classical pair and the outside classical controls. It never resolves a quantum superposition within the gate or the readout.
+
+\subsection{Exact gates and initialization}\label{sec:chain-gateset}
+
+Here are circuit details for the procedures. Choose a fixed integer $r_*$ much larger than the number of groups a range-four check can touch after grouping, for example $r_*=1000$. This is an allowed elementary fault width in the proof. It is independent of $b_n$. Take $b_1$ much larger than $r_*$. We will require privacy against an arbitrary operation on $r_*$ consecutive sites. At every time each tape position stores only one qubit, and the head carries a constant number of gate operands, together with flags and a reversible counter. The latter has $\bigO(\log b_n)$ bits, but is used only for syndrome information. Growing registers never carry arbitrary gate operands.
+
+Use the concatenated Steane construction in Grilo, Slofstra and Yuen \cite[Theorem~6 and Section~5]{gsy}. We need the following precise property. For any fixed $s$ there are a fixed code and implementations of the logical gates Hadamard, CNOT and Toffoli with initialized resources, such that at \textbf{each elementary time} the compression of any operator on at most $s$ qubits to the input code with those resources is scalar. This is the independence of the reduced state in their definition of simulatable gates, by polarization. Completed operations give the encoded gate and data-independent resources. Resource preparation from clean work bits is independent of the data. Pauli $X$ can also be done transversally. Taking more layers if necessary, the distance $d$ can be made larger than $3s$. One can also use the same property after further concatenation by applying the simulatable implementation at the inside layer to each elementary gate of the outer encoded circuit. In a completed layer small sets are private by distance, and in a partially completed layer use the stated property on the gates in progress. No uniform efficiency in $s$ is required.
+
+Each tape operation can be scheduled by complete traversals. To perform a gate, swap its operands, one at a time, into the head, apply the gate, then put the operands back in their own slots. The head and a tape site coincide at the moment of transfer. Split operations among different sweeps if necessary. Choose the schedule with at most one elementary transfer or gate per pass, executed on a step or a turn, using extra passes for gates that do not move tape bits. This is equivalent to applying the indicated circuit with a known permutation of the qubits at each intermediate time. No data-dependent early finish or reaction to a failed check is allowed. All times can be padded with identity traversals.
+
+Before a procedure touches the logical information, count violations of commuting generators of each packet code and the work-bit zero tests. Use one syndrome qubit at a time, increment a counter controlled on its outcome, then undo the syndrome extraction. The counter is large enough to avoid wrap on all initialized inputs. The generators can be pure $X$ and pure $Z$ strings. At concatenation depth $a$, distance $d=3^a$, take a weight-three representative for each logical Pauli at the next inner level. The largest generator need have weight at most $4\cdot3^{a-1}$ by substituting these representatives into the weight-four Steane checks. This generating set defines the concatenated code since the inner stabilizers are included. Syndrome extraction uses a head control qubit and controlled single-qubit Paulis along the string, with basis changes on the head. During an incomplete extraction the extra Pauli seen on a code packet is a prefix of \textbf{one} string.
+
+On a valid packet it is equivalent, up to signs when exchanging it with an error, to the complementary suffix by the stabilizer. Thus the smaller weight is at most $2d/3$. In computing a compressed matrix element, the prefixes on the two sides either cancel modulo a sign or leave one such prefix. Completed generator extractions with their increments are functions of the commuting syndromes. On valid packets all these earlier syndrome values are fixed. These facts also hold with arbitrary input on other packets, by resolving their initial syndromes. The counter and the temporary syndrome bits can therefore be exposed in their entirety during this part without revealing a valid logical qubit, even in the presence of an additional error on at most $s$ tape or carried qubits. The elementary distance fact used here is that every Pauli of weight less than $d$ either has zero compression or is scalar in the code.
+
+In the packet test return failure precisely when the count is positive. For a logical test set a pass bit precisely when the count is zero. Keep two more copies of this classical bit at widely separated positions, at distance greater than $10r_*+100$ from one another, before beginning logical computation. Copy coherently in the computational basis. The copies are supplied from the same initial head as the counter. At a prescribed time transfer each to a stationary one-qubit register by splitting that tensor factor off the head, with the inverse transfer on reversal. Which sites have a parked factor and which head factors remain is a function of the pass and head labels. A split changes the two affected registers isomorphically. In particular it never borrows a possibly uninitialized tape bit. Use several empty passes on either side of the transition to logical processing.
+
+Controlled on pass, implement a logical circuit on the encoded data with fresh encoded work bits, computing the specified projector outcome coherently and uncomputing the scratch. Before exposing an answer it maps logical input $\psi$ to
+\begin{equation}\label{eq:chain-readout}
+                   (1-A)\psi\otimes|0\rangle+A\psi\otimes|1\rangle
+\end{equation}
+in encoded registers, up to fixed resources. Decode only the answer bit, transferring it to the head. On fail, perform the identity on the operands of these computations and report zero. In particular a failed branch never executes a logical gate involving another participant. The terminal projector is the test of the head answer 1. Equation~\eqref{eq:chain-readout} implies that its pullback preserves the entire initialized image, including invalid inputs, and gives exactly the desired projector there. For the packet test that assertion follows from the simultaneous syndrome decomposition. It follows by self-adjointness that the wrong-initialization complement also stays invariant.
+
+For completeness the same finite elementary operations suffice for the next verifier to measure the propagation projectors themselves.
+
+\begin{itemize}
+\item A diagonal classical condition can be computed reversibly with NOT, CNOT and Toffoli. For a propagation color, the local classical labels specify the two matched endpoints and all controls. Undo the endpoint gate on the final side, align any rearrangement of registers, and express a matched pair by a common name, a branch bit and common data. This reversible relabeling is obtained by computing the pair and its inverse, copying the desired labels and uncomputing the scratch. At isometric birth only the zero head participates, and the unused complement has its separate diagonal check. Put unmatched strings into an inactive class. A Hadamard on the branch bit detects the minus combination. Copy the conjunction of the active flag and the transformed bit to the output, then reverse the basis change. The basis change on an inactive branch can be arbitrary if it is undone. This measures the whole projector, including its action on superpositions of the classical pairs. Distinguishing the pair labels in the output would be incorrect.
+\item Use only paired physical Hadamards on the tape and head, supplying a private spectator for the second one whenever needed. This spectator is initialized at birth and is never used as an operand of the protected computation. A pair can be controlled exactly, since with $C$ the swap of two bits controlled by the desired condition,
+\[
+                C(H_{\rm Had}\otimes1)C(H_{\rm Had}\otimes1)
+\]
+is identity on the false branch and $H_{\rm Had}\otimes H_{\rm Had}$ on the true branch. Controlled swaps and multiply controlled classical gates use Toffoli and clean scratch. This is a \textbf{logical} circuit identity. At the physical level a paired Hadamard, also conditional on a pass bit when needed, is a permitted elementary operation. Its controlled version in the next verification is obtained by the displayed identity using the conjunction of the controls. There is no recursive requirement to implement a lone controlled Hadamard. The spectator is in a fixed state on a fixed pass branch, including at all intermediate times. One may use different spectators for syndrome and computation. Neither is used for any readout.
+\item Counter increments and their controls can be decomposed into elementary reversible gates on $\bigO(\log b_n)$ head bits. The same is true of evaluating the zero condition and of injecting a prescribed constant into a clean register. Packet decoding is the inverse stabilizer encoder. Logical scratch preparation, including the fixed Toffoli resources in the cited construction, uses only the real gates above. Thus all local matrices are exactly specified by permutations, signs, fixed powers of $\sqrt2$ and rational numbers.
+\end{itemize}
+
+\subsection{The indexed four-site interaction}\label{sec:chain-index}
+A block at one level carries an encoded site of the next chain. A moving head acquires a packet, checks its syndrome, compares the two histories of a proposed operation and undoes the preparation. If the head is damaged, a distant stored copy of the outcome still distinguishes the histories. The following bit offsets implement that separation.
+
+
+This section fixes a particular finite instance of Sections~\ref{sec:chain-levels}--\ref{sec:chain-gateset}. The executable specification consists of \texttt{level\_rule.py}, \texttt{level\_compile.py} and \texttt{level\_table.py}. The generated \texttt{level\_one.table.json} contains all 400 universal row names with widths, coefficients and zero padding, the two additional request numbers, the layout constants and the complete literal instruction list in hexadecimal. We specify the table one column at a time. For $T(k)$ the function \texttt{column(k,col)} returns a finite dictionary of row and coefficient monomials for a four-site input column. Evaluation of the three scalar arguments is given in Section~\ref{sec:chain-selector}. A correction term is subtracted entrywise only in \eqref{eq:chain-family}.
+
+\subsubsection{Machine, fields and rows}\label{sec:chain-fields}
+
+Use the following positive-integer program indices. Count the low consecutive ones in $k$, add one to get $t$, and delete the ones and following zero. Read the rest, extended by high zeros, in instructions of $3+2t$ bits, least significant first. A three-bit opcode is followed by two $t$-bit jump targets. Both counters and the instruction address start at zero. Opcodes 1 and 2 increment the respective counter and jump to the first target. Opcodes 3 and 4 decrement the indicated counter and jump to the first target if nonzero, otherwise jump to the second. Everything else halts. Test whether a halt instruction is executed among the first $n$ instructions. An offset beyond the initial bit bound reads opcode zero. All jumps and the two counters are represented explicitly.
+
+For completeness these machines have undecidable blank-input halting. A finite tape computation can be represented by two stacks and a current symbol in the finite control. For a fixed alphabet use nonzero digits below a fixed base to encode a stack, top digit least significant and empty stack zero. Push multiplies by the base and adds the digit. Pop divides by the base, retaining the remainder in finite control, and returns the blank on empty. Each operation uses a finite number of registers with increment and conditional decrement. Multiplication by a fixed integer transfers one register into a blank scratch, adding the fixed number for each unit removed, then transfers back. Division transfers one quotient unit for each completed group, keeping the partial count in finite control. These procedures clear their scratch. A tape move pushes the written symbol to one side and pops the other.
+
+To implement any fixed finite list of registers with only two counters, keep $\prod_i p_i^{r_i}$ in the first and zero in the second, using distinct fixed primes. Initialize the product to one. Increment of $r_i$ is the fixed multiplication just described.
+
+For a zero/decrement test divide by $p_i$ into the second counter. If the remainder is zero, transfer the quotient back and take the nonzero branch. Otherwise reconstruct the original integer by fixed multiplication and adding the retained remainder and take the zero branch. All loops use finite control and the two counters. An unconditional jump can increment a chosen counter and then immediately undo that increment with a conditional decrement. Choose $t$ large enough for the finite instruction labels and encode the resulting list. This is an effective reduction of ordinary blank-input halting. Nothing in the local rule waits for an unbounded run.
+
+Set the base parameters as follows.
+\[
+ v=n+2^{20},\quad \ell=\lfloor\log_2 v\rfloor+1,\quad
+ m=2048\ell+16,\quad b=v^{2048},\quad q_n=16m .
+\]
+\paragraph{Order of parameter choices.}
+First bound the footprint by four groups, allow $D_*=100$ groups
+in the contraction estimate and set $r_*=1000$. Next take $s=101000$,
+so that $\lceil\log_3(3s+1)\rceil=12$ levels of concatenation suffice.
+The growing head counter is outside this count of exposed data qubits.
+During extraction its action is resolved on syndrome eigenspaces.
+During successful processing it is zero. Fix the polynomial exponent
+$c=128$, then $D=2048>10c+10$ and $n_0=2^{20}$. The resulting
+widths and instruction bounds determine the finite program below.
+
+Here $m$ is a field width local to Section~\ref{sec:chain-index}. The packets have length $N_c=7^{12}$ and distance $3^{12}>3s$. At level one $m=43024$, $q_1=688384$. Take physical basis indices $0=S$, $1=T$ and
+\[
+ 2+x+2^{q_1}(4M+\nu),\quad 0\le x<2^{q_1},\quad M=0,1,\quad
+ \nu=0,1,2,3\ \text{for }l,r,\mathrm{head}_0,\mathrm{head}_1.
+\]
+Thus the local dimension is \textbf{$2+2^{688387}$}. There is one mark bit besides the simulator register. Its equality to the search code is tested. In a list of simulator labels the leftmost word has the least significant bits. Table~\ref{tab:chain-bits} gives the complete partition of the $q_n$ bits of $x$, with offset zero at the least significant bit.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{0.14\linewidth}>{\RaggedRight\arraybackslash}p{0.12\linewidth}>{\RaggedRight\arraybackslash}p{0.66\linewidth}@{}}
+\toprule
+Offset & Width & Meaning\\
+\midrule
+$0$ & $m$ & $4c_x+e_L+2e_R$, with $c_x=0,1$ search blank or mark, \mbox{$c_x=k+1$ after selection}\\
+$m$ & $m$ & zero for continued search, $2k+\mathrm{halted}(k,n)$ after selection including selection now\\
+$2m$ & $m$ & ordinary or tail address, starting at 1\\
+$3m$ & 4 & tail, group-left claim, group-right claim, tape bit, in that order\\
+$3m+4$ & 3 & idle 0, chooser 1, acquisition head 2, trail 3, sweep head 4\\
+$3m+7$ & 9 & request number or chooser position\\
+$3m+16$ & 2 & zero-based group within the request\\
+$3m+18$ & 1 & parked factor\\
+$3m+19$ & $m-19$ & zero\\
+$4m$ & $m$ & transmitted context for request 2\\
+$5m$ & $4m$ & completed trail count or current sweep number\\
+$9m$ & $3m$ & head, with absent factors zero\\
+$12m$ & $4m$ & zero\\
+\bottomrule
+\end{tabular}
+\caption{Fields of a simulator site, in order of increasing bit offset.}\label{tab:chain-bits}
+\end{table}
+
+A zero requirement on inactive positions is a test on the coordinate subspace in the indicated layout. No live data value is inspected by a grammar condition. In frozen mode all bits from $2m$ up are zero. A tail has only its mode, context, address and tail bit. In ordinary mode guard slots have tape zero, an idle slot has zero bits from $3m+4$ up, and only a sweep head has the head factor. The two end bits forbid occupancy at their own sites. A pair forbids a right end on the left member and a left end on the right member. The other static and group comparisons are those in Section~\ref{sec:chain-levels}. In particular selection in search requires $k+1=n$ and a mark, and the site predicate enforces the prescribed halt decision. Group flags agree throughout an ordinary group. The last right claim is tested against the next tail indicator when the pair is present. The frozen predicate is evaluated before the operating address requirements.
+
+The procedures are numbered 1 for the packet, 2 for the supplied context, and \mbox{$3+100(u-1)+c'$} for universal color $c'$ at width $u$. The latter range from 3 through 402. The chooser goes from 1 to 402, irrespective of the number of zero entries. A zero entry runs a zero logical test with the same schedule. Table~\ref{tab:chain-colors} lists all nonzero universal colors. Diagonals are indicator projections. A movement row is a single direct sum of difference projections, with each undirected edge included once.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{0.125\linewidth}>{\RaggedRight\arraybackslash}p{0.125\linewidth}>{\RaggedRight\arraybackslash}p{0.67\linewidth}@{}}
+\toprule
+Width & Color & Test or changed sites within the window\\
+\midrule
+1 & 0 & complement of the site predicate\\
+1 & 1 & nonzero head at the first vertex after birth\\
+1 & 2 & answer bit 1 at the terminal vertex\\
+2 & 0 & forbidden pair of individually admissible sites\\
+3 & 0 & idle to chooser 1 at the middle site\\
+3 & 1, 2 & chooser $i$ to $i+1$, respectively $i$ even, odd\\
+3 & 3 & chooser to acquisition at its start\\
+3 & 4 & acquisition at its last position to the first sweep with zero head\\
+3 & 5, 6 & turn out of an odd, even sweep respectively\\
+4 & 0 & acquisition onto the next idle position, changing the middle pair\\
+4 & 1, 2 & left, right sweep step on the middle pair\\
+\bottomrule
+\end{tabular}
+\caption{Nonzero projector types. Colors are numbered separately for each width.}\label{tab:chain-colors}
+\end{table}
+
+All other colors are zero. At width three or four both exterior symbols and all incident site and pair conditions must pass on both configurations. No pair outside that window is inspected. At width one the two head tests at individually legal symbols apply without an exterior guard. In particular the terminal penalty is present on a clipped terminal head.
+
+\textbf{Verification of local matching.} For address $a$ and relative group $g$ put $z=gb+a-2$ and $d=ub-3$. An occupied procedure has $0\le z\le d$. A chooser has $a=2$, no transmitted parameter and relative group zero. An acquisition head has count zero. A nonhead has label $j$ between zero and the final pass $P$ inclusive, with $z=0$ forbidden for odd $j$ and $z=d$ forbidden for even $j$. A sweep head has $1\le j\le P$. In a continued pair the name and parameter agree and $z$ advances by one. A trail presents its own label at both faces. A sweep head presents $j-1$ ahead, $j$ behind, and an acquisition head presents zero on its left. Two adjacent heads cannot form a continued pair. Free adjacencies are exactly the two free edges of Section~\ref{sec:chain-grammar}. Thus for every legal continuation the adjacent face labels are forced. When an occupied type-2 start follows address 1 its parameter equals the forwarded context from that predecessor. This is checked also when the start is a nonhead. At a chooser exit the forward rule reads that predecessor and the inverse erases the unique validated value.
+
+Entrance and exit have disjoint endpoint kinds in their respective colors. Chooser parity fixes the unique adjacent partner. Acquisition annexes the idle site with the unique continued relative group, or reverses the unique last trail-head pair. Birth has a partner on the outgoing side precisely for the zero head. A sweep color specifies which of the two positions is the departure, and a trail at the other position must have count $j-1$ before or $j$ after. A turn color specifies the endpoint and the adjacent two pass numbers by parity. It is disabled at the wrong end, before pass 1 and after pass $P$. These are mutually inverse rules on each row. A movement is filtered by the same two endpoint predicates in either direction. The unchanged exterior is part of the matching key. It follows that each row has disjoint classical endpoint pairs, and that no legal move creates or deletes an incident violation. In particular, no spurious outgoing edge results from an illegal symbol outside a locally valid pair of changed~letters.
+
+The only non-permutation step is a paired Hadamard on head bits 0 and 3 at a turn. Its control, when present, is the untouched pass value. Strip that pair on the final side. The remaining partner function $f$ on basis labels is a classical involution, equal to the identity off the active subset. Let $e$ indicate the final side, $a_0$ activity, $h_0$ the required final-side Hadamard, and $d_0$ the diagonal answer. The function \texttt{program(n,name,param,X)} returns
+\[
+             16 f(X)+8d_0+4h_0+2e+a_0 .
+\]
+For a diagonal row the low bits other than $d_0$ vanish. The physical column has coefficient $1/2$ on an active diagonal and $-1/2$ on the permutation partner. When the pair applies, the latter is replaced by four terms of coefficient $-(-1)^{p\cdot q}/4$ between the two-bit strings $p,q$. These are exactly the matrix entries of the orthogonal difference projection because the two fibers are related by a unitary on the matched image, with the unmatched newborn complement tested separately. The low-bit tests implement precisely the table rows above. For width $u$ the physical table uses every offset with coefficient $1/(5-u)$.
+
+\subsubsection{Exact schedule and physical gates}\label{sec:chain-schedule}
+
+Let $q=q_{n+1}$, $M_0=2^{100}(v+1)^{144}$, $N_c=7^{12}$ and put
+\[
+ \begin{aligned}
+ C_{\rm tests}&=4\cdot12\cdot6\,qN_c+4b,\\
+ E&=4+8[C_{\rm tests}(2^{25}+3m)+4m+6],\\
+ P&=E+12+8[M_0 2^{48}+45M_0 2^{128}+2^{48}+1]+4.
+ \end{aligned}
+\]
+The head contains three ports 0, 1, 2, spectator 3, syndrome 4, pass 5, answer 6, copies 7, 8, the $m$-bit count beginning at 16 and temporary prefix bits beginning at $16+m$. Unused live head bits are passive and included in the zero birth test. Physical wire $3m+z$ is the tape bit at relative site $z$ when that slot has tape. No gate requests an exterior guard as data. Odd sweeps move left. The first four are empty. Table~\ref{tab:chain-passes} gives one gate slot. Omit absent operands. A tape exchange occurs at departure or, at the final position, at the turn. Head exchanges occur at the turn.
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}cl@{}}\toprule Pass & Action\\\midrule
+0 & Exchange the target with port 0.\\
+1 & Exchange the first control with port 1.\\
+2 & Exchange the second control with port 2.\\
+3 & Execute the gate at the turn. A Hadamard also acts on spectator 3.\\
+4 & Undo the second-control exchange.\\
+5 & Undo the first-control exchange.\\
+6 & Undo the target exchange.\\
+7 & Leave the slot idle.\\\bottomrule
+\end{tabular}\caption{Local pass numbers within an initialized gate slot.}\label{tab:chain-passes}
+\end{table}
+This proves by direct permutation of wires that each slot implements its gate on precisely the operands specified, with ports restored. On a successful initialized schedule the spectator factors out. Every head gate apart from the pair is a basis permutation. A failed logical branch bypasses the full eight-pass slot, including transfers.
+
+The first gate slot starts at sweep 5. The generator enumeration runs over four potential participants, $q$ packet bits, $N_c$ candidate blocks, six generators and twelve scales, the last index fastest. At scale $h=0,\ldots,11$ keep block numbers below $7^{11-h}$. Use the four nonzero triples with the selected coordinate 1 in natural order. Substitute digits $0,1,2$ at the $h$ inner levels, enumerating the low base-three digit first. These are precisely the weight-three logical representatives supported at triples 1, 2 and 3. The first three generators are $X$ and the last three $Z$. Start and end extraction with a Hadamard on the syndrome. For each position use a controlled $X$ from the syndrome, conjugating the target by Hadamards for $Z$. Each forward extraction occupies $2^{24}$ slots, sufficient since $2+12\cdot3^{11}<2^{24}$. The $4b$ work tests select the positions after $qN_c$ and before the last guard, one CNOT from the bit to the syndrome. Candidates outside the request or outside these lists are identities. During a partial target conjugation at most one additional column is exposed, included in the slack of Lemma~\ref{lem:chain-matching}.
+
+Between extraction and its exact reverse place $3m$ slots for the conditional increment. With $s_0$ the syndrome and count bits $c_i$ from low to high, form $s_{i+1}=s_i c_i$ into zeros for $i<m-1$. From high to low XOR $s_i$ into $c_i$ and erase $s_i$ for $i>0$ using the still unchanged lower bit. This is addition of the syndrome modulo $2^m$, with no wrap on initialized inputs by the bound below. The syndrome eigenprojectors commute. Therefore reversing the extraction restores its input on each joint eigenspace while keeping the increment. For the final zero test complement the count, prepare a prefix seed 1, form the $m$ successive ANDs, copy the last value and reverse the prefix computation and complements. For membership invert the copied answer. Otherwise copy to pass and make the two further copies. These operations fit the $4m+6$ slots in the formula.
+
+After four empty passes, at $E+5$ split copy 8 off on departure from $z=b-3$ and at $E+6$ split copy 7 off on departure from $z=0$. These directions always have a next position. A parked bit exists at that slot precisely when the completed count there (the head number minus one at a head) reaches the split pass. The head coordinate is absent after the split, including on the remainder of the same sweep. The forward rule transfers its value and sets the absent coordinate to zero. The reverse collects it and clears the parked coordinate. This is a bijection of the indicated fibers. Other sweeps through those slots carry the parked bits unchanged. The first processing slot starts at \textbf{$E+13$}, with local pass index $(j-E-13)\bmod8$. The final four sweeps are empty. In the membership test the entire processing portion is idle.
+
+For a logical request the first $uq$ virtual bits are the given packets in participant order. Bit $i\ge uq$ is assigned packet $q+i-uq$ of the first group, indexing packets from zero. Thus absent inputs in the four-site buffer and all scratch bits begin as encoded zeros. The first $M_0 2^{48}$ slots prepare these packets, skipping inputs. At a block of seven, start with $(x,0,0,0,0,0,0)$, put uniformly superposed bits $a,b,c$ at 1,2,3, fill 4,5,6 by XORs giving $x+a+c,x+b+c,x+a+b+c$, then apply the additions with (target,source) $(3,0),(0,1),(1,2),(2,0),(1,0)$. In order the resulting first four bits are $x+a,x+b,x+a+b,x+c$. This is the encoder in Section~\ref{sec:chain-gates}. Recursively use the first location of each subblock, top down. The padded schedule is 32 slots per candidate block per depth, $12N_c$ candidates, fitting $2^{48}$ slots. Decoding reverses the list.
+
+The next $45M_0$ logical gate indices each have $2^{128}$ physical slots. An $X$, CNOT or Hadamard uses the $N_c$ corresponding transversal positions. The all-ones word represents logical $X$. For a Toffoli use the order in Section~\ref{sec:chain-gates} with a Hadamard on its target before and after, fresh physical work beginning at
+\[
+    3m+(q+M_0)N_c+i\,(3\cdot101002 N_c)
+\]
+for logical index $i$. Prepare the three unencoded resource bits and their cubic phase by Hadamards and a Toffoli conjugated by Hadamards. Encode them and the $101001=s+1$ additional triples of zeros. Then use the three data-to-resource transversals, the copies in increasing order, and six correction slots of length $2^{108}$ alternating the two corrections in cyclic order. At one target column enumerate the controlling columns in lexicographic order, using three gates per physical cubic phase. There are at most $3N_c^3<2^{108}$ such gates per correction. The entire list fits the stated $2^{128}$. These precise gate lists have the intermediate privacy proved in Section~\ref{sec:chain-gates}. Finally reverse the encoder of the answer packet and CNOT its decoded bit to head bit 6. The answer packet need not be erased. Its partial decoding and this last copy have exactly the two orthogonal data branches of \eqref{eq:chain-readout}.
+
+\subsubsection{Coherent row measurement}\label{sec:chain-measurement}
+
+Table~\ref{tab:chain-blocks} fixes the $45M_0$ logical indices. Bits $0,\ldots,4q-1$ hold the input $X$, including zeros at missing sites. The next $4q$ hold $Y$, followed by answer, side, active and Hadamard flag. A call of length $3M_0$ evaluates the word program of Section~\ref{sec:chain-compiler} on $(n+1,\text{name},\text{parameter},X)$ in the first $M_0$ steps, XORs the selected output bits into their destination in the middle $M_0$ steps, then reverses the evaluation in the last $M_0$ steps. Idle positions in each block are identities. In particular a call is an XOR oracle on an arbitrary target value, with clean temporary registers returned. A row name 2 uses the comparison of the low context field to the parameter and has no active pairs. A name from 3 to 402 uses the corresponding row.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{0.265\linewidth}>{\RaggedRight\arraybackslash}p{0.67\linewidth}@{}}
+\toprule
+Block, starting at zero & Logical action\\
+\midrule
+0, 2, 12, 14 & XOR $h_0$ into flag\\
+1, 13 & strip or restore the Hadamard pair controlled by flag\\
+3 & XOR $d_0,e,a_0$ into answer, side, active\\
+4, 6, 8, 10 & XOR $f(X)$ into $Y$\\
+5, 9 & swap $X,Y$ controlled by side, bit by bit\\
+7 & Hadamard on side, XOR active AND side into answer, Hadamard on side\\
+11 & XOR $e,a_0$ into side and active\\
+\bottomrule
+\end{tabular}
+\caption{Action by block index in a coherent measurement. Run blocks in index order.}\label{tab:chain-blocks}
+\end{table}
+
+For block 1 the operand and spectator are at the two fixed offsets $q+9m_{n+1}$ and $q+9m_{n+1}+3$, where $m_{n+1}$ is the upper field width. Only the center of a width-three turn has a Hadamard. Apply $H$ on the operand and the controlled swap twice in that order. For control zero the product is $H^2=1$. For control one it is $H\otimes H$. Each controlled swap of $r,t$ uses CNOT $r\to t$, Toffoli with controls flag and $t$ targeting $r$, and the same CNOT. Indeed the middle bit added to $r$ is the controlled difference of the original two bits. Block 13 reverses block 1. Neither the active-H condition nor the tested pass control depends on the two transformed wires. Hence blocks 2 and 14 erase the respective flags even on superpositions of transformed values.
+
+On an active pair the reversible transformation in blocks 4--6 takes $(X,0,e)$ to the start-side label and the side bit with $Y=0$. On side zero the two evaluations cancel. On side one the swap leaves $f(X)$ in the input, and the last evaluation cancels the old $X$ by involutivity. On an inactive string the input stays fixed. Consequently blocks 8--10 invert this transformation even after the side qubit has been used coherently. In the aligned coordinates the minus line on a matched pair is the one-dimensional minus space of the side bit tensored with the common payload. Block 7 computes its projector outcome because $H|-\rangle=|1\rangle$ and $H|+\rangle=|0\rangle$. It is identity when inactive. The active and side records can then be erased by block 11, since each recovered label has the recorded values. Diagonal rows have already copied the diagonal bit and used no active branch. This gives exactly $(1-A)\psi\otimes|0\rangle+A\psi\otimes|1\rangle$, with every temporary logical register clean and the fixed injection residuals of Section~\ref{sec:chain-gates}. No pair name, input or side is left in the answer. In particular the whole projector and its complementary eigenspace are both preserved. On invalid participating packets the initial count prevents execution of all these blocks.
+
+\subsubsection{The instruction list and its self-reference}\label{sec:chain-compiler}
+
+The program can answer a gate query about its own instructions. In the indexed table, extend the array \texttt{program.words\_hex} by zeros to $2^{16}$ words and denote it by $P_{\rm code}$. Each entry is an unsigned integer with, from low to high, opcode (4), destination (16), sources $a,b$ (16 each), literal (192). The array has \textbf{12\,757} occupied instruction positions including the stop. The compiler allocates \textbf{5\,826} registers, with call depth \textbf{11}.
+
+At a query level $r$, put $W=256m_r$ with $m_r$ its own field width. Register 0 is the 16-bit program counter in a word, 1 is an unchanged zero, 2 the result, and 3 through 6 hold the arguments. All registers start zero except for those arguments. At entry the counter is zero. The arithmetic is modulo $2^W$. An executed opcode 0 stops at its own counter. Opcodes 1 through 9 write a word and advance the counter. In order they write the literal, $a$ XOR $b$, $a$ AND $b$, $a+b$, $a-b$, $2a$, $\lfloor a/2\rfloor$, the top bit of $a$, and $P_{\rm code}[a\bmod2^{16}]$, using register values for the sources. Opcode 10 jumps to the literal if $a=0$ and advances otherwise. Opcode 11 jumps to the low 16 bits of $a$. Unused words are stops.
+
+We give the correctness argument for the concrete compiler to specify the relationship between this array and the rule. The source contains ordinary nonrecursive functions on nonnegative integers. The sole external primitive is \texttt{rom}. Compile the entry first and the remaining functions in source order, allocating one disjoint frame for each, then fresh result registers for expressions. The compiler rejects a cycle in the source call graph and checks word, literal and register bounds. Its only source statements are assignments, returns, conditional branches and while loops. A call evaluates all arguments, copies them to the callee frame, writes the address following the jump into its return register, jumps unconditionally via the zero register and copies out the result on return. No still-active frame can be reused since the call graph is acyclic. A return writes the result and jumps through that register, or stops at top level. Conditional branches skip the indicated body by opcode 10. The back edge of a loop jumps to reevaluation of its test. Hence induction on the executed statements gives the source control flow provided the arithmetic expressions are represented correctly.
+
+Here is that expression induction. Literal, XOR, AND and the arithmetic operations with a direct opcode are immediate from the instruction definitions. Copy is XOR with register 1. Equality tests zero of XOR. Ordered comparisons test the top bit of a difference, reversing operands or complementing for the other orders. All ordered operands lie below $2^{W-1}$ as proved below. Boolean operations short circuit and return zero or one in the predicates used by the source. A shift first copies its operands and repeats a single-bit shift while decreasing the copied count to zero.
+
+A product starts with accumulator zero and doubles the first operand and halves the second at each step, adding the current first operand just when the second is odd. The sum of the accumulator and the product of the two current operands is invariant modulo $2^W$.
+
+For division start with remainder equal to the dividend, quotient zero, shifted divisor equal to the positive divisor and bit one. Double divisor and bit until the divisor exceeds the remainder. In decreasing powers, subtract the shifted divisor and add the corresponding bit to the quotient whenever possible, halving both trial values after each decision. Remainder plus quotient times the original divisor is invariant. The remainder is below the previous trial value at every descent and below the original divisor at the end. No zero divisor is used. These rules prove the compiler correct by structural induction.
+
+The register reserved for a named local is assigned on every path before the value is used. In particular a choice of inactive branch does not supply stale operands to a subsequent call.
+
+\textbf{Reversible implementation of the instructions.} In the verifier at level $n$ set $r=n+1$, $W=256m_r$ and $T=(v+1)^{128}$. Starting at logical wire $16q+512$ reserve $2^{16}$ words for the registers. Load the four argument words in $4W$ positions by literal X gates and CNOTs from the input. Then make $T$ sweeps of the $2^{16}$ instruction positions in increasing order. For each visit use $2^{30}W$ gate positions and the same number of \textbf{fresh} scratch bits in the history space after the registers. At a position $j$ evaluate the update with enable equal to the predicate that the current counter is $j$. A forward jump can execute further instructions on the same sweep. Every sweep before halting executes at least one instruction, because either the current position is reached unchanged or an instruction was already executed. A stop cannot change the registers in any later visit. Thus $T$ sweeps suffice for any computation of at most $T$ instructions.
+
+For precise indexing, in one visit denote the scratch origin by $s_0$, the enable location by $s_0+16$, the candidate result by $z=s_0+32$, the carry array by $z+W$, the zero-test array by $z+2W+1$ and the next-counter word by $z+3W+2$. The equality circuit starts a fresh prefix at one. For comparison with a one bit XOR the preceding prefix AND input bit into the next prefix. For a zero bit first XOR the preceding prefix as well. This constructs the prefix-match indicators by induction. Allocate in order 64 positions to counter equality, $8W$ to the candidate word, $2W+2$ to the optional branch zero test, $512\cdot 2^{16}$ to literal lookup, 32 to the counter candidate, $3W$ to the data exchange and 48 to the counter exchange. Pad the rest with identities. These sizes and the equality work at $z+4W+2+32j'$ for literal address $j'$ lie inside the visit for $W\ge256$.
+
+The candidate arithmetic uses bitwise copies, XOR and AND and the standard least-significant-first carry or borrow recursion. Explicitly if the input bits are $a,b$ and the incoming bit is $c$, the output digit is $a\oplus b\oplus c$. The new addition carry is $ab\oplus ac\oplus bc$ and the subtraction borrow is this expression XOR $b\oplus c$. The formulas follow by counting the ones for addition, and testing $a<b+c$ for subtraction. Repeated Toffoli controls reduce to one CNOT. The branch candidate is $j+1$ XOR the zero-test bit times the bitwise difference $(j+1)\mathbin{\rm XOR}\mathrm{literal}$, or the return address for opcode 11. Controlled exchanges install the result for a writing opcode and the next counter for every non-stop opcode, only when enabled. All temporary bits, including displaced old register values, remain in the visit's history until the inverse list is executed. Reading the result by XOR and reversing the list therefore cleans the entire history, including on a superposition of arguments.
+
+\textbf{Fixed point.} In the lookup part, allocate one distinct block per address $j'$. Compute equality of the source's low 16 bits to $j'$ in its private prefix cells. For each set bit of the \textbf{literal} word $P_{\rm code}[j']$, CNOT the indicator to that bit of the zero result. Exactly one indicator is one. The result is opcode 9, with no oracle wire. To determine a single gate in this array use division and remainder to obtain the visit number, instruction position, offset and, for a lookup, literal address and bit. This is the function \texttt{cpu} in the source. It uses just the primitive \texttt{rom} on the current instruction position and, where needed, the literal address. The compiler translates that primitive into the fixed opcode 9 \textbf{without consulting the contents of the array being compiled}.
+
+Thus compiling the finite source gives a finite array $P_{\rm code}$ independently of any oracle values. Supply that same array as the literal data for the preceding equality circuits and as the external lookup of the first column generator. By the compiler induction and the visit calculation, the circuit evaluates the very source with that array as its lookup. Its row query one level higher consequently describes the same prescription there. This argument proves an identity of finite algorithms. It does not require testing the behavior of an infinite sequence of programs, invoking an unbounded interpreter, or rendering the circuit whose gate is being queried.
+
+\subsubsection{Bounds and termination}\label{sec:chain-bounds}
+
+We supply size slack explicitly, including the effect of a query on malformed labels. For $v\ge 2^{20}$, $m\le v$, $2^{16} b<2^m$, $W_n=256m\le v^2$, and $m_{n+1}\le2m$. These follow at powers of two from $2048\ell+16\le2^{\ell-1}$ for $\ell\ge21$, and throughout each intervening interval by monotonicity. Also $M_0\le v^{150}$, since $(1+1/v)^{144}<2$ and $2^{101}\le v^6$. The register array and all its fresh histories, and the time for loading and the sweeps, fit within $M_0$ each. Indeed
+\[
+ 16q+512+2^{16}W+4W+2^{46}W(v+1)^{128}<2^{100}(v+1)^{144}.
+\]
+All logical wire indices are therefore below $M_0$. The first group's required tape length is bounded by
+\[
+ (q+M_0)N_c+45 M_0\cdot 3\cdot101002\,N_c
+             <2^{61} M_0 < b-2 ,
+\]
+and every other group uses just its initial packets plus work. The count is at most $C_{\rm tests}\le5b<2^m$. Substitution in the formula for $P$ gives $P<b^2$ using $3m+2^{25}<v^3$, $2^{128}<v^7$ and $M_0\le v^{150}$. A path has at most $(P+2)4b+402$ vertices, and a whole chooser tree has size below $b^4$ even with 402 such branches. Head bits through $16+2m$ and all the addresses and pass counts fit the stated fields. Thus the only time cost linear in the gigantic tape is a prescribed sequence of visits indexed arithmetically.
+
+Here are bounds for computing \textbf{one} descriptor at level $r$, with $v_r=r+2^{20}$ and $m_r$ as above. The four-site integer, the shifted output and all extracted labels have at most $64m_r+5$ bits. On a grammar failure the rule returns before using an invalid operand as a circuit index. The halt simulation is called only for $1\le k<r$. Its address can be formed from at most the bit length of $k$ plus one target bits. It tests a shift beyond the field bound before reading an instruction. An arbitrary trial head, context parameter or counter is used only by extraction, comparisons and reversible elementary updates. It never specifies a loop length in the scheduler.
+
+In a valid request $P<b^2$, wire addresses fit $4m_r$ bits, a gate word uses $12m_r+3$ bits, and the largest final squaring in the power routine for $b$ is $v_r^{4096}<2^{2m_r}$. All other powers there have exponents at most 288 on $v_r+1$, or 16 on the fixed small coding bases apart from the harmless final square. The padded arrays, even with a scratch offset and a visit stride, satisfy the preceding wire bounds. There is no shift by a full input label. Field shifts are bounded by $64m_r+5$, the CPU bit shifts by at most twice the next word width plus fixed constants, and other shifts by the indicated fixed sizes or guarded machine offsets.
+
+Natural operands and encoded results throughout the rule therefore use fewer than $128m_r$ bits. A comparison difference is interpreted by its sign. The compiler's internal doubled divisor and last shifted multiplicand have room in $W_r=256m_r$ bits. The latter can also be read modulo $2^{W_r}$ by the product invariant. Bit extraction at a large index is implemented by shifting, never by allocating an integer with that index as its value in bits. These estimates ensure the top-bit comparison test on the source operands is valid. A negative temporary formed one step past the end of an unused carry index is discarded before it is read.
+
+For a direct time bound, the source call graph has depth 11. At each activation there are fewer than $2^{16}$ source operations and call sites before repeating loops, as also bounded by the compiled list length. The only explicit loops within a frame are bit-length counting, repeated squaring, decoding a unary prefix, the bounded simulation, at most four positions of a window and the at most eleven inner code digits. There are at most two sequential loops in any frame. Even allowing $(4v_r)^2$ for their repetitions \textbf{at every call depth}, the number of primitive expression and control visits is at most $(2^{16}(4v_r)^2)^{12}$. A shift, multiplication or division lowers to at most $2^{12}(1+W_r)^2$ word instructions by the single-bit loops above, including the case of a shift by the next CPU width. The product is below $v_r^{128}$ already at $v_r=2^{20}$ and thereafter by $W_r\le v_r^2$. The sweep cap used by its parent is exactly $v_r^{128}$. This bound counts opcode 9 as one word instruction. The entire cost of its physical table scan has separately been included in the visit width and the space inequality. This order of estimates avoids a time bound depending on the execution of the next-level program. In particular $D=2048>10c+10$ with $c=128$.
+
+The individual columns are therefore computable for every input. The physical dimension, word source, code, register file and number of colors are independent of $k$. The only dependence of the bare table on $k$ is through the scalar parameters of the selector. The higher-level tables occur as outcomes of procedures and add no physical terms.
+
+\subsection{Decomposition on intervals}\label{sec:chain-pieces}
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Decomposition of a clock interval]\label{lem:chain-decomposition}
+Fix the end tests and the static labels of a legal component. After
+separating the permanently occupied pieces and the improper
+initialization sectors, the available complete groups form an interval.
+In decoded coordinates the proper paths have the Laplacian of
+Lemma~\ref{lem:chain-clock}. On valid packets their terminal projectors
+give exactly the tests of the next chain on that interval. Invalid
+available packets and improper births cost at least an inverse
+polynomial in the maximum tree size.
+\end{lemma}
+\begin{proof}
+We spell out the distinction between a cut path and an idle site. First prescribe the contexts on an interval, imposing their one-site tests. A wrong context costs at least one, as does any static or path violation. They are invariant: no guarded move can create or remove such a violation. In a legal component hold all static labels fixed. At an artificial end the outermost site cannot change its clock symbol, since a move there has a missing guard. For the movement analysis treat it as fixed. This has no effect on a complete group at the end whose guard slot is idle. Only the core from 2 to $b-1$ has to be traversed by a one-group~path.
+
+On a full request after birth, undo the circuit prefix at its head time, including the permutation of the registers. On a closed path of moves past a given time this change of coordinates is consistent: the request graph is a tree and simultaneous active circuits have disjoint footprints. In these coordinates the kinetic terms are ordinary edge Laplacians tensored with identity. At birth the proper zero component joins the acquisition path. Its complement cannot retract through birth, has a unit penalty at the initial vertex, and is invariant under the terminal test by Section~\ref{sec:chain-gateset}. It has energy at least $1/\operatorname{poly}(T)$ where $T$ is the size bound for a chooser tree with all its paths. Indeed along a path of at most $T$ vertices each vector is its initial value plus at most $T$ successive differences, so the sum of squared norms is bounded by $2T^2$ times the initial squared norm plus the edge form with the same polynomial factor. Dropping the nonnegative terminal term suffices. This path occupies its entire footprint permanently. No other path can use the occupied sites. This argument applies to an unavailable initialization complement at a reachable birth on a truncated path too.
+
+Here and below a pass label indicates how many sweeps have passed a particular site. It specifies the head's available motion even if the whole request is not present. The following list describes the possibilities at fixed ends of portions of the line.
+
+\begin{enumerate}
+\item With a true start and a movable acquisition head, the prefix can retract all the way to the chooser unless it meets a fixed site. In its outward motion it can go up to an obstruction. If the far turn cannot be made, it remains an acquisition attempt. If both endpoints and their required guards are available, it can execute the ordinary full path. Overlaps with other \textbf{movable} acquisition attempts merely require their retraction first.
+\item If the start side is cut through a trail, a movable acquisition head has a minimum nonempty prefix on the visible portion. It can grow and shrink down to that minimum. Even if it reaches the far turn it cannot get back past the cut for the next turn. Its entire accessible continuation is data-free. A fixed head or a headless trail extending through a boundary has no move at that boundary.
+\item A head in full sweeps on a truncated occupied interval can move only between the fixed obstructions. Without both turns it can turn at most once. If connected back to acquisition it is case 1 or 2, before any access to tape. Otherwise every site of this fragment stays occupied. The fragment can meet at most one of birth and terminal test, since those are separated by complete traversals in both directions. Headless pieces of this kind are stationary. Retain the diagonal endpoint test at a fixed head.
+\end{enumerate}
+
+To verify exhaustiveness, follow the relative positions from either side of an occupied string. Away from the acquisition head the neighbor in the string is mandatory until the named endpoint or the cut. There can be at most one head by the side rule for domains. With no head a move could only enter from a missing or fixed site, which is impossible. With a head the only possibilities are one step in either direction of its path, or the stated turn at its own endpoint. A sweep cannot stop and release a prefix at an interior position. These arguments also apply between permanently frozen grammatical violations, with the fixed boundary labels kept. Treat every site where the static fields forbid clock occupancy, including a claimed end, as a fixed vacancy if idle and a frozen violation otherwise. A fixed wrong symbol whose validity is required as a control can additionally disable changes of its immediate neighbor. This just shortens the movable portion. In a fully occupied, uncut sweep all internal steps and both turns are available independently of outside mobile requests: at the two extremities the outside pairs are free adjacencies before and after the step. An alleged broken active path cannot invoke a new turn at the break.
+
+In case 3 undo the gates along the accessible subpath starting at any one vertex. It becomes a free path with at most one endpoint projection in a fixed basis. Splitting by that projection and using the path estimate gives inverse gap polynomial in $T$ above its kernel. No assumption about a successfully prepared circuit at a cut is used. Permanently occupied parts cannot share a tape qubit with a complete request. Minimum footprints in case 2 and fixed occupied strings present static obstructions. After removing forbidden options all remaining mutable prefixes, choosers and full paths are precisely monotone trees of the kind in Lemma~\ref{lem:chain-clock}. The proper birth imposes no multiplicity factor in the decoded coordinates. The special minimum-prefix variable can use its minimum as root. Its available data-free turn, if present, is just a further branch. A fixed piece with no head contributes only the free registers on it or its indicated diagonal test.
+
+In a legal interval the only unremovable incomplete pieces come from the two ends. More explicitly an incomplete piece on the left covers a prefix of the visible part of its own request, starting at the left cut, and on the right it covers a suffix of the line starting at its named origin, possibly only part of a group. For the left piece one uses its minimum footprint if it can retract. With no cut through a request, a full active path in the proper birth component can always retract to idle. Therefore the complete ordinary groups with all their core positions available after retraction form a consecutive interval.
+
+A group missing an exterior guard slot is not complete: its first or last core position cannot perform the needed guarded step. A group with a permanently occupied core position is also unavailable. Every request on a consecutive set of available groups can run once overlapping mobile requests are retracted. The internal boundary slots used by that request are available because no permanent piece can occur strictly between two available groups. A piece ending just on an outside guard does not obstruct a free adjacency there. Incomplete attempts on the remaining groups never reach tape processing. The number of omitted groups at either end is bounded by an absolute constant since $u\le4$.
+
+There is no omission at a true end except the specified tail, when its side has no artificial cut within this constant number of groups. Indeed the end slot must be idle, so there is no incident string extending outside. At a true left edge every occupied string must start with a legal origin, and at the right it must end with a free right edge. An attempt to pass a last full group can advance at most to its penultimate slot if the last guard is the physical end. This attempted prefix can always retract. Before a tail, the same reasoning uses the first mandatory idle tail site.
+
+It follows that on the remaining tape registers, in decoded coordinates, the only nonkinetic operations of the complete requests are
+\[
+  1_{\{x_i=e\}}\otimes A_e^{\rm tape}.
+\]
+A packet-space test gives the projection onto the invalid space. An ordinary test acts by the encoded projector on valid participating packets, and by zero if any is invalid. All preserve every packet-validity projection. By \eqref{eq:chain-clock} a sector with an invalid available packet costs at least $1/\operatorname{poly}(T)$. On all valid packets the logical sum in \eqref{eq:chain-clock} is \textbf{exactly} the next level's Hamiltonian on the available interval, including all and only its fitting tests and the prescribed context tests. The left claim can be true only at its first group, the right claim only at its last. A claim at an artificial end may take either permitted value depending on the static sector. On a true end with room, the correct claim is forced. This is the reason for performing the end test as a unary verification of a context, rather than enabling a quantum gate when a neighboring request happens to be absent.
+
+The construction has not scaled the next Hamiltonian by a formal perturbation series. Its common kernel lifts to the uniform clock vector tensored, in decoded coordinates, with that kernel. Extra cut factors are as above. The lower form comparison \eqref{eq:chain-clock} and the upper terminal-frequency bound both hold on this same space.
+\end{proof}

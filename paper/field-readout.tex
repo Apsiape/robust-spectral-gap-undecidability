@@ -1,0 +1,129 @@
+\section{Reading the halting set from the gap}\label{sec:field-readout}
+
+The sign of a difference of two specified energies will decide the
+promise. Controlling this difference requires both the sign estimate on
+each sheet and convergence at fixed spatial addresses. We establish
+these facts before taking the limit in the size of the cube.
+
+\subsection{The limiting difference of the two energies}\label{sec:field-branches}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Diagonal spectrum to a vanishing error]\label{lem:field-diagonal}
+In the exact low block omit only the terms of order $n\ge M/100$, using the same cutoff in all label vectors. The remaining matrix is diagonal. For every choice of the other labels in sector 0 a change of one sign from negative to positive increases its diagonal energy by an amount in
+\begin{equation}\label{eq:field-flip}
+                          [t^{1.1k},\,t^{0.9k}].
+\end{equation}
+The norm omitted is $o(1)$ uniformly, with a bound independent of the number of labels.
+
+\end{lemma}
+\begin{proof}
+The norm assertion is Lemma~\ref{lem:field-block}. Every retained term is diagonal by Lemma~\ref{lem:field-kernels}. If changing the sign affects a term, its patch contains both front charges on that sheet. A rear pair cannot be in a retained patch. At each order the number of possible initial anchors for this one pair is at most $B(1+n)^3$. Therefore the sum of norms of the affecting words of orders above $D_*k$ is at most
+\[
+        B\delta\sum_{n\ge D_*k}(1+n)^3 t^{0.08n}< t^{4k}.
+\]
+For the inequality use $(1+n)^3\le 8^n$, $8t^{0.08}<t^{0.07}$ and $D_*=1000$. The successful preflight bound gives $D_*k<M/100$. All lower orders are localized as at the start of Section~\ref{sec:field-exchange} and see no other marked sheet. They give a difference equal to twice the chosen single-sign coefficient plus or minus twice the product coefficient. Lemma~\ref{lem:field-exchange} bounds this between $4t^{1.1k}-2t^{1.8k}$ and $t^{0.9k}/5+2t^{1.8k}$. Adding either sign of the upper-order error of at most $2t^{4k}$ proves \eqref{eq:field-flip}. In particular the all-negative assignment minimizes the diagonal sector 0 energy, independently of the field.
+\end{proof}
+
+Let $E^{(0)}_M$ be that all-negative diagonal entry and $E^{(1)}_M$ the unique sector 1 entry, at the common cutoff. At complex parameters take these same \emph{specified entries}. Put $f_M=E^{(0)}_M-E^{(1)}_M$. Any common scalar cancels.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Anchored convergence]\label{lem:field-limit}
+For every single fixed assignment allowed in Lemma~\ref{lem:field-block}, $f_M$ converges uniformly on the closed parameter disks there to a function $f$, holomorphic in their interiors. The absolute series for the difference has uniform bound $2\delta$. The statement gives no uniform time by which a fixed front neighborhood settles.
+
+\end{lemma}
+\begin{proof}
+Write $d_{M,n}$ for the difference from words of order $n$, taken as zero at and above the cutoff. A good word is scalar on the whole kernel including both pairing sectors, so it cancels exactly. The full exceptional estimate gives, also for the sum of absolute coefficient majorants,
+\[
+        \sum_{n\ge l}\sup_{|u|\le8,\ |\nu|\le \nu_0}|d_{M,n}|
+                      \le 2\delta\, t^{0.08l}\quad(l\ge1).
+\]
+Here each supremum can be taken separately because the proof of Lemma~\ref{lem:field-block} sums absolute monomials at the disk radii before applying the norm. In particular the bound is independent of how many stations are currently active.
+
+Fix $n$. For $M>100n$ all order-$n$ differences have an anchor in the union of the radius-$4096(1+n)$ boxes about zero and the \emph{possible} front positions with $k_i\le n+4096$. There are finitely many such positions, each a fixed integer regardless of its actual emission. Include all of them, even a job which will always overflow. Enlarge this finite union by $8192(1+n)$ in every coordinate. All elementary boxes of a contributing history, all their touching projectors, and every enlarged rectangle used by the tests of its subhistories lie in the enlargement. This follows from connectedness and span in Lemma~\ref{lem:field-geometry}, since a subhistory's anchors form a subset of the final anchors. A check cannot be introduced by repeated bare commutation. Keep the physical clipping at the anchored lower faces. Upper physical faces eventually miss this entire finite union.
+
+By Lemma~\ref{lem:field-stationary} each control, price, guard and projection in these boxes settles. In particular the type multiplicity $d_v$ is constant once all translates that can reach $v$ are decided. The occupied fault parity of a nonhalting attempt need not settle on its distant face. It never enters the fixed list of sign reads. Lemma~\ref{lem:field-kernels} removes the other possible dependence on that fault, namely the relative phase of the traced printer state. Each fixed station in the list is eventually always present or always absent. Moreover every perturbation letter there is exactly the same physical matrix on all sufficiently large cubes, since its translate has the same anchor. This is where using one field on corner-fixed open cubes is required.
+
+For precision about the coefficient construction, truncate the graded algebra after degree $n$. At most $1+\lceil\log_2(n+1)\rceil$ elimination stages can contribute by Lemma~\ref{lem:field-nonlinear}. Each linear chain has at most $n$ added positive orders, each Lie series has at most $n$ positive-order brackets, and there are finitely many elementary species and anchors in the enlarged set. A history contributing to the final difference and every ancestor of it can be built with precisely those letters. The choice to retain a bracket, the two outer assignments, the numerical denominators, the decision to omit disjoint brackets and the undivided difference in Lemma~\ref{lem:field-linear} depend on no other data. The slab restriction was never an algebraic decision. Hence the list of candidate operator polynomials is eventually identical, by induction from the split letters through these finite operations. No test of global consistency of a partial syndrome is needed. Its local projector product can be kept even when the operator is zero.
+
+Finally the two compressed expectations are given by the local potential sum of Lemma~\ref{lem:field-kernels}. In a box touching the binary-field junction use the respective fixed bit values. A pair in sector 0 has the prescribed negative signs, and in sector 1 the positive signs. A single charge has the same reduced tensor on both sides. All these inputs to the finite sum have settled. Thus $d_{M,n}$ eventually equals a particular polynomial $d_n$ on the entire parameter disk. For any tolerance choose $l$ so that $4\delta t^{0.08l}$ is below it and then take $M$ past the finitely many thresholds for $n<l$. The tail estimate passes to $d_n$ by finite partial sums. This proves uniform convergence to $\sum_n d_n$ and the claimed absolute bound. Integrating the convergent polynomial series on interior polydisk contours gives the Cauchy formula for its limit, hence holomorphy.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[The clean value]\label{lem:field-clean}
+With $b_\ell$ the halting bit for the optional machine at $\ell$, there are uniformly computable positive numbers $\delta_k$ such that
+\begin{equation}\label{eq:field-clean}
+ \begin{split}
+    f(0,\nu)&=\nu-\sum_{\ell\ge32}(m_{2^\ell}+b_\ell)\delta_{2^\ell},
+          \qquad b_\ell={\bf1}\{\text{machine }\ell-32\text{ halts}\},\\
+    2t^{1.1k}&\le\delta_k\le2t^{0.9k}.
+ \end{split}
+\end{equation}
+Its zero as a function of $\nu$ is noncomputable.
+
+\end{lemma}
+\begin{proof}
+On the ideal word $F$ is the sector 0 indicator. At $u=0$ the transmissions commute with every check except carrier occupations and preserve the pairing sector, flat gradients, gauge invariance and printed data. One may split $F$ on its touching checks as before. Since it commutes with them it has only equal assignments. Restricted to a sector with the other reference checks satisfied, this splitting only resolves number projectors and contains no operation on a remote charge. On these sectors each physical bond in the potential basis flips its two carrier bits, with the two potential characters canceling the change of the carrier basis. At an end the new carrier character cancels the conjugation character of the charge matrix. Thus the end flips its carrier and applies the indicated $X$ or $Z$ on that charge index, with the physical coupling sign. These statements follow at each fixed potential assignment and hence after the invariant sum.
+
+Fix the rear Bell line in a matched sheet. For a carrier word let $p_X,p_Z$ be its total parities. Applying $X^{p_X}Z^{p_Z}$ at the first front charge to the original front Bell vector gives a tensor whose extra character cancels those carrier parities. The front representation has each character once, so this is the unique normalized line with those parities and the specified rear character. The same description holds in the unmatched pairing sector with the original positive-positive line and a separate invariant rear pair. Keep the displayed order of the two Pauli matrices when computing overlaps. It fixes the phases even when successive end matrices anticommute. The vacuum branch on an uncharged sheet has both parities even and is identical in both pairing sectors. Inactive carriers and printer states do not change.
+
+More explicitly the invariant subspace so obtained for each choice of labels is a tensor product of the allowed carrier word spaces, with the pairing sector fixed. On it $H_0$ is the sum of the occupation counts and $T$ the sum of the just described sheet matrices. The common empty word is its simple bare ground. The split clean letters, including the check projectors in the $F$ split, preserve these subspaces, as do products, sums and all generators. The conjugated low line in each one therefore gives the ordinary simple-eigenvalue series at the empty word. Uniqueness follows order by order by solving the nonempty coordinates against their positive occupation counts with vacuum amplitude fixed equal to one. Since the Hamiltonian on that subspace is a sum on distinct factors plus the sector-dependent scalar, the tensor product of the individual formal eigenvectors solves its eigenvalue equation with the sum of the individual eigenvalues. This proves additivity coefficientwise, including absence of mixed $\nu$ terms. It also identifies the branch selected by the block construction without requiring a gap between different label lines.
+
+Define $\delta_k$ to be the continued positive-positive energy minus the negative-negative energy of the front row with marks $0,k$ as the upper end of the row goes to infinity. Only the difference is taken to the limit. For any fixed order $m$ the difference involves just connected histories meeting both marks. For clean transmissions the active bonds and ends lie on this one row, and intersect consecutively, so a row through $k+2m+10$ gives the same coefficient as every longer row. Equivalently, terms supported on disjoint carrier factors commute and separated vacuum contributions cancel in the logarithm.
+
+One can realize this calculation in a cube with a single prescribed front pair and distant rear pair, without printers, using just the corresponding fixed representation and pin declarations. Its reference bound has $g\ge1/32$ and the same or smaller incidence counts. Take the side and distance from the binary-field junction larger than $1000(k+m+100)$ for the coefficient at order $m$. By the one-region bound, applied to letters within distance $2m+10$ of the row segment, the degree-$m$ difference is bounded by $2(C_3t)^m$ (use the difference of the two expectations of exceptional words). Consequently the infinite-row difference exists coefficientwise with absolute tail bounded by
+\[
+                    \frac{2(C_3t)^{m_0+1}}{1-C_3t}
+\]
+after degree $m_0$. The estimate also holds for the stabilized coefficients of each actual station. To compute them, form the finite carrier matrices above and let $A$ be their signed transmission matrix with $t$ removed, $D$ the number diagonal and $e$ the empty vector. With $v_0=e$, $\langle e,v_j\rangle=0$ for $j>0$, compute
+\[
+  E_j=\langle e,A v_{j-1}\rangle,\qquad
+  v_j=(D|_{e^\perp})^{-1}(I-ee^*)\!
+             \left(\sum_{l=1}^j E_l v_{j-l}-A v_{j-1}\right).
+\]
+These finite arithmetic operations and the explicit tail yield a uniform algorithm for $\delta_k$. Lemma~\ref{lem:field-diagonal} applied successively to both signs on a fixed present clean station gives its two bounds after passing to the limit. There is at least one ordinary station of every listed length.
+
+At each fixed degree only finitely many lengths contribute by Lemma~\ref{lem:field-geometry}. The clean tensor argument and Lemma~\ref{lem:field-limit} give the coefficient of the sector price and the negative sum of the present positive-minus-negative differences. Interchange of the sums over lengths and degrees follows from the absolute exceptional bound. On the clean line each contributing connected transmission history belongs to one row, with the corner contributing separately. Alternatively the single-row majorant starts at degree at least $k$ by Lemma~\ref{lem:field-character}, and $\sum_k (t^{-0.75k}+1)\sum_{m\ge k}2(C_3t)^m$ converges. This proves \eqref{eq:field-clean}.
+
+The ordinary contribution has computable tail at most $2\sum_{k\ge K}t^{0.15k}$ even summing over all integer lengths. The optional tail strictly after $k$ is at most $2t^{1.8k}/(1-t^{0.9})<\delta_k/4$. Given a computable zero, subtract the ordinary sum and already decoded optional contributions. The remaining quantity is at most $\delta_k/4$ if the current bit is zero and at least $\delta_k$ if it is one. Approximating it and $\delta_k/2$ until separated decides that bit. Induction would decide the enumeration in Lemma~\ref{lem:field-program}, which is impossible.
+\end{proof}
+
+\subsection{Filling a spectral interval without independence}\label{sec:field-dense}
+
+For any fixed real query with $f>0$ the unique sector 1 label is lower by a uniformly positive difference for all sufficiently large $M$. The positive complementary gap of Section~\ref{sec:field-closure} and the $o(1)$ norm error, by min--max with multiplicity, give an eventually simple ground and a positive gap.
+
+For $f<0$ start at the all-negative vector in sector 0. It is the minimum of that diagonal block by \eqref{eq:field-flip}. The following elementary covering argument handles interactions among the signs. Work with one sign per ordinary station, leaving all other signs negative. For each finite length prefix through $K=2^j$ all ordinary stations of those lengths are present eventually, since each of finitely many jobs terminates. A flip at length $k$ costs at most $U_k=t^{0.9 k}$ and at least $L_k=t^{1.1 k}$, independently of all previous flips. The total available at the next length is at least
+\[
+                       m_{2k}L_{2k}=t^{0.7k}\ \ge U_k .
+\]
+Choose $c=m_{k_0} L_{k_0}/2>0$ with $k_0=2^{\ell_0}$. To approximate any target in $[0,c]$, visit the lengths in increasing order, attempting each flip and keeping it if its actual diagonal cost fits the remaining target. At the first length there is enough total capacity to fill the target or skip some flip. After a skip the residue is less than $U_k$ and never increases. If no skip occurs at a length with enough capacity the residue is zero. Induction leaves at most $U_K$ error. This proof uses conditional costs only, so no independence of the perturbed sheets is needed. For a prescribed mesh choose $K$ first and then the size threshold. Min--max transfers the net to the spectrum with at most twice the vanishing norm error relative to its \emph{actual} minimum. Thus $\mathsf{Gl}$ holds. Equality is not used.
+
+\subsection{Recovering the crossing at zero error}\label{sec:field-query}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:field}]
+
+Use the fixed constants of Section~\ref{sec:field-rom}. In particular $0.15\cdot2^{32}>2R_*+10$. Thus \eqref{eq:field-clean} gives $|f(0,0)|<\nu_0/16$ by summing $4t^{0.15 k}$ over all $k\ge2^{32}$. The clean price derivative is one. Use the explicit bounds
+\[
+         \|W\|_\infty<t^{8R_*},\qquad r=\lambda t^{8R_*}
+\]
+for the rescaled and physical fields respectively. For $|u|\le t^{-4R_*}$ the proof of Lemma~\ref{lem:field-block} still applies to this smaller field, since $|u|\|W\|_\infty\le t^{4R_*}$. Lemma~\ref{lem:field-limit} gives $|f|\le2\delta$ on this disk and $|\nu|\le \nu_0$. Cauchy's coefficient estimate in $u$ gives, for $|u|\le5$ on the latter price disk,
+\[
+ |f(u,\nu)-f(0,\nu)|\le \frac{10\delta\,t^{4R_*}}{1-5t^{4R_*}}<\nu_0/16 .
+\]
+Hence on $|\nu|\le \nu_0/2$ the price derivative differs from one by at most $1/8$, by the one-variable Cauchy estimate on a radius $\nu_0/2$ (or its limit from smaller circles). In particular $\nu\mapsto \nu-f(u,\nu)$ maps this closed disk into $|\nu|<\nu_0/8$ and is a contraction there. Its iterates from zero converge uniformly to a root $Q(u)$ holomorphic on $|u|<5$ with $|Q|\le \nu_0/2$. All real iterates at real $u$ are real. Use the grid of all rational pairs in $[1,2]\times[-\nu_0/2,\nu_0/2]$, enumerated by increasing positive common denominator and then numerator pair, omitting repetitions. The family and the search for the index of any such pair are computable. On the real interval the derivative is positive, so $\nu>Q(u)$ gives $\mathsf G$ and $\nu<Q(u)$ gives $\mathsf{Gl}$ by Section~\ref{sec:field-dense}. At equality the reduction accepts either answer.
+
+For rational $u\in[1,2]$ start with $[-\nu_0/2,\nu_0/2]$. Query the
+separator at the midpoint price. If it returns one, keep the closed
+lower half. If it returns zero, keep the closed upper half. Either
+choice retains the root at a tie. Thus bisection computes $Q(u)$. To recover $Q(0)$ take the $n+1$ nodes $u_i=1+i/(2(n+1))$, $0\le i\le n$, in $[1,3/2]$ and evaluate their Lagrange polynomial at 0 (Figure~\ref{fig:field-cut}, right). The contour interpolation formula on $|z|=4$ bounds the error by
+\[
+                  (\nu_0/2)\left(\frac{3/2}{4-3/2}\right)^{n+1}.
+\]
+Two precision budgets enter here. The analytic disk controls the error from exact interpolation outside the sampled interval. The absolute interpolation weights determine how accurately each bisection must locate its crossing.
+Indeed apply residues to $Q(z)\prod_i(0-u_i)/(z\prod_i(z-u_i))$. For target error $\epsilon$, first make the contour bound less than
+$\epsilon/2$. Compute the rational weights $w_i=\prod_{j\ne i}(-u_j)/(u_i-u_j)$.
+Bisection to error $\epsilon/(2+2\sum_i|w_i|)$ per value keeps the
+total sampling error below $\epsilon/2$. Hence a total computable separator computes the noncomputable zero of \eqref{eq:field-clean}, a contradiction.
+
+Use the physical family $\lambda H(u,\nu)$ from the table of Section~\ref{sec:field-table}, omitting reference scalars. Multiplying the actual perturbed sum by $u/\lambda$ gives exactly the operator analyzed above, up to a scalar, with $W=V/\lambda$. The multiplication is by a fixed positive number for each query and preserves both promises. The finite normalization, dyadic radius and grid were chosen before the assignment. The separator reduction never reads that assignment. It uses the same field across indices for the holomorphic interpolation and the same field across sizes for Lemma~\ref{lem:field-limit}. This proves Theorem~\ref{thm:field}.\qedhere
+
+\end{proof}

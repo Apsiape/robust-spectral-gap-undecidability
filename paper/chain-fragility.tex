@@ -1,0 +1,220 @@
+\section{When a weak field restores decidability}\label{sec:chain-fragility}
+Which chains admit a single weak perturbation that makes the
+gap problem decidable for the whole family? For one previously known
+family a rank-one field suffices \cite[Theorems~6 and~18]{ccl}.
+Here we give two sufficient conditions. In the first, rewarding cuts
+leaves only pieces of bounded length near the ground energy. In the
+second, the one-particle spectrum and two boundary tests determine the
+many-body answer. Both arguments distinguish a degenerate ground space
+from a dense interval of excitations.
+
+We use the three labels $\mathsf G$, $\mathsf{Gl}$ and neither, with
+the same open-chain convention~\eqref{eq:volume}. A computable entry
+comes with a procedure for rational approximation to any accuracy.
+An exact algebraic entry comes with effective algebraic data for its
+real and imaginary parts, so equality is decidable. A promise of
+algebraicity alone does not supply those data.
+
+\subsection{Energetically accessible cuts}\label{sec:chain-cut-model}
+
+Fix an orthogonal site decomposition in known coordinates
+\[
+ \mathcal H=A\ \oplus\ \bigoplus_{c\in C}(U_c\otimes W_c).
+\]
+All spaces are finite, $A$ and $C$ are nonempty, and the displayed summands are nonzero. A nearest-neighbor table preserves the label $A$ or $c$ \textbf{at each of its two sites}. On a site labeled $c$ the bond from the left acts on $U_c$ alone and the bond to the right acts on $W_c$ alone. The unused factor is acted on by the identity. We call these sites cuts. In the simplest case each $c$ is a single vacant, frozen or separator state. The general version allows entangled quantum states up to each side of a cut. There is no restriction on $h_{AA}$, on the two end operators of a quantum interval, or on the sign or size of an interface energy apart from boundedness. We work in this fixed real linear space of tables, in its natural independent Hermitian block coordinates. A fixed computable basis change is harmless when using those coordinates.
+
+Let $P$ project onto the cut summands, $D=P\otimes I$, and put
+\[
+ e(h)=\lim_L E_L(h)/L,\qquad e_A(h)=e(h_{AA}).
+\]
+The field $-tD$ rewards a cut at the first site of each bond. The last site is uncharged. This is a literal two-site table. For bulk densities one could split it equally between the two sites.
+
+Here are two ways of stating the energy hypothesis. For a nonempty cyclic list of cut labels, put $m_i\ge0$ intervening $A$ sites between $c_i$ and $c_{i+1}$, with cyclic subscripts. Define $s_h(c,m,d)$ as the lowest energy of the bonds from cut $c$ through $m$ sites to cut $d$, on
+$W_c\otimes A^{\otimes m}\otimes U_d$. There are $m+1$ bonds, including the direct bond when $m=0$. For a cycle of $k$ cuts put $p=\sum_i(m_i+1)$ and $S=\sum_i s_h(c_i,m_i,c_{i+1})$. Repetition is feasible because the two factors of a cut are independent. Define the least excess per cut
+\begin{equation}\label{eq:chain-excess}
+ \sigma(h)=\inf_{\text{such cycles}}\frac{S-p e_A(h)}{k}.
+\end{equation}
+This uses only energies and requires no spectral classification of the uncut chain. For one scalar cut it reduces to $\inf_{m\ge0}(s_h(c,m,c)-(m+1)e_A(h))$.
+
+We call the cuts energetically accessible at $h$ if $\sigma(h)\le0$.
+This condition allows the excess per cut to approach zero along cycles
+of increasing length.
+
+\Needspace{5\baselineskip}
+The data for the next statement are (i) a fixed label-preserving nearest-neighbor space with the left and right factors at each cut as above, (ii) a bounded uniformly computable family in that space and (iii) energetic accessibility on its closure, or pointwise with exact algebraic input. A crossing request in Theorem~\ref{thm:chain} need not split at a mark.
+\begin{theorem}[Accessible cuts]\label{thm:chain-cuts}
+Let $h_n$ be a bounded uniformly computable family in this space. For every rational $\varepsilon>0$ there is a single computable Hermitian table $V$ in the space with $0<\|V\|<\varepsilon$ such that all three labels of $h_n+V$ are decidable, under either of the following hypotheses.
+
+\begin{enumerate}
+\item \textbf{Computable entries.} Every table in the closure of the family satisfies $\sigma(h)\le0$. In particular it suffices that for some fixed $\rho>0$, each input admits a cycle with $k/p\ge\rho$ and $S/p\le e_A(h_n)$. For this sufficient condition a supplied lower bound on $\rho$ makes the construction uniform. A simple special case is one cut-only periodic state of energy density at most $e_A$ for each input. It need not minimize the full energy.
+\item \textbf{Exact entries.} The $h_n$ are uniformly presented algebraic tables and $\sigma(h_n)\le0$ for each $n$. There is no closure condition or bound on the witnessing lengths. \textbf{Every} rational $0<t<\varepsilon$ works with $V=-tD$.
+\end{enumerate}
+
+In both cases \(\mathsf{Gl}\) is empty after the indicated shift. Ground multiplicity capped at two is eventually periodic in length, with a computable onset and period for each shifted input. In part 1 there is an open ball \emph{relative to the cut-preserving space} about a weak reward in which the exclusion of \(\mathsf{Gl}\) holds for every table displacement. The proof selects a computable point in it to decide multiplicities.
+\end{theorem}
+
+\subsection{Bounding the length of a piece}\label{sec:chain-cut-bulk}
+
+Let $\|h\|\le J$ with $J>0$. Cutting one bond changes the minimum by at most $J$, so
+\begin{equation}\label{eq:chain-cut-density}
+ |E_{l+m}-E_l-E_m|\le J,\qquad |E_l-l e(h)|\le J.
+\end{equation}
+Indeed $E_l+J$ is subadditive and $E_l-J$ superadditive, and their ratios differ by $2J/l$. Equivalently take many copies of a fixed block and let the number grow. The same holds on $A$. These bounds compute both densities by finite matrix approximation. Each density is 1-Lipschitz in the table norm by finite-volume comparison. Set $E_0=0$ for the empty piece.
+
+For clarity, the exact threshold relation is
+\begin{equation}\label{eq:chain-cut-threshold}
+ e(h-tD)=\min\left(e_A(h),\ \inf_{\rm cycles}\frac{S-tk}{p}\right),
+ \qquad e(h-tD)<e_A(h)\ \Longleftrightarrow\ t>\sigma(h).
+\end{equation}
+On a ring with at least one cut, the bonds divide into the listed pieces acting on disjoint tensor factors, and the energy is their sum. A ring without a cut is the periodic $A$ chain. For large rings the difference from the corresponding open minimum is bounded by one bond norm, on either space. Thus the limit is bounded below by the right-hand minimum. Repeating each fixed cycle on multiples of its length gives the other direction, including for formal cycles of length one or two by using sufficiently many repeats. Strict inequality of an infimum below a number has a finite witness. This proves \eqref{eq:chain-cut-threshold}. Equation~\eqref{eq:chain-cut-density} and the two end bond bounds also bound the excess in \eqref{eq:chain-excess} below per cut. This avoids testing equality in \eqref{eq:chain-excess}.
+
+Suppose now that a table $g$ in the space satisfies
+\[
+ \delta=e_A(g)-e(g)>0,\qquad \|g\|\le J.
+\]
+In any label sector with a run of $m$ consecutive $A$ sites, detach that run by dropping at most two bonds. Lower bound the two remaining parts by unrestricted open minima and the run by its $A$ minimum. By \eqref{eq:chain-cut-density} \textbf{every} energy of this sector is at least
+\[
+ L e(g)+m\delta-5J .
+\]
+This includes a prefix, a suffix and the entire chain. Since $E_L(g)\le L e(g)+J$, all eigenvalues up to and including $E_L(g)+1$ occur solely in sectors satisfying
+\begin{equation}\label{eq:chain-cut-run}
+                    m\delta\le6J+1
+\end{equation}
+for every run. A computable bound $B$ follows by finding a rational $0<\delta_0<\delta$ from \eqref{eq:chain-cut-density} and taking $B=\lceil(6J+1)/\delta_0\rceil$ with a rational norm bound. No knowledge of a first favorable cycle is necessary.
+
+\subsection{Spectrum and multiplicity from a finite graph}\label{sec:chain-cut-graph}
+
+For $L>B$ the retained sectors contain a cut. Form a finite directed graph with source $s$, sink $z$ and vertices $C$. Parallel edges are distinguished. For $0\le m\le B$ use the edges in Table~\ref{tab:chain-walks}, each of duration $m+1$.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{0.155\linewidth}>{\RaggedRight\arraybackslash}p{0.375\linewidth}>{\RaggedRight\arraybackslash}p{0.4\linewidth}@{}}
+\toprule
+Edge & Factors of its finite Hamiltonian & Bonds included\\
+\midrule
+$s\to c$ & $A^{\otimes m}\otimes U_c$ & up to the first cut from the left end\\
+$c\to d$ & $W_c\otimes A^{\otimes m}\otimes U_d$ & all $m+1$ bonds between cuts\\
+$c\to z$ & $W_c\otimes A^{\otimes m}$ & from the last cut to the right end\\
+\bottomrule
+\end{tabular}
+\caption{Edges of the graph for cut sectors. The two boundary edges include free-end factors.}\label{tab:chain-walks}
+\end{table}
+
+For each eigenvalue insert as many edges of that weight as its multiplicity. A zero-bond piece is the zero operator on its full factor, including a possible free boundary factor. A sector is a tensor product of the pieces, with Hamiltonian their tensor sum. Its multiset of eigenvalues is thus exactly the sums obtained by choosing one eigenvector per piece in a fixed eigenbasis. The walks of duration $L+1$ enumerate the retained spectrum with multiplicity. The extra unit is the sink convention. Sectors discarded by \eqref{eq:chain-cut-run} cannot affect the minimum or its multiplicity, and have no spectral point in the first unit above it.
+
+We give the finite walk argument explicitly. Subdivide each duration into unit steps with fresh private internal vertices, keeping the whole weight on the first step and zero on the rest. Let $\mu$ be the minimum weight per step of a directed simple cycle. It exists since each cut has a direct loop. Subtract $\mu$ from every step weight. Every closed walk now has nonnegative weight by cycle decomposition. Add a temporary auxiliary source with zero arcs to each vertex, and let $d(v)$ be shortest distances for these adjusted weights. Simple paths suffice, since cycles cannot help. Delete the temporary arcs and assign
+\[
+                 r(u,v)=w(u,v)-\mu+d(u)-d(v)\ge0.
+\]
+At fixed duration $T$ all source-to-sink weights change by the same amount. A minimizing cycle has only zero reduced edges and passes through an original cut vertex $c$. Write $p_0$ for its duration. For every $T\ge2$, take the direct entrance and exit at $c$, repeat the zero cycle $\lfloor(T-2)/p_0\rfloor$ times, and fill the residue with the unit loop at $c$. Fix one choice of each of those direct edges. Their reduced entrance and exit costs plus $(p_0-1)$ times the loop cost give a uniform upper bound $K$ on the optimum.
+
+To retain all walks of reduced cost at most $K+1$, record the current vertex and a vector of counts of strictly positive reduced edges. Each count is bounded by $(K+1)/r$ for its own edge. If there are no positive edges the vector is empty. Increment the relevant count on a step, drop a state if its cost exceeds $K+1$, and leave counts unchanged on zero edges. No prefix of a qualifying walk is lost. At each time keep the number of walks in each state, saturated at two. The initial vector has one walk at $(s,0)$. The next vector is obtained by summing incoming counts, with each parallel edge counted, and saturating again. This gives exactly the true counts capped at two by induction. It is a deterministic iteration on a finite set. A repeated vector certifies the entire eventual period. At the sink take the least cost and sum multiplicities at that cost, again capped at two. Count vectors with the same total cost must all be included.
+
+All possible retained reduced costs form one finite set independent of time. The minimum of 1 and its positive pairwise differences, with 1 alone if necessary, bounds the separation above the ground space from below. A level outside the cutoff exceeds the optimum by more than 1, and \eqref{eq:chain-cut-run} already excluded other sectors. This rules out \(\mathsf{Gl}\) even on lengths with a degenerate minimum. Precisely when the eventual period gives multiplicity one at \textbf{every} residue the answer is \(\mathsf G\). Otherwise it is neither.
+
+This argument with real numbers is structural. To implement it one needs comparisons, including equalities. For exactly presented algebraic matrices these are finite operations on algebraic numbers, for instance by real-root isolation with multiplicities. Section~\ref{sec:chain-cut-compare} gives the required implementation for approximation input.
+
+\subsection{Making real comparisons decidable}\label{sec:chain-cut-compare}
+
+We use a general observation. Suppose $x_n\in\mathbb R^q$ are uniformly computable and a procedure needs adaptive queries about first-order real polynomial formulas with rational coefficients at its input vector. In any prescribed nonempty rational open box one can choose a computable $v$ so that all these queries are decidable uniformly at $x_n+v$ for every $n$.
+
+Enumerate pairs $(n,f)$ with $f$ a formally nonzero rational polynomial in $q$ variables. Starting inside the given box, choose successively nested closed rational boxes with nonempty interiors, the new box strictly inside the old one and of diameter at most $2^{-j}$ at step $j$. Require a certified strict sign of $f(x_n+v)$ throughout the new box. Translation preserves nonzero polynomials, whose zero sets have empty interior. Dovetail searches on rational subboxes and tighter rational enclosures of $x_n$. Interval evaluation of a fixed polynomial converges as the boxes shrink, so some certificate is found. The limit is a computable point. At each shifted vector a nonzero formal polynomial can now be evaluated to a certified sign by approximation. Formal zero is checked symbolically. Effective quantifier elimination over real closed fields \cite[Chapter~14, pp.~533--562]{bpr} converts each query to such sign tests.
+
+In particular a list of ordered eigenvalues with repetitions is specified by nondecreasing real roots and equality of the product of monic linear factors with the characteristic polynomial, coefficient by coefficient. Matrix entries here have rational coordinate expressions, splitting real and imaginary parts. Weight comparisons involving these roots, including equality of \emph{sums} of roots, are first-order queries. Loop bounds for positive weights can be obtained by incrementing an integer until strict excess holds. The procedure does not guess that all spectra are simple. The formulas handle identities forced by the interaction space, which persist under the shift.
+
+\begin{proof}[Proof of Theorem~\ref{thm:chain-cuts}]
+In part 2 equation~\eqref{eq:chain-cut-threshold} gives strict advantage after any of the specified rewards. Use \eqref{eq:chain-cut-density}, \eqref{eq:chain-cut-run} and the graph algorithm. In part 1 choose rational $0<t<\varepsilon/2$. On the compact closure the continuous function $e_A(h)-e(h-tD)$ is strictly positive by \eqref{eq:chain-cut-threshold}, so it has a positive minimum $\eta$. A further perturbation of norm less than $\eta/4$ changes the difference by less than $\eta/2$. Intersect this neighborhood of $-tD$ with the punctured $\varepsilon$-ball and take an interior rational coordinate box. Apply the observation with $x_n$ the coordinates of $h_n$, and use the \textbf{total} displacement from this box. This gives the required common computable shift and algorithm.
+
+The compactness argument for the general closure promise is existential. A rational box can be hard-coded, without a uniform algorithm to find the margin from an arbitrary enumeration. For the stated cycle condition, $e(h_n-tD)\le e_A(h_n)-t\rho$ holds for every $t>0$ by repetition. This bound passes to the closure, proving the hypothesis there and giving $\eta\ge t\rho$ directly. This also works for a translation-invariant trial state with cut density at least $\rho$ and bond energy at most $e_A$, by restricting it to finite intervals. For example, a cut product state of energy $a$ suffices if $h_{AA}\ge aI$ up to an arbitrary telescoping difference $X\otimes I-I\otimes X$. The mixed bonds can be arbitrarily favorable.
+\end{proof}
+
+Equation~\eqref{eq:chain-cut-threshold} identifies the limit of this particular field argument. A strictly positive $\sigma$ leaves the uncut density competitive at every smaller reward. The end cost alone then gives no bound on the lengths of the pieces.
+\subsection{Quadratic fermion chains}\label{sec:chain-fermions}
+
+\Needspace{5\baselineskip}
+\begin{theorem}[Quadratic fermion chains]\label{thm:chain-quadratic}
+For a fixed number of modes per site and a fixed range, consider all real quadratic Majorana Hamiltonians on the full open-chain Fock space, allowing pairing, arbitrary complex hopping and a scalar. Use the same ordered modes in each cell and all translates of a fixed local table. The sets of local coefficients giving each of the three spectral labels are effectively semialgebraic. In particular they are decidable with no shift for exactly presented algebraic families. Every bounded uniformly computable family admits an arbitrarily small \textbf{common computable quadratic table} deciding all three labels. For number-conserving chains one computable scalar chemical potential suffices.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chain-quadratic}]
+We consider even quadratic operators. In the ordered spin representation each Majorana is a local Pauli matrix times the parity string to its left. The strings to the left of a pair cancel, so every quadratic table is supported on its indicated interval and translates in the ordinary spin sense. There is no projection onto a fixed parity or particle-number sector.
+
+\subsubsection{Bulk and boundary classification}\label{sec:chain-fermion-labels}
+
+Write the finite operator up to a scalar as
+\[
+ \frac i4\sum_{a,b}K_{L,ab}\gamma_a\gamma_b,\qquad
+ K_L^T=-K_L\ \text{real},\qquad \{\gamma_a,\gamma_b\}=2\delta_{ab} .
+\]
+Let $B_L=iK_L$ with $d$ Majoranas per site. Orthogonal reduction of a real skew matrix to two-dimensional blocks gives eigenvalues $\pm s_j$ of $B_L$, $s_j\ge0$. In the new Majoranas the terms are $s_j(f_j^\dagger f_j-1/2)$. Indeed $f_j=(\gamma'_{2j-1}+i\gamma'_{2j})/2$ satisfies the fermionic relations, and the occupation projections commute with all binary occupations present. For the latter fact the individual Majoranas flip the corresponding occupation and commute with the others, so all joint spaces have equal dimension, one by the total dimension. Relative many-body energies are subset sums of $s_j$. Zero modes give ground degeneracy. Otherwise the gap is the smallest~$s_j$.
+
+In interior rows numbered from zero the matrix acts by
+\[
+ (Bx)_j=\sum_{s=-w}^w B_s x_{j+s},\qquad B(z)=\sum_{s=-w}^w B_s z^s,\quad |z|=1 .
+\]
+Here $w$ can be taken as $R-1$, and $B_{-s}=B_s^*$. The end differences from the truncated convolution are confined to fixed corner squares, computable by summing the translates that fit. For sufficiently large $L$ the two corners are independent of $L$ in coordinates measured from their own ends. Reversing the cell order gives the right-end convention. Let $B_+$ and $B_-$ denote the two half-line matrices with these respective corners. Let $C_L$ denote the periodic convolution with the bulk coefficients, used only as a comparison matrix. The rank and norm of $B_L-C_L$ are bounded independently of $L$, since only fixed end rows and columns occur. Fourier transformation makes $C_L$ the direct sum of $B(z)$ over the $L$th roots of unity.
+
+Table~\ref{tab:chain-symbol} gives the classification.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{0.34\linewidth}>{\RaggedRight\arraybackslash}p{0.43\linewidth}>{\RaggedRight\arraybackslash}p{0.145\linewidth}@{}}
+\toprule
+Bulk symbol on the circle & Half-line test & Label\\
+\midrule
+Rank varies & none & \(\mathsf{Gl}\)\\
+Constant rank less than $d$ & none & Neither\\
+Invertible throughout & either end has a nonzero square-summable zero mode & Neither\\
+Invertible throughout & no such mode at either end & \(\mathsf G\)\\
+\bottomrule
+\end{tabular}
+\caption{Many-body labels from the bulk symbol and the two half-line operators.}\label{tab:chain-symbol}
+\end{table}
+
+\textbf{Varying rank.} Some ordered singular value is zero at one point and positive at another. By continuity on the circle its range contains $[0,c]$ for some $c>0$. Every value in this interval is the absolute value of a bulk eigenvalue at some wave number. For a corresponding unit eigenvector take the plane wave $z^j v$ on a long interior interval and zero outside, normalized by the square root of its length. Only boundedly many rows near the two cuts have nonzero residual, bounded in norm by a constant times the inverse square root of the length, uniformly in $z,v$. Choose an interval of length tending to infinity for each $L$. The spectral theorem gives an eigenvalue of $B_L$ that close to the signed target. Its absolute value is an available single-mode excitation, or zero itself. This proves the full \(\mathsf{Gl}\) mesh at the true ground energy for all large lengths.
+
+\textbf{Constant rank.} Compactness gives $\eta>0$ such that every nonzero bulk singular value is at least $\eta$ (take any $\eta>0$ in the zero-matrix case). Write $r_0$ for a uniform bound on the rank of the end correction. For a Hermitian rank-$r_0$ change the count below any threshold changes by at most $r_0$, by intersecting a trial spectral subspace with the kernel of the correction and applying the min-max principle. The same holds for a closed threshold. Thus in $(0,\eta/2)$ there are at most $2r_0$ positive eigenvalues of $B_L$, counting multiplicities, since $C_L$ has none. The many-body spectrum in $[0,\eta/3]$ relative to its minimum has at most $2^{2r_0}$ distinct values. Zero modes do not increase this count. A bounded number of points cannot give arbitrarily fine meshes of any positive subinterval at zero, even allowing a point just beyond the subinterval. This excludes \(\mathsf{Gl}\). If the constant rank is $r<d$, $C_L$ has nullity $(d-r)L$ and $B_L$ has nullity at least $(d-r)L-r_0$. This excludes \(\mathsf G\) as well.
+
+\textbf{Invertible bulk.} If either half-line has a nonzero square-summable zero mode, truncate it to longer and longer initial intervals. The lost tail tends to zero in norm, the operator is bounded, and the far end of a sufficiently long finite chain does not touch the trial vector. This precludes a uniform lower bound on the smallest singular value. Conversely suppose there are $L\to\infty$ and unit vectors $x_L$ with $\|B_Lx_L\|\to0$. Since $\|C_Lx_L\|\ge\eta$, the norm of $x_L$ in the union of two fixed end strips stays bounded below, by the support and bounded norm of $C_L-B_L$. On a subsequence one particular end retains a fixed positive mass. Take a diagonal subsequence converging in each fixed cell from that end. Every finite partial squared norm is at most one and the limit is nonzero. Each fixed row equation passes to the limit by finite bandwidth, giving a square-summable half-line zero mode. This proves the last two rows, including the possibility of exponentially small but nonzero finite-size splittings.
+
+\subsubsection{Half-line modes with singular hopping}\label{sec:chain-fermion-ends}
+
+Circle ranks are first-order polynomial tests by minors, writing $z$ in real coordinates with $|z|^2=1$ and $z^{-1}=\bar z$. We need a finite test for the half-line only in the invertible bulk case. Use the coordinates of that end. Take $b_0\ge\max(w,1)$ large enough so the corner change $W$ has both indices below $b_0$. For a candidate solution put $X(z)=\sum_{j\ge0}x_jz^j$, convergent in the open disk for a square-summable sequence. Write $S(z)=\sum_s B_s z^{-s}$. Coefficient comparison gives exactly
+\begin{equation}\label{eq:chain-half-line}
+ S(z)X(z)=
+ \sum_{s=1}^w\sum_{a=0}^{s-1} B_s x_a z^{a-s}
+       -\sum_{j=0}^{b_0-1}\sum_{a=0}^{b_0-1}W_{ja}x_a z^j .
+\end{equation}
+The negative powers come from terms with $a-s<0$, and the nonnegative powers are the half-line equations with the finite correction moved to the right. No inverse of an outer hopping block is used.
+
+Multiply by $z^w$ and call the matrix on the left $D(z)=z^w S(z)$ and the polynomial right side $R(z)$. Set $P(z)=\det D(z)$ and $Y(z)=\operatorname{adj}(D(z))R(z)$. Invertibility on the circle makes $P$ nonzero there and not identically zero. The test is existence of a \textbf{nonzero} tuple $(x_0,\ldots,x_{b_0-1})$ satisfying both conditions below.
+
+\begin{enumerate}
+\item At each root of $P$ in the open disk, each component of $Y$ vanishes to at least the root multiplicity.
+\item For $m=\operatorname{ord}_0P$, the polynomial $Y-P\sum_{j<b_0}x_jz^j$ vanishes to order at least $m+b_0$ at~zero.
+\end{enumerate}
+
+Necessity follows from $PX=Y$ and analyticity. A solution with zero initial tuple would have $Y=0$ and hence vanish. Conversely the rational vector $Y/P$ has no poles in the closed disk after cancellation, so its Taylor coefficients decay exponentially or are eventually zero. Condition 2 fixes the prescribed initial tuple. By the adjugate identity it solves \eqref{eq:chain-half-line}, hence gives the required nonzero mode. Multiplicities can be tested by derivatives up to the fixed degree bound, quantifying over two real coordinates for each possible root. In condition 1 one may universally quantify one root at a time. The order at zero has finitely many possibilities. This is an effective first-order formula with rational constants in the real coefficients of the table, as are the other tests. Quantifier elimination proves semialgebraicity. Section~\ref{sec:chain-cut-compare} in the independent local quadratic coordinates proves the common computable perturbation assertion, in an arbitrarily small box away from zero. It requires no openness assumption on a topological phase.
+
+\subsubsection{A chemical potential for number-conserving chains}\label{sec:chain-chemical}
+
+In this case one can work with the ordinary Hermitian hopping matrix, whose eigenmodes have occupation costs equal to the absolute eigenvalues after filling the negative modes. The argument of Section~\ref{sec:chain-fermion-labels} applies unchanged. Add the same $t$ times the average of the $R$ on-site number operators in a local table (each counts all modes of its cell). Its norm is bounded by $|t|$ times the number of complex modes per cell. In the bulk the one-particle shift is $tI$. On each half-line it is $tD_e$ with $R^{-1}I\le D_e\le I$, because each site belongs to between one and $R$ translates.
+
+For each input, all but finitely many $t$ avoid the negatives of the endpoints of the ranges of the ordered continuous bulk eigenvalues, including flat bands. If $-t$ is interior to one such range, that band takes values on both sides of $-t$. This is an open test with witnesses at two wave numbers and the same ordered index. It implies \(\mathsf{Gl}\) by the plane-wave proof. Otherwise, away from those endpoints, the bulk is invertible. Values with a half-line zero mode belong to the point spectrum, with reversed sign, of $D_e^{-1/2}B_eD_e^{-1/2}$ for that end's unshifted operator $B_e$. This set is countable by separability. To choose a \textbf{computable} common $t$, mere countability would not suffice. We give the needed open tests.
+
+For a bounded half-line matrix $B_e(t)$ with invertible bulk symbol, absence of a kernel implies a positive lower norm $\inf_{\|x\|=1}\|B_e(t)x\|$. Otherwise a sequence of approximate null unit vectors, extended by zero to the full line, would retain mass at the end by the full-line convolution lower bound. That bound follows by Fourier transformation. The finite corner and the finitely many rows crossing the cut are the only errors. The coordinate subsequence argument in Section~\ref{sec:chain-fermion-labels} would give a nonzero kernel vector. The converse is immediate.
+
+A positive lower norm is effectively open here. For each $l>2w$ take the minimum $\nu_l$ of the least singular values of the maps on vectors supported on $l$ consecutive sites, retaining \textbf{all} output rows touched. There are only finitely many end placements and one bulk placement. Clip intervals to the half-line as well, so all nonempty translates crossing the first site are included. For projections $Q_j$ onto these length-$l$ windows, indexed by their integer starts, $\sum_j\|Q_jx\|^2=l\|x\|^2$. If the block norms are bounded by $M$, then
+\[
+ \sum_j\|[B_e(t),Q_j]x\|^2\le 2w(2w+1)^2 M^2\|x\|^2 .
+\]
+Indeed each row has at most $2w+1$ terms, a pair at distance at most $w$ is separated by at most $2w$ windows, and each input column meets at most $2w+1$ rows. Applying the triangle inequality in the direct sum over $j$ yields
+\[
+ \nu_l-(2w+1)M\sqrt{2w/l}\ \le\
+ \inf_{\|x\|=1}\|B_e(t)x\|\ \le\ \nu_l.
+\]
+\Needspace{12\baselineskip}
+Here $w$ bounds the full bandwidth including the corner. Thus strict positivity has a finite semidecision test. Bulk invertibility is also effectively open, by sampling the circle with the explicit derivative bound $\sum_s |s|\|B_s\|$. Ordered-band straddling is semidecidable by a dense computable grid and strict comparisons.
+
+For each $n$ the union of the straddling test and the bulk-plus-two-end positive tests is dense open by the endpoint and point-spectrum argument. The finite strict certificates persist on effectively findable rational subintervals, by norm continuity in $t$. Starting inside any sufficiently small positive interval, at stage $n$ find a closed rational subinterval of positive length in the preceding interior of diameter at most $2^{-n}$ certifying one test for input $n$. Density and the finite tests guarantee termination. The computable limit works simultaneously. On each input the successful test decides \(\mathsf{Gl}\) or \(\mathsf G\).
+\end{proof}

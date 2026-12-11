@@ -1,0 +1,152 @@
+# Verification receipt
+
+The 154-target bundle verifies source-to-ROM lowering, station selection, and logical bank routing and settling through the exact emitted graphs. The station job proofs give both the selected outputs and arbitrary-role termination. The logical bank proofs include unique terminal components, exact seed and point placement, and a common settling cutoff for occupations, signs, guards and instructions.
+
+## Run and pins
+
+The final acceptance ran from `2026-12-11T12:39:29-08:00` to `2026-12-11T12:48:40-08:00` in the WSL distro `lean-comparator`. Its logs are in `/opt/local-field-lean-2026-12-10/.lake/receipt/complete-2-final/`. The toolchain reported `Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)` and `Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)`. Mathlib is pinned at `56a005855ea17e0b0958f73ec801ae140b0a1679`. The standalone audit and comparator used `bubblewrap 0.9.0` and the installed `leanexport` executable.
+
+The dependency cache was reused. Project elaboration used `-j1 -M6144` and `LEAN_NUM_THREADS=1`.
+
+## Acceptance
+
+| Check | Result |
+|---|---|
+| `lake build` | PASS. 3,716 jobs. |
+| Three generator checks | PASS. The source ROM fragments, bank bindings and rows, and generated challenge, solution and audit files match their generators. |
+| `lake build Challenge` | PASS. 3,715 jobs with 154 intentional Challenge stubs. |
+| Target axiom audit | PASS. 154 targets. See [AXIOMS.txt](AXIOMS.txt). |
+| Independent export comparison | PASS. 154 target signatures and 32,577 non-target declarations match. |
+| Independent Lean replay | PASS. `leanchecker --from-export` accepted the Solution export. |
+| Independent nanoda replay | PASS. Nanoda accepted the same Solution export with unpermitted axioms treated as errors. |
+| `lake comparator --config comparator.json` | PASS. Both kernels accepted the Solution. |
+| Printer table comparison | PASS. 3,281 ROM rows, 6,630, 6,634 and 6,635 macro rows for the three complete jobs, and all 109 unit templates match. The macro and unit-role totals agree with manuscript §29.6 in all 16 graphs. |
+| SHA-256 source comparison | PASS. The pre-audit, post-audit, canonical WSL and Windows manifests agree. |
+
+The generated finite certificates cover 112 source fragments, 19 bank bindings and 167 nonstation macro rows. The working proof libraries contain no placeholders, additional axiom declarations, or uses of `native_decide` or `ofReduceBool`. The Solution export uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+| Export | Bytes | SHA-256 |
+|---|---:|---|
+| Challenge | 169,701,757 | `d8d88e1f1c50409bde8c920f82daca65f46a06791f913ed41a05465a263ec1fc` |
+| Solution | 381,372,374 | `ed4e0798eeb94283e0f34d7cd4ec535efded3cb9c5f2d78293ea36867bd9bf40` |
+
+## Inputs, generators and manifest
+
+- Revised standalone proof SHA-256 `0a5882c37dc804995f7b03e1f9bf1fe43356923771452380a1ae36506bd9c805`.
+- Independent re-check SHA-256 `f8998469ac374e0159a4c15a9aaefdaf615868af4bcdf52a4b7eb6aefbe2ca94`.
+- Paper table JSON SHA-256 `7ba2a735f4c377d8f025d1012218becfec2b1b8ddc0a28304e5ffa2589203cc5`.
+- [gen_source_rom.py](scripts/gen_source_rom.py) `18292f5ff359382d7ec89ee4332c4d795ce62e14e442222ece7dbe416f7fe8ce`.
+- [gen_banks.py](scripts/gen_banks.py) `5378ad9c7e5bee74fc5904d1c1619ddbc829daeeb34c32f89fa2e12dd4fde02b`.
+- [gen_challenge.py](scripts/gen_challenge.py) `ef234074b23cd13421c8d1ae924901c212f46a56af61805f37909adb2f9d6570`.
+- [SOURCE.sha256](SOURCE.sha256) contains 97 entries. The SHA-256 of the sorted manifest including its final LF is `2f517ff26477fbec1929c5d1cc0310ca53bfce0405d433b1132201eb2ae22b91`.
+
+## Distribution manifest
+
+All 97 entries in the upstream source manifest were checked by SHA-256. The accepted upstream manifest digest is 2f517ff26477fbec1929c5d1cc0310ca53bfce0405d433b1132201eb2ae22b91. The formal source and generator files match the accepted bytes. The distributed documentation uses the manuscript numbering.
+
+102 shipped files, excluding this receipt. SHA-256 of the following UTF-8 list with final LF is aababcab6383528e42c498c33ab3af5d2f51579d7d833977b2e43ffdb2142490.
+
+```text
+fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3  .gitignore
+1c9c1dd9738b136708cbb130ddb9c9592a30f39bd7f1def6b9236a8f3ce84f82  AXIOMS.txt
+12b8b10576553c4a6089cfef9259cdddfe3615dd65bf97436575c0c5b8d28106  Challenge.lean
+6baaf388a37fff4633b166d28f2a65e38ed53475aa28125cfc93096e9ea402c1  LocalField/ArithmeticDestinations.lean
+1908965ee79871994b9746ec2bfcee9e82524374bf3906d4ba221bbd71105f20  LocalField/Audit.lean
+0c5a345dcf553aa80618ca2b7342e62874a37757bcb592418b25e7df32edffdd  LocalField/BankComponents.lean
+771b8bfbb8e029b093ffe0015c964dce54c555f360827902365f973b20770050  LocalField/BankCompression.lean
+c3f7519324ded7e712adda254cefa0fdf34b302cd758c588a5f30ce41a1a6cce  LocalField/BankCounting.lean
+0b42f431835573eaa5682efa05f976917120e894b371713bcc2e1da2fe60473f  LocalField/BankForest.lean
+f712f9386b732ab152a9be97b8b22d41324ed88af24bfe51e54b1a5e9ee53117  LocalField/BankInstructions.lean
+5c04a878fdb05da7a022536a21da11664b4481670d66c73cfa3e3cc75d88d39e  LocalField/BankLocalData.lean
+4394f9d83d65865c4ea30ba5225125fb09ee3cd8ccf98f31cd383448363c14da  LocalField/BankParity.lean
+1c9bd7868563432cb7c2478ac5bc41327337b8a819ab3d97768c4cd5704dfb03  LocalField/BankPointPlacement.lean
+9d28d10cbc3888195af3f30f2eb2b00367f0f20dc76adaa83e3b37383a53cacd  LocalField/BankProjectionWalks.lean
+1e74c81af0b60897efac1423dfd24789c9956ba9ecd75f3b9fef6ff592a59146  LocalField/BankRowsGenerated.lean
+c4dc16c0b238c9b5a6a5a3e719aaf25a7d1c6548a5bebb218c69bca566ea2bfe  LocalField/BankSeedRouting.lean
+9ea7c30edd99142e571389de25db68b26bd93bc0fdee6550fde478e8b7a2fd5d  LocalField/BankSettling.lean
+4de7a191de82e8852b48c15fe31930476ea47858ab9f1c5eef7c69853e4076ed  LocalField/BankSpecification.lean
+894e80f002478bb6b871376f72045c6df94d3df6755e2348d19552418de9b227  LocalField/BankTermination.lean
+3d229b8ec7c72d171b534bd0300c80ee00da7f309ec9304ae87f67045e7e88b1  LocalField/BankWalks.lean
+bdeae9ff1b860881dd5d27bc6347510ca871449c2ba8b11f373c2a9b1a5d2fdd  LocalField/Calibration.lean
+7e4160869f2c4ce29b13a37f5b5f843dbaf34b5b438266aa029044f6cca8b854  LocalField/Consistency.lean
+ce246252a847941a32d6caa7fca962886759b8554736891bc731db72d98089e4  LocalField/Contour.lean
+ec6da603c4cd066ca221c8c440969d91cf206788bf8213e1fd9cbce8f8223349  LocalField/DCharacter.lean
+b953817a3542353ade5c86947a11a5e0e978383f759123fa20595ad2288f8dda  LocalField/Decoder.lean
+70cc0445212985a8751399edfada85b2e323ebd7e77e01871854c2327d6a7ad7  LocalField/DigitSeries.lean
+fef8e09b7c5eece33e2a76707babc6fb70dd408fe2d79ed7e8ea39cd84d5baf7  LocalField/EffectiveTable.lean
+8f5153a2731d11ab98e1f70c583d5dc5aa6726db0968b0111d2754fb914402fc  LocalField/Fields.lean
+0a5acb95aeb2b5bc51915df74a80e7c54595dc411108fee3ffbcbd2be87a1009  LocalField/Interpolation.lean
+525e9fc5f1cc5ede8a5710497a9492676662046a5a48e11edd4f629d0c5002a0  LocalField/LoweringBlocks.lean
+08c4ea41f826d5c436b7c073d67cc83928aecd80566541269e3bd00f37c58cb4  LocalField/LoweringDivision.lean
+64f71925cc900cd29d5d967e19b641ea34972ae76fcedbd5bd8fa3a21792b1aa  LocalField/LoweringMachine.lean
+290b2a6132ce845fe19a8ce1c045098ec39ea4f860177e4f33878293d58e693e  LocalField/LoweringSource.lean
+2f1ee11f40e3837cb6df9dc65b72bf185b80e6002f9091be215e1cfa62fa67a9  LocalField/Material.lean
+d1ebe2352381543778f4d1d2c0ae1361247fcbc5c373caee1431c323f5fd0daf  LocalField/Moving.lean
+60bd73f894e3c6d56d876a73d57aae2de351a5c70f3464d0e3f27c6ea1efb397  LocalField/PhysicalReadout.lean
+d418ba7e635c4fdb2fe723779cc1dbded77d73a5ce1af9cd5ad2c3bd3cc84ec0  LocalField/PurePowerRouting.lean
+e798b432652d62949a03f81c3c0a5f71389904a09421e1caf639b1ae09d977c0  LocalField/Queries.lean
+de386fce5117bd2c8faf088b69e9ea01722379bbc75bff9b9fbff8f24ff0c73f  LocalField/Rational.lean
+479264db9563feac8371c2390c414a5edaf66d8d410b80a5d0c655a684e94565  LocalField/Readout.lean
+682ca96f7ea683801f5adad919542fa33843624563b7360f2ff9f789680d92a7  LocalField/RearProjections.lean
+77cb3f8d4acb6a9c8c4a9f3361b97a42b1ee06139e58292196ecfb853ea62451  LocalField/Solution.lean
+7404029618697ec79a21d81c94fae5f1a5e97a6f369a332577a2c09c83fcad57  LocalField/SourceROM.lean
+6e53ab3c5e05bee8979523b8e5b5e6649bdac69db08f145f34326d36add6b975  LocalField/SourceROMGenerated.lean
+9ad155a80efd5aab3bb410f2187bb2d943e9bae50f2f002f6da47f92284597d8  LocalField/SourceTape.lean
+c52810fdf3bdc6fdad71075e56592c8cee03aacb6e50ca8a90dac03b6beb6c35  LocalField/Spectral.lean
+589fbb399c74b00cad96ddf66f4b79d214611553b3e35a414e8bf14f781d5478  LocalField/StationArithmetic.lean
+a84442dae53db37124dfd1100d4e926837ce0842c7e75a21ce814e3178a9178d  LocalField/StationBounds.lean
+ee7dbac0e3a3cfce7901c58ae5367b4ffb334f61d989795f2339068c09fa12d8  LocalField/StationCleanup.lean
+db821fde96c18940f0380d8fe15cb7903b5fe9bf44d61f1c33ed968e49027da0  LocalField/StationCorrespondence.lean
+3923ddf97d3b8a48a957600297eeaa8567d8ea4b4a3e1320e2742a3eb3d2871a  LocalField/StationJob.lean
+027b038d5acbb4ab4f14b413b3fc36d43bf512803e495c54f215139093d0fecc  LocalField/StationJobTermination.lean
+ffa8cab4bb554ef68ac6f539d07e7a862ab12e90955ffc9f7992e21219a3503a  LocalField/StationMachine.lean
+5c11ea1d211c33013b1dcd9d8d46364d7204663f6e4be7c5e95148b0cb3a2d7d  LocalField/StationPrinter.lean
+4dd17d334d937e029960ad3e0c360fabc012ea48d535a548f76b238f777bf4f6  LocalField/StationROM.lean
+f5060ae635b96d519ae5b5803186c66a06cb97fc7ff5bf5ca7e807233bc2ff94  LocalField/StationRegisters.lean
+086df06b8250a24978cc72bb01d93b0992a2f737ba86aa1ea1fd3cf99374bb32  LocalField/StationResidues.lean
+02662fa11bacb8e6ac949d94e47942f1bf52b75256245620956ddf6768325adb  LocalField/StationSelection.lean
+cef67d8b7f3017da495e754d9166873fe6799f3495943cb8c3ee126a20c9deea  LocalField/StationSourceExec.lean
+4a80c76c77ecacb6097ea5510f2376fb212efac5124a28c09f6fa04f0dd1cdc2  LocalField/StationSourceSelection.lean
+be9c4a400cf9bdf5b2d692357290bfef0dae9e843542f48f084442370de4f26a  LocalField/StationSourceTape.lean
+708337a332a236c93a4d2f524bc15d7b3bdc685e80a527636f040c31dee43f75  LocalField/StationTermination.lean
+773655b97b9c82138573717a34f463af26564b418b05178dc76c0c41dcff4cb7  LocalField/TapeCompiler.lean
+03efe0e3c4d37fbae38c87b8de8cab22e6e08112c248a7b26bc1d31a2152be8d  LocalField/TapeUniversality.lean
+7fb5b6dec4cadf4d840737e50629d3d9ffceaedb1ca61be823b92f57b52e5648  README.md
+7b7af7a3f68506076baa6ee1bba92e5827eb75d9e970843e9795d5f79ae8d36f  RobustGap/Analysis.lean
+3a83ff6cf90a98be65c3b2be0759d1204bf734402d6f5dda1cce26535b68b3d1  RobustGap/Audit.lean
+ebdfabed0257161012b0673234a6259cd3c0146124a3518a5a0c24a91d5256ab  RobustGap/AuditC3a.lean
+fdc88381ee1849848d70195f95a21ba0dfa477c7cd50ae72725c96f1800453c1  RobustGap/AuditC3b.lean
+3c8d61de35081800e4a797fdcf91426cf044231370a7cf6a94682d960cad5b5b  RobustGap/C1.lean
+075ca9e2710c75926ad42622e34abb4f5a3b62f782c72c34b2300dc0608fb06a  RobustGap/C2.lean
+6fd53b6db0d2b02a860fff2a509b011c9bd22ada9acb2d74042aac0afd2649ca  RobustGap/C3a.lean
+1d33ea23623888ce96f9482455fd694d7cc1d38c76a67bfbf467feec9b1eba0e  RobustGap/C3b.lean
+3770e85e8e48c9c5070bfe80d34d130d1680f4e6779159322494784614e0d914  RobustGap/Comp.lean
+acf9d7c5f2b399cb76d7430844ebc010ff7ad00aca88ddf08e7db827245d614e  RobustGap/Defs.lean
+4ca8a844839885f7301b35e33ad09190377d5e522798af2b4d41e25f1ae0cde4  RobustGap/DefsC3a.lean
+7d3b85c8efa173164ddc6f1380e8c38d90ccb0bc538c4792173216715677646c  RobustGap/DefsC3b.lean
+88c974b1c3de2391f5a0f6ecabd3366b8bfd11a176c1dd04996802f4e28827b9  RobustGap/Diag.lean
+deb15c5c2bc6978eb54e58a2a8c69269e7af008608fe4ce65341c95da3b6067b  RobustGap/FiniteControl.lean
+3b895cf0623fb269b3c5dfaa9eb46510f690dd1dfa4f7f2837c29588898d6918  RobustGap/MemTest.lean
+7cce9c4f84590ac5c19f041672fad8150e2bc60103ba2f810703c2e239206339  RobustGap/Membership.lean
+c31020de36f5ee104c1f1311c788abea1dac11e4351136d898511eb1f5dfab14  RobustGap/RegMachine.lean
+27ebc54c3a5168400853213024405c9999ed628d02a3945c5310a69057c9c342  RobustGap/Solution.lean
+00a00403c39d1355b33d483af0a21980ffdf650dfa012c2ea8e9c36c04e1f65d  RobustGap/TwoCounter.lean
+9c01054057602dc4768803b1ba19c963cb1a2fe737fd43a76aa63871bf301c6e  RobustGap/Universal.lean
+7e61295e75d7dbdafdde4bea5277f015eace6c690930ec5b2371f580d4463d92  RobustGap/Witness.lean
+2f517ff26477fbec1929c5d1cc0310ca53bfce0405d433b1132201eb2ae22b91  SOURCE.sha256
+160d96a6a4e516d0d2ebffd1cf7d573ddc5e52221ba3ba97dafbb72f73c16fa6  STATEMENT-MISMATCHES.md
+5dd24bc53b3df9ae91ffd8d3a9fc71625bf186b126e065913ff0f99c03019148  comparator.json
+11b02bab06a315566868ae1912f6713b3be71e592eeb26c40ebfb1064331fd6f  lake-manifest.json
+896a26fecd5b965684b0fe33e26578d642576c0c1bcb0929e0137ba76a7140d6  lakefile.lean
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+7a5e800f1a246d97992c625bb1e05ba6171714504c98174dfc1fade50e284db1  scripts/audit.sh
+11a36f7032ba4a8af716fbdc9a8364e3a066e71c216f71fb2a97656e596901d6  scripts/check_axioms.py
+b8bbc4aea5c36f60350a9d44a8ebd1f271c29108652270d1b3ca7bb595247ecf  scripts/check_printer.py
+a82e8674a77120fe53cb8cba15e5456acb8c04de9b85c6a02bc96234bf215ff8  scripts/compare_exports.py
+5378ad9c7e5bee74fc5904d1c1619ddbc829daeeb34c32f89fa2e12dd4fde02b  scripts/gen_banks.py
+ef234074b23cd13421c8d1ae924901c212f46a56af61805f37909adb2f9d6570  scripts/gen_challenge.py
+18292f5ff359382d7ec89ee4332c4d795ce62e14e442222ece7dbe416f7fe8ce  scripts/gen_source_rom.py
+0d48de6a418856cd970c70f154d7033f3351b91ccb8e4c0e1c8c2acb8409cf78  scripts/printer_table.lean
+0f9cc5c6358b94308c4eb0a4714f624c90aa30bb61b4b0e96c278ba1e4ec8469  scripts/source_manifest.py
+a2d5f04b2bd2265e82ba68bb228b8817208ce7369a3f32461864ee11ff825ffe  scripts/targets.txt
+```

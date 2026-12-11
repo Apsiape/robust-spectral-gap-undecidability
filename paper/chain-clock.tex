@@ -1,0 +1,34 @@
+\section{Disjoint paths that check the encoded chain}\label{sec:chain-clock}
+
+Moving heads check the shorter chain encoded at the next level. We bound their verification paths. A head can advance only
+while its path is disjoint from the other occupied paths. The following
+comparison controls both the motion of the heads and the frequency
+with which a specified check is reached.
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Verification paths with disjoint supports]\label{lem:chain-clock}
+Consider a line of variables. Each takes values at the vertices of a rooted tree of at most $T$ vertices. A vertex denotes a prefix of a spatial interval, or one of several internal states still occupying the same interval. Occupied sets are nondecreasing down the tree. Only variables within distance $w$ may conflict. Configurations are allowed when their occupied sets are disjoint. Fixed external obstructions and fixed minimal footprints are allowed, by deleting inconsistent options beforehand. Each surviving root is then compatible with every surviving choice at every other variable. Allow transitions along one tree edge when both configurations are allowed, with quadratic form half the squared difference on that edge. Write $L_{\rm cl}$ for the resulting Laplacian. For fixed $w$ the following bounds are by fixed polynomials in $T+2$, uniformly in the number of variables.
+
+\begin{enumerate}
+\item The uniform vector spans the kernel and the inverse gap is polynomially bounded. The same holds with a fixed finite number of variables per position by interleaving them in a bounded order and increasing $w$.
+\item Under the uniform probability law, changing the outside conditions at distance $l$ from a subinterval changes its full marginal in total variation by at most $C\exp[-l/(C(T+2)^C)]$. Only the changes possible through allowed boundary footprints are meant. There is no factor equal to the length of the observed interval.
+\item Associate positive logical projectors $A_e$ with specified reachable terminal vertices $e$, acting on an additional Hilbert space. They need not commute. The operator below satisfies the stated lower bound.
+\begin{equation}\label{eq:chain-clock}
+\begin{aligned}
+ K&=L_{\rm cl}\otimes1+\sum_e 1_{\{x_{i(e)}=e\}}\otimes A_e,\\
+ K&\ge (C(T+2)^C)^{-1}\big(L_{\rm cl}\otimes1+1\otimes\sum_e A_e\big).
+\end{aligned}
+\end{equation}
+Here there are at most $T$ tests per variable. On a vector constant in the configuration, the contribution of a specified terminal test is at most $1/u$ times its logical expectation if the vertex has $u$ distinct ancestors including itself. The joint kernel consists of constant vectors in the common logical kernel.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Discard forced choices as indicated. Rooting all variables is feasible and gives connectivity. Conditional on the past and a fixed far boundary, replacing any particular value by the root takes a continuation to a valid continuation. Thus the root probability in sequential sampling is at least $1/T$. Couple two left-to-right scans by choosing the two roots together with probability at least $1/T$ until the last $w$ choices agree, then sample identically. The chance of no coupling in $l$ steps is at most $(1-T^{-w})^{\lfloor l/w\rfloor}$ for $w\ge1$. Reverse direction for the other boundary and use the triangle inequality. This also proves existence and uniqueness of the interior limiting law on an infinite or half-infinite line with fixed local trees.
+
+For the gap first resample intervals of length $m$ from their conditional uniform law, at rate one per starting position, including clipped intervals at the two ends so each variable is covered $m$ times. Use the metric of the graph where a move changes one variable to any compatible value. Its distance is at most twice Hamming distance by rooting the differing variables first. For configurations differing at one variable, the $m$ intervals containing it remove the disagreement. At most $2w$ other intervals see the discrepancy in their boundary. The scan coupling adds at most $w T^w$ expected disagreements in each of these. Taking $m>8w^2(T+1)^w+2$ gives strict contraction at rate at least one in this graph metric. Explicitly, for a small time step use one random update or none with the prescribed rates, then concatenate couplings along shortest paths. The Lipschitz seminorm of any nonconstant eigenfunction contracts by at least that rate, giving the gap lower bound. Independent variables ($w=0$) can equally use $w=1$.
+
+Compare one resampling to the tree moves inside its interval. For fixed exterior and $Z$ valid fillings, take ordered pairs of fillings $x,y$ with weight $1/Z^2$. Sweep from left to right installing $y$. Before installing $y_i$, root all as yet unprocessed variables through $i+w$. Previously installed values are compatible with this operation. Move up and down the trees along their unique paths. Each route has length at most $C m(w+1)T$. At a fixed directed edge and a fixed sweep position, the intermediate configuration contains the left part of $y$ and the right part of $x$ outside a window of at most $2w+3$ variables. The complementary parts, left of $x$ and right of $y$, separated by roots in this window, form a valid filling. Together with the original two window strings they recover the ordered pair. There are thus at most $Z T^{4w+6}$ pairs for that position, with an additional polynomial factor for route multiplicity and the number of positions. Cauchy--Schwarz along the routes, followed by summation, bounds the conditional variance by a polynomial times the tree-edge form with uniform weights $1/Z$. An edge belongs to at most $m$ of the resampled intervals. This proves the first assertion.
+
+Finally for each test and each configuration root the other variables within distance $w$ and move its own variable to $e$ through its root. This changes only $2w+1$ variables and costs at most $C(w+1)T$ steps. For a vector-valued function on configurations, bound the squared norm after applying $A_e$ at the initial point by twice the squared norm at the terminal point after applying $A_e$ plus twice the path length times the sum of squared differences. Every edge or terminal point has at most polynomially many preimages, since the exterior is unchanged and only polynomially many tests can charge the same edge. This proves \eqref{eq:chain-clock} by summation and the trivial kinetic bound. Each of the $u$ choices of ancestor gives an allowed configuration with the same exterior, proving the upper bound.
+\end{proof}

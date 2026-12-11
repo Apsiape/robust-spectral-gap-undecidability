@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "boundary": [
+    {
+      "extra_unpinned": 73,
+      "b": 4,
+      "groups": 1,
+      "sweeps": 5,
+      "vertices": 15,
+      "edges": 14
+    },
+    {
+      "extra_unpinned": 1165,
+      "b": 4,
+      "groups": 2,
+      "sweeps": 4,
+      "vertices": 221,
+      "edges": 388
+    },
+    {
+      "extra_unpinned": 29757,
+      "b": 4,
+      "groups": 3,
+      "sweeps": 5,
+      "vertices": 5359,
+      "edges": 14190
+    },
+    {
+      "extra_unpinned": 3912,
+      "b": 5,
+      "groups": 2,
+      "sweeps": 6,
+      "vertices": 726,
+      "edges": 1349
+    },
+    {
+      "extra_unpinned": 7948,
+      "b": 6,
+      "groups": 2,
+      "sweeps": 7,
+      "vertices": 1517,
+      "edges": 2884
+    }
+  ]
+}

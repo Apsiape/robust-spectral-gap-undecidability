@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "experiments": [
+    {
+      "b": 5,
+      "sweeps": 6,
+      "width": 1,
+      "alterations": 4192,
+      "same_path": 3,
+      "blocked": 4189,
+      "damaged_components": 1896,
+      "reachable_words": 4817
+    },
+    {
+      "b": 6,
+      "sweeps": 6,
+      "width": 2,
+      "alterations": 239220,
+      "same_path": 51,
+      "blocked": 239169,
+      "damaged_components": 83759,
+      "reachable_words": 243749
+    }
+  ]
+}

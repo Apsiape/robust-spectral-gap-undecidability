@@ -1,0 +1,20 @@
+{
+  "addresses": {
+    "sizes": 40,
+    "rows": 402,
+    "largest": 31
+  },
+  "successive_exponents": [
+    2104,
+    5020,
+    193600,
+    3530500,
+    497965000,
+    13967575000
+  ],
+  "projection_prices": {
+    "words": 4096,
+    "minimum_nonzero_excess": 34
+  },
+  "agreement": true
+}

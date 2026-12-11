@@ -1,76 +1,101 @@
-\section{Open questions}\label{sec:alternatives}
+\section{Discussion and open questions}\label{sec:alternatives}
 
-Theorems~\ref{thm:planar} and~\ref{thm:A} show that undecidability of the
-perturbed spectral gap persists under every shift in a neighborhood
-(every computable shift, for Theorem~\ref{thm:planar}). The cube result allows every sufficiently small common Hermitian shift on its
-fixed stencil. The square result allows every computable common Hermitian
-shift of operator norm below $1/16$ on its fixed $3\times3$ stencil.
-Both results use open boundaries. On cubes a mobile charge screens a
-static charge. On squares two domain walls move along the boundary.
-The planar count estimate controls the energy even when local faults
-change many symbols.
+A mobile charge on a cube and two domain walls on a square supply
+low-energy states along the boundary. An open chain has only two ends.
+There the low-energy states occupy successively larger regions in the
+interior. Theorem~\ref{thm:chain} protects them by bounding how many
+local operations can disturb the encoded data. The distinction between
+a mark and a cut matters here. A mark can be crossed by the next level's
+tests. A cut in Theorem~\ref{thm:chain-cuts} separates the two sides
+into independent factors. Rewarding accessible cuts bounds the lengths
+of the pieces that can contribute near the ground energy.
 
 \paragraph{Computability and boundary conditions.}
-The real-shift argument on cubes uses an effective diagonal construction
-with a finite net. The square result uses effective approximation of a
-named shift. Extending planar inseparability to every real perturbation
-in the ball is open. The planar construction uses the open sides to
+The argument for arbitrary Hermitian perturbations on cubes uses an effective diagonal construction
+with a finite net. On chains and squares a separator would let the shift's entries compute halting. Almost every uniform error preserves inseparability, and the same holds on a comeager set (Corollary~\ref{cor:uniform-cone}). Can either construction give inseparability even for shifts that compute halting? Can one reduce
+the local dimension in Theorem~\ref{thm:chain} or obtain the same
+conclusion with nearest-neighbor interactions?
+The chain uses its ends to fix the initial mark and the selector
+boundary conditions. The planar construction uses the open sides to
 read exact division records and fix the path ends. An intrinsic bulk
 gap and a periodic realization require different boundary arguments.
 Cubitt, P\'erez-Garc\'ia and Wolf construct a seam selected by the
 energy on periodic volumes \cite[Section~6.3]{cpw22}. For the cubic
-family the torus statement is part of Theorem~\ref{thm:A}, with the
-spectral behavior proved in Section~\ref{sec:labels}.
+family the periodic spectrum is described in Theorem~\ref{thm:A}, with the
+spectral behavior proved in Section~\ref{sec:labels}. Appendix~\ref{sec:limits} shows which parts of the cubic connectivity mechanism fail on squares and tori (Propositions~\ref{prop:plane}, \ref{prop:tori}, \ref{prop:contrast} and~\ref{prop:nonperiodic}).
 
+\Needspace{6\baselineskip}
 \paragraph{A gapped sample and its eventual response.}
 Theorem~\ref{thm:D} gives a simple ground state and a uniform gap on
-every eligible size while the corner response can change beyond every
-computable size bound. An uncomputable crossover with a constant
+every eligible size while no total computable function of the input bounds the settling size for a fixed admissible field. An uncomputable crossover with a constant
 excitation gap was exhibited by Bausch, Cubitt, Lucia, P\'erez-Garc\'ia
 and Wolf \cite[Conclusion, arXiv version]{size}. The two sectors in the proof of Bausch, Cubitt and Watson provide an
 eventual one-site readout on open squares \cite[proof of Theorem~F.6,
 arXiv version~2]{bcw}. Here the input is the position of one impurity and
 the thresholded readout is protected against small spatial errors of
-any prescribed finite diameter. At zero error both corner values
-occur among octant local ground states.
+any prescribed finite diameter. 
 
-\paragraph{Spatial disorder.}
-The disorder companion \cite[Theorem~A]{gapdisorder} establishes
-almost-sure inseparability on open cubes for every iid law supported
-in a fixed ball of Hermitian tables. It uses a separate family.
+\paragraph{One field and many samples.}
+An almost-sure conclusion for each iid law, as in the disorder
+companion \cite[Theorem~A]{gapdisorder}, can leave exceptional samples.
+Theorem~\ref{thm:field} removes the exceptional fields for a different
+family. Its sign estimates (Lemma~\ref{lem:field-diagonal}) compare the
+two lowest candidate energies even when the fields on different planes
+are correlated.
 
-\section*{How this work was done}
+Can site-dependent errors have a macroscopic radius relative to the local interaction strength? Can one obtain the same conclusion on squares, chains or periodic
+volumes? What if the field can vary with the size but must still be
+shared across indices? The limit in Lemma~\ref{lem:field-limit} then loses
+its fixed local coefficients. The per-index case is settled by the construction after
+Proposition~\ref{prop:field-moving}.
+
+\paragraph{Positive temperature.}
+The strict boundary estimate controls the ground-state measure at
+zero temperature. Does the planar system admit an aperiodic Gibbs
+state at any fixed positive temperature?
+
+\paragraph{What has been shown.}
+Exact couplings are unnecessary for spectral-gap undecidability on open
+chains, squares and cubes. Corrected copies protect the decision problem
+under every small uniform error whose entries cannot compute halting. On cubes a counting argument covers every error in the ball. For site-dependent errors on corner-fixed
+cubes, the crossing of two energies carries the computation. In both
+settings the hard indices can change while the decision problem remains
+undecidable.
+
+\section*{How this work was done}\phantomsection\label{sec:methods}
 \addtocontents{toc}{\protect\tocunnumbered}%
 \addcontentsline{toc}{section}{How this work was done}
-The arguments combine explicit local rules, finite-volume comparisons
+The authors take responsibility for the proofs and computations, including the work assisted by the language models named on page~1. The arguments combine explicit local rules, finite-volume comparisons
 and analytic estimates on the full Hilbert space. The finite examples use exact integer and rational calculations for
 the cubic gauge identities and primitive box keys, with a separate
-modular fingerprint comparison for the box windows. The scope of the formal results is specified in
-Appendix~\ref{sec:lean}.
+modular fingerprint comparison for the box windows. The chain
+calculations compare the local rules with finite histories and test
+matrix elements in exact arithmetic. The field calculations reconstruct
+the factored table, compare local contractions and test the two-branch
+readout. Appendix~\ref{sec:programs} distinguishes exact identities from numerical tests. Lean verifies the chain getter on word-bounded inputs and the field printer through logical settling. Appendix~\ref{sec:lean} gives the remaining packed-column and physical-operator hypotheses.
 
+\addtocontents{toc}{\protect\medskip\protect\noindent\protect\textbf{Appendices}\protect\par}
 \appendix
 
-\section{Formal verification of the logic layer}\label{sec:lean}
-The released cubic Lean development in the public repository\footnote{\raggedright\url{https://github.com/Apsiape/robust-spectral-gap-undecidability}, archived with every version at \href{https://doi.org/10.5281/zenodo.24853342}{doi:10.5281/zenodo.24853342}.} uses Lean~4 (Lean 4.35.0, Mathlib commit \texttt{56a0058}) to formalize the logic layer of Theorem~\ref{thm:A}; Table~\ref{tab:lean} lists what it covers and what it does not. Its default library contains no unproved step. The theorem prover is due to de Moura and Ullrich \cite{lean}, and the mathematical library to the mathlib community \cite{mathlib}.
+\section{What the four Lean developments prove}\label{sec:lean}
+All four projects use Lean~4.35.0 and Mathlib revision \texttt{56a0058}
+\cite{lean,mathlib}. Their receipts record the audited target signatures,
+axioms and independent kernel replays. A consistency witness may use a
+substitute volume map. Applying an implication to a physical open sample
+requires precisely the inputs in Table~\ref{tab:lean} and the details below.
 
-\begin{table}[htbp]
-\centering\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.64\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
-\toprule
-Statement & Status in Lean\\
-\midrule
-Norm and eigenvalue conventions; the gapped and gapless promises are disjoint & proved\\ \addlinespace[3pt]
-Proposition~\ref{prop:uniform} with its consequences (a) and (b) & proved\\ \addlinespace[3pt]
-Strict membership by leading principal minors; the list of Section~\ref{sec:family} and its index & proved\\ \addlinespace[3pt]
-Unbounded machine used in Lemma~\ref{lem:forest}: two-counter simulation, finite control, universality and recovery of \(k\) and \(i\) from the seed & proved\\ \addlinespace[3pt]
-The inseparability step of Theorem~\ref{thm:A} for every Hermitian \(V\) with \(\|V\|<r\) on open cubes & proved from Theorem~\ref{thm:seeds}\\ \addlinespace[3pt]
-Theorem~\ref{thm:seeds}; the finite-square geometry of Lemma~\ref{lem:forest}; the other results & not formalized here\\
-\bottomrule
-\end{tabular}
-\caption{Status of the paper's statements in the cubic Lean development.}\label{tab:lean}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.103\linewidth}>{\RaggedRight\arraybackslash}p{.268\linewidth}>{\RaggedRight\arraybackslash}p{.24\linewidth}>{\RaggedRight\arraybackslash}p{.307\linewidth}@{}}
+\toprule Core\newline (targets) & What Lean checks & Inputs to the reduction & Work outside the core\\\midrule
+Cube A\newline 26 & Unbounded machine, strict norm test, correction list, finite net and uniform-label obstruction & Matched-seed theorem for the physical open-cube sum & Finite-square forest and drains, spectral estimates, diagnostic and periodic spectra\\ \addlinespace
+Square F\newline 43 & Register controller, selector excess, encoding and bound for the abstract letter rule, computable correction & Microscopic rule, histogram, conditional band isolation and two-wall density & Verifier layout and finite-board correctness, physical histogram, flow and edge estimates\\ \addlinespace
+Chain G\newline 142 & Canonical table, word ROM, packed layouts, getter, decoded matching, conditional raw-table reduction & Register contraction, selective gap, phase compression, form and spectral transfers, effective majorant & Actual packed queries, Python agreement and fuel on packed columns, geometry, determinant and analytic estimates\\ \addlinespace
+Field H\newline 154 & Exact tape, source lowering, station selection, logical routing and settling, analytic readout & Bounded computable material, expansion and exchange interfaces, physical calibration for exact tape & Packed operators and physical settling, whole-space bounds, kernels and expansion, exchange, signs and tails\\
+\bottomrule\end{tabular}\caption{Formal coverage of the four open-lattice constructions. Counts refer to checked target statements in each accepted core.}\label{tab:lean}
 \end{table}
 
-The headline formal statement reads as follows. Take any seed datum whose list, seed and halting predicate are the concrete definitions of Sections~\ref{sec:family} and~\ref{sec:machine}. If it satisfies Theorem~\ref{thm:seeds} for the open-cube volume map~\eqref{eq:volume}, then for every family with a computable map taking each pair \((p,j)\), \(p\ge1\), to an index carrying its indicated column, and every Hermitian side-\(R\) table \(V\) with \(\|V\|<r\), the sets \(G(V)\) and \(\mathcal L(V)\) have no decidable separator. The non-vacuity witness \texttt{seedsInterfaceSatisfiable\textquotesingle\textquotesingle} instantiates the seed interface with an explicit volume procedure in place of~\eqref{eq:volume}. The physical open-cube volume map is the additional requirement in the headline implication.
+\paragraph{The cubic implication.}
+The headline formal statement reads as follows. Take any formal input datum whose list of corrections, input-seed encoding $p(e,U,v,w,z)$ and halting predicate are the concrete definitions of Sections~\ref{sec:family} and~\ref{sec:machine}. The uncorrected tables $T_p$ enter only through the hypothesis of Theorem~\ref{thm:seeds}. If the datum satisfies that theorem for the open-cube volume map~\eqref{eq:volume}, then for every family with a computable map taking each pair \((p,j)\), \(p\ge1\), to an index carrying its indicated corrected copy, and every Hermitian side-\(R\) table \(V\) with \(\|V\|<r\), the sets \(\mathsf G(V)\) and \(\mathsf{Gl}(V)\) have no decidable separator. The non-vacuity witness \texttt{seedsInterfaceSatisfiable\textquotesingle\textquotesingle} instantiates the seed interface with an explicit volume procedure in place of~\eqref{eq:volume}. The physical open-cube volume map is the additional requirement in the headline implication.
 
 {\dimen0=\parindent\RaggedRight\parindent=\dimen0\hyphenpenalty=10000
 The definitions and formal statements are in the modules \texttt{Defs}, \texttt{DefsC3a} and \texttt{DefsC3b} of the library \texttt{RobustGap}. The headline theorem is \texttt{inseparabilityThmA\textquotesingle\textquotesingle} in that library. The file \texttt{Challenge.lean} restates the 26 checked statements as unproved templates, and \texttt{AXIOMS.txt} lists them with their axioms. The proofs use only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The toolchain is pinned in \texttt{lean-toolchain} and Mathlib and its dependencies in \texttt{lake-manifest.json}. From a fresh clone, \mbox{\texttt{lake exe cache get}} followed by \mbox{\texttt{lake build}} in \texttt{lean/} reproduces the build. The Lean comparator (\mbox{\texttt{lake comparator}}) checks each formal statement against its template, and Lean's kernel and the independent kernel nanoda replay the exported proof; \texttt{audit.sh} repeats these checks. The file \texttt{RECEIPT.md} records such a run with its exit codes and export hashes.\par}
@@ -82,44 +107,20 @@ and~\ref{sec:cubic-real}, and its Lemma~3.1 is Lemma~\ref{lem:forest}.
 The spectral input remains Theorem~\ref{thm:seeds}.
 
 \Needspace{23\baselineskip}
-\subsection{Planar Lean core}\label{sec:planar-lean}
-The open-square development uses Lean~4.35.0 and the same Mathlib revision
-as the cubic development. Table~\ref{tab:planar-lean} describes the
-formal argument.
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.32\linewidth}
-                   >{\raggedright\arraybackslash}p{.61\linewidth}@{}}
-\toprule
-Layer & Scope in Lean\\
-\midrule
-Register controller & The finite interpreter, terminal answer convergence,
-register projection, program tap, division and tap bounds are proved for
-the register model.\\ \addlinespace
-Selector and physical table & Per-antidiagonal selector excess is proved.
-The outer table for an abstract letter rule is defined and proved
-Hermitian. Its scaled seed encoding is primitive recursive,
-decodes exactly and has norm at most $1/2$.\\ \addlinespace
-Reduction on open squares & For a shift supplied by a computable
-operator-norm name with $\|V\|<1/16$, a total computable index map
-and inseparability follow from the named inputs.\\ \addlinespace
-Microscopic verifier and analytic estimates & The finite base rule is
-an input. The verifier tableau and the proof of finite-board correctness
-are outside the formal core. The proof assumes the histogram, stability and two-wall~estimates.\\
-\bottomrule
-\end{tabular}
-\caption{Scope of the planar Lean development.}\label{tab:planar-lean}
-\end{table}
+\subsection{The formal implication for squares}\label{sec:planar-lean}
+The finite register interpreter, terminal-answer convergence, projection,
+program tap and division bounds are checked for the register model. So are
+the selector excess on each antidiagonal and the Hermiticity and exact
+encoding of the outer table given a finite letter~rule.
 
 The headline is \texttt{inseparabilityFromLocalTable} in the module
 \texttt{PlanarGap.Theorem}, with definitions in \texttt{PlanarGap.Definitions}.
 It constructs the scaled tables from a supplied finite letter rule,
-using a fixed computably specified dyadic exponent. The seed proof
+using a fixed computably specified dyadic exponent. The proof for the uncorrected term
 gives a positive common denominator, exact decoding and the uniform
-norm bound. The countershift list has norm below $1/8$, so each
+norm bound. The correction term list has norm below $1/8$, so each
 family table has norm below $5/8$. A shift name supplies a rational
-column with the strict residual tolerance. The index map sends
+correction with the strict residual tolerance. The index map sends
 positive halting programs to the gapped set and positive nonhalting
 programs to the strongly gapless set.
 
@@ -145,21 +146,14 @@ the shipped sources. The solution uses
 The toolchain and library revision are pinned in \texttt{lean-toolchain}
 and \texttt{lake-manifest.json}.
 
-\Needspace{6\baselineskip}
-In the planar development run
-\mbox{\texttt{lake exe cache get}}, then \mbox{\texttt{lake build}}.
-Compare the statements with the templates using
-\begin{verbatim}
-lake comparator --config comparator.json
-\end{verbatim}
-The included audit script reproduces the axiom and kernel checks.
+\input{chain-field-lean}
 
 \Needspace{8\baselineskip}
-\section{Finite computational illustrations}\label{sec:programs}
-The cubic example program, available in the public repository, evaluates selector energies and binary gauge identities on small graphs in exact integer and rational arithmetic. These checks illustrate the identities used in Sections~\ref{sec:machine} and~\ref{sec:geometry}; their output contains no floating-point quantities. Run \texttt{python -I -B finite\_examples.py} in that folder (Python 3.8 or later, no third-party packages). Every check is an assertion, so the program stops with an error if one fails. It prints a JSON report: $5110$ selector words, each with exact excess at least $\kappa$ times its Hamming distance from the minimizer; on the $3\times3$ sheet, $256$ signed orbit words, equal reduced density matrices for the three exterior charge positions and Wilson-edge matrix elements $1,1$; the bare-tree electric field values $1,-1$, which distinguish the two strings; and the Rayleigh quotient $-212/85<-2$ of a strong end attraction. The thermodynamic bounds and the halting reduction are the analytic arguments of the paper. The universal interpreter and its many-site matrix are specified by the finite compilation, rather than materialized as a numerical matrix.
+\section{Finite calculations and how to reproduce them}\label{sec:programs}
+The cubic example program, in the \href{https://doi.org/10.5281/zenodo.24853342}{archived sources}, evaluates selector energies and binary gauge identities on small graphs in exact integer and rational arithmetic. These checks illustrate the identities used in Sections~\ref{sec:machine}, \ref{sec:geometry} and~\ref{sec:band}; their output contains no floating-point quantities. Run \texttt{python -I -B finite\_examples.py} from \texttt{anc/programs} (Python 3.8 or later, no third-party packages). Every check is an assertion, so the program stops with an error if one fails. It prints a JSON report: $5110$ selector words, each with exact excess at least $\kappa$ times its Hamming distance from the minimizer; on the $3\times3$ sheet, $256$ signed orbit words, equal reduced density matrices for the three exterior charge positions and Wilson-edge matrix elements $1,1$; the bare-tree electric field values $1,-1$, which distinguish the two strings; and the Rayleigh quotient $-212/85<-2$ of a strong end attraction. The thermodynamic bounds and the halting reduction are the analytic arguments of the paper. The universal interpreter and its many-site matrix are specified by the finite compilation, rather than materialized as a numerical matrix.
 
 
-The planar box programs use NumPy. Run
+Run both planar program pairs from \texttt{anc/planar}. The box programs use NumPy. Run
 \texttt{python -I -B boxes\_exact.py} to compare exact packed integer keys
 refining the radius-three window counts in the primitive cases. The
 encoding represents gap, cut and last-solid geometry, the visible
@@ -177,9 +171,16 @@ addresses in reduced instances. The two programs in each pair must
 print identical JSON. The proof for arbitrary volumes is in
 Sections~\ref{sec:planar-verifier}--\ref{sec:planar-histogram}.
 
+\input{chain-programs}
+\input{field-programs}
+
 \section{Relation to the released cubic result}\label{sec:released}
 Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:D} give the open-cube,
 planar edge-band and impurity results of the cubic paper
 \cite[Theorems~A, B and~D]{gapv3}. The proofs of those results are
-included here. The random-disorder results are in the companion paper
-\cite[Theorem~A]{gapdisorder}.
+included here. The companion paper treats random disorder.
+
+Theorems A, B and D retain the letters of the cubic paper \cite{gapv3}.
+Theorem C is the earlier cubic disorder result \cite[Theorem~C]{gapv3},
+and the letter E belonged to the dimension-90 disorder theorem of versions 2.0.0 and 2.1.0 of the cubic paper,
+which is now Theorem~A of the companion paper \cite[Theorem~A]{gapdisorder}.

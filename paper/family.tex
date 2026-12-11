@@ -1,20 +1,20 @@
-\section{One family for every common real shift}\label{sec:family}
-The seed radii shrink with $p$. A dense list of countershifts turns them into a single fixed perturbation ball. The noncomputable-shift case requires an additional finite-net argument.
+\section{Uniform Hermitian perturbations on cubes}\label{sec:family}
+We turn the estimates for individual inputs into one ball of uniform errors. Searching the rational corrections suffices for a computable perturbation. For general Hermitian errors we count the possible predictions of a separator.
 
-\subsection{Normalization and computable shifts}\label{sec:cubic-computable}
-The number of terms and every coefficient's norm bound in one seed table are uniform in $p$. Choose one positive rational $\lambda$ so $\|\lambda T_p\|\le1/2$ for all seeds and for the fixed diagnostic. Include hopping in $T_p$. Choose dyadic $r<1/8$, with $r\le\lambda$, below the diagnostic and torus thresholds of Section~\ref{sec:labels}.\looseness=-1
+\subsection{Normalization and computable perturbations}\label{sec:cubic-computable}
+The number of terms and every coefficient's norm bound in one uncorrected local term are uniform in $p$. Choose one positive rational $\lambda$ so $\|\lambda T_p\|\le1/2$ for all seeds and for the fixed diagnostic. Include hopping in $T_p$. Choose dyadic $r<1/8$, with $r\le\lambda$, below the diagnostic and torus thresholds of Section~\ref{sec:labels}.\looseness=-1
 
-In a fixed rational Hermitian basis enumerate all rational-coordinate tables $D_j$ with $\|D_j\|<2r$. The list is computable and dense. Strict membership is decidable by positive definiteness of $2rI\pm D_j$, using exact rational leading principal minors (Sylvester's criterion). Indexing the list by canonical rational coordinates makes a listed table's index computable from its coordinates; repetitions are harmless. Even indices contain the ordinary tables \eqref{eq:columns}, with an effective pairing of $p,j$, and the diagnostic without countershift. At each odd index repeat the table at the preceding even index. In the present reduction $S(p,j)$ means evaluation at the corresponding even index. Then
+In a fixed rational Hermitian basis enumerate all rational-coordinate tables $D_j$ with $\|D_j\|<2r$. The list is computable and dense. Strict membership is decidable by positive definiteness of $2rI\pm D_j$, using exact rational leading principal minors (Sylvester's criterion). Indexing the list by canonical rational coordinates makes a listed table's index computable from its coordinates; repetitions are harmless. Even indices contain the ordinary tables \eqref{eq:columns}, with an effective pairing of $p,j$, and the diagnostic without correction term. At each odd index repeat the table at the preceding even index. In the present reduction $S(p,j)$ means evaluation at the corresponding even index. Then
 \[
  \|h(p,j)\|\le\|\lambda T_p\|+\|D_j\|<\frac12+2r<\frac34.
 \]
 This bounds the one table, without input-dependent normalization.
 
-Fix $V$ with $\|V\|<r$. At a column satisfying $\|V-D_j\|<\delta_p$, divide the residual by $\lambda$ and apply Section~\ref{sec:application}. The two promises are unchanged by this fixed positive scaling. A halting input is gapped and a nonhalting input gapless, proving Theorem~\ref{thm:seeds}. If $V$ is computable, strict norm approximations can be dovetailed to find a matching $j(p)$ for every $p$. A separator would decide halting on this computably selected~subsequence.
+Fix $V$ with $\|V\|<r$. For a copy satisfying $\|V-D_j\|<\delta_p$, divide the residual by $\lambda$ and apply Section~\ref{sec:application}. The two promises are unchanged by this fixed positive scaling. A halting input is gapped and a nonhalting input gapless, proving Theorem~\ref{thm:seeds}. If $V$ is computable, strict norm approximations can be dovetailed to find a matching $j(p)$ for every $p$. A separator would decide halting on this computably selected~subsequence.
 
-\subsection{Arbitrary real shifts}\label{sec:cubic-real}
+\subsection{A finite list for possibly noncomputable perturbations}\label{sec:cubic-real}
 \begin{proof}[Inseparability in Theorem~\ref{thm:A}]
-Suppose that some fixed real $V$ has a total computable separator $S$. It need not have a computable name. We construct halting bits that this separator must misclassify.\looseness=-1
+Suppose that some fixed Hermitian $V$ with possibly noncomputable entries has a total computable separator $S$. It need not have a computable name. We construct halting bits that this separator must misclassify.\looseness=-1
 
 Reserve finitely many interpreted registers for a code $e$ and four integers $U,v,w,z$. Their prime-exponent seed is denoted $p(e,U,v,w,z)$. The fixed interpreter recovers $k=U^2+v$ and $i=wU+z$, and runs code $e$ on $(e,k,i)$. This does not change the fixed role list. General programs and input data can be stored in these finitely many registers.
 
@@ -36,9 +36,9 @@ The algorithm constructs a common rational net for the closed $r$-ball with mesh
 \end{equation}
 All constants, however large, are fixed.
 
-For each net point $D_j$, compute the length-$k$ vector $(S(p_\ell,j))_{\ell=1}^k$. This terminates because $S$ is total. If a binary string is missing from the list, choose the lexicographically least such string $b$ and halt on the requested $i$ exactly when $b_i=1$; otherwise loop. The free argument $d$ lets the program construct these seeds without computing its own index. We now set $d=e$ in their input data, so each $p_\ell$ actually executes this same algorithm at $(e,k,\ell)$.
+For each net point $D_j$, compute the length-$k$ vector $(S(p_\ell,j))_{\ell=1}^k$. This terminates because $S$ is total. If a binary string is missing from the list (Figure~\ref{fig:omitted}), choose the lexicographically least such string $b$ and halt on the requested $i$ exactly when $b_i=1$; otherwise loop. The free argument $d$ lets the program construct these seeds without computing its own index. We now set $d=e$ in their input data, so each $p_\ell$ actually executes this same algorithm at $(e,k,\ell)$.
 
-For all sufficiently large $k$, \eqref{eq:netsize} is smaller than $k\log2$, so a missing $b$ exists. Some common net point $D_{j_*}$ lies within every $\delta_{p_\ell}$ of the actual $V$. At those columns the matched-seed result~forces
+For all sufficiently large $k$, \eqref{eq:netsize} is smaller than $k\log2$, so a missing $b$ exists. Some common net point $D_{j_*}$ lies within every $\delta_{p_\ell}$ of the actual $V$. For those copies the matched-copy result~forces
 \[
  S(p_\ell,j_*)=1\quad\Longleftrightarrow\quad
  \text{the interpreter at }p_\ell\text{ halts}
@@ -58,5 +58,5 @@ The rows in the schematic of Figure~\ref{fig:omitted} are whole predicted string
 \caption{The omitted-string argument. Each point of the finite net gives one row of predicted halting bits. The algorithm chooses a string $b$ missing from all rows, and the matched row would have to reproduce it.}\label{fig:omitted}
 \end{figure}
 
-Thus $b$ occurs among the predicted strings, a contradiction. No approximation oracle for $V$ was used. This proves inseparability for every real shift in the stated ball.
+Thus $b$ occurs among the predicted strings, a contradiction. No approximation oracle for $V$ was used. This proves inseparability for every Hermitian perturbation in the stated ball.
 \end{proof}

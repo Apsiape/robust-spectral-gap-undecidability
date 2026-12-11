@@ -1,5 +1,5 @@
 \section{Why the hard inputs must move}\label{sec:uniform}
-The distinction between persistence of undecidability and persistence of each label follows from compactness of a finite-dimensional interaction ball.
+A finite covering argument explains why an undecidable family cannot keep every member in the same spectral class throughout one perturbation ball.
 
 \begin{proposition}[Uniform-label obstruction]\label{prop:uniform}
 Let $\mathscr T$ be a finite-dimensional table space, or a fixed symmetry-invariant subspace, and let $h(n)$ be a computable family in a bounded subset of $\mathscr T$. Give interactions a label from a fixed finite set. If one $r>0$ satisfies
@@ -10,23 +10,79 @@ Let $\mathscr T$ be a finite-dimensional table space, or a fixed symmetry-invari
 then all label sets are decidable. Consequently:
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item An undecidable-gap family has members arbitrarily close to interactions with a different label. This is a statement about some members at every distance scale, not about each~member.
-\item In a family with the conclusion of Theorem~\ref{thm:A}, the map $V\mapsto G(V)$ is constant on no nonempty open subset of the perturbation ball.
+\item In a family with the conclusion of Theorem~\ref{thm:A}, the map $V\mapsto \mathsf G(V)$ is constant on no nonempty open subset of the perturbation ball.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 If $\|h(n)-h(m)\|<r$, use $V=h(m)-h(n)$ to show that the two labels agree. Cover a compact ball containing the family by finitely many open rational balls of radius $r_{\rm cov}$ with $2r_{\rm cov}<r$. Each ball meeting the family has one label. Hard-code that finite list, assigning anything to an empty ball. On input $n$, approximate $h(n)$ until strict membership in one covering ball is certified. The open cover ensures termination; any certified ball has the correct label. This is a decision algorithm, although the finite hard-coded labels need not be effectively discovered from a presentation of the hypotheses.
 
-If (a) failed, some positive radius would preserve the label at every family member, and the argument would give a separator for the two spectral promises. The different label can be neither; no crossing directly between the two promises is asserted.
-
-For (b), suppose $G(V)$ were constant on a nonempty open set $\mathcal{U}$ inside the ball. Choose any $V_0\in \mathcal{U}$ and $r_{\rm cov}>0$ with $V_0+B_{r_{\rm cov}}\subset \mathcal{U}$. If $\|h(n)-h(m)\|<r_{\rm cov}$, constancy on $\mathcal{U}$ gives
-\begin{align*}
- n\in G(V_0)
- &\ \Longleftrightarrow\ n\in G(V_0+h(m)-h(n))\\
- &\ \Longleftrightarrow\ m\in G(V_0).
-\end{align*}
-The same finite-cover algorithm, approximating only the computable $h(n)$ and hard-coding one membership bit per ball, decides $G(V_0)$. This is a separator since $G(V_0)$ and $\mathcal L(V_0)$ are disjoint. It contradicts Theorem~\ref{thm:A}. No computability of $V_0$ was needed.
+Failure of (a) would give a separator by this algorithm. A changed
+label may be neither. For (b), take $V_0+B_\rho\subset\mathcal U$ where
+$\mathsf G$ is constant. If $\|h(n)-h(m)\|<\rho$, then
+\[
+ n\in \mathsf G(V_0)\ \Longleftrightarrow\
+ n\in \mathsf G(V_0+h(m)-h(n))\ \Longleftrightarrow\ m\in \mathsf G(V_0).
+\]
+The finite cover now decides $\mathsf G(V_0)$ without reading $V_0$, contrary
+to Theorem~\ref{thm:A}. For Theorems~\ref{thm:planar} and~\ref{thm:chain},
+choose a computable $V_0$ in the relatively open set of computable shifts.
+The displacement $h(m)-h(n)$ is computable as well.
 \end{proof}
 
-Cubitt, P\'erez-Garc\'ia and Wolf write that in their models an arbitrarily small change of parameters can cross an arbitrary number of gapped/gapless transitions \cite[arXiv version, Discussion]{cpw15}, and Bausch et al.\ write that they expect no stability of the encoded phase should hold for any undecidable property \cite[Section~IX]{bclpg}. Part (a) proves a form of this instability for every bounded computable family with undecidable labels, and part (b), with Theorem~\ref{thm:A}, shows that it constrains the labels but not the undecidability.
+\begin{proposition}[Moving inputs in the sup norm]\label{prop:field-moving}
+In Theorem~\ref{thm:field}, $\mathsf G(V)$ is constant on no nonempty open
+subset of the field ball. Fixed subsets of the two opposite promises
+valid throughout such a subset admit a decidable separator.
+\end{proposition}
+\begin{proof}
+Take $B_\rho(W)$ contained in the proposed open set. When
+$\|h(m)-h(n)\|<\rho$, put $W'_v=W_v+h(m)-h(n)$ at every block position.
+Then $\|W'-W\|_\infty<\rho$ and $H_L(n,W')=H_L(m,W)$ for every $L$.
+Constancy would give equal membership at $W$. The finite cover of
+\emph{input tables} in Proposition~\ref{prop:uniform} would decide $\mathsf G(W)$,
+even for noncomputable $W$, contradicting Theorem~\ref{thm:field}. Likewise no ball of diameter below $\rho$
+can meet both fixed subsets. Hard-code their bits on a finite cover,
+choosing either bit on unused balls.
+\end{proof}
 
-For comparison, weak-field erasure gives a decidability statement for positional two-site Gibbs events when their index set stays fixed on an open ball allowing all interaction ranges \cite[Theorem~B and Corollary~5.4]{erasure}. In the noisy automaton the input selects a readout event at a separation in one fixed system \cite[Theorem~E]{robust}. The finite cover here applies to inputs that are themselves bounded tables.
+The quantifier over indices has a sharp consequence. If a separate field
+were allowed for each index, choose a finite rational net of the bounded
+input set with covering radius strictly below $r$. The net points are Hermitian tables on the same stencil. On input $n$, search
+by strict membership for a net point $D$ with $\|D-h(n)\|<r$.
+Use the constant field $D-h(n)$ at that index. The perturbed table
+is exactly $D$, so hard-coding the finitely many net labels gives a
+decision algorithm for this assignment of fields. This argument needs no spectral test for a net point. There are only finitely many of them, and their labels can enter the algorithm as constants.
+
+Cubitt, P\'erez-Garc\'ia and Wolf describe arbitrarily many transitions
+under small parameter changes \cite[arXiv version, Discussion]{cpw15}.
+Bausch et al.\ discuss instability of the encoded phase
+\cite[Section~IX]{bclpg}. The propositions locate the instability in
+the labels. For comparison, weak-field erasure applies to fixed
+positional two-site Gibbs events on a ball allowing all interaction
+ranges \cite[Theorem~B and Corollary~5.4]{erasure}. In the noisy
+automaton an input selects a readout distance in one system
+\cite[Theorem~E]{robust}. Here the inputs are bounded local tables.
+
+\begin{proposition}[Countably many limiting local tables]\label{prop:countable-limits}
+Fix the open-box volume convention, local stencil and site dimension. Let $(h_n)$ be a bounded uniformly computable sequence of Hermitian local tables. If the traceless parts of the $h_n$ have only countably many subsequential limits as $n\to\infty$, then for a residual set of common constant Hermitian shifts $V$ the gapped index set $\{n:h_n+V\text{ satisfies }\eqref{eq:gapped}\}$ is decidable. Such shifts occur in every open ball, in particular arbitrarily close to zero. Consequently, if the gapped index set stays undecidable for a comeager set of shifts in some nonempty open ball, the traceless parts have a continuum of subsequential limits.
+\end{proposition}
+
+\begin{proof}
+Subtract the normalized trace times the identity from each local table. This adds only a scalar to each volume Hamiltonian and preserves all gaps. Work in the finite-dimensional real space $X$ of traceless Hermitian tables. Write $t_n$ for the traceless inputs and $K$ for their compact set of subsequential limits. For a table $t\in X$, order the finite-volume eigenvalues with multiplicity, and write $\Delta_L(t)=E_1(L,t)-E_0(L,t)$. Ignoring initial volumes with fewer than two levels, let
+\[
+ C_{m,N}=\bigcap_{L\ge N}\{t:\Delta_L(t)\ge 1/m\},\qquad
+ G=\bigcup_{m,N\ge1}C_{m,N},\qquad O=\bigcup_{m,N\ge1}\operatorname{int} C_{m,N}.
+\]
+Each $C_{m,N}$ is closed by finite-volume continuity. The set $G$ is exactly the gapped promise, since a positive first gap enforces simplicity. The set $G\setminus O$ is contained in the union of the boundaries of these closed sets and is meager. The boundary of the open set $O$ is nowhere dense.
+
+Exclude the translates $(G\setminus O)-t_n$ for all $n$ and $\partial O-k$ for all $k\in K$. Only countably many meager sets have been excluded. Every remaining shift $v$ has $t_n+v\in G$ exactly when $t_n+v\in O$, and $K$ misses $\partial(O-v)$. Cover $K$ by finitely many rational open balls, each contained in $O-v$ or in the exterior of its closure. Their union contains all but finitely many $t_n$: otherwise compactness gives a subsequential limit in its closed complement. Hard-code the balls, their bits, and the finitely many exceptional indices and bits. On any other index approximate $t_n$ until strict membership in a listed ball is certified. The search terminates, and overlapping balls have the same bit. This decides membership without an oracle for $v$.
+
+The allowed shifts are residual and dense by the Baire category theorem. Restoring the scalar direction takes their product with $\R$, which is still residual. Two comeager sets in a nonempty open ball must meet. Thus generic undecidability in a ball requires $K$ to be uncountable. An uncountable compact subset of a finite-dimensional real space contains a perfect subset of cardinality continuum.
+\end{proof}
+
+\noindent\emph{Applications of Proposition~\ref{prop:countable-limits}.}
+In A, fix $p$ in \eqref{eq:columns}: the rational corrections are dense in a ball, whose traceless projection contains a ball.
+In F the same conclusion holds at fixed $p$ for the square tables $\lambda T_p-D_j$ of Section~\ref{sec:planar-family}.
+In G it holds at fixed $k$ in \eqref{eq:chain-family}, for either normalization.
+In H fix $u=1$ in Section~\ref{sec:field-transmission}. Varying the rational price $\nu$ through its interval produces a segment of limiting traceless tables because the price operator $F$ is nonscalar.
+B and D are outside the undecidability consequence: B has empty gapped index set, and every input of D is eventually gapped while the settling size of the corner readout has no computable bound.

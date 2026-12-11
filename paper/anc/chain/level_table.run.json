@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "m": 43024,
+  "q": 688384,
+  "dimension": "2 + 2^688387",
+  "code_words": 12757,
+  "registers": 5826,
+  "height": 11,
+  "program_digest": "062ee82cb044834983cbf6c173aecbed2b8730ec8f6a310036b51185f5006b07",
+  "p_bits": 40961,
+  "role_count": 400,
+  "sample_monomials": [
+    1,
+    3,
+    4
+  ],
+  "scope": "Production sparse rule, literal ROM and three four-site columns. See level_verify and level_machine for independent checks."
+}

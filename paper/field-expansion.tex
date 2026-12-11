@@ -1,0 +1,291 @@
+\section{Isolating the low-energy states under local errors}\label{sec:field-expansion}
+
+A patch is good when its local ground states cannot distinguish the indicated labels on the tested geometry. Products of perturbations and check outcomes record the virtual transitions out of that space. We eliminate these products by degree. The exceptional contributions must be summable over all stations as the volume grows.
+
+We isolate the low block by a sequence of local changes of basis.
+The comparison with a sum of commuting tests is related to the stability
+method of Bravyi, Hastings and Michalakis \cite[Section~II.B]{bhm}. Here some small
+regions can distinguish the channels. We must sum their contributions
+even as the number of such regions grows.
+
+\subsection{Local geometry and support of the reduced state}\label{sec:field-local}
+
+Use logical coordinates also for the collar, with the origin at the first owner. Distances and spans below are in the maximum norm. We may take $M>10^7$. For the geometric assertions take a rectangle $K$ (a product of integer intervals in three coordinates), intersected with the physical volume, of maximum span $<M/10$. Operators will be supported on $K$. Use the logical vertex rectangle $P=K^{+32}\cap[0,M]^3$, where $+s$ denotes an enlargement by $s$ on both ends of each axis before clipping. Use $U=K^{+128}$ clipped physically and $\Pi_U$ the product of $1-Q_j$ for tests supported in $U$. All positions of nonzero price or syndrome tests at vertices of $P$ and their nearest incident slots are thus in $U$. A small rectangle is \emph{good} if $P$ meets at most one of A,B and contains at most one marked charge of each sheet. Empty intersections are allowed.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Deleting the internal edges]\label{lem:field-extension}
+In the binary gauge grid, in any sheet grid, and in each connected printer component, remove all edges with both vertices in the corresponding induced rectangle, retaining all vertices. All vertices with a remaining incidence in that component belong to one connected graph. Every allowed internal flat word on a good rectangle extends to a global flat word with the given fixed pins, in either bit sector. For a small rectangle meeting both A and B the extension must respect their specified relative value.
+
+\end{lemma}
+\begin{proof}
+In an ordinary grid of dimension at least two every vertex outside the rectangle has a coordinate outside its projected interval. The entire grid section at this coordinate is intact and connected. Two such sections in different directions intersect. Parallel sections are joined by a section in another direction because each interval is proper. A vertex inside with a surviving incidence reaches an outside vertex in one step. This proves the assertion for the cubic and the two-dimensional grids even at a clipped corner. For a printer with base tree $T$, let $S$ be the subset of its role vertices in the base rectangle and $I$ the clipped copy interval. Each layer outside $I$ is an intact copy of $T$. The full drain of this tree contains every value of the second coordinate, so some vertex lies outside $S$. Its whole copy column connects all intact layers. Every vertex outside $S\times I$ reaches them by its column or is already in such a layer. A surviving incidence from within again reaches the outside. This proof includes the rotated and reflected banks, including a tree terminating in the fault drain.
+
+A flat word in an induced forest times $I$ integrates to vertex potentials by choosing a root per component in one layer, propagating along the tree there, then in the copy direction. A square forces the propagated value on each copied edge. Assign arbitrary potentials to all other vertices of the full tree product. The same integration on a rectangular grid works by coordinate paths, since successive coordinate interchanges are tested squares, and backtracking cancels. For the binary field choose the additive constant on $P$ to agree with any prescribed set it touches. The intersection with A is a rectangle. The intersection with B is a rectangle, a line segment or their union containing the joining vertex $(0,0,M)$, as follows from the interval property. The tangential pins therefore give exactly the required constancy. If both sets are touched the extra condition is precisely their relative value. Assign remaining binary vertex potentials with these fixed values and otherwise freely. In each sheet first use those binary vertex potentials. Removing the corresponding binary vertex factors reduces the remaining link equations to ordinary flat $D\times D$ equations on the rectangle. Integrate and extend these potentials freely and restore the binary factors. This proves the extension.
+\end{proof}
+
+For clarity, an internal patch Hilbert space in this proof contains the active edges with both ends in $P$, together with the vertex matter in $P$, and the classical and pinned slots needed on $K$. Fixed auxiliary factors can be included throughout $P$ as well. Inactive slots at any site of $K$ are pinned. Every active slot stored in $K$ is internal to $P$. A pinned physical collar slot is treated as a fixed one-dimensional factor. If $P$ is empty only these last factors occur.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Local kernels]\label{lem:field-kernels}
+For every operator $O$ on a good $K$,
+\[
+                 \Pi O\Pi=c(O)\Pi,\qquad
+                 O\Pi=0\ \Longrightarrow\ O\Pi_U=0 .
+\]
+On any small $K$ the compression is diagonal in the pairing sector and all channel labels. A dependence on a channel requires two of its charges in $P$. A dependence on the pairing sector for the same front signs requires contact with both fixed sets, unless the patch contains other complete pairs. The compressed diagonal is determined by the internal incidences, signs, fixed values, the local relative binary gauge value if both sets occur, and the reduced tensors specified below. In particular it has no dependence on distant locations of stops or charges.
+
+\end{lemma}
+\begin{proof}
+We give the reduced density calculation and then the inclusion of supports. Write a printer gradient as $u_v-u_w$ and its sign as $\prod_v(-1)^{s_vu_v}$. Each component has even total sign. Thus a common shift in that component has no effect. For the binary field put $u=0$ on A and $u=b$ on B. Use independent fair interior bits. On a sheet let $p_v=(g_v;u_v)$ with $g_v\in D^2$ independent uniform and links $p_vp_w^{-1}$. This sampling of words counts every sheet word equally often, precisely $|D|^2$ times. Common right multiplication by $(d;0)$ changes the matter indices by the transported $d$ and fixes an invariant tensor. Printer gradients similarly have constant multiplicity. These are the normalized potential formulas of Section~\ref{sec:field-spectrum}.
+
+For a partial trace, first sample the ket this way, then sum over all bra words agreeing on the traced links. The coefficient per ket word is its uniform probability, since the two normalized amplitudes have the same modulus before the matter contraction. Two potentials with equal link on an edge obey $p_v^{-1}p'_v=p_w^{-1}p'_w$. The binary version is equality of differences. The exterior graph in Lemma~\ref{lem:field-extension} contains sites on A and B outside the rectangle, for example a full vertical line at an $x$ outside its projection. Hence equality there forces the same bit and fixes the exterior binary potential difference to zero. On each sheet and printer choose the common right constant to make the two potentials equal on every vertex having an exterior incidence. This is unique. All remaining vertices have their entire actual star inside. Call them internal vertices. At them sum independently over the relative changes, preserving the prescribed binary gauge value at fixed vertices. No normalization factor is lost here. Once exterior equality has fixed a representative, each such change gives one distinct bra word, since a change fixing all links is constant and is already fixed on the exterior. For printers its phase relative to the ket is just the product of the local signs of the changed vertices. This cancels every exterior printer phase, including the sign of a fault at the far copy face.
+
+The traced charge matrices outside the patch cancel by unitarity, leaving the partial trace of the two bare tensors. For a station in sector 0 the rear and front Bell labels agree. The diameter bound excludes contact with both a front and a rear charge of that station. The two rear charges are separated by $M$. Thus at least one complete opposite pair is traced out and orthogonality forces equality of its two labels. The same holds for each untouched station.
+
+A complete front pair retained has density $|\Phi_s\rangle\langle\Phi_s|$ in transported indices, where $\Phi_s$ is its normalized simultaneous eigenvector. A single charge has density $I/2$ because its reduced matrix commutes with $X$ and $Z$ and has trace one. There are no remaining tensor indices for an empty intersection. Sector 1 uses the positive-positive line. Tensor products give these statements for the whole basis, and linearity handles superpositions and transition matrices. At marked vertices one applies the ket and bra potential matrices to the reduced~tensors.
+
+The resulting sum involves uniform ket vertex variables in the patch and the described internal changes. If just one fixed set occurs, change the common binary convention to put it at zero, simultaneously permuting transported labels in every sheet. Link arguments, physical matter matrices and the uniform measure are unchanged. With no fixed set there is no prescribed binary value. This proves the asserted locality, diagonality and scalar compression. It also explains why the location of an untouched distant charge cannot enter through the normalization.
+
+For the second assertion keep the whole induced patch until the last trace. Partition the internal flat words into orbits under the groups at the internal vertices, using no binary group at a fixed vertex. On such an orbit fix one representative. Its matter amplitudes determine those at every word by applying the internal transformations, with the printer signs. The action on link words is free, by the exterior argument above. The sum over these transformations applied to a representative with matter vector $\xi$ is a vector $V\xi$ with $V^*V$ a positive multiple of identity. A local vector satisfying the internal star constraints has exactly this form, since invariance under a group average means invariance under every group element (average the squared differences).
+
+The flatness and pin constraints allow only the indicated representatives. All these checks, including full internal stars, have their actual support in $U$. The wrong-bit and offset checks fix the required control values and collar slots there. Conditional on the remaining factors outside the patch, any vector in $\Pi_U$ therefore has patch components in the direct sum of these orbit spaces.
+
+Conversely, extension gives every allowed representative positive weight in the global reduced state. The bra sum above relates exactly the words of its orbit. Within it the reduced state is a positive multiple of $V R V^*$, or a sum of such matrices over choices of extending potentials, where $R$ is the transformed reduced tensor at that representative. On a good patch $R$ is a tensor product of normalized identities on all free charge indices. Pinned spins and empty carriers are fixed on both sides. Hence the support is the entire orbit space. This proves the required inclusion before tracing the extra patch factors. Equivalently $\operatorname{Tr}(O^*O\,\Pi)=0$ forces $O$ extended by identity to kill every one of these spaces. It then kills $\Pi_U$. The same argument applies to adjoints.
+
+In particular at $(a_i,0,0)$ the sheet rectangle can be $[0,j]\times[0,l]$ in $(y,z)$. Its only incident sheet directions at the corner are $+y,+z$ and both are retained in an enlarged patch. Outside rows $y>j$ and columns $z>l$ meet at their upper corner. The pinned row $z=0$ is connected, its vertex still has the entire normal group, and the binary action there is omitted. If the second mark is absent, the one-charge matrix is $I/2$ as above. No transverse edge through a negative coordinate, boundary star supplied from outside, or charge beyond the open face was used. The analogous grid argument works when more sides are clipped.
+\end{proof}
+
+\subsection{Block elimination by local words}\label{sec:field-words}
+
+All series estimates in this section also hold when the norm of a term is replaced by the sum of norms of its labeled scalar monomials at their absolute radii. Take
+\[
+ B=2^{100},\qquad C=2^{\,2^{200}},\qquad p=12,\qquad \delta=C^{-4}.
+\]
+We keep generous margins so the same estimates can be used for the auxiliary intervals in Section~\ref{sec:field-exchange}. A projection split of one box meets at most $2^{52}65^3<B$ checks by Lemma~\ref{lem:field-commutation}. The factor $4^B$ for this split is less than $C$. All elementary incidence counts below involving balls of radius $4096(1+n)$ are bounded by $B(1+n)^3$. Distinguish an elementary \emph{anchor} (center of the physical box or tail of a transmission) from its support.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Words and geometry]\label{lem:field-geometry}
+There is an additive positive integer grading such that a nonzero bracket history of order $n$ has an active bounding rectangle of span at most $n$, and an actual support contained in its 16-enlargement $K$. A union $B_O$ of elementary sets covers its support and all its anchors and satisfies $|B_O|\le B n$. All claims hold at every later step of elimination. For $n<M/100$ a history failing the good test of Section~\ref{sec:field-local} has all anchors within $4096(1+n)$ of the origin or of $(a_i,0,0)$ for some selected station with $k_i\le n+4096$. For $n\ge M/100$ the entire volume has at most $B(1+n)^3$ sites.
+
+\end{lemma}
+\begin{proof}
+Give a transmission, including an end, order 1. Give a general letter, including each guarded corner term, order $R_*$, whether or not it vanishes on the ideal controls. For a general letter split on all $Q_j$ touching the original box. For a transmission split just on the available number checks of the flipped carriers by Lemma~\ref{lem:field-commutation}. These are the enabled-owner projections $\mathsf{own} n_P$. At a non-owner there is no such check. Its offset pins have guard $1-\mathsf{own}$, disjoint from the enabled guard on any flip there. For either choice $S$ of checks use
+\[
+  P^S_\sigma=\prod_{j\in\sigma}Q_j\prod_{j\in S\setminus\sigma}(1-Q_j),
+  \qquad O=\sum_{\sigma,\tau\subset S}P^S_\sigma O P^S_\tau.
+\]
+A word records $S,\sigma,\tau$ and commutes with every check outside $S$. The projectors do not enlarge the split general box beyond radius $32+16$, by the support bounds above. The active rectangle of a general letter is the radius-128 box at its center. For a transmission it is the actual vertex or bond. Take the elementary sets for $B_O$ to be these active rectangles enlarged by 16. Two transmissions with disjoint active rectangles commute even after the split, since their additional controls are diagonal and no transmission changes such a control. A split general letter and a split transmission with disjoint active rectangles commute by the spare width in the general rectangle. The same is true of two general letters.
+
+For two words the product vanishes if the intermediate assignments disagree on the intersection. Otherwise the assignments on either difference of check sets pass through the other word unchanged, giving one word on the union. The two products of a bracket must be kept as coming from the same bracket when checking disjointness. If no elementary active rectangles of the two histories intersect, every factor commutes across the two histories, hence the entire bracket is zero and is omitted. Thus by induction the union of active rectangles is connected by intersections. A coordinate span is at most the sum of the spans, at most $n$, and the elementary site count gives $|B_O|\le B n$. Scalar multiplication, adjunction, taking one product of a surviving bracket and retaining a difference on the same history change none of these bounds. The reference commutator is evaluated by its eigenvalue, so it introduces no additional rectangle.
+
+Call a word exceptional when $n\ge M/100$ or its $K$ fails the good test. In the latter test the total additional vertex width on one side is $16+32$. A small patch meeting A and B must meet the attached line, so its projection is near zero in all three coordinates. A pair in one sheet can only be the two front marks, giving $k_i\le n+96$. All anchors lie in the same rectangle, proving the assertions with the larger stated constants. For the first test count $(M+65)^3$ directly.
+\end{proof}
+
+For a word write $e(\sigma)=\sum_{j\in\sigma}e_j$. The word identity
+\[
+          [H_0,O]=(e(\sigma)-e(\tau))O
+\]
+follows by multiplying each $Q_j$ on its indicated side. We keep a block list $D'$ preserving $\Pi$ in both directions. If both assignments are nonempty, the word annihilates $\Pi$ on both sides. If both are empty it commutes with all checks. If just $\tau$ is empty and $e(\sigma)<g|\sigma|$, then $O\Pi=0$ by \eqref{eq:field-syndrome}, since on this range the bare energy would be $e(\sigma)$ and at least $|\sigma|$ tests fail. Also $\Pi O=0$. Use the adjoint case likewise. All of these are block words. We also allow words explicitly proved annihilating on both sides in Lemma~\ref{lem:field-linear} below. For a good block word $A$, Lemma~\ref{lem:field-kernels} gives
+\[
+ (A-c_A)\Pi_{U_A}=0=\Pi_{U_A}(A-c_A),\qquad |c_A|\le\|A\|.
+\]
+Here the scalar is zero for every annihilating word. Scalars are used for proofs only and are never separated into new insertions. The remaining words come in oriented pairs, with creation member $Y$ having $\tau=\varnothing$, $\sigma\ne\varnothing$, $e(\sigma)\ge g|\sigma|$. Take adjoints of operator coefficients at real parameters and extend \emph{linearly} in formal monomials. Thus the partner operation does not conjugate complex variables.
+
+Define
+\[
+ \begin{aligned}
+ \|A\|_{a,p}&=\sup_v\sum_{O\in A:\,v\in B_O}
+       (1+n(O))^p e^{a n(O)}\|O\|,\quad
+ \|A\|_a=\|A\|_{a,0},\\
+ |A|_{a,\mathrm{ex}}&=\sum_{O\in A\ {\rm exceptional}}e^{a n(O)}\|O\|.
+\end{aligned}
+\]
+Keep separate summands even when their matrices coincide. An indicated norm may be restricted to histories all of whose anchors belong to a fixed set. Every estimate for a product of such histories uses only that restriction, because taking subhistories preserves it.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Linear equation]\label{lem:field-linear}
+At exponent $a$, assume
+\begin{equation}\label{eq:field-hypothesis}
+                  \|D'\|_{a,p}+|D'|_{a,\mathrm{ex}}\le\delta.
+\end{equation}
+For a self-adjoint remainder $V$ and $0<\eta<1$, $a>2\eta$, there are a formal skew-adjoint $S$ and block increment $B_1$ with
+\begin{equation}\label{eq:field-linear}
+ V+[H_0+D',S]=B_1,\qquad
+ \|S\|_{a-\eta}+\|B_1\|_{a-\eta}\le C\eta^{-10}\|V\|_a.
+\end{equation}
+This holds simultaneously for the whole list and for every restriction satisfying \eqref{eq:field-hypothesis}.
+
+\end{lemma}
+\begin{proof}
+Fix a degree cutoff $m$. The following recursion computes the
+linear solution through that degree. Each pair is counted once, using
+its creation member. In the inner loop we form $-[A,Y]/e(\sigma)$ and
+include its formal adjoint. Summing these adjoints over $A$ gives the
+part of the commutator containing $Y^*$, since the list $D'$ is
+self-adjoint. Thus the two orientations carry precisely their original
+multiplicities.
+
+\Needspace{16\baselineskip}
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\small
+\hrule\smallskip
+\textbf{Linear elimination through order $m$.}\quad
+Discard orders above $m$ throughout.\par
+\begin{tabbing}
+\hspace{1.1em}\=\hspace{1.1em}\=\hspace{1.1em}\=\hspace{1.1em}\=\hspace{1.1em}\=\kill
+$S\gets0$, \ $B_1\gets$ the block words of $V$, \ $\mathcal Q\gets$ its remaining oriented pairs.\\
+\textbf{while} $\mathcal Q$ is nonempty \textbf{do}\\
+\>Remove a pair $(Y,Y^*)$ of least order with creation assignment $\sigma$.\\
+\>$S\gets S+(-Y+Y^*)/e(\sigma)$.\\
+\>\textbf{for each} $A$ in $D'$ with $n(A)+n(Y)\le m$ \textbf{do}\\
+\>\>Skip the bracket if no active rectangles intersect across the histories.\\
+\>\>Form $(-AY+YA)/e(\sigma)$, keeping both terms together for the next test.\\
+\>\>\textbf{if} $A$ is good and no check of $\sigma$ meets $U_A$ \textbf{then}\\
+\>\>\>\textbf{if} $A$ has empty assignments \textbf{then} retain the difference as one block word.\\
+\>\>\>\textbf{else} retain its compatible products as separate block words.\\
+\>\>\>Append the retained words and their partners to $B_1$.\\
+\>\>\textbf{else} for each compatible signed product with its partner\\
+\>\>\>\textbf{if} it is a block pair, append it to $B_1$.\\
+\>\>\>\textbf{else} put the creation member first and insert the pair in $\mathcal Q$.\\ 
+\textbf{return} $(S,B_1)$.
+\end{tabbing}\hrule\smallskip
+\end{minipage}
+\end{center}
+The initial block words include all their partners. Products with
+incompatible intermediate assignments vanish. If $A$ is good and no check in $\sigma$ is supported in $U_A$ (we may require the stronger test that none meets $U_A$), then $Y\Pi$ belongs to $\Pi_{U_A}$ because every violation there is excluded. Consequently $[A,Y]\Pi=0$ and $\Pi[A,Y]=0$ by $\Pi Y=0$ and block preservation. If $A$ annihilates on both sides, each product separately annihilates on both sides. If $A$ is an empty-empty word, both products have identical outer assignments. Indeed the check set of $A$ lies in $U_A$, each of its checks is unviolated on both sides of $Y$ if shared, and $Y$ commutes with every unshared test of $A$. Keep the \emph{difference} with those assignments as a single annihilating word. Apply the adjoint rule also. A later bracket can treat this difference as one operator, bounded by the sum of the two costs. In all other cases separate compatible products, retain the block words and restart on the remaining pairs, reversing orientation if necessary. Each further step adds a positive order. Thus telescoping at every finite order gives the displayed identity. This procedure uses only lists, local assignments, denominators and tests of boxes. In particular no test of equality of a global matrix element is required.
+
+We bound the absolute sum. Fix a current pair before the denominator and a violated check. Choose a site of that check. At order $j$ the anchor of an $A$ whose $U_A$ meets it has at most $B(1+j)^3$ possibilities, since the check diameter is at most 16. Assign each $A$ a definite anchor, for example its first one. At any given anchor its order-$j$ weight is bounded by $\delta(1+j)^{-12}$. Summing over $j$ costs at most $2B\delta$. Add exceptional words using the \emph{total} in \eqref{eq:field-hypothesis}. The cost of all continuations relative to the incoming pair, with weights multiplied, is at most
+\[
+       \frac{2(2B|\sigma|+1)\delta}{g|\sigma|}
+                         \ \le\ 6B\delta/g<1/2 .
+\]
+Here the two orientations use the summed norm of the incoming pair. Even counting that factor twice gives a ratio below $1/2$. The estimate also covers retained terms from these near and exceptional brackets. The generator costs at most $1/g$ per incoming norm. A good far bracket can occur only as the \emph{last} step. Require intersection of elementary supports in the enlarged union before charging it. At current order $n$ its weighted cost is at most $2Bn\delta/g$ times the incoming weight, since the other list has site norm at most $\delta$. This is one linear loss, independent of the chain depth. Brackets discarded by exact disjointness cost zero.
+
+For a fixed starting anchor the initial weight is at most $\|V\|_a$. Summing all chain depths geometrically, the cost at final order $m$ including all terminal alternatives is bounded by $16B(1+m)\|V\|_a/g$. For a fixed output site at most $B(1+m)^3$ starting anchors can reach it. Sum with $e^{-\eta m}$. For an integer $r\ge0$ we use
+\[
+          \sum_{m\ge1}(1+m)^r e^{-\eta m}
+             \le 8^{r+1}(r+1)!\,\eta^{-r-1},
+\]
+by integrating over the preceding unit intervals and expanding $(2+x)^r$. With $r=4$ this gives \eqref{eq:field-linear}, including the initial block cost. All sums majorize the corresponding restricted sums by exactly the same reasoning.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Nonlinear remainder]\label{lem:field-nonlinear}
+If $2eB\|S\|_{a-\eta}/\eta\le1/2$, the conjugated interaction is $H_0+D'+B_1+V_{\rm new}$ with
+\begin{equation}\label{eq:field-remainder}
+                 \|V_{\rm new}\|_{a-2\eta}
+                       \le C^4\eta^{-24}\|V\|_a^2 .
+\end{equation}
+If the minimum order of $V$ is $l$, the minimum order of $V_{\rm new}$ is at least $2l$.
+
+\end{lemma}
+\begin{proof}
+Write $\mathcal A Y=[Y,S]$. In the site norm of $[Y,Z]$ charge the tested site to either input that contains it. If charged to $Y$, the sum over $Z$ costs at most $B n(Y)\|Z\|_a$ by one overlap. There are two products, and $n e^{-\eta n}\le1/(e\eta)$. Counting also the opposite assignment gives
+\[
+        \|[Y,Z]\|_{a-\eta}\le (2B/\eta)\|Y\|_a\|Z\|_a .
+\]
+This bound uses the elementary union, never the volume of the bounding rectangle. Apply it $j$ times with equal losses $\eta/j$ starting at $a-\eta$. Since $j!\ge(j/e)^j$, the norm of $\mathcal A^j Y/j!$ at $a-2\eta$ is bounded by $\|Y\|_{a-\eta}\theta^j$ with $\theta=2eB\|S\|_{a-\eta}/\eta$. Expanding $e^{-S}(H_0+D'+V)e^S$ and substituting \eqref{eq:field-linear} for the first commutator of the extensive part gives the exact remainder
+\[
+    \sum_{j\ge1}\mathcal A^j
+          \left(\frac{V}{j!}+\frac{B_1-V}{(j+1)!}\right).
+\]
+Its norm is at most $2\theta(2\|V\|_a+\|B_1\|_{a-\eta})$. Inserting \eqref{eq:field-linear} proves \eqref{eq:field-remainder}. Every summand contains at least two histories rooted in $V$, proving the order claim. The derivation is valid coefficientwise and in norm, and in each hereditary restriction.
+\end{proof}
+
+\subsection{Controlling infinitely many exceptional regions}\label{sec:field-closure}
+The strong decay within a station slab pays for the number of stations of that length.  The remaining decay pays for the sum that a per-site bound alone would miss.
+
+
+Put $a_0^{\rm pos}=0$ before the increasing list of all possible $a_i$, including absent stations. Partition the $x$ axis by their consecutive midpoints, with equality assigned to the left. The part for zero contains the whole negative half-axis. A slab means the corresponding set of \emph{anchors} with unrestricted $y,z$. For a pair of exponents $(a_w,a_s)$ use the maximum of the full site norm at $a_w$ and the supremum of the single-slab site norms at $a_s$. Denote it by $N(A)$. Write $N^+(A)$ for the same maximum with each norm replaced by the left side of \eqref{eq:field-hypothesis}. The slab construction is only an estimate. We run the algebra once, without cutting any physical interaction.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Count at every stage]\label{lem:field-count}
+If $a_s-a_w=0.84\log(1/t)$, then, lowering both exponents by $\eta\in(0,1)$,
+\[
+                    N^+_{\rm lower}(A)\le C\eta^{-16}N(A).
+\]
+This holds for every sublist of the histories in Lemma~\ref{lem:field-geometry}, including all retained differences, all Lie terms and histories that cross slab boundaries.
+
+\end{lemma}
+\begin{proof}
+The moment costs at most $\sup_n(1+n)^{12}e^{-\eta n}$, bounded by the summation estimate of Lemma~\ref{lem:field-linear}. For the exceptional sum fix order $n$ and one anchor per history. Macroscopic orders cost at most $B(1+n)^3$ sites on the entire cube. For smaller orders the test distinguishing the sectors puts all anchors in a box of radius $r_n=4096(1+n)$ about zero, or the pair test puts all anchors within $r_n$ of a front mark $(a_i,0,0)$. For any $i$ the distance of $a_i$ to either finite boundary of its slab is at least $a_i/3$, since adjacent positive positions grow by at least $2^{100}$. The left boundary of the first has distance $a_1/2$. Thus if \emph{any} anchor of a history near that pair is outside its slab, $a_i\le3r_n+3$ and all its anchors are in the single box of radius $5r_n+3$ about zero. This applies to every history straddling two or more slabs, including one generated long after the initial split. For an individual slab only this origin box and its own station box are needed. Together with the macroscopic case their site count is at most $B(1+n)^3$ by direct cubing. The same bound works in the weak full norm for the origin, macroscopic and straddling contributions.
+
+The remaining full sum has anchors confined to a station's own slab. Such a station must have $k\le n+4096$. There are at most
+\[
+       2(1+n+4096)\,t^{-0.75(n+4096)}
+\]
+possible such stations by Section~\ref{sec:field-list}, and none if $n<2^{32}-4096$. On the nonempty range $0.75(n+4096)\le0.79n$. For each slab use its strong bound and convert it to the weak exponent by $t^{0.84n}$. Thus this entire count, after conversion, is bounded by $2(1+n+4096)$ times the single-slab site count. Summing the resulting polynomials against $e^{-\eta n}$ proves the lemma. There is no count of the numbers of histories of a given shape here. Their absolute weights were already summed at each possible anchor.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Uniform block theorem]\label{lem:field-block}
+For $|\nu|\le \nu_0=t^{2R_*}$, $|u|\le8$ and $\|W\|_\infty\le t^{4R_*}$ the block construction converges absolutely, with limiting $N^+(D')\le\delta$ at exponents at least $0.08\log(1/t)$ and $0.92\log(1/t)$ respectively. The same bound holds with independent complex scalar variables of the indicated absolute sizes on each letter. At real inputs there is a unitary equivalence to $H_0+D'$ with $\Pi$ reducing. Up to one common scalar the spectrum on $\Pi$ lies in $[-g/8,g/8]$, and on its orthogonal complement in $[g/2,\infty)$. Above order $M/100$ the weak norm gives an operator error tending to zero, uniformly in all the inputs.
+
+\end{lemma}
+\begin{proof}
+Start with $D'=0$ and all inserted terms in $V$. Start the exponents at $0.10\log(1/t),0.94\log(1/t)$. In step $j\ge0$ put $\eta_j=1/(32(j+1)^2)$ and lower both exponents by $4\eta_j$ for the next step. The sum of the losses is less than 1. Write $v_j=N_j(V_j)$. The initial split and anchor count give
+\[
+     v_0\le C^2\big(t^{0.06}+t^{-0.94R_*}(|\nu|+8\|W\|_\infty)\big).
+\]
+Indeed there are at most $B$ anchors and species in reach of a fixed site of an elementary set, and the split costs at most $4^B$. The number of marked sheets does not enter this bound.
+
+Here is the simultaneous induction hypothesis. Write $A|_I$ for the
+sublist with all anchors in slab $I$, and
+$P_a(A)=\|A\|_{a,p}+|A|_{a,\mathrm{ex}}$. Let $w_j,s_j$ be the current
+weak and strong exponents and set
+$K_j=C^{10}(j+1)^{100}$. At the start of step $j$ require
+\begin{equation}\label{eq:field-induction}
+\begin{gathered}
+ s_j-w_j=0.84\log(1/t),\quad w_{j+1}=w_j-4\eta_j,\quad s_{j+1}=s_j-4\eta_j,\\
+ v_j=\max\{\|V_j\|_{w_j},\ \sup_I\|V_j|_I\|_{s_j}\}
+       \le t^{0.03\,2^j},\\
+ \max\{P_{w_j}(D'_j),\ \sup_I P_{s_j}(D'_j|_I)\}
+     \le\sum_{l<j}K_l v_l\le\delta/2 .
+\end{gathered}
+\end{equation}
+We retain $v_{l+1}\le K_l v_l^2$ for $l<j$ to control the accumulated
+losses. The empty sum and the initial estimate give the base case.
+In particular the hypothesis supplies~\eqref{eq:field-hypothesis}
+both globally and separately on every slab.
+
+Apply \eqref{eq:field-linear} in both norms, then \eqref{eq:field-remainder} once the smallness condition below is verified. An entirely single-slab output in a nonlinear term requires every input to be in that slab. A straddling output uses the weak bracket estimate on \emph{all} its factors. Any subsequent use of this word remains straddling. Lemma~\ref{lem:field-count} pays its exceptional cost from that weak estimate. Entirely single-slab words contributing to the full exceptional sum use the conversion in Lemma~\ref{lem:field-count}. This accounts for every product and every use of \eqref{eq:field-hypothesis}, without assuming that the weak restriction alone bounds the full exceptional sum. At the next exponent the old $N^+$ does not increase. Applying Lemma~\ref{lem:field-count} to $B_1$ after \eqref{eq:field-linear}, and allowing the spare losses, gives the simultaneous bounds
+\[
+ \begin{aligned}
+   v_{j+1}&\le K_j v_j^2,\\
+   N^+_{j+1}(B_1)+N_{j,\,-\eta_j}(S)
+          +2eB\,N_{j,\,-\eta_j}(S)/\eta_j &\le K_jv_j,
+       \qquad K_j=C^{10}(j+1)^{100}.
+ \end{aligned}
+\]
+Here the subscript $-\eta_j$ denotes one loss from the current pair. The bound for $S$ and the increment is obtained first, without the Lie smallness assumption. In particular the second line is available to check that assumption.
+
+To close the induction, recall that $\log_2 C=2^{200}$ and $\log_2(1/t)=J=2^{2^{64}}$. We have $v_0\le t^{0.04}$, and
+\[
+ \sum_{l\ge0}2^{-l-1}\log_2 K_l
+      \le 10\log_2 C+200 <0.001J
+\]
+by $\log_2(l+1)\le l+1$. Iterating the first bound up to any verified stage therefore gives $v_j\le t^{0.03\,2^j}$. Since $\log_2 K_j\le(10\log_2 C+200)2^j$, the sum of the second-line bounds is at most $\sum_{j\ge0}t^{0.02\,2^j}<\delta/2$. In particular $K_jv_j\le t^{0.02\,2^j}<1/2$ verifies the Lie
+condition before the quadratic bound is used. Since $D'_{j+1}=D'_j+B_1$,
+the increment estimate adds at most $K_jv_j$ to the partial sum.
+This closes~\eqref{eq:field-induction}. All constants used in the estimates are fixed before choosing the field.
+
+At fixed volume the operator norm of any interaction is at most the site count times its site norm. Thus the sums of generator norms and increment norms are finite and the remainder tends to zero. The ordered products of exponentials and of their inverses converge by the exponential majorant. At real inputs they are unitary. At complex inputs the identical algebra gives inverse similarities and normally converging power series. Each block word reduces the bare kernel. For a good word subtract its scalar and use both annihilations in Lemma~\ref{lem:field-kernels} to bound its absolute quadratic form at $\psi$ by
+\[
+       2\|A\|\langle\psi,(I-\Pi_{U_A})\psi\rangle
+          \le 2\|A\|\sum_{\operatorname{supp}Q_i\subset U_A}
+                               \langle\psi,Q_i\psi\rangle .
+\]
+For fixed $i$ the anchor count and the $p$ moment as in Lemma~\ref{lem:field-linear} give coefficient at most $4B\delta$ on this last check after summation. The exceptional terms together have norm at most $\delta$. Thus on the complement the lower bound is $(g-4B\delta)\sum Q_i-\delta I\ge(g/2) I$, since the commuting counting operator there is at least identity. On $\Pi$ only the exceptional terms remain after the scalar subtraction. This proves the spectral statements. The tail with $n\ge M/100$ is at most $(M+65)^3\delta t^{0.08M/100}$, also for its compression.
+
+Finally every coefficient at fixed order $n$ is constructed from finitely many labeled insertions at fixed volume. The chain lengths are bounded by order and the minimum remainder order at least doubles at each step. There is no hidden limiting choice of an eigenbasis. Before compression the only decisions are local products, individual energies, the good-box test and the disjointness test on recorded histories. One can keep zero matrices and both products whenever disjointness is not used. After compression use Lemma~\ref{lem:field-kernels}. This locality will also apply when a fixed finite list of coefficients is compared across volumes.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{corollary}[One region]\label{cor:field-region}
+Suppose all inserted letters have anchors in a fixed rectangle of span $<M/20$ whose 512-enlargement at the front is separated from the binary-field junction, every other pair and the rear. Allow a single pair in that rectangle with either or both marked positions moved within it, keeping its distant pair. For this assertion require the enlarged rectangle to miss the other marks and both fixed sets jointly. For the restricted perturbation the series has an absolute bound at initial exponent 2 if each individual transmission strength is at most $z=C^{-1000}$ and each general letter has norm at most $z^{R_*}$, with the same finite number of species per anchor as above. At order $m\ge1$ the sum of absolute values of coefficients of any nonconstant sign Fourier component, with these powers of $z$ removed, is at most $C_3^m$, $C_3=C^{2000}$.
+
+\end{corollary}
+\begin{proof}
+Use a single site norm. Every small exceptional history has an anchor within $4096(1+n)$ of the one pair, or the origin, by the proof of Lemma~\ref{lem:field-geometry} using the moved pair. In fact the junction is excluded here. Macroscopic orders use the full cube count. Thus Lemma~\ref{lem:field-count} holds directly with the same constant and no slab conversion. The initial norm is at most $C^2(e^2 z+(e^2z)^{R_*})\le C^{-990}$. The iteration in Lemma~\ref{lem:field-block} now gives $v_j\le C^{-900\,2^j}$ by the same logarithmic sum. The final exponent exceeds 1. A sign Fourier component vanishes on a good compression. Its absolute coefficient sum, before removing $z^m$, is at most the total exceptional norm, since a normalized Fourier average costs at most one. Removing $z^m$ proves the stated bound, with room for separating a fixed number of species. Moving charges changes only the prescribed matter representation and idle pins. The ideal invariant tensors and the proof of \eqref{eq:field-syndrome} still apply, with the same elementary counts. Full details of the modified letters are given in Section~\ref{sec:field-exchange}.
+\end{proof}

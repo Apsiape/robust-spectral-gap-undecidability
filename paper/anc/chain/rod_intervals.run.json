@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "experiments": [
+    {
+      "group": 4,
+      "sweeps": 5,
+      "maxarity": 2,
+      "cases": 56,
+      "words": 59069,
+      "components": 8480,
+      "tasks": 1922,
+      "broken_late_heads": 23296
+    },
+    {
+      "group": 5,
+      "sweeps": 6,
+      "maxarity": 2,
+      "cases": 64,
+      "words": 64942,
+      "components": 13685,
+      "tasks": 1152,
+      "broken_late_heads": 32883
+    },
+    {
+      "group": 4,
+      "sweeps": 5,
+      "maxarity": 3,
+      "cases": 43,
+      "words": 37839,
+      "components": 13323,
+      "tasks": 724,
+      "broken_late_heads": 13130
+    }
+  ]
+}
