@@ -2,8 +2,8 @@
 
 This folder is the Lean 4 formalization that accompanies the paper *Undecidability of the spectral
 gap survives every small translation-invariant perturbation of the same range in three dimensions*
-(S. Douglas and N. Mghirbi; LaTeX source in `../paper/`). Theorem, section and equation numbers
-below refer to that text.
+by S. Douglas and N. Mghirbi ([version 3.0.1](https://doi.org/10.5281/zenodo.24994904)).
+Theorem, section and equation numbers below refer to that version.
 
 ## What is verified
 

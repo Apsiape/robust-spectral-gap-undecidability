@@ -40,7 +40,7 @@ At each depth remove the tangent coordinates within $r'$ of one of the at most $
 \]
 The remaining intervals number at most one plus this quantity. On each one, the patches see by Lemma~\ref{lem:planar-strips} a common periodic strip up to tangent phase, with the actual signs of the open faces fixed, and one uninterrupted alternating spin string. The other spin is fixed there. The deleted neighborhoods ensure the same statements throughout the window of each center, up to the two run endpoints. A pin error can choose an orientation but creates no additional change of orientation along an alternating run.
 
-For any tangent phase and either orientation the ordered pairs of array phase and spin parity visit exactly the same $2Q$ possibilities in $2Q$ steps, since $Q$ is odd. This holds for the entire window, whose entries are determined by that pair at the center and the depth. Each run sum differs from its length times the same mean by at most $4Q$ for either word. Adding these costs, the deletions, the end bands of area $O((1+r)(BQ+r'))$ and the earlier blanking costs proves \eqref{eq:planar-4} by $Q\le C(1+r')^3$. Taking the supremum over the initial test finishes the histogram assertion.
+For any tangent phase and either orientation the ordered pairs of array phase and spin parity visit exactly the same $2Q$ possibilities in $2Q$ steps, since $Q$ is odd. This holds for the entire window, whose entries are determined by that pair at the center and the depth. Each run sum differs from its length times the same mean by at most $4Q$ for either word. Adding these costs, the deletions, the end bands of area $\bigO((1+r)(BQ+r'))$ and the earlier blanking costs proves \eqref{eq:planar-4} by $Q\le C(1+r')^3$. Taking the supremum over the initial test finishes the histogram assertion.
 
 For the complexity bound, each clipped controller patch, including those centered in the exterior collar, has polynomially many possibilities by Section~\ref{sec:planar-selected-count} and the clamping description. On either path a window sees at most two intervals of the path, each having length at most $2r+1$. On each such interval the entry orientation and either the single wall position or its absence determine all spins. This adds at most a fixed power of $1+r$ possibilities for the two paths together. The remaining registers are fixed.
 \end{proof}
@@ -83,13 +83,13 @@ bound an interaction by
 \[
    J=\sup_{s,u,v}\frac{\sum_{T\ni u,v}\|\Phi_T(s)\|}{F_0(d(u,v))}.
 \]
-Theorem~3.1 of \cite{nsy} gives the commutator bound
+The finite-volume Lieb--Robinson estimate \cite[Theorem~3.1]{nsy} gives the commutator bound
 \[
  C\|A\|\|B\|e^{C J |t-s|}\sum_{u\in D_1,v\in D_2}F_0(d(u,v))
 \]
 for disjoint supports $D_1,D_2$, with an observable evolved from one endpoint to the other and an observable on the other support. For overlapping supports use $2\|A\|\|B\|$. The weights $(1+d)^{-\nu}$ with $\nu>2$ and their products with $e^{-c d}$ qualify on every subregion of the square lattice. In the convolution at least one distance is at least half the separation, the other polynomial factor is summable, and the exponential factors multiply to at most the desired exponential. All interactions here are norm continuous in the evolution variable. In a comparison of evolutions the norm difference on $A$ is bounded by the integral of the sum of commutator norms of individual generator differences with the second evolution of $A$ from the final endpoint to the integration point. This is the comparison identity \cite[Eq.~(3.70)]{nsy}, obtained by differentiating the composition of the two evolutions with a moving intermediate endpoint. The bound is independent of the generator’s sign.
 
-First fix $s$ and use physical time. The finite-range terms have uniformly bounded $J$ for the exponential weight, also on every sublist, since each site lies in at most nine translates and the unscaled table norm is uniformly bounded. For two lists differing only outside the common radius-$r$ crop about $x$, all differing terms have distance at least $r-O(1)$ from $Q_x$. At distance $j$ there are at most $C(1+j)$ centers. The commutator comparison and summation of the exponential tail give
+First fix $s$ and use physical time. The finite-range terms have uniformly bounded $J$ for the exponential weight, also on every sublist, since each site lies in at most nine translates and the unscaled table norm is uniformly bounded. For two lists differing only outside the common radius-$r$ crop about $x$, all differing terms have distance at least $r-\bigO(1)$ from $Q_x$. At distance $j$ there are at most $C(1+j)$ centers. The commutator comparison and summation of the exponential tail give
 \[
  C\epsilon (1+r)^2 e^{v|t|-c r}
 \]

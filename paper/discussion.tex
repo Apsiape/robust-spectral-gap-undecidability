@@ -1,8 +1,8 @@
 \section{Open questions}\label{sec:alternatives}
 
 Theorems~\ref{thm:planar} and~\ref{thm:A} show that undecidability of the
-perturbed spectral gap persists across a neighbourhood of interaction
-tables. The cube result allows every sufficiently small common Hermitian shift on its
+perturbed spectral gap persists under every shift in a neighborhood
+(every computable shift, for Theorem~\ref{thm:planar}). The cube result allows every sufficiently small common Hermitian shift on its
 fixed stencil. The square result allows every computable common Hermitian
 shift of operator norm below $1/16$ on its fixed $3\times3$ stencil.
 Both results use open boundaries. On cubes a mobile charge screens a
@@ -27,7 +27,7 @@ Theorem~\ref{thm:D} gives a simple ground state and a uniform gap on
 every eligible size while the corner response can change beyond every
 computable size bound. An uncomputable crossover with a constant
 excitation gap was exhibited by Bausch, Cubitt, Lucia, P\'erez-Garc\'ia
-and Wolf \cite{size}. The two sectors in the proof of Bausch, Cubitt and Watson provide an
+and Wolf \cite[Conclusion, arXiv version]{size}. The two sectors in the proof of Bausch, Cubitt and Watson provide an
 eventual one-site readout on open squares \cite[proof of Theorem~F.6,
 arXiv version~2]{bcw}. Here the input is the position of one impurity and
 the thresholded readout is protected against small spatial errors of
@@ -35,7 +35,7 @@ any prescribed finite diameter. At zero error both corner values
 occur among octant local ground states.
 
 \paragraph{Spatial disorder.}
-The disorder companion \cite[Theorem~E]{gapdisorder} establishes
+The disorder companion \cite[Theorem~A]{gapdisorder} establishes
 almost-sure inseparability on open cubes for every iid law supported
 in a fixed ball of Hermitian tables. It uses a separate family.
 
@@ -139,10 +139,14 @@ spectral inputs.
 
 The planar build receipt (\texttt{RECEIPT.md}, distributed with the
 planar Lean sources) records a successful build, template comparison,
-and proof replay in Lean and nanoda. The solution uses
+and proof replay in Lean and nanoda. It includes a SHA-256 manifest of
+the shipped sources. The solution uses
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The toolchain and library revision are pinned in \texttt{lean-toolchain}
-and \texttt{lake-manifest.json}. In the planar development run
+and \texttt{lake-manifest.json}.
+
+\Needspace{6\baselineskip}
+In the planar development run
 \mbox{\texttt{lake exe cache get}}, then \mbox{\texttt{lake build}}.
 Compare the statements with the templates using
 \begin{verbatim}
@@ -169,8 +173,8 @@ windows. Its fingerprints can collide. Both programs print JSON
 summaries of the primitive choices and of deliberately broken cases.
 The layout programs \texttt{layout\_forward.py} and
 \texttt{layout\_inverse.py} compare line positions and register
-addresses in reduced instances, and print JSON summaries. The
-proof for arbitrary volumes is in
+addresses in reduced instances. The two programs in each pair must
+print identical JSON. The proof for arbitrary volumes is in
 Sections~\ref{sec:planar-verifier}--\ref{sec:planar-histogram}.
 
 \section{Relation to the released cubic result}\label{sec:released}
@@ -178,4 +182,4 @@ Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:D} give the open-cube,
 planar edge-band and impurity results of the cubic paper
 \cite[Theorems~A, B and~D]{gapv3}. The proofs of those results are
 included here. The random-disorder results are in the companion paper
-\cite{gapdisorder}.
+\cite[Theorem~A]{gapdisorder}.

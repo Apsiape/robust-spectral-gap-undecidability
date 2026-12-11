@@ -25,14 +25,14 @@ Write the following algorithm with a free code argument $d$, and call its code $
 \]
 The algorithm uses $k\ge1$; other inputs may halt immediately. Its well-formed seeds are distinct because the pair $(w_\ell,z_\ell)$ recovers $\ell$. With $d=e$ fixed,
 \begin{equation}\label{eq:shortseeds}
- \max_{\ell\le k}\log(1+p_\ell)=O_e(1+\sqrt{k}):
+ \max_{\ell\le k}\log(1+p_\ell)=\bigO_e(1+\sqrt{k}):
 \end{equation}
 the program exponent is fixed, $v\le2U$, $w_\ell\le U+2$ and $z_\ell<U$, and the primes are fixed.
 
 The algorithm constructs a common rational net for the closed $r$-ball with mesh strictly smaller than $\min_\ell\delta_{p_\ell}$. Use fixed finite-dimensional norm-equivalence bounds, grid a bounded coordinate box, and refine so its operator-norm mesh is also $<r/2$. Retain points of norm~$<2r$. They still cover the closed $r$-ball, since a nearest grid point to a member has norm less than $3r/2$. Membership and indices $j$ are effective by the rational test above. If $m$ is the fixed real dimension of the table space, the number of retained points obeys
 \begin{equation}\label{eq:netsize}
  \log|\mathcal N_k|\le C_m+m\log\!\left(\frac{C_m}{\min_\ell\delta_{p_\ell}}\right)
-       =O_e(m(1+\sqrt{k})).
+       =\bigO_e(m(1+\sqrt{k})).
 \end{equation}
 All constants, however large, are fixed.
 

@@ -18,7 +18,7 @@ If $\|h(n)-h(m)\|<r$, use $V=h(m)-h(n)$ to show that the two labels agree. Cover
 
 If (a) failed, some positive radius would preserve the label at every family member, and the argument would give a separator for the two spectral promises. The different label can be neither; no crossing directly between the two promises is asserted.
 
-For (b), suppose $G(V)$ were constant on a nonempty open set $O$ inside the ball. Choose any $V_0\in O$ and $r_{\rm cov}>0$ with $V_0+B_{r_{\rm cov}}\subset O$. If $\|h(n)-h(m)\|<r_{\rm cov}$, constancy on $O$ gives
+For (b), suppose $G(V)$ were constant on a nonempty open set $\mathcal{U}$ inside the ball. Choose any $V_0\in \mathcal{U}$ and $r_{\rm cov}>0$ with $V_0+B_{r_{\rm cov}}\subset \mathcal{U}$. If $\|h(n)-h(m)\|<r_{\rm cov}$, constancy on $\mathcal{U}$ gives
 \begin{align*}
  n\in G(V_0)
  &\ \Longleftrightarrow\ n\in G(V_0+h(m)-h(n))\\
@@ -27,6 +27,6 @@ For (b), suppose $G(V)$ were constant on a nonempty open set $O$ inside the ball
 The same finite-cover algorithm, approximating only the computable $h(n)$ and hard-coding one membership bit per ball, decides $G(V_0)$. This is a separator since $G(V_0)$ and $\mathcal L(V_0)$ are disjoint. It contradicts Theorem~\ref{thm:A}. No computability of $V_0$ was needed.
 \end{proof}
 
-Cubitt, P\'erez-Garc\'ia and Wolf write that in their models an arbitrarily small change of parameters can cross an arbitrary number of gapped/gapless transitions \cite[Discussion]{cpw15}, and Bausch et al.\ write that they expect no stability of the encoded phase should hold for any undecidable property \cite[Section~9]{bclpg}. Part (a) proves a form of this instability for every bounded computable family with undecidable labels, and part (b), with Theorem~\ref{thm:A}, shows that it constrains the labels but not the undecidability.
+Cubitt, P\'erez-Garc\'ia and Wolf write that in their models an arbitrarily small change of parameters can cross an arbitrary number of gapped/gapless transitions \cite[arXiv version, Discussion]{cpw15}, and Bausch et al.\ write that they expect no stability of the encoded phase should hold for any undecidable property \cite[Section~IX]{bclpg}. Part (a) proves a form of this instability for every bounded computable family with undecidable labels, and part (b), with Theorem~\ref{thm:A}, shows that it constrains the labels but not the undecidability.
 
 For comparison, weak-field erasure gives a decidability statement for positional two-site Gibbs events when their index set stays fixed on an open ball allowing all interaction ranges \cite[Theorem~B and Corollary~5.4]{erasure}. In the noisy automaton the input selects a readout event at a separation in one fixed system \cite[Theorem~E]{robust}. The finite cover here applies to inputs that are themselves bounded tables.

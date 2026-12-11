@@ -74,6 +74,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\spec}{\operatorname{spec}}
 \newcommand{\TI}{\mathrm{TI}}
+\newcommand{\bigO}{\mathcal{O}}
 
 \hypersetup{pdftitle={Spectral-gap undecidability is not fine-tuned},
   pdfsubject={Robustness to translation-invariant perturbations on open squares and cubes},
@@ -110,7 +111,7 @@ GPT-6.2 Astra assisted with this work. The authors take responsibility for every
 Archive, programs and Lean sources:
 \href{https://doi.org/10.5281/zenodo.24853342}{doi:10.5281/zenodo.24853342}.
 Theorems~A and~B were first deposited there on 4~December 2026, and
-Theorem~D on 5~December 2026.
+Theorems~D and~F on 5~and 10~December 2026, respectively.
 \end{center}
 \noindent{\small
 \begin{tabular}{@{}l@{\quad}>{\raggedright\arraybackslash}p{.83\linewidth}@{}}
@@ -121,7 +122,7 @@ Theorem~D on 5~December 2026.
 
 \section{Introduction}\label{sec:introduction}
 A gap sets a positive excitation threshold and shapes low-temperature behavior. Cubitt,
-P\'erez-Garc\'ia and Wolf asked about small coupling changes \cite[Discussion]{cpw15},
+P\'erez-Garc\'ia and Wolf asked about small coupling changes \cite[arXiv version, Discussion]{cpw15},
 and Bausch, Cubitt and Watson about general local perturbations
 \cite[Section~3, arXiv v2]{bcw}. If the couplings needed infinitely many digits
 of precision, small errors could erase undecidability.
@@ -141,9 +142,9 @@ The family members whose spectra encode a program can change with the shift.
 Fixing every gapped label across a norm ball would make the labels decidable
 (Proposition~\ref{prop:uniform}). The cubic radius and some matching
 constants are unevaluated. The companion proves almost-sure undecidability
-for small iid disorder on cubes \cite[Theorem~E]{gapdisorder}.
+for small iid disorder on cubes \cite[Theorem~A]{gapdisorder}.
 
-The planar verifier answers Mi\k ekisz's Open Problem~1 \cite{miekisz2026}
+The planar verifier answers Mi\k ekisz's question on the strict boundary property \cite[Open Problem~1]{miekisz2026}
 and gives a stable aperiodic ground-state measure at zero temperature.
 Whether an aperiodic Gibbs state exists at positive temperature remains open.
 

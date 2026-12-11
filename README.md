@@ -1,6 +1,6 @@
 # Spectral-gap undecidability is not fine-tuned
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 4.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions). Version 4.0.0 [DOI 10.5281/zenodo.25074458](https://doi.org/10.5281/zenodo.25074458).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 4.0.1, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions).
 
 *Robustness to translation-invariant perturbations on open squares and cubes*
 
@@ -14,7 +14,7 @@ The spectral gap determines whether low-temperature excitations can cost arbitra
 
 ## About this version
 
-Preprint. Version 4.0.0. Text: CC BY 4.0. Programs and Lean code: MIT or Apache-2.0. Theorem F extends spectral-gap undecidability to open squares under every common computable Hermitian shift on the 3×3 stencil of operator norm below 1/16. The planar verifier gives the strict boundary property and stability at zero temperature. Theorems A, B and D retain the cubic, edge-band and impurity results. The companion paper covers iid disorder on cubes. Version 4.0.0 corrects three points in v3.0.1 by qualifying the homogeneous-vacuum obstruction for rank-one components, requiring the reference-band projector to have positive rank and a nonempty complement for all sufficiently large sizes, and counting two gauge components on the open cube. Previous version: 3.0.1 (10.5281/zenodo.24994904).
+Preprint. Version 4.0.1 (references in alphabetical order; spelling and consistency pass; no mathematical change). The text is licensed under CC BY 4.0. Programs and Lean code are available under MIT or Apache-2.0. All five citations of the disorder companion (10.5281/zenodo.25026451) now point to its Theorem A, correcting the locator given in v4.0.0. The previous version is 4.0.0 (10.5281/zenodo.25074458).
 
 ## Results and scope
 
@@ -36,7 +36,7 @@ From each Lean directory, run `lake exe cache get` and then `lake build` with it
 
 ## Archive contents and build
 
-The 99-page manuscript, LaTeX source, both abstract forms and build script are in `paper/`. Run `python -I -B build.py` there with pdfLaTeX available. The script runs three passes in a fresh directory, checks the final log and copies the result to `main.pdf`. Verify the distributed files from the repository root with `sha256sum -c SHA256SUMS`.
+The 97-page manuscript, LaTeX source, both abstract forms and build script are in `paper/`. Run `python -I -B build.py` there with pdfLaTeX available. The script runs three passes in a fresh directory, checks the final log and copies the result to `main.pdf`. Verify the distributed files from the repository root with `sha256sum -c SHA256SUMS`.
 
 ## Run the finite checks
 
@@ -54,6 +54,7 @@ The cubic examples check 5,110 selector words and exact gauge identities. The tw
 
 ## Version history
 
+- Version 4.0.0 [10.5281/zenodo.25074458](https://doi.org/10.5281/zenodo.25074458)
 - Version 3.0.1 [10.5281/zenodo.24994904](https://doi.org/10.5281/zenodo.24994904)
 - Version 3.0.0 [10.5281/zenodo.24989600](https://doi.org/10.5281/zenodo.24989600)
 - Version 2.1.0 [10.5281/zenodo.24966532](https://doi.org/10.5281/zenodo.24966532)
@@ -66,6 +67,6 @@ Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with t
 
 ## Citation and licence
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *Spectral-gap undecidability is not fine-tuned*. Version 4.0.0. Zenodo. [Archive DOI](https://doi.org/10.5281/zenodo.24853342)
+Douglas, Seth, and Nidhal Mghirbi (2026). *Spectral-gap undecidability is not fine-tuned*. Version 4.0.1. Zenodo. [Archive DOI](https://doi.org/10.5281/zenodo.24853342)
 
 The paper and documentation are licensed under CC BY 4.0. Programs and Lean code are available under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)

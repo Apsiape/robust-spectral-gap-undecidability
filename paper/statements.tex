@@ -3,7 +3,7 @@ A side-$R$ table is a Hermitian operator on $(\mathbb C^q)^{\otimes R^d}$. Its n
 \begin{equation}\label{eq:volume}
  H_L(h)=\sum_{x:\ x+\{0,\ldots,R-1\}^d\subset\Lambda_L}h_x.
 \end{equation}
-We call $x$ the lower-corner anchor of a translate. For odd $R$ its centre is $x+((R-1)/2)\mathbf1$. The centres form the \emph{logical volume}, of side $N=L-R+1$. The remaining physical sites form its \emph{ghost collar}. Open cubes are anchored when all lower corners coincide in one fixed lattice. We may move that common origin from $1$ to $0$ in every coordinate. Every fully contained translate occurs once. Periodic volumes use all periodic translates, for sufficiently large $L$. A family $h(n)$ is computable when its entries can be approximated uniformly from $n$ and a requested precision.
+We call $x$ the lower-corner anchor of a translate. For odd $R$ its center is $x+((R-1)/2)\mathbf1$. The centers form the \emph{logical volume}, of side $N=L-R+1$. The remaining physical sites form its \emph{ghost collar}. Open cubes are anchored when all lower corners coincide in one fixed lattice. We may move that common origin from $1$ to $0$ in every coordinate. Every fully contained translate occurs once. Periodic volumes use all periodic translates, for sufficiently large $L$. A family $h(n)$ is computable when its entries can be approximated uniformly from $n$ and a requested precision. We use $\bigO$ and $o$ for asymptotic bounds.
 
 Order eigenvalues with multiplicity as $E_0(L)\le E_1(L)\le\cdots$, and let $\Delta_L=E_1(L)-E_0(L)$. We use the following two disjoint promises \cite[Definitions~1 and~2]{cpw22}:
 \begin{align}
@@ -16,8 +16,10 @@ We also call the second promise \emph{gapless} for short. A table is \emph{neith
 
 A seed is the positive integer given as initial counter data to the fixed interpreter. A diagnostic index is a reserved family member whose marked path tests the parity of the logical side. The principal result fixes the perturbation before asking for a decision algorithm.
 Theorems A, B and D retain the letters of the cubic paper \cite{gapv3}.
-The skipped letters C and E identify disorder results in the released
-cubic paper and the companion, respectively \cite{gapv3,gapdisorder}. The new square-family result is Theorem~F.
+Theorem C is the earlier cubic disorder result \cite[Theorem~C]{gapv3},
+and the letter E belonged to the dimension-90 disorder theorem of versions 2.0.0 and 2.1.0,
+which is now Theorem~A of the companion paper \cite[Theorem~A]{gapdisorder}.
+The square-family result is Theorem~F.
 \begin{mainthm}[Robust inseparability on open cubes]\label{thm:A}
 There exist fixed integers $q,R$, a computable translation-invariant family $h(n)$ with $\|h(n)\|<3/4$, and a dyadic $r>0$ such that, for every translation-invariant perturbation given by one Hermitian side-$R$ table $V$ with $\|V\|<r$, the sets $G(V)$ and $\mathcal L(V)$ on open three-dimensional cubes have no decidable separator. All real coordinates of $V$ are allowed, and it acts on the whole site Hilbert space. One fixed diagnostic index is neither throughout this ball; on tori every index is neither throughout the ball.
 \end{mainthm}
@@ -86,7 +88,8 @@ The perturbation acts on the entire local space.
 \end{mainthm}
 
 The scope is computable shifts on a fixed $3\times3$ stencil and open
-squares. The per-seed constants $c_*,d_*$ in the sufficient tolerance
+squares. The fixed constants $c_*,d_*$ in the per-seed tolerance
+$\tau_p=2^{-c_*}Z(p)^{-d_*}$ of Section~\ref{sec:planar-family}
 exist and are left unevaluated. The family radius is explicit. The proof
 constructs the seed tables using Sections~\ref{sec:planar-verifier}
 and~\ref{sec:planar-controller}. Proposition~\ref{prop:planar-controller}
@@ -138,7 +141,7 @@ no computable upper bound as a function of the input.
 \centering\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.75\linewidth}@{}}\toprule
 Symbols & Meaning\\ \midrule
-$L,N,R$ & Physical side, side of the cube of translate centres, table side. A corner-indexed translate with lower corner $y$ has centre $y+((R-1)/2)\mathbf1$.\\ \addlinespace[3pt]
+$L,N,R$ & Physical side, side of the cube of translate centers, table side. A corner-indexed translate with lower corner $y$ has center $y+((R-1)/2)\mathbf1$.\\ \addlinespace[3pt]
 $p,j,D_j,V$ & Program seed, column index, rational countershift and physical common shift. The perturbation on the seed scale is $V_{\rm res}=(V-D_j)/\lambda$.\\ \addlinespace[3pt]
 $a,b,t$ & Two counter coordinates and the copy direction. Counter coordinates begin at zero; line indices in the band begin at one.\\ \addlinespace[3pt]
 $A,J,s,F_A,F_J$ & Accept and reject drain roles, input mark, and the two plane trees. Distinct roles at one coordinate are different vertices.\\ \addlinespace[3pt]

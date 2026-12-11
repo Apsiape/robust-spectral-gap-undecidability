@@ -8,7 +8,7 @@ Write the physical directions as $a,b,t$. Let $\mathcal R$ be the fixed role set
 \]
 is fixed. The slot $e=(s,s',v)$ at $x$ joins $(x,s)$ to $(x+v,s')$. A vertical slot $s$ at $x$ joins $(x,s)$ to $(x+t,s)$.
 
-For each role, a finite total decision tree $f_s$ reads the four horizontal neighbour types and returns a successor and displacement, or a stop. Gottesman and Irani use boundary interaction counts to encode information with translation-invariant rules \cite[Sections~4.1 and~5.8]{gi}. Here the type flags expose the faces to the counter tests. A missing negative neighbour triggers its zero test. A missing positive neighbour on an attempted increment routes to the rejecting drain at displacement zero. Fix a guard order and a rejecting default for every other case. Add every fallback edge to $E$. The same decision tree is used at every occurrence of a slot, including an incoming-tail lookup. Set
+For each role, a finite total decision tree $f_s$ reads the four horizontal neighbor types and returns a successor and displacement, or a stop. Gottesman and Irani use boundary interaction counts to encode information with translation-invariant rules \cite[Sections~4.1 and~5.8]{gi}. Here the type flags expose the faces to the counter tests. A missing negative neighbor triggers its zero test. A missing positive neighbor on an attempted increment routes to the rejecting drain at displacement zero. Fix a guard order and a rejecting default for every other case. Add every fallback edge to $E$. The same decision tree is used at every occurrence of a slot, including an incoming-tail lookup. Set
 \begin{equation}\label{eq:activity}
 \begin{aligned}
  \gamma_e(x)&=T_xT_{x+v}\one\{f_s(x)=(s',v)\},& \gamma^{\rm v}_s(x)&=T_xT_{x+t},\\
@@ -28,7 +28,7 @@ Write $Z_{\partial e}$ for the product of Pauli $Z$ on the boundary slots, count
 \caption{One product square. Circles are role vertices and the four sides are the slots $e@x$, $e@(x+t)$, $s@x$ and $s'@(x+v)$. The heavy incidences belong to the star of the lower-left vertex; the short heavy stub stands for its other enabled edges.}\label{fig:product-square}
 \end{figure}
 
-Take $R=9$ and $K=\{-4,\ldots,4\}^3$. This contains the centre, every incidence endpoint and the neighbour tests at an incoming tail. For $i=a,b,t$ put $b_i^\pm(x)=1-T_{x\pm i}$, and define
+Take $R=9$ and $K=\{-4,\ldots,4\}^3$. This contains the center, every incidence endpoint and the neighbor tests at an incoming tail. For $i=a,b,t$ put $b_i^\pm(x)=1-T_{x\pm i}$, and define
 \begin{align*}
  \ell^{\rm face}_x&=T_xb_t^-(x),& a_x&=\ell^{\rm face}_xb_a^+(x)b_b^+(x),\\
  j_x&=T_xb_a^-(x)b_b^-(x)(1-a_x),&
@@ -80,11 +80,11 @@ Call a site \emph{cheap} if occupation pays the mass alone, with no unit exclusi
   \draw[<->] (0,-.45)--(4,-.45) node[midway,below=2pt] {4 ghost layers};
 \end{scope}
 \end{tikzpicture}
-\caption{The dotted outer cube bounds the physical lattice. A collar of four ghost sites on every face separates it from the logical cube ($L=N+8$, collar width drawn schematically). The framed inset follows a normal from the physical face across four pinned type-zero sites (grey) to the first type-one centre (hatched). On the first copy face the solid blue diagonals have $z=1$ (shown for $p=3$). The first solid diagonal is the origin alone. The dashed diagonal is the first with $z=0$. Its entry on $b=0$ gives the start mark $s$ at $(a,b)=(p,0)$. The opposite corner of this face carries $A$, and the red edge at $(a,b)=(0,0)$ carries the rejecting wire $J$ along $t$.}\label{fig:cube-selector}
+\caption{The dotted outer cube bounds the physical lattice. A collar of four ghost sites on every face separates it from the logical cube ($L=N+8$, collar width drawn schematically). The framed inset follows a normal from the physical face across four pinned type-zero sites (gray) to the first type-one center (hatched). On the first copy face the solid blue diagonals have $z=1$ (shown for $p=3$). The first solid diagonal is the origin alone. The dashed diagonal is the first with $z=0$. Its entry on $b=0$ gives the start mark $s$ at $(a,b)=(p,0)$. The opposite corner of this face carries $A$, and the red edge at $(a,b)=(0,0)$ carries the rejecting wire $J$ along $t$.}\label{fig:cube-selector}
 \end{figure}
 
 \subsection{The single-box sum}
-For an edge qubit let $Z_0=(I-Z)/2$. Use these elementary contributions at the centre $x$ of one table.
+For an edge qubit let $Z_0=(I-Z)/2$. Use these elementary contributions at the center $x$ of one table.
 \begin{enumerate}
 \item A type field
 \[
@@ -112,15 +112,15 @@ The star includes every active oriented incidence, incoming and outgoing, using 
 \end{enumerate}
 Write $T$ for the sum of all translates of \eqref{eq:hop}. In that expression $J$ indexes the rejecting drain role, $\gamma^{\rm v}_J(x)$ enables its vertical edge, and $Z_J(x)$ is Pauli $Z$ on that slot. All products with Boolean coefficients are direct sums in the raw bits. Hopping eligibility does not depend on occupations. Both endpoints of its ideal line have the same mass as interior sites, and its diagonal is zero.
 
-The type field favours one at every translate centre and zero at every other physical site. Indeed a centre has coefficient at most $R^3u_{\rm type}-M_{\rm type}\le-u_{\rm type}$; a noncentre is covered at least once and has positive coefficient at least $u_{\rm type}$. The logical side is $N=L-R+1$. Every physical site is covered when $L\ge R$. Logical neighbour tests therefore read the true faces using the ghost collar. All sites have the same tensor factors.
+The type field favors one at every translate center and zero at every other physical site. Indeed a center has coefficient at most $R^3u_{\rm type}-M_{\rm type}\le-u_{\rm type}$; a noncenter is covered at least once and has positive coefficient at least $u_{\rm type}$. The logical side is $N=L-R+1$. Every physical site is covered when $L\ge R$. Logical neighbor tests therefore read the true faces using the ghost collar. All sites have the same tensor factors.
 
 \begin{lemma}\label{lem:table}
 The no-hopping elementary terms commute on the whole Hilbert space. Their rule is a finite computable table. After subtracting the ideal scalar minimum, their sum $H_{\rm ch}$ has a nonnegative raw-control and particle budget, and the reference $B$ defined below obeys $B\ge gQ$ with the same kernel as $Q$, for $g$ a fixed positive multiple of $\kappa$.
 \end{lemma}
 \begin{proof}
-Fix raw types, selectors and occupations. All remaining noncommutation could involve $X$ and $Z$ on gauge slots. Stars use $X$ only and commute with each other; faces and pins use $Z$ only. An enabled face is a closed walk with all its incidences enabled. Every visit to a role contributes an arrival and a departure to that role's star, so its intersection with the face is even. This also treats coincident physical sites, distinct role slots and repeated incidences. An inactive-slot pin has false activity in every star lookup. A ghost-owned slot has false tail type, so it too occurs in no star. Missing centres omit checks and do not change this reasoning. Scalar terms and occupation-dependent signs are diagonal in the fixed block. Taking the direct sum proves whole-space commutation. All lookups and products are finite; no reachable-state test is used.
+Fix raw types, selectors and occupations. All remaining noncommutation could involve $X$ and $Z$ on gauge slots. Stars use $X$ only and commute with each other; faces and pins use $Z$ only. An enabled face is a closed walk with all its incidences enabled. Every visit to a role contributes an arrival and a departure to that role's star, so its intersection with the face is even. This also treats coincident physical sites, distinct role slots and repeated incidences. An inactive-slot pin has false activity in every star lookup. A ghost-owned slot has false tail type, so it too occurs in no star. Missing centers omit checks and do not change this reasoning. Scalar terms and occupation-dependent signs are diagonal in the fixed block. Taking the direct sum proves whole-space commutation. All lookups and products are finite; no reachable-state test is used.
 
-For the budget, changing one type changes the scalar selector energy, on the same selector word, by at most $R^3+11$. The terms affected comprise the at most $R^3$ ghost-selector pins, two $\alpha$ terms, three bonus tests, two centre pins and four bonds. This is smaller than the type margin. Repair all types and apply the Hamming proof following \eqref{eq:selector}. A ghost site $y$ with false type $T_y=1$ loses its $(1-T_y)n_y$ pin and has no centre mass term, so its own remaining type slack need cover at most the single occupation cost $\mu n_y$. True ghost occupations already have a unit pin. Indeed write $w_T,w_z$ for the two error counts, $k_C$ for centre occupation and $k_{\rm true},k_{\rm false}$ for occupation on ideal ghost sites with correct or incorrect type. Then $k_{\rm false}\le w_T$ and the disjoint contributions obey
+For the budget, changing one type changes the scalar selector energy, on the same selector word, by at most $R^3+11$. The terms affected comprise the at most $R^3$ ghost-selector pins, two $\alpha$ terms, three bonus tests, two center pins and four bonds. This is smaller than the type margin. Repair all types and apply the Hamming proof following \eqref{eq:selector}. A ghost site $y$ with false type $T_y=1$ loses its $(1-T_y)n_y$ pin and has no center mass term, so its own remaining type slack need cover at most the single occupation cost $\mu n_y$. True ghost occupations already have a unit pin. Indeed write $w_T,w_z$ for the two error counts, $k_C$ for center occupation and $k_{\rm true},k_{\rm false}$ for occupation on ideal ghost sites with correct or incorrect type. Then $k_{\rm false}\le w_T$ and the disjoint contributions obey
 \[
  \begin{aligned}
  E_{\rm raw+mass}-E_{\rm ideal}
@@ -141,7 +141,7 @@ Each wrong raw or occupied bit can alter only a bounded list of ideal quantum ch
 \[
  d_0=4(2R+1)^3(1+|E|+|\mathcal R|)^2.
 \]
-Every altered check has an owner within radius $R$ of such a bit; at most $2(|E|+|\mathcal R|)$ ideal checks are owned at one site, and the displayed expression overcounts all incidences and multiplicities. On a fixed block reserve the scalar selector terms, all centre masses and the ghost occupation pins for $\sigma w+\mu k$. No gauge pin occurs in this account. Pair each unchanged ideal gauge check injectively with its actual penalty: for a ghost gauge slot choose one covering translate and for every other check use its native owner. Write $S_{\rm paid}$ for these distinct positive summands. For every unpaired check, assign one wrong controlling bit in its lookup neighbourhood. Its norm is at most one and each bit receives at most $d_0$ assignments. The ideal raw and vacancy pins themselves sum to $(w+k)I$. Thus
+Every altered check has an owner within radius $R$ of such a bit; at most $2(|E|+|\mathcal R|)$ ideal checks are owned at one site, and the displayed expression overcounts all incidences and multiplicities. On a fixed block reserve the scalar selector terms, all center masses and the ghost occupation pins for $\sigma w+\mu k$. No gauge pin occurs in this account. Pair each unchanged ideal gauge check injectively with its actual penalty: for a ghost gauge slot choose one covering translate and for every other check use its native owner. Write $S_{\rm paid}$ for these distinct positive summands. For every unpaired check, assign one wrong controlling bit in its lookup neighborhood. Its norm is at most one and each bit receives at most $d_0$ assignments. The ideal raw and vacancy pins themselves sum to $(w+k)I$. Thus
 \[
  Q\le (1+d_0)(w+k)I+S_{\rm paid}.
 \]

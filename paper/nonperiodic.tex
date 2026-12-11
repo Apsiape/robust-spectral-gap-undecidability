@@ -4,13 +4,13 @@ tests the uncharged gauge code by Gauss's law across a cut. Its sparse branch pr
 and allows the minimizing wiring to change.
 
 We use the following terms. A component $C$ of a gauge graph is a
-\emph{lift of a tree with connected fibres} if there are a tree
+\emph{lift of a tree with connected fibers} if there are a tree
 $\mathcal T$ and a surjective map $\pi$ from the vertices of $C$ onto
-those of $\mathcal T$ such that each \emph{fibre} $\pi^{-1}(v)$ induces a
+those of $\mathcal T$ such that each \emph{fiber} $\pi^{-1}(v)$ induces a
 connected subgraph of $C$, and every edge of $C$ joins two vertices of one
-fibre or of two fibres over adjacent tree vertices. An edge of the second
+fiber or of two fibers over adjacent tree vertices. An edge of the second
 kind \emph{realizes} that tree edge. Deleting a tree edge splits
-$\mathcal T$ into two subtrees; the union of the fibres over either one
+$\mathcal T$ into two subtrees; the union of the fibers over either one
 is a \emph{bank} of that edge.
 
 A \emph{chart of resolution $n$} is a tile
@@ -28,11 +28,11 @@ Fix a nontrivial finite group $G$. Consider open-square tile words, one
 per side $L$, carrying gauge graphs with at most $d$ vertices per site,
 edges of sup displacement at most $a$, and at most $n_{\rm par}$ parallel
 edge slots joining any two vertices. Let one component be a lift
-of a tree with connected fibres.
+of a tree with connected fibers.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item Suppose there are $c,b>0$ such that, for every integer $r\ge1$
 and every $n_{\rm bank}>0$, arbitrarily large $L$ have at least $cr^2$ distinct
-tree vertices with fibre representatives in one box of side $br$,
+tree vertices with fiber representatives in one box of side $br$,
 each incident to a tree edge both of whose banks have more than $n_{\rm bank}$
 vertices. There is $s_0=s_0(c,b,d,a,n_{\rm par})$ such that, for every
 size-independent enlargement, on infinitely many sides an orthogonal
@@ -52,7 +52,7 @@ block diagonal in the tile word, plus a correction of norm at most $sL$.
 Let $F$ be a side-$R$ tile-diagonal table with $0\le F\le I$, and
 $M_L$ its anchored sum.
 Suppose that along an unbounded sequence of sides there are words
-within $O(1)$ of $\min\spec H_L$ with $M_L=o(L^2)$.
+within $\bigO(1)$ of $\min\spec H_L$ with $M_L=o(L^2)$.
 For every $\lambda>0$, $L\ge R$ and word $u$,
 \begin{equation}\label{eq:line-price}
 \begin{split}
@@ -74,22 +74,22 @@ ${E_L(u)-E_L(t_L)\ge c_{\rm pat}\|c_L(u)-c_L(t_L)\|_1}$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-If every listed fibre had at least $K$ vertices, connectedness would
+If every listed fiber had at least $K$ vertices, connectedness would
 put $K$ of them within distance $aK$ of its representative. Distinct
-fibres occupy distinct vertex slots, so
+fibers occupy distinct vertex slots, so
 \[
                 cr^2K\le d(br+2aK+2)^2.
 \]
 Choose $K$ with $cK>d(b+1)^2$, then fix $r$ with $2aK+2\le r$.
-The inequality is impossible, so some listed fibre has fewer than $K$
+The inequality is impossible, so some listed fiber has fewer than $K$
 vertices and diameter less than $aK$. A vertex has at most $d(2a+1)^2$
-possible neighbours, and at most $n_{\rm par}$ slots join it to each of them.
-Every edge realizing the designated tree bridge of this fibre has an
-endpoint in the fibre, so at most $n_{\rm par}Kd(2a+1)^2$ edges realize it.
+possible neighbors, and at most $n_{\rm par}$ slots join it to each of them.
+Every edge realizing the designated tree bridge of this fiber has an
+endpoint in the fiber, so at most $n_{\rm par}Kd(2a+1)^2$ edges realize it.
 They form a cut. The two banks remain connected and, by their size,
 have vertices outside any proposed fixed enlargement.
 
-Let $S$ contain a spanning tree of the small fibre and all these
+Let $S$ contain a spanning tree of the small fiber and all these
 bridge slots. It is connected and has at most
 \[
  s_0=K-1+n_{\rm par}Kd(2a+1)^2
@@ -136,13 +136,13 @@ greater than $\omega_{\rm win}$ when $L\ge \omega_{\rm win}$.
 
 Dephase $\sigma_L$ in the tile-word blocks. The table energy and the zero marker expectation are unchanged, and the correction changes the energy by at most $2sL$. A zero-marker word in the dephased mixture then has compressed energy no greater than its mean. Its count vector differs
 from that of $t_L$ by at least $M_L(t_L)$ in $\ell^1$ norm.
-Its excess is only $O(L)$, so the pattern-count comparison fails
+Its excess is only $\bigO(L)$, so the pattern-count comparison fails
 when $M_L(t_L)/L$ is unbounded.
 The zero-marker bulk-limit construction is a standard variational
 surface estimate; the pattern-count formulation is related to
-strict boundary comparison \cite{miekisz}.
+strict boundary comparison \cite[Section~2, Theorem~1]{miekisz}.
 \end{proof}
-The multiplicity cannot be omitted from $s_0$. Replace each edge of a nearest-neighbour snake path
+The multiplicity cannot be omitted from $s_0$. Replace each edge of a nearest-neighbor snake path
 through the square by $m$ parallel slots with digon flatness checks. Then $d=a=1$ and the hypothesis
 of \textup{(a)} holds with $c=b=1$. A set of fewer than $m$ slots misses a copy of every path edge.
 The vacuum reduces on it to the span of words constant on each set of parallel copies, and every
@@ -155,7 +155,7 @@ finite group, static sources and mobile screening charges.
 Let $H_L$ and a readout table $F$ satisfy the hypotheses of
 Proposition~\ref{prop:nonperiodic}\textup{(b)}.
 Assume whole-side charts of resolution $n\to\infty$ and spacing $w$,
-represented within $O(1)$ of the bare minimum at every sufficiently
+represented within $\bigO(1)$ of the bare minimum at every sufficiently
 large size. Assume, for fixed constants $a_{\rm line}>0$, $A_{\rm line}>0$ and finite $b_{\rm line}$, that every valid chart of resolution $n$ has
 $M_L\ge a_{\rm line}L(n-b_{\rm line})$ and that the represented charts
 have $M_L\le A_{\rm line}L(n+b_{\rm line})$.
@@ -164,11 +164,11 @@ have $M_L\le A_{\rm line}L(n+b_{\rm line})$.
 and that along it the switch component of the represented charts
 satisfies hypothesis \textup{(a)} of
 Proposition~\ref{prop:nonperiodic}: it is a lift of a tree with
-connected fibres, with at most $d$ vertices per site, edge displacement
+connected fibers, with at most $d$ vertices per site, edge displacement
 at most $a$ and at most $n_{\rm par}$ parallel slots; and there are
 $c,b>0$ such that, for every $r\ge1$ and $n_{\rm bank}>0$, arbitrarily
 large sides of the sequence
-carry at least $cr^2$ distinct tree vertices with fibre representatives
+carry at least $cr^2$ distinct tree vertices with fiber representatives
 in one box of side $br$, each incident to a tree edge whose two banks
 both have more than $n_{\rm bank}$ vertices. Then the protection
 criterion of the three-dimensional construction fails along that
@@ -196,7 +196,7 @@ Proposition~\ref{prop:nonperiodic}\textup{(a)} hold along the sequence,
 and it applies there. In case \textup{(b)},
 $M_L\le A_{\rm line}L(1+b_{\rm line}+L/w)=o(L^2)$. This is the
 zero-density hypothesis of part \textup{(b)} for the bare charts
-represented within $O(1)$ of the minimum, and part \textup{(b)} gives
+represented within $\bigO(1)$ of the minimum, and part \textup{(b)} gives
 the ceiling $b_{\rm line}+(4J(R-1)+2s+1)/(\lambda a_{\rm line})$.
 For \textup{(c)} fix a computable positive price $\lambda F$ below the tolerance; under it an accepting chart in the window has bounded resolution, and the
 displayed bound is a computable real. Compute a strict integer upper
@@ -222,7 +222,7 @@ computable tolerance in the bounded-resolution case.
 They leave outside self-similar hierarchical wiring whose every
 native pattern count has only perimeter-order surplus over the
 bulk frequencies, coherent tile layers, and methods protecting only
-the actual band positions. The cut statement assumes connected fibres;
+the actual band positions. The cut statement assumes connected fibers;
 the price statement assumes native-range readability.
 A wider decoder does not supply a perturbation at the stated range
 without an additional construction.

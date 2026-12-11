@@ -14,7 +14,7 @@ Suppose $H_s=H_{\rm ch}+T+sV_{\rm res}$, $0\le s\le1$, is a finite-range path sa
 \[
  |j\rangle=|\text{occupation at }v_j\rangle\otimes\Omega_j,
 \]
-with all other occupation factors fixed, and bare matrix $E_*I-\tau A_{[1,N]}$. The indices $j$ of the line sites $v_j$ meeting any padded patch of radius $\ell$ lie in an interval of length at most $C(1+\ell)$, and $O((1+\ell)^d)$ anchors contribute to a row at radius $\ell$.
+with all other occupation factors fixed, and bare matrix $E_*I-\tau A_{[1,N]}$. The indices $j$ of the line sites $v_j$ meeting any padded patch of radius $\ell$ lie in an interval of length at most $C(1+\ell)$, and $\bigO((1+\ell)^d)$ anchors contribute to a row at radius $\ell$.
 \item The gauge vectors are character-twisted uniform vectors on the trivial flat orbit of a fixed finite group. Every small clipped patch has a fillable induced enlargement with a fixed linear bound; its nonisolated exterior is connected in each component and carries the full exterior holonomy information. Compatible bra and ket potentials therefore differ only by internal vertex changes and removable component constants. The frames of an ambient component lying wholly inside a padded patch are summed modulo the common right action of the group on that component.
 \item Away from fixed-width end layers, the cropped physical term lists, background controls, incidences and potential laws are exactly covariant under line translation. All source-dependent failures of this covariance, after exterior-diagonal subtraction, are end-local. The retained fraction $c'$ is so small that at every radius $\ell\le c'N$, for all large $N$, some anchor has a padded patch whose line indices, and hence those of all partners of its rows, satisfy $d_i>C(1+\ell)$; we call it an interior representative.
 \end{enumerate}
@@ -62,7 +62,7 @@ For their compressed entries, sample independent uniform frames, equivalently fi
 \end{proof}
 
 \begin{proof}[Completion of the proof of Lemma~\ref{lem:band}]
- Define the corresponding infinite-line local kernels with the same finite transverse geometry and sum them for $\ell\le c'N$. This is only a definition of local coefficients, requiring no infinite-cylinder gap. Hermiticity follows by taking both indices in an interior representative patch (hypothesis~3). The result is a convolution. At scale $\ell$ its absolute row sum costs $O((1+\ell)^d)$ anchors and $O(1+\ell)$ columns. Two Fourier derivatives cost another $(1+\ell)^2$, since $|i-j|\le C(1+\ell)$ for every retained entry by the index-diameter bound. Summing $C\varepsilon_{\rm band}(1+\ell)^{d+3-M}$ proves the Fourier bound in \eqref{eq:bandbounds}.
+ Define the corresponding infinite-line local kernels with the same finite transverse geometry and sum them for $\ell\le c'N$. This is only a definition of local coefficients, requiring no infinite-cylinder gap. Hermiticity follows by taking both indices in an interior representative patch (hypothesis~3). The result is a convolution. At scale $\ell$ its absolute row sum costs $\bigO((1+\ell)^d)$ anchors and $\bigO(1+\ell)$ columns. Two Fourier derivatives cost another $(1+\ell)^2$, since $|i-j|\le C(1+\ell)$ for every retained entry by the index-diameter bound. Summing $C\varepsilon_{\rm band}(1+\ell)^{d+3-M}$ proves the Fourier bound in \eqref{eq:bandbounds}.
 
 A row at distance $d_i$ from the ends agrees with the convolution for every shell with $C(1+\ell)<d_i$. Sum both absolute row estimates at all remaining radii to obtain
 \[
@@ -71,7 +71,7 @@ A row at distance $d_i$ from the ends agrees with the convolution for every shel
 \]
 Indeed, for $d_i$ above a fixed constant the first contributing radius is at least $c_4d_i$, and comparison with $\int_{c_4d_i-1}^{\infty}(1+s)^{d+1-M}\,ds$ gives the exponent $d+2-M<-4$. For the finitely many smaller distances the entire convergent sum gives the bound after enlarging its prefactor. The onset in $N$ is the onset of the end-local data, including the position of each source at the given seed. In the applications all sources are in one end layer, so the row constant is uniform in their transverse separation. Cylinder anchors outside the finite interval are included in the same count. Only the retained kernels have exact covariance; the full matrix also contains $R_N$.
 
-The Fourier bound implies $\|v_N\|_{C^2}\le C\varepsilon_{\rm band}$. For $C\varepsilon_{\rm band}\ll\tau$, the cosine's positive curvature near zero and its fixed excess away from zero put the minimum $\theta_N$ in that neighbourhood. Taylor's theorem there, and the positive excess elsewhere, give
+The Fourier bound implies $\|v_N\|_{C^2}\le C\varepsilon_{\rm band}$. For $C\varepsilon_{\rm band}\ll\tau$, the cosine's positive curvature near zero and its fixed excess away from zero put the minimum $\theta_N$ in that neighborhood. Taylor's theorem there, and the positive excess elsewhere, give
 \begin{equation}\label{eq:coercivity}
  f_N(\theta)-m_N\ge c\tau|e^{i\theta}-e^{i\theta_N}|^2,
  \qquad m_N=\min f_N.
@@ -90,13 +90,13 @@ Telescoping the phase-rotated vector from either zero endpoint and applying Cauc
  \le C\varepsilon_{\rm band}\sum_i(1+d_i)^{-4}|\psi_i|^2
  \le C'\varepsilon_{\rm band}\mathcal D_N(\psi).
 \end{equation}
-The constant is uniform since ${\sum_{n\ge1}n(1+n)^{-4}<\infty}$ and each positive distance occurs at most twice. Choose $C'\varepsilon_{\rm band}<c\tau/2$. For the discrete half-line Hardy inequality see~\cite{hardy}. The finite-interval estimate here includes both endpoint bonds and absorbs every permitted end attraction. Consequently
+The constant is uniform since ${\sum_{n\ge1}n(1+n)^{-4}<\infty}$ and each positive distance occurs at most twice. Choose $C'\varepsilon_{\rm band}<c\tau/2$. For the discrete half-line Hardy inequality see~\cite[Theorem~1]{hardy}. The finite-interval estimate here includes both endpoint bonds and absorbs every permitted end attraction. Consequently
 \begin{equation}\label{eq:groundlower}
  \lambda_{\min}(K_N)\ge e_N+m_N-\|R_N\|.
 \end{equation}
 More generally the same proof only requires $\sum_i d_i\sum_j|(E_N)_{ij}|<c\tau/2$.
 
-For the other spectral inclusion, cut $e^{i\theta j}$ to a normalized middle interval of length $\lfloor N/3\rfloor$. A shift by $k$ differs from its plane-wave value in norm by at most $C\sqrt{\min(|k|,N)/N}$. The uniform weighted absolute Fourier sum makes the convolution residual $o(1)$ uniformly in $\theta$ and $N$. On these vectors $\|E_N\psi\|=o(1)$: apply the row/column norm test to $E_N$ restricted to middle columns, whose column sums are $O(\varepsilon_{\rm band}N^{-4})$ while all row sums are $O(\varepsilon_{\rm band})$. Also $\|R_N\|=o(1)$. The finite-dimensional spectral theorem therefore supplies an eigenvalue within $o(1)$ of every $e_N+f_N(\theta)$, uniformly. At $\theta_N$ this and \eqref{eq:groundlower} show
+For the other spectral inclusion, cut $e^{i\theta j}$ to a normalized middle interval of length $\lfloor N/3\rfloor$. A shift by $k$ differs from its plane-wave value in norm by at most $C\sqrt{\min(|k|,N)/N}$. The uniform weighted absolute Fourier sum makes the convolution residual $o(1)$ uniformly in $\theta$ and $N$. On these vectors $\|E_N\psi\|=o(1)$: apply the row/column norm test to $E_N$ restricted to middle columns, whose column sums are $\bigO(\varepsilon_{\rm band}N^{-4})$ while all row sums are $\bigO(\varepsilon_{\rm band})$. Also $\|R_N\|=o(1)$. The finite-dimensional spectral theorem therefore supplies an eigenvalue within $o(1)$ of every $e_N+f_N(\theta)$, uniformly. At $\theta_N$ this and \eqref{eq:groundlower} show
 \[
  \lambda_{\min}(K_N)=e_N+m_N+o(1).
 \]

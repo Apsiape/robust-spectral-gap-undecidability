@@ -11,7 +11,7 @@ Here are all terms of the new table; the tables in Section~\ref{sec:table} remai
 \]
 The translates have anchors $y\in\{0,\ldots,N-1\}^3$, where $N=L-8$. At every physical site store a type qubit $T$, two occupation qubits $n_A,n_J$, the horizontal gauge slots $E$, and one vertical gauge slot per role in $\mathcal R$. Here $\mathcal R,E$ are the finite role and deduplicated transition lists for the modified machine, with the same total decision-tree convention as in Section~\ref{sec:table}. In particular $q=2^{3+|E|+|\mathcal R|}$ is fixed. There are no selector registers or hopping terms. An occupation used by the star at $x$ is stored at $y=x-k$. This displacement makes $F=n_J(0)$ a projector at the physical origin.
 
-Retain the immutable endpoints and the activity rules \eqref{eq:activity}, using the modified decision trees. In particular every incoming slot is tested at its own tail. A missing negative neighbour triggers the corresponding zero test; an attempted increment through a missing positive neighbour enters $J$ at displacement zero. Fix a rejecting default on every remaining invalid guard pattern and include its slot in $E$. Let $Z_{0,e}=(I-Z_e)/2$ and let $X_i(x)$ be the product of $X$ on all enabled incidences at $(x,i)$, counting repeated incidences modulo two. The host table $h_y$ is the following single-box sum.
+Retain the immutable endpoints and the activity rules \eqref{eq:activity}, using the modified decision trees. In particular every incoming slot is tested at its own tail. A missing negative neighbor triggers the corresponding zero test; an attempted increment through a missing positive neighbor enters $J$ at displacement zero. Fix a rejecting default on every remaining invalid guard pattern and include its slot in $E$. Let $Z_{0,e}=(I-Z_e)/2$ and let $X_i(x)$ be the product of $X$ on all enabled incidences at $(x,i)$, counting repeated incidences modulo two. The host table $h_y$ is the following single-box sum.
 \begin{enumerate}
 \item Add the type field and all ghost gauge pins
 \[
@@ -41,8 +41,8 @@ The defect is the fixed rational Hermitian table
 \begin{equation}\label{eq:imp-defect}
                          D_{{\rm imp},y}=T_xX_s(x),\qquad \|D_{\rm imp}\|=1.
 \end{equation}
-Figure~\ref{fig:host-corner} distinguishes the occupation anchor from the star centre.
-Its single translate has anchor $y_p=(2^p,0,0)$. The start role has no host sign. On every type block, adding \eqref{eq:imp-defect} changes its star penalty from $T_x(I-X_s)/2$ to $T_x(I+X_s)/2$. Both are nonnegative projectors. Every neighbour test at an incoming tail, every face and the displaced occupation fit in $y+K$. These formulas specify the tables on all raw words and give a fixed bound on their norms.
+Figure~\ref{fig:host-corner} distinguishes the occupation anchor from the star center.
+Its single translate has anchor $y_p=(2^p,0,0)$. The start role has no host sign. On every type block, adding \eqref{eq:imp-defect} changes its star penalty from $T_x(I-X_s)/2$ to $T_x(I+X_s)/2$. Both are nonnegative projectors. Every neighbor test at an incoming tail, every face and the displaced occupation fit in $y+K$. These formulas specify the tables on all raw words and give a fixed bound on their norms.
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=.9cm,y=.75cm,every node/.style={font=\small},
   arr/.style={-{Stealth[length=1.8mm]},shorten >=4.2pt,shorten <=3.6pt}]
@@ -54,18 +54,18 @@ Its single translate has anchor $y_p=(2^p,0,0)$. The start role has no host sign
 \draw[arr] (3,0)--(4,1.1) node[midway,right=4pt] {$+k$};
 \fill (1,1.1) circle(2pt) node[above=3pt] {$A,J$ stops};
 \fill (4,1.1) circle(2pt) node[above=3pt] {input star};
-\node[right] at (6.5,2.5) {upper dots: star centres};
+\node[right] at (6.5,2.5) {upper dots: star centers};
 \node[right] at (6.5,1.7) {lower dots: physical anchors};
 \draw[<->] (0,-1.1)--(3,-1.1) node[midway,below] {$2^p$};
 \end{tikzpicture}
-\caption{Anchored positional host (schematic). Each star centre is displaced from its physical anchor by $k=(4,4,4)$ (arrows). Both drains decrease the two counters to the negative corner and stop at the same coordinate in distinct role slots. Their two screening occupations sit at the physical origin, where $F=n_J(0)$ is read. The input star is at the displaced defect.}\label{fig:host-corner}
+\caption{Anchored positional host (schematic). Each star center is displaced from its physical anchor by $k=(4,4,4)$ (arrows). Both drains decrease the two counters to the negative corner and stop at the same coordinate in distinct role slots. Their two screening occupations sit at the physical origin, where $F=n_J(0)$ is read. The input star is at the displaced defect.}\label{fig:host-corner}
 \end{figure}
 
 Let $m_z$ be the number of full boxes covering a physical site $z$. The type coefficient is
 \[
- m_z-(R^3+1)\one\{z\text{ is a translate centre}\}.
+ m_z-(R^3+1)\one\{z\text{ is a translate center}\}.
 \]
-Since $1\le m_z\le R^3$, its unique minimizer is the ideal word $\vartheta$ that equals one exactly at the centres. Every wrong type costs at least one. The origin has occupation price $\mu_{\rm imp}$ for each species. Every other site has price at least one: choose a positive coordinate of that site and a covering interval whose anchor is strictly smaller in that coordinate. The resulting covering box uses a nonzero offset there.
+Since $1\le m_z\le R^3$, its unique minimizer is the ideal word $\vartheta$ that equals one exactly at the centers. Every wrong type costs at least one. The origin has occupation price $\mu_{\rm imp}$ for each species. Every other site has price at least one: choose a positive coordinate of that site and a covering interval whose anchor is strictly smaller in that coordinate. The resulting covering box uses a nonzero offset there.
 
 Subtract the scalar minimum of the type field and call the bare charged Hamiltonian $H_{\rm ch}$. In each type and occupation block, all its gauge penalties commute. An enabled face is a closed walk and meets each star evenly. Inactive and ghost-owned pinned slots occur in no enabled star. This argument also covers missing stars and repeated incidences. All quantum penalties, including the defect-modified star, are nonnegative on every block.
 
@@ -94,7 +94,7 @@ with two fixed-size supports, independently of their separation. The reference i
  Q\le(1+d_0)(w+k_n)I+S_{\rm paid},\qquad
  B\ge(w+\mu_{\rm imp} k_n)I+S_{\rm paid}.
 \]
-For the assignment, compare an ideal gauge check with the term at its own anchor (one covering translate suffices for each ghost slot). A discrepancy requires a type or occupation read by its finite predicate to differ; charge it once to such a bit. This includes an active endpoint beyond the last centre and the corner star reading the occupation at its displaced anchor. The finite stencil bounds the number charged to any bit regardless of the location of the defect, which has already been removed. The type, price and gauge terms in the latter bound are distinct contributions. Thus
+For the assignment, compare an ideal gauge check with the term at its own anchor (one covering translate suffices for each ghost slot). A discrepancy requires a type or occupation read by its finite predicate to differ; charge it once to such a bit. This includes an active endpoint beyond the last center and the corner star reading the occupation at its displaced anchor. The finite stencil bounds the number charged to any bit regardless of the location of the defect, which has already been removed. The type, price and gauge terms in the latter bound are distinct contributions. Thus
 \begin{equation}\label{eq:imp-comparator}
  B\ge gQ,\qquad g=\frac{\mu_{\rm imp}}{1+d_0}>0,\qquad
  \ker B=\ker Q=\operatorname{ran}P,
@@ -104,7 +104,7 @@ where $P$ has rank one by the uncharged orbit formula.
 Lemma~\ref{lem:kernels} holds for this $Q$, including at the physical origin. To check the changed geometry, take its induced horizontal footprint and vertical interval after fixed collars. A small patch misses a horizontal coordinate and a complete copy layer. Each modified drain comb visits every coordinate, so each basin has an intact column outside the footprint connecting the outside slabs. Every surviving exterior edge reaches one of these slabs. Hence the nonisolated exterior is connected in each basin. Internal flat words extend by potentials, and two extensions agreeing outside differ exactly by internal stars and removable component constants. At any fixed exterior word the remaining ket potentials range over the internal stars. The corresponding local ket sum is uniform on that orbit; every internal flat word occurs by extension. These sums span the reduced support of the single uncharged vacuum. Every local-kernel vector has its reduced support in that span by the internal stars and pins. Sandwiching $O^*O$ by the checks touching $O$ now gives \eqref{eq:normlift} with the enlarged collar. The two drain roles remain distinct at their common coordinate, and the displaced occupation changes only a fixed collar.
 
 \subsection{Spatial errors, the gap and the detector}
-Fix $\rho$ before all locality constants. Attach each complete term $w_X$ to its least site. These terms have bounded radius and strength ${\mathcal J}\le\|W\|_{\rm loc}$, and scalar terms may be discarded. Lemma~\ref{lem:stability}, with error order two and the fixed $g$ in \eqref{eq:imp-comparator}, gives constants $r_0,K_1,K_2>0$ and a geometric threshold $N_\rho$, independent of $p$ and of the coefficient field. The comparison has $\beta\le K_1{\mathcal J}$ and $d_N\le K_2{\mathcal J}N^{-2}$. Its proof uses local strength and clipped supports throughout; translation invariance enters only in the separate band lemma. Here rank one even gives $(X_x-\tr(PX_x))P=0$ exactly in its scalar subtraction.
+Fix $\rho$ before all locality constants. Attach each complete term $w_X$ to its least site. These terms have bounded radius and strength ${\mathcal J}\le\|W\|_{\rm loc}$, and scalar terms may be discarded. Lemma~\ref{lem:stability}, with error order two and the fixed $g$ in \eqref{eq:imp-comparator}, gives constants $r_0,K_1,K_2>0$ and a geometric threshold $N_\rho$, independent of $p$ and of the coefficient field. The comparison has $\beta\le K_1{\mathcal J}$ and $d_N\le K_2{\mathcal J}N^{-2}$. Its proof uses local strength and clipped supports throughout; translation invariance enters only in the separate band lemma. Here $\operatorname{rank}P=1<\dim\mathcal H_N$ by \eqref{eq:imp-comparator} and the uncharged orbit formula. Rank one gives $(X_x-\tr(PX_x))P=0$ exactly in its scalar subtraction.
 
 Restore the two sources using Lemma~\ref{lem:restore}. Since $H_{\rm ch}\ge0$ and $Q\le(H_{\rm ch}+2I)/g$, one may~take
 \[

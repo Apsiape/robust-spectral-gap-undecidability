@@ -1,12 +1,12 @@
 \section{An abstract full-space stability estimate}\label{sec:stability}
-This section proves the source-restoration estimate used below. We use the quasi-adiabatic continuation of Hastings \cite{hastings} and Hastings and Wen \cite{hw}, Osborne's exact filter \cite{osborne}, and the spectral flow for an isolated spectral patch of Bachmann, Michalakis, Nachtergaele and Sims \cite[Proposition~2.4 and Theorem~4.5]{bmns}. The norm lifting, scalar subtraction, filtered transport and gap bootstrap follow Bravyi and Hastings \cite[Corollary~1, Lemmas~3 and~6, Sections~6 and~7]{bh}. For finite-volume dynamics and locality of the spectral flow we use the estimates of Nachtergaele, Sims and Young \cite[Theorems~3.1, 3.4, 6.3 and~6.4]{nsy}. Their Part~II develops the stability argument for frustration-free ground states under local topological order \cite{nsyii}. We give the variant needed for a commuting reference with signed scalar rewards.
+This section proves the source-restoration estimate used below. We use the quasi-adiabatic continuation of Hastings \cite[Sections~IV--V, arXiv version~6]{hastings} and Hastings and Wen \cite[Eq.~(17), arXiv version]{hw}, Osborne's exact filter \cite[Eqs.~(10)--(13), arXiv version]{osborne}, and the spectral flow for an isolated spectral patch of Bachmann, Michalakis, Nachtergaele and Sims \cite[Proposition~2.4 and Theorem~4.5]{bmns}. The norm lifting, scalar subtraction, filtered transport and gap bootstrap follow Bravyi and Hastings \cite[Corollary~1, Lemmas~3 and~6, Sections~6 and~7]{bh}. For finite-volume dynamics and locality of the spectral flow we use the estimates of Nachtergaele, Sims and Young \cite[Theorems~3.1, 3.4, 6.3 and~6.4]{nsy}. Their Part~II develops the stability argument for frustration-free ground states under local topological order \cite[Sections~3--5]{nsyii}. We give the variant needed for a commuting reference with signed scalar rewards.
 
 \begin{lemma}[Reference comparison]\label{lem:stability}
 Fix local dimension, range, bounded local strength and incidence, and volume growth $c_{\rm vol}(1+\ell)^d$. Let $B$ be a uniformly local sum of commuting Hermitian terms, after a scalar subtraction, and let $Q$ be a sum of commuting local orthogonal projections with
 \[
  B\ge gQ\ge0,\quad \ker B=\ker Q=\operatorname{ran}P,\quad 0<g\le1.
 \]
-For all sufficiently large $N$ assume $0<\operatorname{rank}P<\dim\mathcal H_N$, where $\mathcal H_N$ is the volume Hilbert space. Here $N$ indexes cube side (a fixed additive collar is allowed), with $O(N^d)$ sites. For a support in a clipped radius-$\ell$ box, $\ell\le cN$, assume $POP=z(O)P$ for every operator on it. Assume that a concentric clipped box $\mathscr B_\ell$ of radius at most $a_0(1+\ell)+b_0$ satisfies $OP=0\Rightarrow{OP_{\mathscr B_\ell}=0}$, where $P_{\mathscr B_\ell}$ imposes all complete $Q$ checks inside. Enlarging to the given upper radius makes the boxes nested. Write $W=\sum_X w_X$ with uniformly bounded diameters and strength ${{\mathcal J}=\sup_y\sum_{X\ni y}\|w_X\|}$. Terms may be grouped at one of their sites. The error order $q_0\ge0$ prescribes the power of $N^{-1}$ in the additive, whole-space norm bound. For any such finite order, there are fixed integers $a$ (the \emph{comparator power}) and $b$, and constants $C,c_0>0$, such that, if ${\mathcal J}\le c_0g^b$, the lowest $\operatorname{rank}P$ levels of $B+uW$ stay separated by at least $g/2$ for $0\le u\le1$, for all sufficiently large $N$. A unitary $U_u$ and one scalar $e_u$ satisfy
+For all sufficiently large $N$ assume $0<\operatorname{rank}P<\dim\mathcal H_N$, where $\mathcal H_N$ is the volume Hilbert space. Here $N$ indexes cube side (a fixed additive collar is allowed), with $\bigO(N^d)$ sites. For a support in a clipped radius-$\ell$ box, $\ell\le cN$, assume $POP=z(O)P$ for every operator on it. Assume that a concentric clipped box $\mathscr B_\ell$ of radius at most $a_0(1+\ell)+b_0$ satisfies $OP=0\Rightarrow{OP_{\mathscr B_\ell}=0}$, where $P_{\mathscr B_\ell}$ imposes all complete $Q$ checks inside. Enlarging to the given upper radius makes the boxes nested. Write $W=\sum_X w_X$ with uniformly bounded diameters and strength ${{\mathcal J}=\sup_y\sum_{X\ni y}\|w_X\|}$. Terms may be grouped at one of their sites. The error order $q_0\ge0$ prescribes the power of $N^{-1}$ in the additive, whole-space norm bound. For any such finite order, there are fixed integers $a$ (the \emph{comparator power}) and $b$, and constants $C,c_0>0$, such that, if ${\mathcal J}\le c_0g^b$, the lowest $\operatorname{rank}P$ levels of $B+uW$ stay separated by at least $g/2$ for $0\le u\le1$, for all sufficiently large $N$. A unitary $U_u$ and one scalar $e_u$ satisfy
 \begin{equation}\label{eq:referenceform}
 \begin{aligned}
  U_u^*(B+uW)U_u&=e_u I+B+Z_u,\\
@@ -69,10 +69,10 @@ when $\ell\ge1$ and $v_0c'<c_3/2$. Below this time choose $c'$ small enough for 
 \]
 Here $a_m=m+1$ suffices for the generator, including its zeroth shell. The same proof compares two term lists agreeing inside a box. It remains valid for a restricted list without a gap.
 
-Telescope such truncations into shells. For $F(s)=(1+s)^{-v}$, $v>d$, split a convolution at half the endpoint separation to obtain $F*F\le c_{\rm conv}F$. A shell expansion of order $m>v+d+2$ has $F$ interaction norm at most $C{\mathcal J}h^{-a_m}$: centres covering a fixed pair cost $O((1+\ell)^d)$ and the radius is at least half their separation. In detail, for separation $D=\operatorname{dist}(y_1,y_2)$ the interaction norm is the supremum over site pairs of the left side below. A shell meeting both sites has $j\ge D/2-O(1)$, whence
+Telescope such truncations into shells. For $F(s)=(1+s)^{-v}$, $v>d$, split a convolution at half the endpoint separation to obtain $F*F\le c_{\rm conv}F$. A shell expansion of order $m>v+d+2$ has $F$ interaction norm at most $C{\mathcal J}h^{-a_m}$: centers covering a fixed pair cost $\bigO((1+\ell)^d)$ and the radius is at least half their separation. In detail, for separation $D=\operatorname{dist}(y_1,y_2)$ the interaction norm is the supremum over site pairs of the left side below. A shell meeting both sites has $j\ge D/2-\bigO(1)$, whence
 \[
  \frac{\sum_{y,j:\,y_1,y_2\in C_j(y)}\|G_{y,j}\|}{F(D)}
- \le C K_m(1+D)^v\sum_{j\ge D/2-O(1)}(1+j)^{d-m}
+ \le C K_m(1+D)^v\sum_{j\ge D/2-\bigO(1)}(1+j)^{d-m}
  \le C'K_m .
 \]
 Here and below a sum of radii starts at zero if its stated lower endpoint is negative. Let $\theta$ be the supremum along the path of this generator interaction norm, for the full and cropped lists. With ${\mathcal J}$ small enough,
@@ -87,17 +87,17 @@ The parameter-time commutator bound between disjoint supports carries this last 
 \]
 Only shells meeting the fixed support occur in the integral. The interaction norm sums them at each of its sites.
 
-To prove local determination in \eqref{eq:localtail}, define both filters and the parameter evolution from complete physical terms lying in a cropped box. Cut the filtered observable at radius $\ell/8$ and compare its two parameter evolutions by Duhamel. For centres within $\ell/2$, compare generators on their common $\ell/4$ boxes; their sum costs at most $C(1+\ell)^d$ times the physical-filter tail. For farther centres at distance $s\ge\ell/2$, shells of radius at least $s/4$ cost the sum of $C(1+s)^{d-1}$ times their shell tails. In these Duhamel terms the cropped observable has norm $O({\mathcal J})$ and each generator shell contributes its own $K_m$. For smaller far shells the supports are disjoint. The commutator estimate gives a further bounded flow factor, so with ${\mathcal J},\theta\le1$ the sum is bounded by
+To prove local determination in \eqref{eq:localtail}, define both filters and the parameter evolution from complete physical terms lying in a cropped box. Cut the filtered observable at radius $\ell/8$ and compare its two parameter evolutions by Duhamel. For centers within $\ell/2$, compare generators on their common $\ell/4$ boxes; their sum costs at most $C(1+\ell)^d$ times the physical-filter tail. For farther centers at distance $s\ge\ell/2$, shells of radius at least $s/4$ cost the sum of $C(1+s)^{d-1}$ times their shell tails. In these Duhamel terms the cropped observable has norm $\bigO({\mathcal J})$ and each generator shell contributes its own $K_m$. For smaller far shells the supports are disjoint. The commutator estimate gives a further bounded flow factor, so with ${\mathcal J},\theta\le1$ the sum is bounded by
 \[
  C K_m(1+\ell)^d\sum_{s\ge\ell/2}\;\sum_{j<s/4}
        (1+s)^{d-1-v}(1+j)^{d-m}.
 \]
-For $m>d+1$ this is at most $CK_m(1+\ell)^{2d-v}$. For near centres there are $C(1+\ell)^d$ common boxes with error $K_m(1+\ell)^{-m}$. For large far shells the radial sum is bounded by
+For $m>d+1$ this is at most $CK_m(1+\ell)^{2d-v}$. For near centers there are $C(1+\ell)^d$ common boxes with error $K_m(1+\ell)^{-m}$. For large far shells the radial sum is bounded by
 \[
  CK_m\sum_{s\ge\ell/2}(1+s)^{d-1}\sum_{j\ge s/4}(1+j)^{-m}
  \le C'K_m(1+\ell)^{d+1-m}.
 \]
-Here the displayed sphere count uses the cube lattice. Equivalently on polynomial-growth volumes one sums over dyadic annuli of radius $s$, with $O(s^d)$ centres per annulus, giving the same powers. Choose $v$ and then $m$ large enough for the requested $M$. The discarded low-pass tail is at most $C_m{\mathcal J}h^{-m}(1+\ell)^{-m}$. All three generator comparisons cost at most $CK_m(1+\ell)^{-M}$, so one can take $a(M)=m+1$ and $K=CK_m$ in \eqref{eq:localtail}. This proves \eqref{eq:localtail}, its shell version, and exact covariance whenever cropped physical term lists are translates. It also proves the fixed-local-observable estimate. The spectral-flow locality theorems \cite[Theorems~6.3 and~6.4]{nsy} are analogues. The estimates above apply the dynamics bounds to the multipliers in~\eqref{eq:filters}.
+Here the displayed sphere count uses the cube lattice. Equivalently on polynomial-growth volumes one sums over dyadic annuli of radius $s$, with $\bigO(s^d)$ centers per annulus, giving the same powers. Choose $v$ and then $m$ large enough for the requested $M$. The discarded low-pass tail is at most $C_m{\mathcal J}h^{-m}(1+\ell)^{-m}$. All three generator comparisons cost at most $CK_m(1+\ell)^{-M}$, so one can take $a(M)=m+1$ and $K=CK_m$ in \eqref{eq:localtail}. This proves \eqref{eq:localtail}, its shell version, and exact covariance whenever cropped physical term lists are translates. It also proves the fixed-local-observable estimate. The spectral-flow locality theorems \cite[Theorems~6.3 and~6.4]{nsy} are analogs. The estimates above apply the dynamics bounds to the multipliers in~\eqref{eq:filters}.
 \end{proof}
 \begin{proof}[Completion of the proof of Lemma~\ref{lem:stability}]
 
@@ -118,7 +118,7 @@ approximates $X_x-\bar X_xI$ to the same order. Choose nested enlargements and t
  -\|Y\|\sum_{j:\operatorname{supp}q_j\subset\mathscr B_\ell}q_j
  \le Y\le\|Y\|\sum_{j:\operatorname{supp}q_j\subset\mathscr B_\ell}q_j,
 \]
-because $1-P_{\mathscr B_\ell}\le\sum q_j$. A fixed check is charged by at most $C(1+\ell)^d$ centres. The $\ell_*$ part of the telescoping increments is charged to each check, while the last unsandwiched remainder is summed over all centres. Their respective costs are
+because $1-P_{\mathscr B_\ell}\le\sum q_j$. A fixed check is charged by at most $C(1+\ell)^d$ centers. The $\ell_*$ part of the telescoping increments is charged to each check, while the last unsandwiched remainder is summed over all centers. Their respective costs are
 \[
  CK_m(1+\ell_*)^{-M}\sum_{\ell\le\ell_*}(1+\ell)^d
  \le C'K_m(1+\ell_*)^{d+1-M},\qquad
@@ -128,7 +128,7 @@ The other increments cost $CK_m\sum_\ell(1+\ell)^{d-M}$ per check. With $\ell_*\
 \[
  \|D_\ell\|\le CK_m[(1+\ell)^{-M}+(1+\ell_*)^{-M}].
 \]
-After summing centres and integrating over parameter time at most one, the relative coefficient and the remaining scalar error obey
+After summing centers and integrating over parameter time at most one, the relative coefficient and the remaining scalar error obey
 \[
 \begin{aligned}
  \beta &\le CK_m\left(\sum_{\ell=0}^{\ell_*}(1+\ell)^{d-M}
