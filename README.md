@@ -1,6 +1,6 @@
 # Spectral-gap undecidability does not require fine-tuning
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 5.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 5.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions). Version 5.0.0 [DOI 10.5281/zenodo.25106124](https://doi.org/10.5281/zenodo.25106124).
 
 *Robustness to shared perturbations on open lattices in one, two and three dimensions*
 
