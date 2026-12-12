@@ -1,0 +1,52 @@
+\subsection*{How a comparison of two energies reveals a real number}
+
+Multiply the physical Hamiltonian by its positive scale $u$. A block then carries $A+\theta F+uV_v$. Fixing $V$ leaves two numbers we can vary. The price $\theta$ changes which of two low-energy sectors wins. The scale $u$ changes the strength of the unknown field in the comparison. Only rational values with $1\le u\le1.01$ are available. The value we want is at $u=0$.
+
+\paragraph{What the separator would measure.}
+The corner links the front and back of the cube. Their binary frames can match or disagree. In the unmatched sector the low space has one state. In the matched sector each occupied sheet supplies a choice of sign. After a common energy subtraction the difference
+\[
+ f_M(u,\theta)=
+ \text{lowest matched diagonal entry}
+   -\text{unmatched diagonal entry}
+\]
+has a limit $f$ at real queries, with a holomorphic extension obtained by following the specified entries. Here $M=L-3$. Both diagonal entries refer to a truncation with a vanishing error in total norm. For $\theta$ above the zero $\Theta(u)$ the unmatched state wins and the gap stays positive. Below it the matched states fill an interval. Even at a tie, either answer to a bisection query retains the zero in a closed bracket.
+
+\input{crossing}
+
+\paragraph{Why the clean value matters.}
+A \emph{station} consists of two front charges and their rear partners. Flipping its sign costs an amount that falls exponentially with the separation. Ordinary stations are numerous enough that their flip costs fill the gaps left by shorter pairs. Optional stations appear only when designated programs halt. At zero field the energies add, and the optional contributions are separated well enough to decode them one after another. The same construction gives the interval at nonzero field, where additivity need no longer hold.
+
+\clearpage
+\subsection*{Dependency map for Theorem~\ref{thm:radius}}\phantomsection\label{map:cube}
+
+Read down the table for the construction, or start at the last row and work upwards for the hypotheses of the reduction. The right column names the formal inputs described in Appendix~\ref{sec:lean}. These group several mathematical steps together.
+
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.212\linewidth}>{\RaggedRight\arraybackslash}p{.526\linewidth}>{\RaggedRight\arraybackslash}p{.212\linewidth}@{}}
+\toprule
+Step & Output used in the next steps & Formal boundary\\
+\midrule
+Local data\newline \S\S\ref{sec:rad-program}--\ref{sec:rad-frame} &
+Three projections and a two-counter word select stations. A single block implements the structural prices, checks, links and spins. Its energy enclosure bounds $J$. & \texttt{Stencil} and the physical realization of requests\\ \addlinespace
+Local support\newline Lemma~\ref{lem:rad-support} &
+Short operators compress diagonally. On good rectangles they compress to scalars and annihilation is local. & Used to derive the root premise\\ \addlinespace
+Spin paths and clean splitting, \S\S\ref{sec:rad-rotation}, \ref{rad:s776} and~\ref{rad:s915} &
+Rotation and local lifting control the full-space inverses. The terminal parity calculation and cancellation of the exterior tail identify the clean splitting with the least singular value. & \texttt{CleanSpectrum} for the splitting\\ \addlinespace
+Elimination\newline \S\ref{sec:rad-expansion} &
+The low block stays in $[-.01,.01]$ after scalar subtraction. Its complement lies above $.4$. Grades at least $M/100$ have total norm $o(1)$. & Part of the proof of \texttt{PriceRoot}\\ \addlinespace
+Sign and limit\newline \S\ref{sec:rad-response} &
+Lemma~\ref{lem:rad-sign} fixes the minimizing signs. The shared corner gives a limit. Its zero separates \eqref{eq:gapped} from \eqref{eq:gapless}. At zero field the sums in \eqref{eq:rad-11} identify the price. & \texttt{PriceRoot} and the two sums in \texttt{Equation}\\ \addlinespace
+Readout\newline \S\S\ref{rad:s915}--\ref{rad:s945} &
+Bisection and interpolation would compute $\Theta(0)$. Subtracting ordinary contributions would decide blank halting. & Conditional readout (Appendix~\ref{lean:readout})\\
+\bottomrule
+\end{tabular}
+\caption{The cube proof uses the projections and word convention of \cite[\S\S29.2 and~29.5]{archive} and the vacuum logarithm of \cite[\S32.1]{archive}. We give all three here. The counts and prices belong to the side-three table.}
+\end{table}
+
+\noindent\textbf{Reading the estimates.}
+A general insertion can meet several spin paths. In the first 35 steps we track which distant cells of a row enter an operator. Later we can group them into larger regions. In both estimates a contact may be witnessed by one path while the operator lifted back to the full space uses many.
+
+\input{contacts}
+
+\noindent In the convergence estimates \(n=m+h\) counts \(m\) field insertions and \(h\) powers of nominal and special bonds. The off-front bonds and price stay in \(H_c\). The cut count in \S\ref{rad:s790} includes all bond powers left after the required probe derivatives. At $N_*=2^{35}$ the step index restarts at zero. The length $K$ counts strides, each two lattice spacings. The numerical bounds for the early steps are reproducible by Appendix~\ref{sec:programs}.

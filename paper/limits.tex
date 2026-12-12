@@ -1,155 +1,86 @@
-\section{Limits of encoding halting by connectivity}\label{sec:limits}
-Theorem~\ref{thm:planar} already gives undecidability on squares. Here the question is whether the cubic connectivity mechanism survives particular changes of geometry. The following table lists the assumptions and the scope of each obstruction.
-\begin{center}\small
-\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.30\linewidth}>{\RaggedRight\arraybackslash}p{.31\linewidth}>{\RaggedRight\arraybackslash}p{.31\linewidth}@{}}\toprule
-Assumption & Obstruction & Remaining scope\\ \midrule
-Fixed planar wiring & Bounded cuts or alignment constrain the component switch & Computed wiring with different local costs\\ \addlinespace
-Homogeneous vacuum & Exact uncharged minimizers face the rank conditions of Theorem~\ref{thm:homogeneous} & Other backgrounds and selection rules\\ \addlinespace
-Periodic lifted graph & Flux or winding changes the low sector & Other periodic mechanisms\\ \addlinespace
-Form comparison on the plane & The spatial contrast is bounded & Other stability estimates\\ \addlinespace
-Nonperiodic lifts and grids & The stated tests bound readable information & Encodings outside those tests\\
-\bottomrule\end{tabular}\end{center}
-In the cube, halting determines which connected component contains the input.
-Can connectivity do the same job on a square or on a torus?
-Propositions~\ref{prop:plane} and~\ref{prop:tori} obstruct the respective
-constructions under their wiring and protection hypotheses.
-Theorem~\ref{thm:homogeneous} concerns exact uncharged minimizers over a
-homogeneous background. Its robust-selection obstruction assumes either
-the absence of rank one or the specified nontrivial gauge realization
-in rank one. Proposition~\ref{prop:nonperiodic} treats nonperiodic tree
-lifts and locally readable grids. Proposition~\ref{prop:contrast} bounds
-spatial contrast for the comparison used in Section~\ref{sec:stability}.
-Other mechanisms remain possible.
+\clearpage\section{Limits on robustness across inputs and sizes}\label{sec:limits}
 
-\subsection{Open squares}\label{sec:limits-squares}
-For each input $p$ a compiler supplies a spatial period $m=m(p)$, a cap $b=b(p)$ and finite truth tables. The vertex and edge predicates depend on $x\bmod m$, $N\bmod m$ and the four distances to the sides of the open $N$-square, each truncated at $b$. There are boundedly many roles and edge slots per site, bounded endpoint offsets, and flatness checks on bounded closed walks. Crossings in distinct slots do not join edges. The source and accept predicates obey the same dependence on $x\bmod m$, $N\bmod m$ and capped boundary distances, and select terminals in corner boxes of computably bounded side. Connectivity is undirected. The planar two-counter graph fits this description: its zero and overflow tests use the faces and its seed has a computable corner offset.
+Three operations on the quantifiers have different effects. We can ask for the same answers throughout a ball, restrict how the input tables accumulate, or allow the perturbation to be chosen again. Finite-dimensional compactness gives obstructions in all three cases. In this section the table space is fixed, and a constant shift means a single Hermitian table added at every translate.
 
-On ideal controls the uncharged reference for a nontrivial finite group $G$ enforces identity face holonomy and invariance under the gauge action at each vertex, with its actual incident edges. Controls, vacancies and unused slots are pinned. Write $P$ for the full ground projection. The quantum tests in \eqref{eq:tqo} require scalar compression $POP$ on the ground space (TQO-1 of Bravyi, Hastings and Michalakis \cite[Section~II.B]{bhm}), and $OP=0$ must imply $OP_{\mathscr B}=0$ for the kernel of the checks supported in the enlarged box (the consequence of their TQO-2 proved there). For each fixed test size the collar is bounded independently of $N$. The exterior test requires each basin with exterior edges to have one nonisolated exterior component after excision and the exterior to carry the full flat holonomy. In particular no nontrivial flat orbit can agree with the identity on the entire exterior. The tests must hold everywhere on all sufficiently large squares for each fixed input and test size.
+\subsection{A finite cover of the clean inputs}
 
-\begin{proposition}[Planar component switches]\label{prop:plane}
-If an interior component has a rank-one closed-walk translation lattice on any size residue, both the exterior test and the conjunction of the two quantum tests fail on arbitrarily large squares. Otherwise the source-to-accept connectivity bit is effectively eventually periodic in $N$. Hence a family protected by either criterion cannot encode halting in eventual connectivity. This obstruction concerns the sufficient protection criterion of the construction. It implies no decision procedure for two-dimensional gap labels.
+\begin{proposition}[Uniform labels]\label{prop:uniform}
+Let $h(n)$ be a bounded computable family in a finite-dimensional table space $\mathscr T$, which may be a fixed symmetry-invariant subspace. Assign interactions labels from a fixed finite set. If for some $r>0$
+\[
+ \operatorname{label}(h(n)+V)=\operatorname{label}(h(n))
+ \qquad(n\ge1,\ V\in\mathscr T,\ \|V\|<r),
+\]
+then every label set is decidable. Consequently a family with inseparable gap promises has, at arbitrarily small distances, a member and a table with a different label. If the promises remain inseparable for every constant shift in an open ball, $V\mapsto\mathsf G(V)$ is constant on no nonempty open subset of that ball.
 \end{proposition}
 
 \begin{proof}
-Fix a size residue and measure displacements in $m$-cells. Choose a root and a spanning tree in a connected part of the finite quotient graph. Let $d_s$ be the tree displacement to role $s$. An edge $s\to t$ of displacement $v$ closes a root walk of displacement $d_s+v-d_t$. These vectors generate the closed-walk lattice $\Gamma$: summing along a closed walk telescopes the tree displacements, and concatenations and reversals of the root walks realize every integer combination. A lifted vertex $(x,s)$ belongs to the component of a root at $y$ exactly when $x-d_s\in y+\Gamma$. This use of a labeled quotient graph goes back to the crystallographic vector method of Chung, Hahn and Klee \cite[p.~42]{chk}. It gives the rank and multiplicity calculation for crystallographic periodic nets \cite[Results, ``Definition of QG and dimensionality'' and ``Multiplicities of self-penetrating nets'']{nets}. The boundary question requires additional control of the paths realizing these cosets.
+When $\|h(n)-h(m)\|<r$, the shift $h(m)-h(n)$ identifies the two tables. Their labels agree. Cover a compact ball containing all inputs by finitely many open balls with rational centers and rational radii less than $r/2$. The centers can be taken in ambient matrix coordinates. Each occupied ball has a single label on the inputs. Store those labels in a program, choosing arbitrarily on empty balls. Given $n$, approximate $h(n)$ until strict membership in any listed ball is certified. The cover ensures termination and all possible answers agree. Existence of the program requires only finitely many labels, even if there is no effective way to obtain them from a description of the family.
 
-Figure~\ref{fig:planar-ranks} shows the two positive-rank cases.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[x=.84cm,y=.75cm,every node/.style={font=\small}]
-\begin{scope}
-\node at (2,3.6) {rank one};
-\foreach \y in {1,2} {
-  \draw (0,\y)--(4,\y);
-  \foreach \x in {0,...,4} \fill (\x,\y) circle (1.6pt);
-}
-\foreach \x in {0,...,4} \draw (\x,1)--(\x,2);
-\draw[red!65!black,very thick,dashed] (2.5,.5)--(2.5,2.5);
-\node at (1,0) {bank $1$};
-\node at (3.5,0) {bank $g$};
-\end{scope}
-\begin{scope}[xshift=5.2cm]
-\node at (2.1,3.6) {rank two};
-\draw[black!68,dashed,line width=.6pt] (-.65,-.35) rectangle (4.35,2.85);
-\foreach \x in {0,...,4} \draw[black!42] (\x,0)--(\x,2);
-\foreach \y in {0,...,2} \draw[black!42] (0,\y)--(4,\y);
-\draw[blue!65!black,very thick] (0,0)--(3,0)--(3,2);
-\draw[black,thick,-{Stealth[length=1.8mm]},shorten >=2.6pt,shorten <=2.4pt] (-.2,.9)--(0,0);
-\draw[black,thick,-{Stealth[length=1.8mm]},shorten >=2.6pt,shorten <=2.4pt] (3.95,2.55)--(3,2);
-\draw[thick,fill=white] (-.2,.9) circle (2pt);
-\draw[thick,fill=white] (3.95,2.55) circle (2pt);
-\fill[blue!65!black] (0,0) circle (2pt);
-\fill[blue!65!black] (3,2) circle (2pt);
-\node at (2,-.85) {aligned root grid};
-\end{scope}
-\end{tikzpicture}
-\caption{In a rank-one lift a bounded cut meets every edge crossing the bank threshold (dashed red). In rank two, alignment paths (black arrows) bring deep vertices of one label (hollow dots) to roots (filled dots) on a $K\mathbb Z^2$ grid (light gray). Heavy solid horizontal and vertical root paths join the roots inside a bounded enlargement of their bounding rectangle (dashed gray frame); grid segments represent paths in the lift.}\label{fig:planar-ranks}
-\end{figure}
-
- Suppose $\Gamma$ has rank one. The sites of each role in a lift range over a translate of a cyclic lattice. Split the vertices into two banks at a threshold of an integer linear coordinate increasing along its generator. Only finitely many edges cross, since their endpoints are within one edge displacement of the threshold. Give the banks frames $1$ and $g\ne1$. The jump word on the oriented edge $vw$ is $b_vb_w^{-1}$ for these frames. Join its nonidentity slots by paths in the lift to obtain a finite connected edge set $A$. Translate its box deep into the ordinary part of a large square. Let $\alpha$ be the jump on those slots and identity elsewhere. Every face meeting the jump belongs to the ordinary lift, where the product telescopes. Thus $\alpha$ is flat. Repetition of a finite path realizing the generator gives vertices $l,r$ on opposite banks, with exterior edges beyond any proposed fixed collar, and a path between them of nonidentity transport. Choose its length before taking the square large. The test can be placed far from all marks.
-
-If excision of the box and collar separates $l,r$, one basin has two nonisolated exterior pieces. An exterior bypass instead closes their path into a loop of nonidentity holonomy, though $\alpha$ is identity on the exterior. This proves failure of the geometric test.
-
-For the quantum test, normalized uniform sums on distinct flat orbits form an orthonormal ground basis. Indeed, flatness selects the words and vertex invariance makes the coefficients constant on each orbit. If $\alpha$ is outside the identity orbit, exchange $1_A$ and $\alpha_A$ by a Hermitian operator on $A$, zero on the other words. Its matrix element between the two orbit sums is positive: the identity exterior contributes, and every other contribution is nonnegative. Thus compression is nonscalar.
-
-Suppose instead that $\alpha$ is pure gauge on the full square. Write $\alpha_{vw}=b_vb_w^{-1}$ with frames normalized at a root of $A$. The exterior completions of $1_A$ and $\alpha_A$ to pure gauges coincide. For a completion of $1_A$ normalize its frames $u$ to equal $1$ on connected $A$. Replace $u_v$ by $u_v b_v$. This preserves every exterior edge since $b_v=b_w$ there and makes the interior word $\alpha_A$. Right multiplication by $b_v^{-1}$ inverts the map after the same root normalization. The projection $O$ onto $(|1_A\rangle-|\alpha_A\rangle)/\sqrt2$ therefore kills the identity orbit sum. If scalar compression holds, $POP=0$ and positivity gives $OP=0$.
-
-Take the uniform sum over distinct pure gauges with frames fixed to $1$ at both $l,r$. All faces are flat. Stars except possibly those at $l,r$ permute its summands, so this state with the ideal pinned factors satisfies every check in the proposed collar. For the identity exterior the local word $1_A$ occurs, while $\alpha_A$ cannot: the latter completion would have nonidentity $l$-to-$r$ transport. Thus $O$ acts nontrivially on the local kernel, contradicting \eqref{eq:tqo}. This also works for noncentral $g$. The witness has size-independent support that may exceed the interaction stencil.\looseness=-1
-
-Now suppose all ranks are zero or two. At rank zero there is one cell per role in each lifted component, so its diameter is computably bounded. At rank two choose two lattice vectors of determinant of absolute value $k>0$. Their integer span contains $k\Z^2$ by the adjugate identity. Take a common multiple $K$ of these determinants, with $K=1$ for an empty list. The quotient-component name and $x-d_s\bmod \Gamma$ give finitely many deep labels computable modulo $K$.
-
-To identify two deep vertices of the same label one must join them inside the square. For each label fix a root residue modulo $K$. For each of its finitely many role/residue pairs choose a lifted path to a root in this residue, using the coset criterion. Also choose root paths realizing $\pm K$ along each coordinate. Finite path search finds all these choices. Translates of the alignment paths bring both endpoints to the selected root grid. Repeated horizontal and then vertical paths join the aligned roots within a computable enlargement of their bounding rectangle. The alignment paths, cap and stencils add a bounded margin. A rectangle between sufficiently deep vertices remains in the ordinary region with that margin, so the whole route exists.\looseness=-1
-
-Keep a boundary strip wider than this margin and the corner boxes. Identify all deeper rank-two vertices with one auxiliary vertex per label. Every identification follows a path in the original square. A rank-zero excursion out of the strip belongs to a single finite lift until it returns. Keeping its maximum diameter plus the edge range as an extra band preserves every such excursion. The remaining connectivity calculation uses bounded-depth strips and finitely many common auxiliary vertices. Along a straight side its attachments repeat, including the labels modulo $K$.
-
-Take a block length divisible by these periods and larger than the edge range. On a fixed size residue modulo this length absorb leftover sites in the corners. An increment of one block in side length appends an identical block to each straight strip. For a strip store the connectivity partition of its entrance ports, current exit ports and the auxiliary vertices. Appending a block takes the transitive closure with its edges and restricts to the new interface.
-
-Explicitly let $P$ be the old partition and $E_B$ the next block's edges, including its attachment edges to fixed labels. On the union of old and new ports take the equivalence relation generated by the pairs in $P$ and the endpoints in $E_B$, then restrict it to the fixed entrance, new exit and persistent labels. A walk in the extended strip alternates block paths with old paths, whose endpoints already form pairs in $P$. Conversely replace each such pair by a witnessing old path, even when the resulting walk visits the same interface repeatedly. This proves the recursion in both directions. By induction, every discarded path is represented by the equivalence of its endpoints, including paths that re-enter a previous block. Derrida and Vannimenus used this transfer on connectivity partitions for percolation \cite[p.~L474]{dv}. Bl\"ote and Nightingale developed it for Potts models \cite[transfer-matrix construction]{bn}, as reviewed by Salas and Sokal \cite[Section~3.2]{transfer}.
-
-Glue the four terminal partitions to the fixed corner graphs and identify common labels to obtain the marked bit. Finitely many partition tuples are possible. Iteration to repetition computes a preperiod and a period for each size residue. The ranks themselves are decidable by integer arithmetic. Under the protection promise rank one is excluded. Reading the finite periodic tails thus decides eventual connectivity, which for a halting switch would decide halting.\looseness=-1
+Thus a uniform label radius would give a separator. The change of label forced by its failure may involve the third label. For the last assertion suppose $\mathsf G$ were constant on $V_0+B_\rho$. For $\|h(n)-h(m)\|<\rho$,
+\[
+ n\in\mathsf G(V_0)\ \Longleftrightarrow\
+ n\in\mathsf G(V_0+h(m)-h(n))\ \Longleftrightarrow\ m\in\mathsf G(V_0).
+\]
+The same cover, now marking just membership in $\mathsf G(V_0)$, decides that set without consulting $V_0$. This contradicts inseparability.
 \end{proof}
 
-\input{homogeneous}
-
-\subsection{Periodic controllers on three-tori}
-One physical site is one periodic cell. A finite quotient graph specifies vertex, edge, source and occupation roles with fixed ownership offsets. Every edge has an integer displacement and every face is a bounded closed walk in the infinite lift. The translates of the cell table use one site space and range throughout the family. A source block and all its endpoints belong to one component by fixed paths in the lift. Blocks have independent Hilbert factors even when they share an endpoint. All registers have component assignments and the Hamiltonian is a sum on the separate component factors.
-
-Each quotient component carries a finite group $G$. A link has basis $G$, with left and right-inverse endpoint actions. An anchored source block $s$ carries a unitary representation of the product of its endpoint groups and an invariant positive semidefinite energy $S_s$ with nonzero kernel $K_s$. Repeated endpoints use the diagonal action. In the unique empty occupation configuration the reference $B$ sums positive-weight vertex penalties (one minus the joint link-and-source gauge average), positive-weight tests for nonidentity face holonomy, and the $S_s$. Distinct vertex actions commute, identity holonomy is conjugation invariant, and the invariant source energies act on separate factors. Thus the empty-sector checks commute. The reference preserves integer occupation number $\mathcal N$ and satisfies $B\ge\mu\mathcal N$ with $\mu>0$. The occupation register per cell is common to the family. A pure gauge model can omit it. Each physical component Hamiltonian satisfies, after a scalar subtraction,
-\[
-                    aB\le H\le bB,\qquad 0<a\le b<\infty .
-\]
-The constants may depend on the input but are uniform in side and component copy. This is an architectural promise. A hopping term bounded between $\pm J_0\mathcal N$ with $J_0<\mu$ gives comparison constants $1\pm J_0/\mu$ when added to $B$. Replacing a positive finite patch sum by a positive matrix with the same kernel also gives two-sided comparison on that patch, by positive definiteness on the orthogonal complement. Summing over a finite periodic patch cover of bounded multiplicity preserves comparison. Thus noncommuting replacements are possible. Couplings across components, sources correlated across translates, self-generated wiring and critical or light readers outside the comparison are beyond this class.
-
-\begin{proposition}[Strict gap promises on three-tori]\label{prop:tori}
-Use the promises \eqref{eq:gapped} and \eqref{eq:gapless} of Section~\ref{sec:statements}, with periodic translates and every sufficiently large integer side $L$. For any computable family in the stated class and any $r_*>0$, one common Hermitian side-$R$ shift of norm $<r_*$ makes the two promises decidably separable. At zero shift, or under a common small rational positive occupation field, the gapless set is empty. With effective incidence and exact algebraic data the full label at zero shift is decidable, uniquely gapped or neither. For fixed incidence with nontrivial gauge group on every component, a single computable shift of arbitrarily small norm forces every input into one common label, even for uniformly computable real entries. All are neither if a component winds, and all are gapped otherwise.
+\begin{proposition}[Moving inputs in the supremum norm]\label{prop:field-moving}
+In Theorem~\ref{thm:radius}, $\mathsf G(V)$ is constant on no nonempty open subset of the field ball in supremum norm. In either main theorem, if two fixed sets of indices lie respectively in the two opposite promises throughout such an open subset, those fixed sets admit a computable separator.
 \end{proposition}
 
 \begin{proof}
-Take $V=\delta\mathcal N_{\rm cell}$ with rational $\delta>0$ small enough in single-table norm. Its translates sum to $\delta\mathcal N$. The upper comparison constant increases by at most $\delta/\mu$ and the lower one survives even if $H$ mixes occupations. Zero also works for this comparison, as does a small scalar in the absence of occupation slots.
+Choose a ball $B_\rho(W)$ in the open set. If $\|h(m)-h(n)\|<\rho$, set $W'_v=W_v+h(m)-h(n)$ at every anchor. Then $W'\in B_\rho(W)$ and $H_L(n,W')=H_L(m,W)$ for every $L$. A constant field stays constant under this operation, so the identity holds on the ring as well. Constancy of the gapped set would again make membership decidable. Only the \emph{clean tables} have to be covered, even though a field may have infinitely many coordinates.
 
-For a connected quotient graph ${\mathscr Q}$ form $\Gamma\subset\Z^3$ by the tree calculation above. Each torus component over ${\mathscr Q}$ has $n_{\rm copy}=|\Gamma\bmod L|$ copies of each role: the cells accessible at that role form a coset of the image, and the anchored edges and blocks have the same count. There are $L^3/n_{\rm copy}$ components. If $\Gamma=0$, each is a fixed finite matrix for large $L$, with one copy of each role. Otherwise choose a closed walk with a nonzero displacement coordinate $u$. For $\lvert u\rvert\,\lvert G\rvert\mathrel{\big|}L$, the order of that coordinate modulo $L$ is $L/|u|$. It divides the order of the displacement vector, which divides $n_{\rm copy}$. Thus $\lvert G\rvert\mathrel{\big|}n_{\rm copy}$ and $n_{\rm copy}$ grows without bound on these multiples. Taking a common multiple over the finite list of unbounded types gives the \emph{neutral progression}.
-
-Over a flat connection restrict each source to its kernel. An invariant amplitude on the gauge orbit is the transport of its value at one representative. The extension is single valued exactly when the stabilizer fixes that value. At the identity connection the stabilizer is diagonal $G$ by connectedness. Put ${\mathscr K}=\bigotimes_s K_s$ for the source roles in ${\mathscr Q}$, with the common diagonal action on all endpoints and $\mathbb C$ for the empty product. Independence identifies the fiber with ${\mathscr K}^{\otimes n_{\rm copy}}$.
-
-For $0\ne w\in {\mathscr K}$, Noether's orbit product $\prod_{g\in G}gw$ is a nonzero vector in the symmetric algebra, which is a polynomial ring, and $G$ permutes its factors \cite[p.~90, Galois resolvent]{noether}. Symmetrization embeds this symmetric power equivariantly in the tensor power: composing with the symmetric quotient gives the identity. In coordinates the embedding sends a monomial $v_1\cdots v_h$ to $(h!)^{-1}\sum_\pi v_{\pi(1)}\otimes\cdots\otimes v_{\pi(h)}$ for $h=|G|$. Mapping this tensor back to the symmetric algebra recovers the nonzero product. Its $n_{\rm copy}/h$-fold tensor product lies in the fiber of the component, and averaging its transport over orbit representatives gives a nonzero invariant state: the identity representative already has a nonzero fiber value. Tensoring the resulting invariant supplies a singlet whenever $|G|\mid n_{\rm copy}$.
-
-More precisely, put $d_{\mathscr K}=\dim {\mathscr K}$, and let $Z_{\mathscr K}$ consist of the elements acting by scalars on ${\mathscr K}$. The trace gives the standard character asymptotics~\cite[Sections~2.1\nobreakdash--2.3]{serre}:
-\[
- \frac{\dim ({\mathscr K}^{\otimes t})^G}{d_{\mathscr K}^t}
- =\frac1{|G|}\sum_{g\in G}\left(\frac{\tr {\mathscr K}(g)}{d_{\mathscr K}}\right)^t
- \longrightarrow \frac{|Z_{\mathscr K}|}{|G|}
- \quad(t\to\infty,\ |G|\mid t).
-\]
-Every scalar has order dividing $|G|$. For each other unitary the eigenvalues have different phases and the normalized trace has modulus less than one. In particular for $d_{\mathscr K}>1$ the identity-orbit multiplicity grows exponentially in $t$, whereas a product of one-dimensional sources has at most one invariant on that orbit. For example, the two-dimensional sum-zero subspace of the permutation representation of $S_3$ is allowed: two transpositions act there by noncommuting reflections, unlike any sum of characters.
-
-If $\Gamma\ne0$ and $G$ is nontrivial there is a second flat orbit. Lift torus loops from a root and record their displacements. Their image is exactly $\Gamma\cap L\Z^3$: each quotient walk with such displacement closes on the torus and every face lifts with zero displacement. This positive-rank lattice contains $Lh$ for $0\ne h\in \Gamma$. Map it onto $\Z$ using one basis coordinate, then send $1$ to any nonidentity $g\in G$. The composite gives nontrivial loop holonomy. Set tree edges to identity and give each remaining edge the image of its fundamental loop. All faces are flat, while some loop distinguishes this orbit from the identity orbit. Its stabilizer is diagonal along the tree and centralizes the assigned holonomies. The same singlet therefore extends to this orbit. The two vacua have disjoint link supports.
-
-On a neutral side every unbounded component now has a zero. Simultaneous diagonalization bounds all positive empty-sector energies below by the least positive check weight or source eigenvalue. Occupied energies are at least $\mu$. Hence $B\ge g(I-P)$ for some $g>0$ independent of side at fixed input, where $P$ is the zero projection. Vacuous positive-energy bounds may be omitted. In a joint eigenbasis in the empty sector, a vector outside the common kernel has a positive eigenvalue in at least one nonnegative summand. There are finitely many local weights and source spectra per input. The minimum of their positive entries and $\mu$ therefore works on every component with a vacuum. For the shifted matrix, $aB\le H+\delta\mathcal N\le(b+\delta/\mu)B$. Testing both inequalities on $\ker B$ and using positivity gives equality of kernels, and restricting the lower bound to its orthogonal complement gives the excitation bound. The upper comparison keeps every reference vacuum at zero physical energy. The lower one gives the same kernel and at least $ag$ above it. For trivial $G$ the argument holds on every side, with the tensor product of source kernels as ground space.
-
-For a bounded type take the actual shifted finite matrix. Let $e_{\mathscr Q}$ be its minimum, $f_{\mathscr Q}$ its multiplicity and $g_{\mathscr Q}$ the gap to the next distinct eigenvalue, infinite for a scalar matrix. This includes frustration, screening and positive minima. Spectra on separate factors add, so the true ground energy includes all $e_{\mathscr Q}$ with their copy counts. Every excitation raises that energy by at least the minimum of the finitely many positive component bounds, say $\gamma_*>0$, on the progression. If all factors are scalar any positive bound works. For each proposed width $c>0$ the point $E_0(L)+\min(c,\gamma_*)/2$ stays at least that same positive distance from the spectrum. This refutes strict gaplessness. The constant answer on the gapped side is therefore a separator without any access to incidence or eigenvalue multiplicities.
-
-Nontrivial-group winding also gives degeneracy on the progression, hence the full label neither. In its absence all unbounded groups are trivial, so the component bounds hold on all large sides. Each bounded matrix repeats $L^3$ times. Each source type on an unbounded trivial-group component likewise occurs $L^3$ times globally. The ground is simple exactly when all bounded $f_{\mathscr Q}=1$ and all such $\dim K_s=1$. Otherwise its multiplicity is at least $2^{L^3}$.
-
-For effective algebraic entries these are terminating finite tests: compute the displacement generators, isolate and order the real roots of each finite characteristic polynomial, and compute kernel dimensions by elimination. The gapless branch is empty, already at $V=0$. Even for computable real entries with effective incidence, the winding test thus separates a promised simple ground from any promised fixed higher bottom rank with vanishing width and a uniform gap above it. In the winding case simplicity fails on the progression. Without winding the exact ground is either simple with a gap or has diverging multiplicity, so a fixed higher rank is impossible.
-
-Finally fix the incidence and nontrivial groups. If winding occurs the occupation shift makes every input neither. Otherwise each type is bounded. Assign every register role a distinct mixed-radix place and each of its basis vectors a digit. The sum of the weighted digit operators is a cell field $F$, rescaled by a rational factor to norm at most one. Each component contains at most one copy of each role, so its field $F_{\mathscr Q}$ has simple spectrum by uniqueness of the digit expansion. For each input and component of dimension greater than one, the discriminant of the characteristic polynomial of $H_{\mathscr Q}+xF_{\mathscr Q}$ is a polynomial in $x$ with computable coefficients. It is nonzero: at large $x$ the level separations of $xF_{\mathscr Q}$ exceed $2\|H_{\mathscr Q}\|$. The component matrix up to a scalar can also be recovered from the table by normalized partial trace on a known sufficiently large torus.
-
-Starting with a closed rational interval in $(0,r_*)$, successively choose closed rational subintervals in its interior of length at most $2^{-j}$ on which the $j$th polynomial is bounded away from zero. For a candidate interval $I$ evaluate the coefficients by rational enclosures and evaluate the polynomial on $I$ by interval arithmetic. A range excluding zero certifies that every parameter in $I$ is safe. Strictly inside the preceding interval choose a point off the finite root set. Continuity and shrinking interval enclosures there eventually give such a rational certificate. Dovetail candidate intervals and precision in evaluating the coefficients. A nonzero polynomial has finitely many roots, so eventually one interval gives a strict certificate. Use the constant polynomial one for one-dimensional factors.
-
-The limit $x$ is computable and avoids every zero. Under the common shift $xF$ all component grounds are simple. For each input the minimum of their finitely many gaps is positive and independent of $L$.
+If $n,m$ were in the two opposite fixed sets, the identity would force the same sequence to satisfy disjoint promises. Thus no open ball of diameter below $\rho$ can meet both sets of tables. Mark a finite cover by the corresponding bits, choosing freely on balls meeting neither set. The search in Proposition~\ref{prop:uniform} gives the claimed separator.
 \end{proof}
 
-The neutral progression suffices because the definitions quantify over all large sides. For their tiling reduction with unconstrained local dimension, Cubitt, P\'erez-Garc\'ia and Wolf state a weaker gapless conclusion on tori, with arbitrarily large good sides for each tolerance \cite[Section 2.1.3]{cpw22}. For their main theorem they describe periodic boundary conditions with the strong definitions and weighted boundary tiles whose minimum-weight tilings place a single seam that turns the torus into an open square \cite[Section 6.3]{cpw22}. Such an energy-selected seam is self-generated wiring, outside the class of Proposition~\ref{prop:tori}. Off the progression even the empty-sector singlet can disappear. On an odd cycle with one sign source per vertex for $G=\Z/2$, diagonal $G$ stabilizes either flux and acts on the fiber by the odd power of the sign. Both fixed spaces vanish. Thus the argument gives no general decision for weak gaplessness or for labels along a prescribed computable set of sides that can miss the progression.
+\paragraph{If each index has its own error.}
+For any prescribed $r>0$ choose a finite open net of rational Hermitian tables $D_j$ with covering radius less than $r$. Search for a center within that radius of $h(n)$ and use the constant shift $D_j-h(n)$ at this index. The resulting sequence is exactly that of $D_j$ at every size. The assignment of errors is uniformly computable, and the finitely many clean labels can again be hard-coded. Even this spatially uniform freedom suffices to decide all labels.
 
-\input{contrast}
-\input{nonperiodic}
+Cubitt, P\'erez-Garc\'ia and Wolf discuss arbitrarily many transitions under small changes of a parameter \cite[arXiv version, Discussion]{cpw15}. Bausch et al.\ discuss stability of the encoded phase \cite[Section~IX]{bclpg}. Here a finite cover forces some answer to change at every scale. The choice of input matters in this argument. In the noisy automaton of \cite[Theorem~E]{robust} the input selects a readout distance in one system. The weak-field erasure result for fixed positional two-site Gibbs events in \cite[Theorem~B and Corollary~5.4]{erasure} allows all interaction ranges.
 
-\subsection{Dimension and boundary}\label{sec:dimension-boundary}
-On the open cube the logical complex has two gauge components. Within each, edge-disjoint copy columns force a cut separating two complete copy layers to meet a growing number of edges. For periodic lifts, a period lattice can have rank at least two and infinite index only in dimension at least three. In the cube the copy direction thickens each run, and the open faces supply one arena tied to the system size: the faces implement zero and overflow tests and place the screening line on an edge. The torus calculation shows what happens when that arena is removed.
+\Needspace{14\baselineskip}\subsection{How many limit points are necessary?}
 
-Wiring that a boundary seed propagates into the deep interior, such as a marked diagonal, escapes the capped predicates, and prescribed periodic torus hardware has no such seed. There is a cost to propagation. Slide a length-$s$ segment of a straight signal sideways by one site in an otherwise uniform interior. Away from the two joins every bounded patch occurs in a locally valid translate, so bounded-range matching rules incur bounded total cost while order $s$ pins of the ideal word change. The size-independent Hamming comparison \eqref{eq:comparator} fails for this control. A box inside the slid segment also admits a locally valid word absent from the pinned ground state.
+\begin{proposition}[Countably many limiting local tables]\label{prop:countable-limits}
+Fix the open-box or periodic volume convention, the local stencil and the site dimension. Let $(h_n)$ be a bounded uniformly computable sequence of Hermitian tables. If their traceless parts have only countably many subsequential limits as $n\to\infty$, then for a residual set of common constant Hermitian shifts $V$ the gapped set $\mathsf G(V)$ is decidable. Such shifts occur in every open ball. If instead the gapped set stays undecidable for a comeager set of shifts in some nonempty open ball, the traceless parts have a continuum of subsequential limits.
+\end{proposition}
 
-Remark~\ref{rem:planar-field} gives a protected zero-field example.
-The square hierarchy in Section~\ref{sec:planar-verifier} instead compares
-pattern counts (Theorem~\ref{thm:planar-count}) and uses two domain walls.
+\begin{proof}
+Subtracting the normalized trace times the identity from a table changes each Hamiltonian by a scalar. Work in the real space $X$ of traceless Hermitian tables. Let $t_n$ be the traceless inputs and $K$ their compact set of subsequential limits. For a table $t\in X$ write $\Delta_L(t)$ for the first gap with multiplicity. Omitting initial sizes with fewer than two levels, set
+\[
+ C_{m,N}=\bigcap_{L\ge N}\{t:\Delta_L(t)\ge1/m\},\qquad
+ G=\bigcup_{m,N\ge1}C_{m,N},\qquad
+ O=\bigcup_{m,N\ge1}\operatorname{int}C_{m,N}.
+\]
+For either volume convention, finite-volume eigenvalues are continuous, so each $C_{m,N}$ is closed. Multiplicity makes $G$ exactly the gapped promise. The difference $G\setminus O$ lies in the countable union of the boundaries of these closed sets and is meager. The boundary of the open set $O$ is nowhere dense.
+
+Exclude the translates $(G\setminus O)-t_n$ for all $n$ and $\partial O-k$ for all $k\in K$. Under the countability hypothesis this removes a meager set. For every remaining shift $v$, membership of $t_n+v$ in $G$ agrees with membership in $O$, and $K$ misses $\partial(O-v)$. Cover $K$ by finitely many rational open balls, each contained in $O-v$ or in the exterior of its closure. All but finitely many $t_n$ are covered, since otherwise compactness would give a subsequential limit in the closed complement. Store the balls and their bits, together with the finitely many exceptional indices and their bits. On every other index certify membership in a listed ball by approximation. Overlapping balls agree. This decides the gapped set for $v$.
+
+The remaining shifts are dense by the Baire category theorem. Their product with the scalar direction is still residual. Two comeager sets in a nonempty open ball must intersect. Hence generic undecidability there requires an uncountable $K$, and every uncountable compact subset of a finite-dimensional real space contains a perfect subset of cardinality continuum.
+\end{proof}
+
+In Theorem~\ref{thm:radius} fix $u=1$ and vary the rational price. Since $F$ is nonscalar, the traceless parts accumulate along a nontrivial segment. In Theorem~\ref{thm:ring} the rational enumeration gives a whole ball of traceless limit points. Neither example requires uncountably many \emph{inputs}.
+
+\Needspace{32\baselineskip}
+\subsection{One shift at each size}\label{sec:across-sizes}
+
+\begin{proposition}[Size-dependent shifts]\label{prop:size-shifts}
+Fix a bounded uniformly computable family of Hermitian tables of fixed range and site dimension on open or periodic boxes. For every $a>0$ there are spatially constant Hermitian shifts $(V_L)$, uniformly computable in $L$ and shared by all indices, with $\sup_L\|V_L\|<a$ for which the promises have a computable separator.
+\end{proposition}
+
+\begin{proof}
+Choose a rational $0<a'<a$ and a finite open $a'$-net of rational Hermitian tables $D_j$ covering the inputs. Compute $j(n)$ by certifying $\|D_{j(n)}-h(n)\|<a'$ using parallel strict tests. For each center store one bit, equal to one precisely when its clean sequence satisfies \eqref{eq:gapped}. These finitely many bits can enter both programs below, nonuniformly in the family.
+
+List all positive integer pairs $(n,t)$ in computable order and assign them strictly increasing sizes. If the center bit is zero, dovetail strict tests of $\Delta_L(D_{j(n)})<1/t$ over all larger $L$ until one succeeds. Failure of \eqref{eq:gapped} says $\liminf_L\Delta_L=0$, so such sizes are unbounded. Finite-matrix eigenvalue approximation certifies strict inequalities. If the bit is one, take the next size. At the chosen size set
+\[
+                  V_L=D_{j(n)}-h(n)\qquad\text{for every input}.
+\]
+Use zero at unassigned sizes. Thus $\sup_L\|V_L\|\le a'<a$. To compute $V_L$, run the schedule until its assigned size reaches or passes $L$.
+
+At every size assigned to $n$ its spectrum agrees with that of its center. A zero bit forces first gaps arbitrarily close to zero and rules out \eqref{eq:gapped}. A one bit gives an unbounded subsequence with first gap at least some $\gamma>0$. For any proposed $c>0$, the energy $\min(c,\gamma)/2$ above the actual minimum on this subsequence stays at least that far from the spectrum. This rules out \eqref{eq:gapless}. Returning the stored bit at $j(n)$ separates the promises.
+\end{proof}
+
+For clarity, the bit stored at a center need not give the label of the resulting input. A one only excludes the dense window, and a zero only excludes the eventual gap. The schedule works because the two promises each include a universal quantifier over all sufficiently large sizes. For a given input the intervening sizes, assigned to other inputs, can behave arbitrarily.
+
+\paragraph{Consequences for the two constructions.}
+On cubes a single bounded array can vary as rapidly as desired from anchor to anchor, yet we cannot replace it by an arbitrarily small sequence of spatially constant errors chosen afresh at each size and retain the universal conclusion. On rings we use the same matrix twice in the proof. Its independence of length permits a single line interaction to control the large rings. Its independence of the input permits a single approximation to it to serve all programs at a chosen level. The next two parts give the constructions for precisely these shared errors.

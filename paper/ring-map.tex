@@ -1,0 +1,50 @@
+\subsection*{A computation without a marked origin}
+
+On a ring a periodic pattern of fixed cell length would miss infinitely many circumferences. Allowing a cell to split solves that problem but raises another. If each cell carries one register, the split changes the space of simulated data. To compare superpositions of divisions, the two spaces must be identified by a local operation.
+
+We use one coordinate line at every level. A particle has an integer position modulo the original circumference. A cell stores its offset from the left boundary. A local move can change the cell and the offset while keeping the position fixed. All descriptions of the same particle then refer to the same quantum register. No absolute origin has to be recorded in the Hamiltonian.
+
+\input{divisions}
+
+\paragraph{Why the motion has to be controlled.}
+A verification head reserves neighboring cells, tests their data and returns the space. If a nearby head has already started, it may have to withdraw and resume after the change. An estimate on the energy of this motion must be uniform in the circumference. We compare elementary paths to resampling a block and count the paths through each edge of the full graph, including moves that temporarily change the exterior of the block.
+
+\paragraph{From one level to a spectrum.}
+If a program halts, the simulation ends after finitely many levels. The product of the gap bounds through these levels is positive for this input. If it keeps running, an operation deep in the simulation costs arbitrarily little at the physical level. A bound on the first gap would still leave the second promise unsettled. We use distant copies of a local excitation on the line to approximate multiples of a small positive spectral value. The estimates then transfer to energies above the actual ground energy of each sufficiently long ring.
+
+\paragraph{Prior periodic constructions.}
+Cubitt, P\'erez-Garc\'ia and Wolf use weighted boundary tiles to select a row and column on a periodic square \cite[Section~6.3, Lemma~55]{cpw22}. Bausch, Cubitt, Lucia and P\'erez-Garc\'ia describe a periodic chain with a coprimality condition on the length \cite[Section~VIII A]{bclpg}. Here the allowed cell lengths fill every sufficiently long interval and local moves join different divisions.
+
+\clearpage
+\subsection*{Dependency map for Theorem~\ref{thm:ring}}\phantomsection\label{map:ring}
+
+The first row is a comparison principle. The next three verify its hypotheses and give it a quantitative tolerance. Only then do we query a separator. Section~\ref{ring:H} collects the local implementation details used in the construction.
+
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.224\linewidth}>{\RaggedRight\arraybackslash}p{.515\linewidth}>{\RaggedRight\arraybackslash}p{.211\linewidth}@{}}
+\toprule
+Step & Spectral or computational output & Formal boundary\\
+\midrule
+Line to ring\newline \S\ref{sec:ring-comparison} &
+Lemma~\ref{lem:ring-form} gives a form comparison up to a scalar, unitary conjugation and total error \(o(1)\). Section~\ref{ring:s118} uses \(\min H_L=o(1)\) (\S\ref{ring:s250}), a unique line zero state and local trials of arbitrarily small positive energy (\S\ref{ring:s297}--\hyperref[ring:s308]{4}) to obtain \eqref{eq:gapless}. & Spectral input to the tolerance estimate\\ \addlinespace
+Changing cells\newline \S\ref{sec:ring-division} &
+Private gates protect the simulated data. Lemma~\ref{lem:ring-schedule} gives a schedule gap and decay of boundary influence. Both are used in passing to the next level. & Conditional edge-load bound in \texttt{Repair}\\ \addlinespace
+Accessible levels\newline \S\ref{sec:ring-access} &
+Between initialized endpoint histories the compressed matrix elements of a cost-\(m\) word lie in the upper span of cost at most \(\alpha m\), with \(\alpha<1\). This yields the selective gap, local scalar compression and low-energy trials. & Mathematical estimates\\ \addlinespace
+Fixed tape\newline \S\S\ref{sec:ring-tape} and~\ref{ring:H} &
+One two-site interaction selects the starting level. Lemma~\ref{lem:ring-tolerance} gives both spectral alternatives within $\epsilon_j$ of the selected table. A fixed scaling $\lambda$ gives centers of norm at most $1/4$. & \texttt{ToleranceBalls} after scaling\\ \addlinespace
+Simultaneous queries\newline \S\ref{ring:G} &
+Programs delayed beyond $j$ test an entire row at one common net point. A missing row contradicts separation for $\|V\|<1/8$. & \texttt{Delayed} and \texttt{ToleranceBalls} imply \texttt{ordered\_rings}\\ \addlinespace
+Reindexing\newline Lemma~\ref{cor:ring-unit} &
+A rational affine map within the enumeration reaches every $\|V\|<1$. & Additional argument in the text\\
+\bottomrule
+\end{tabular}
+\caption{The ring proof restates the filtration, stored-program convention, protected gates and operation counts of \cite[\S\S3, 5, 6 and~9]{archive}. The list argument adapts \cite[\S25.2]{archive}. It uses no spectral assertion for an open chain.}
+\end{table}
+
+\paragraph{Two very different radii.}
+At level $j$ there are programs of $j^4$ bits. The simulation tolerates errors of size $\epsilon_j$, with $\log\log(1/\epsilon_j)=O(j\log(j+n_0))$. A list approximating a fixed ball therefore has logarithmic size much smaller than the number $2^{j^3}$ of program positions in a row. One point of the list works at every position. There is no algorithmic need to find it.
+
+\paragraph{Notation.}
+In Section~\ref{ring:A}, $u_i$ weights order in a perturbation expansion. From Section~\ref{ring:B} on, $u_n$ denotes a spatial separation, $U=u_{n+1}$, and $j$ is the first queried level. Polynomial losses at one level may depend on the fixed hardware.

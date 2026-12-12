@@ -1,0 +1,19 @@
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={font=\small}]
+\fill[blue!8] (4.8,0) rectangle (7,3.2);
+\draw[->] (0,0)--(8,0) node[right] {scale $u$};
+\draw[->] (0,0)--(0,3.6) node[above] {corner price};
+\draw[blue!65!black,dashed,thick] (0,1.05) .. controls (2.1,2.8) and (3.4,.75) .. (4.8,1.55);
+\draw[blue!65!black,thick] (4.8,1.55) .. controls (5.5,1.95) and (6.1,2.2) .. (7,1.85);
+\fill (0,1.05) circle (2pt) node[left] {$\Theta(0)$};
+\foreach \x/\y in {5/1.66,5.65/1.94,6.35/2,6.82/1.91}{
+\draw[teal!80!black,thick] (\x-.09,\y-.22)--(\x+.09,\y-.22) (\x,\y-.22)--(\x,\y+.22) (\x-.09,\y+.22)--(\x+.09,\y+.22);}
+\node[above] at (5.9,3.23) {query interval};
+\node at (2.15,2.95) {gapped};
+\node at (2.15,.58) {dense levels};
+\node[below] at (0,0) {$0$};
+\node[below] at (4.8,0) {$1$};
+\node[below] at (7,0) {$1.01$};
+\end{tikzpicture}
+\caption{Recovering the crossing in Theorem~\ref{thm:radius}. The curve is schematic and the shaded interval is enlarged horizontally. A decision at the midpoint of a price bracket halves its length. The dashed part is obtained by analytic continuation. Only the shaded interval is queried.}\label{fig:crossing}
+\end{figure}

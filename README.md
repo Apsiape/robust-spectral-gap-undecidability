@@ -1,66 +1,75 @@
-# Spectral-gap undecidability does not require fine-tuning
+# Undecidability of the spectral gap under local errors
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 6.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions). Version 6.0.0 [DOI 10.5281/zenodo.25118381](https://doi.org/10.5281/zenodo.25118381).
+*Arbitrary disorder on open cubes and uniform shifts on nearest-neighbour rings*
 
-*Robustness to shared and local perturbations, with and without boundaries*
+Seth Douglas and Nidhal Mghirbi. Preprint, version 7.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions).
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Citation metadata](CITATION.cff)
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Citation](CITATION.cff) · [Complete earlier paper](https://doi.org/10.5281/zenodo.25118381)
 
 ## Abstract
 
-Can small errors in a local interaction make the spectral gap decidable? We construct computable families for which no algorithm separates the gapped and strongly gapless inputs, even if the algorithm is tailored to the particular error. Fix the error across inputs and sample sizes. On open cubes grown from a fixed corner, arbitrary Hermitian errors may vary between $3\times3\times3$ blocks. Their supremum norm may be any value below $2^{-64}$ times the supremum of the local interaction norms. No corrections are needed. On rings we allow one Hermitian two-site error of norm below $1/8$ on every bond, with both promises tested at all sufficiently large lengths. Both results include noncomputable errors. For a different open-cube family, a spatially uniform shift admits a relative radius of at least one. For our open-chain and open-square families, a separator within the respective uniform-error balls would imply that the shift computes the halting set. If a uniform error may change with size, every bounded computable family on fixed blocks admits arbitrarily small such errors yielding a computable separator.
+The spectral gap can remain undecidable even when every local interaction is perturbed. We give two computable families of quantum spin Hamiltonians. On open cubes grown from a fixed corner, each $3\times3\times3$ block may carry a different Hermitian error, with supremum norm below $2^{-64}$ times the supremum of the clean local norms. No counterterms are needed. On nearest-neighbour rings we take all rational Hermitian two-site interactions of norm below one, at any sufficiently large fixed site dimension divisible by four. We allow any common Hermitian shift of norm below one on every bond. Fix the errors across inputs and sizes, even if their entries are noncomputable. No algorithm tailored to those errors can separate the indices with an eventually simple ground state and a positive uniform gap from those with spectra becoming dense in an interval of fixed positive width above the actual ground energy. Both tests use all sufficiently large sizes. The set of gapped indices changes within every open subball. If a uniform shift may vary with size, every bounded computable family on a fixed local space and stencil admits arbitrarily small computable shifts for which a separator exists.
 
-**Keywords** — spectral gap, computable inseparability, disorder, spin chains, periodic boundaries
+**Keywords** — spectral gap, computable inseparability, disorder, quantum spin rings
 
-## About this version
+## Reading the focused paper
 
-Preprint. Version 6.0.0. The text is licensed under CC BY 4.0. Programs and Lean code are available under MIT or Apache-2.0. The 14-page overview compares the geometries, error bounds and proof methods. Theorem I gives a relative radius of at least 2^-64 for arbitrary Hermitian site disorder on corner-fixed open three-dimensional cubes, with J ≤ 452000. Each 3×3×3 block keeps its error across inputs and sizes. Theorem J covers rings without boundaries under every translation-invariant Hermitian two-site error of norm below 1/8, including noncomputable errors. Corollary 43.1 extends the same enumeration to the open unit ball. For the open-cube conclusion of Theorem A, Corollary 26.2 gives relative radii of at least 1/4 at fixed scale and one when the scale is indexed. Proposition 27.4 explains why the field must be shared across sizes. Allowing even a spatially uniform shift to change with size admits arbitrarily small computable shifts that permit a separator for any bounded uniformly computable family on fixed blocks. A new 152-target Lean core checks the conditional readout of I and reduction of J. The revision corrects the contraction estimate and notation in H, clarifies the chain iteration and establishes computability of the planar interpreter bound. It makes the separator, strict supremum and family quantifiers explicit and clarifies the classical conclusions, site dimensions, convergence and form estimates. In J it specifies how to clear and restore a neighboring request, charge paths to global edges, reserve the suffix after acquisition, start the weighted bound at twice A for one fixed line interaction and enforce coordinate agreement on every traversed arm. The previous version is 5.0.0 (10.5281/zenodo.25106124).
+Both theorems appear on [page 4](paper/main.pdf#page=4). In both cases, the algorithm gets only the family index. The error stays fixed as the index and sample size change.
 
-## Results and scope
+| Result | Allowed error | Where to find the proof |
+|---|---|---|
+| Theorem A · open cubes | One arbitrary Hermitian error at each block anchor. The supremum norm must be strictly below 452000 × 2⁻⁶⁴. The relative radius is at least 2⁻⁶⁴. | [Cube dependency map, p. 10](paper/main.pdf#page=10) and §§4–8 |
+| Theorem B · rings | The same two-site shift on every bond, with norm strictly below one. Both promises use every sufficiently large length. | [Ring dependency map, p. 62](paper/main.pdf#page=62) and §§9–13 |
 
-- **Theorem A** gives a computable family on open cubes that tolerates every sufficiently small common Hermitian shift of the same range, including shifts with noncomputable coefficients.
-- **Theorem B** gives a fixed interaction on open squares with a gapless edge band under every sufficiently small common Hermitian shift of its range.
-- **Theorem D** gives a gapped impurity on eligible anchored cubes whose corner readout settles with no computable bound.
-- **Theorems F and G** give analogous undecidable gap problems on open squares and open chains under common computable shifts. Corollary 2.2 extends the result to every shift outside the halting upper cone in the respective balls.
-- **Theorem H** allows one shared small site-dependent field on side-65 blocks of cubes grown from a fixed corner. Each block retains its error across family indices and cube sizes.
-- **Theorem I** allows arbitrary shared site disorder on side-three blocks, with field supremum strictly below 452000 × 2^-64. The construction needs no counterterms.
-- **Theorem J** uses the same two-site shift on every bond for every index and length. Both promises cover all sufficiently large circumferences.
-- **Strict-boundary and zero-temperature corollaries** answer the questions on planar aperiodic systems and ground-state stability listed on page 16.
+[Section 3](paper/limits.tex) gives four limits on robustness. A common radius preserving every label would make the labels decidable. The gapped set changes on every open subball, and generic undecidability requires a continuum of limit points after scalar parts are removed. Even arbitrarily small computable shifts can make the promises separable if the shifts vary with size.
 
-A companion paper treats small iid Hermitian disorder on cubes. [Companion preprint](https://doi.org/10.5281/zenodo.25026451)
+## What changed in version 7.0.0
 
-## Formal verification
+Theorem A was Theorem I in [version 6.0.0](https://doi.org/10.5281/zenodo.25118381). Theorem B combines Theorem J with Corollary 43.1. [Lemma 13.1](paper/main.pdf#page=104) gives the reindexing from radius 1/8 to the full open unit ball. The other constructions and the fragility results remain in that 319-page archive.
 
-The archive includes the manuscript, its LaTeX sources, programs, tables and five Lean 4 cores with audit receipts. Appendix A identifies the checked implications and the physical and analytic assumptions they use.
+The new presentation gives the local matrix dimensions and separates the two proof paths. It details the cube station spacing, convergence and interpolation estimates. For rings it specifies the two protected copies, the interpreter packets and the error measured from the actual minimum energy. [Section 14](paper/discussion.tex) discusses the remaining questions for site-dependent disorder on open chains, open squares and periodic volumes.
 
-From each Lean directory, run `lake exe cache get` and `lake build` with its pinned toolchain.
+## Build and verify
 
-- [Cubic logic core](paper/anc/lean/README.md) · [Audit receipt](paper/anc/lean/RECEIPT.md)
-- [Planar reduction](paper/anc/planar-lean/README.md) · [Audit receipt](paper/anc/planar-lean/RECEIPT.md)
-- [Open-chain core](paper/anc/chain-lean/README.md) · [Audit receipt](paper/anc/chain-lean/RECEIPT.md)
-- [Local-field core](paper/anc/local-field-lean/README.md) · [Audit receipt](paper/anc/local-field-lean/RECEIPT.md)
-- [Readout of I and reduction of J](paper/anc/additions-lean/README.md) · [Audit receipt](paper/anc/additions-lean/RECEIPT.md) · [Remaining assumptions](paper/anc/additions-lean/STATEMENT-MISMATCHES.md)
+Verify the distribution from the repository root with `sha256sum -c SHA256SUMS`. To rebuild the 110-page manuscript, run `python -I -B build.py` inside a copy of `paper/` with pdfLaTeX available. The [build script](paper/build.py) makes three passes, checks the final log and writes `main.pdf`. The [source manifest](paper/00README.json) selects TeX Live 2025.
 
-## Archive contents and build
+### Seven finite calculations
 
-The 319-page manuscript, LaTeX source, both abstract forms and the build script are in `paper/`. Run `python -I -B build.py` there with pdfLaTeX available. The script runs three passes in a fresh directory, checks the final log and copies the result to `main.pdf`. Verify the distributed files from the repository root with `sha256sum -c SHA256SUMS`.
-
-## Run the finite checks
-
-Run these commands from the repository root. The planar checks use NumPy. Compare the output with the adjacent `.expected.json` files, allowing for platform line endings.
+[Appendix B](paper/programs.tex) describes the tests. These commands use Python 3.13 and its standard library. Run them from the repository root in a POSIX shell. They leave the original JSON records untouched. The second cube program reads the certificate made by the first.
 
 ```sh
-python -I -B paper/anc/programs/finite_examples.py
-python -I -B paper/anc/planar/boxes_exact.py
-python -I -B paper/anc/planar/boxes_raster.py
-python -I -B paper/anc/planar/layout_forward.py
-python -I -B paper/anc/planar/layout_inverse.py
+set -eu
+base="$PWD/paper/anc"
+scratch=$(mktemp -d)
+for group in radius rings
+do
+    mkdir "$scratch/$group"
+    cp "$base/$group/"*.py "$scratch/$group/"
+done
+cd "$scratch/radius"
+python -I -B certify.py
+python -I -B verify.py
+cd "$scratch/rings"
+for test in codes cover layout signal strip
+do
+    python -I -B "$test.py"
+done
+for group in radius rings
+do
+    for ref in "$base/$group/"*.run.json
+    do
+        diff --strip-trailing-cr "$ref" "$scratch/$group/$(basename "$ref")"
+    done
+done
 ```
 
-Appendix B documents the additional chain and field programs and their `.run.json` outputs, including the packed chain table and the side-65 local-field table. Appendix B.3 gives the seven finite checks in `paper/anc/radius/` and `paper/anc/rings/`. Run `certify.py` before `verify.py` in a working copy of the radius directory. Each program writes a local JSON report. Appendix A gives the Lean generator and table check commands.
+### Lean scope
+
+[Appendix A](paper/formal.tex) describes the conditional cube readout and the radius-1/8 ring reduction. The [Lean project and its receipt](https://github.com/Apsiape/robust-spectral-gap-undecidability/tree/v6.0.0/paper/anc/additions-lean) remain in version 6.0.0. The paper supplies the physical and analytic arguments, the extension to the unit ball and the four limits in Section 3.
 
 ## Version history
 
+- Version 6.0.0 [10.5281/zenodo.25118381](https://doi.org/10.5281/zenodo.25118381)
 - Version 5.0.0 [10.5281/zenodo.25106124](https://doi.org/10.5281/zenodo.25106124)
 - Version 4.0.1 [10.5281/zenodo.25077493](https://doi.org/10.5281/zenodo.25077493)
 - Version 4.0.0 [10.5281/zenodo.25074458](https://doi.org/10.5281/zenodo.25074458)
@@ -76,6 +85,6 @@ Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with t
 
 ## Citation and licence
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *Spectral-gap undecidability does not require fine-tuning*. Version 6.0.0. Zenodo. [Archive DOI](https://doi.org/10.5281/zenodo.24853342)
+Douglas, Seth, and Nidhal Mghirbi (2026). *Undecidability of the spectral gap under local errors*. Version 7.0.0. Zenodo. [Archive DOI](https://doi.org/10.5281/zenodo.24853342)
 
-The paper and documentation are licensed under CC BY 4.0. Programs and Lean code are available under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)
+The paper and documentation are licensed under CC BY 4.0. Code is available under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)

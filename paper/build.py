@@ -4,9 +4,10 @@ import argparse, re, shutil, subprocess, sys, tempfile
 
 here = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--build-dir', default=None, help='new or empty build directory; default: a new temporary directory')
+parser.add_argument('--build-dir', default=None, help='new or empty build directory; default: a new directory under paper')
 args = parser.parse_args()
-build = Path(args.build_dir).resolve() if args.build_dir else Path(tempfile.mkdtemp(prefix='robust-spectral-gap-undecidability-build-')).resolve()
+temporary = None if args.build_dir else tempfile.TemporaryDirectory(prefix='build-', dir=here)
+build = Path(args.build_dir if args.build_dir else temporary.name).resolve()
 if build == here:
     parser.error('the build directory must differ from the source directory')
 if build.exists() and any(build.iterdir()):
@@ -31,4 +32,6 @@ if issues:
     print('\n'.join(issues))
     sys.exit(2)
 shutil.copy2(build / 'main.pdf', here / 'main.pdf')
+if temporary is not None:
+    temporary.cleanup()
 print('Clean build: no warnings, no undefined references, no overfull or underfull boxes.')

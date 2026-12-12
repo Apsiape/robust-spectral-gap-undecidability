@@ -1,0 +1,16 @@
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.56cm,y=1cm,>=Stealth,every node/.style={font=\small}]
+\foreach \y/\desc in {2.1/{three cells},0/{four cells}}{
+\draw[thick] (0,\y)--(18,\y);
+\foreach \x in {0,...,17}{\fill[black!50] (\x+.5,\y) circle (1.3pt);}
+\draw[->] (18,\y) to[out=30,in=150,looseness=.36] (0,\y);
+\node[right] at (18.5,\y) {\desc};
+\foreach \x in {2.5,13.5}{\fill[blue!65!black] (\x,\y) circle (3.5pt);}
+}
+\foreach \x in {0,5,13,18}{\draw[thick] (\x,1.86)--(\x,2.34);}
+\foreach \x in {0,5,9,14,18}{\draw[thick] (\x,-.24)--(\x,.24);}
+\foreach \x in {2.5,13.5}{\draw[blue!65!black,dashed] (\x,.15)--(\x,1.95);}
+\node[fill=white,inner sep=3pt] at (8.7,1.15) {same two positions};
+\end{tikzpicture}
+\caption{Two divisions of one periodic coordinate line, drawn cut at the same point. Vertical ticks are cell boundaries. The particle on the right changes its cell and its offset. The number of available coordinates stays fixed. Only the coordinate bookkeeping is illustrated. These cell counts and particle spacings do not represent a legal operating level.}\label{fig:ring-divisions}
+\end{figure}

@@ -5,9 +5,8 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs}
 \usepackage[margin=1.08in]{geometry}
 \usepackage{microtype,array,booktabs,enumitem,xcolor,ragged2e}
-\DeclareMathSizes{9.3}{10}{7}{5}
 \usepackage{cite}
-\usepackage{float,needspace}
+\usepackage{float,needspace,upquote}
 \setlength{\intextsep}{18pt plus 4pt minus 2pt}
 \renewcommand{\citemid}{,\nobreakspace}
 \renewcommand{\citepunct}{,\penalty500\ }
@@ -21,6 +20,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{renewalprop}{Proposition}
 \newtheorem{mainthm}{Theorem}
 \renewcommand{\themainthm}{\Alph{mainthm}}
 \theoremstyle{definition}
@@ -28,28 +28,6 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\R}{\mathbb R}
-\newcommand{\E}{\mathbb E}
-\newcommand{\Prob}{\mathbb P}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\one}{\mathbf 1}
-\newcommand{\cA}{\mathcal A}
-\newcommand{\cH}{\mathsf{H}}
-\newcommand{\cN}{\mathsf{NH}}
-\newcommand{\sa}{\mathsf a}
-\newcommand{\sbb}{\mathsf b}
-\newcommand{\dead}{\dagger}
-\newcommand{\be}{\mathbf e}
-\newcommand{\Eq}{\mathrm{Eq}}
-\newcommand{\Stat}{\mathrm{Stat}}
-\newcommand{\Lang}{\mathrm{Lang}}
-\newcommand{\osc}{\operatorname{osc}}
-\newcommand{\KL}{\operatorname{KL}}
-\newcommand{\Mt}{\mathcal M_\theta}
-\newcommand{\Tol}{\mathcal T}
-\newcommand{\err}{\mathrm{err}}
-\newcommand{\dd}{\,\mathrm d}
 \numberwithin{equation}{section}
 \setlist{nosep,leftmargin=1.7em}
 \setcounter{tocdepth}{1}
@@ -57,7 +35,7 @@
 \renewcommand{\@pnumwidth}{2.2em}
 \newif\if@tocunnumbered
 \newcommand*\tocunnumbered{\global\@tocunnumberedtrue}
-\renewcommand*\l@section[2]{\addvspace{.02em}\@dottedtocline{1}{0pt}{2.4em}{\if@tocunnumbered\hspace*{2.4em}\fi #1}{#2}\global\@tocunnumberedfalse}
+\renewcommand*\l@section[2]{\addvspace{.08em}\@dottedtocline{1}{0pt}{2.4em}{\if@tocunnumbered\hspace*{2.4em}\fi #1}{#2}\global\@tocunnumberedfalse}
 \renewcommand*\l@part[2]{\addvspace{3pt}\@dottedtocline{0}{0pt}{2.4em}{\bfseries #1}{\bfseries #2}}
 \makeatother
 \setlength{\emergencystretch}{2em}
@@ -66,21 +44,10 @@
 \clubpenalty=10000
 \widowpenalty=10000
 
-\newcommand{\M}{\mathcal M}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\G}{\mathcal G}
-\newcommand{\cV}{\mathcal V}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\HALT}{\mathsf H}
-\newcommand{\coHALT}{\mathsf {NH}}
-\newcommand{\diam}{\operatorname{diam}}
-\newcommand{\supp}{\operatorname{supp}}
 \newcommand{\spec}{\operatorname{spec}}
-\newcommand{\TI}{\mathrm{TI}}
-\newcommand{\bigO}{\mathcal{O}}
 
-\hypersetup{pdftitle={Spectral-gap undecidability does not require fine-tuning},
-  pdfsubject={Robustness to shared and local perturbations, with and without boundaries},
+\hypersetup{pdftitle={Undecidability of the spectral gap under local errors},
+  pdfsubject={Arbitrary disorder on open cubes and uniform shifts on nearest-neighbour rings},
   pdfauthor={Seth Douglas and Nidhal Mghirbi}}
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -95,12 +62,11 @@
   \endgroup
 }
 \makeatother
-\title{Spectral-gap undecidability does not require fine-tuning\\[.3em]\small
-Robustness to shared and local perturbations, with and without boundaries}
+\title{Undecidability of the spectral gap under local errors\\[.3em]\small
+Arbitrary disorder on open cubes and uniform shifts on nearest-neighbour rings}
 \author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
 \date{December 2026}
 \begin{document}
-\newcommand{\introcontents}{{\fontsize{9.3}{10.6}\selectfont\tableofcontents}}
 \maketitle
 \begingroup
 \setlength{\leftmargini}{1em}
@@ -114,85 +80,35 @@ The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and
 GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see \hyperref[sec:methods]{\emph{How this work was done}}).
 Archive, programs and Lean sources:
 \href{https://doi.org/10.5281/zenodo.24853342}{doi:10.5281/zenodo.24853342}.
-Theorems~A and~B were first deposited there on 4~December 2026, and
-Theorems~D and~F on 5~and 10~December 2026, respectively.
-Theorems~G and~H were first deposited on 11~December 2026 (version~5.0.0, \href{https://doi.org/10.5281/zenodo.25106124}{10.5281/zenodo.25106124}).
+Theorems~A and~B were first deposited there on 12~December 2026, in version 6.0.0 as Theorem~I and Theorem~J with Corollary~43.1.
 \end{center}
 \noindent{\small
 \begin{tabular}{@{}l@{\quad}>{\raggedright\arraybackslash}p{.83\linewidth}@{}}
-\textit{Keywords} & spectral gap, computable inseparability, disorder, spin chains, periodic boundaries\\
+\textit{Keywords} & spectral gap, computable inseparability, disorder, quantum spin rings\\
 \textit{2020 MSC} & 81Q10, 03D80, 82B20, 37B50
 \end{tabular}\par}
 
-\begingroup\setlength{\parskip}{0pt}\section{Introduction}\label{sec:introduction}
-Cubitt, P\'erez-Garc\'ia and Wolf proved gap undecidability on squares
-\cite[Theorem~3]{cpw22}, and Bausch et al.\ on chains \cite[Theorem~1]{bclpg}.
-An arbitrarily weak field makes that earlier chain family decidable
-\cite[Theorems~6 and~18]{ccl}. Must the couplings be exact for the gap problem to resist every algorithm?
 
-\par\noindent\textbf{The decision.}
-Fix the error. An algorithm must halt on every index. It must distinguish an eventually unique ground state with a gap bounded below by a positive constant from spectra that become arbitrarily dense in a fixed-width interval above each sample’s own ground energy. Each accuracy must hold at all sufficiently large sizes. Either answer is allowed on every other input. Even an algorithm tailored to the fixed error cannot always make this distinction.
-
-\par\noindent\textbf{What survives.}
-On cubes grown from a fixed corner, Theorem~\ref{thm:radius} tolerates an arbitrary, possibly noncomputable Hermitian error on every $3\times3\times3$~block, up to $2^{-64}$ of the interaction strength. Theorem~\ref{thm:field} did this on 65-site blocks with a far smaller radius. Theorem~\ref{thm:ring} needs no ends or preferred origin. Rescaling within the same ring family extends its $1/8$ bound to every uniform shift of norm below one (Corollary~\ref{cor:ring-unit}). For uniform errors on open cubes, squares and chains, Theorems~\ref{thm:A}, \ref{thm:planar} and~\ref{thm:chain} use copies with different corrections. The family can remain undecidable even when individual answers change (Propositions~\ref{prop:uniform} and~\ref{prop:countable-limits}).
-
-\par\noindent\textbf{The limit.}
-One field serves all indices and sizes. Arbitrary site disorder on chains and squares remains open.
-\par\endgroup\clearpage
-\introcontents
-\clearpage\part{Overview}\label{part:overview}
-\input{guide}
-\clearpage\input{introduction}
-\clearpage\input{statements}
-\clearpage\input{overview}
-\clearpage\input{questions}
-\clearpage\part{Open chains}
-\label{part:chains}\input{intro-chains}\clearpage
-\input{chain-stability}
-\input{chain-clock}
-\input{chain-rules}
-\input{chain-faults}
-\input{chain-selector}
-\input{chain-estimates}
-\input{chain-gates}
-\input{chain-family}
-\input{chain-fragility}
-\clearpage\part{Open squares}
-\label{part:squares}\input{intro-squares}\clearpage
-\input{planar-verifier}
-\input{planar-controller}
-\input{planar-histogram}
-\input{strict-boundary}
-\input{planar-stability}
-\input{planar-band}
-\input{planar-family}
-\clearpage\part[Uniform errors on open cubes and the impurity]{Uniform errors on open cubes\\and the impurity}
-\label{part:cubes}\input{intro-cubes}\clearpage
-\input{machine}
-\input{table}
-\input{geometry}
-\input{stability}
-\input{band}
-\input{application}
-\input{family}
-\input{labels}
-\input{uniform}
-\input{impurity}
-\clearpage\part{Site-dependent fields on corner-fixed cubes}
-\label{part:fields}\input{intro-fields}\clearpage
-\input{field-stations}
-\input{field-material}
-\input{field-expansion}
-\input{field-exchange}
-\input{field-readout}
-\clearpage\part{An explicit radius for local disorder}\label{part:radius}
-\input{intro-radius}\clearpage
-\input{radius}
-\clearpage\part{Rings without a preferred origin}\label{part:rings}
-\input{intro-rings}\clearpage
-\input{rings}
-\clearpage\input{discussion}
-\input{roles}
+{\small\tableofcontents}
+\clearpage
+\input{introduction}
+\input{statements}
 \input{limits}
+\clearpage
+\part{Disorder on open cubes}\label{part:radius}
+\input{cube-map}
+\clearpage
+\input{radius}
+\clearpage
+\part{Uniform shifts on rings}\label{part:rings}
+\input{ring-map}
+\clearpage
+\input{rings}
+\clearpage
+\input{discussion}
+\appendix
+\input{formal}
+\input{programs}
+\clearpage
 \input{references}
 \end{document}

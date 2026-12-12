@@ -1,20 +1,33 @@
-Spectral-gap undecidability does not require fine-tuning
-Robustness to shared and local perturbations, with and without boundaries
-Version 6.0.0, December 2026
+Undecidability of the spectral gap under local errors
+Arbitrary disorder on open cubes and uniform shifts on nearest-neighbour rings
+Seth Douglas and Nidhal Mghirbi, December 2026
 
-Can small errors in a local interaction make the spectral gap decidable? We construct computable families for which no algorithm separates the gapped and strongly gapless inputs, even if the algorithm is tailored to the particular error. Fix the error across inputs and sample sizes. On open cubes grown from a fixed corner, arbitrary Hermitian errors may vary between $3\times3\times3$ blocks. Their supremum norm may be any value below $2^{-64}$ times the supremum of the local interaction norms. No corrections are needed. On rings we allow one Hermitian two-site error of norm below $1/8$ on every bond, with both promises tested at all sufficiently large lengths. Both results include noncomputable errors. For a different open-cube family, a spatially uniform shift admits a relative radius of at least one. For our open-chain and open-square families, a separator within the respective uniform-error balls would imply that the shift computes the halting set. If a uniform error may change with size, every bounded computable family on fixed blocks admits arbitrarily small such errors yielding a computable separator.
+Theorem A treats arbitrary Hermitian disorder on each side-three block of a cube grown from a fixed corner. Theorem B treats a common Hermitian shift of norm below one on every bond of a ring. In both cases an error is fixed across inputs and sample sizes.
 
-Preprint. Version 6.0.0. The text is licensed under CC BY 4.0. Programs and Lean code are available under MIT or Apache-2.0. The 14-page overview compares the geometries, error bounds and proof methods. Theorem I gives a relative radius of at least 2^-64 for arbitrary Hermitian site disorder on corner-fixed open three-dimensional cubes, with J ≤ 452000. Each 3×3×3 block keeps its error across inputs and sizes. Theorem J covers rings without boundaries under every translation-invariant Hermitian two-site error of norm below 1/8, including noncomputable errors. Corollary 43.1 extends the same enumeration to the open unit ball. For the open-cube conclusion of Theorem A, Corollary 26.2 gives relative radii of at least 1/4 at fixed scale and one when the scale is indexed. Proposition 27.4 explains why the field must be shared across sizes. Allowing even a spatially uniform shift to change with size admits arbitrarily small computable shifts that permit a separator for any bounded uniformly computable family on fixed blocks. A new 152-target Lean core checks the conditional readout of I and reduction of J. The revision corrects the contraction estimate and notation in H, clarifies the chain iteration and establishes computability of the planar interpreter bound. It makes the separator, strict supremum and family quantifiers explicit and clarifies the classical conclusions, site dimensions, convergence and form estimates. In J it specifies how to clear and restore a neighboring request, charge paths to global edges, reserve the suffix after acquisition, start the weighted bound at twice A for one fixed line interaction and enforce coordinate agreement on every traversed arm. The previous version is 5.0.0 (10.5281/zenodo.25106124).
+Building the paper
+------------------
+From this directory run
 
-Run python -I -B build.py in this directory with pdfLaTeX installed.
-The script runs three passes in a fresh directory and copies the checked PDF to main.pdf.
-The source manifest 00README.json selects main.tex and pdfLaTeX on TeX Live 2025.
-The two forms of the abstract are abstract-text.tex and abstract.txt.
+    python -I -B build.py
 
-The folders anc/lean/, anc/planar-lean/, anc/chain-lean/, anc/local-field-lean/
-and anc/additions-lean/ contain the five Lean cores. Table 22 and Appendix A.4
-describe the hypotheses for the conditional implications in I and J.
-The five cubic and planar programs in anc/programs/
-and anc/planar/ have matching .expected.json outputs. The planar examples use NumPy.
-Appendix B describes the chain and local-field programs and the shipped tables.
-Appendix B.3 describes the seven checks in anc/radius/ and anc/rings/.
+The script makes three pdfLaTeX passes in a fresh subdirectory, checks the final log and writes main.pdf. To retain the logs, pass --build-dir followed by a new or empty directory. An ordinary three-pass pdfLaTeX build of main.tex also works. The bibliography is in references.tex. The source manifest 00README.json selects pdfLaTeX on TeX Live 2025. The text in abstract.txt is identical to abstract-text.tex.
+
+Supporting material
+-------------------
+Appendix A describes the 152 targets shared by the two conditional implications. The unmodified project and Linux instructions are in paper/anc/additions-lean of the linked v6.0.0 release. The physical premises, the extension to the open unit ball and the four limits in Section 3 are mathematical arguments in the paper.
+
+The command block in formal.tex can be copied directly. Keep the two spaces before SOURCE.sha256 in the printf format string.
+
+Appendix B lists two cube programs in anc/radius and five ring programs in anc/rings. Use Python 3.13 and its standard library on copies. Keep certify.py and verify.py in one working directory and run them in that order as described in Appendix B. Compare the generated .run.json file with the record next to the original script.
+
+Archive and rights
+------------------
+This paper refocuses the two constructions and the four general limits in "Spectral-gap undecidability does not require fine-tuning", version 6.0.0, by the same authors. The proofs have been reorganized and the exposition revised.
+
+Archive for all versions    https://doi.org/10.5281/zenodo.24853342
+Archived longer paper       https://doi.org/10.5281/zenodo.25118381
+Public source and licences  https://github.com/Apsiape/robust-spectral-gap-undecidability/tree/v6.0.0
+
+Copyright 2026 Seth Douglas and Nidhal Mghirbi.
+Text and documentation are licensed under CC BY 4.0.
+Programs and Lean sources are available under MIT or Apache-2.0, at your option.
