@@ -2,7 +2,7 @@
 
 *Arbitrary disorder on open cubes and uniform shifts on nearest-neighbour rings*
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 7.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 7.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions). Version 7.0.0 [DOI 10.5281/zenodo.25135905](https://doi.org/10.5281/zenodo.25135905).
 
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Citation](CITATION.cff) · [Complete earlier paper](https://doi.org/10.5281/zenodo.25118381)
 
