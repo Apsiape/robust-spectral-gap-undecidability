@@ -1,0 +1,45 @@
+\subsection*{Questions this paper answers}\label{sec:questions}
+Quoted clauses follow the cited versions. The first four rows concern classical existence and stability.
+
+\medskip
+\noindent\begingroup\fontsize{9.3}{10.3}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.184\linewidth}
+ >{\raggedright\arraybackslash}p{.369\linewidth}
+ >{\raggedright\arraybackslash}p{.405\linewidth}@{}}
+\toprule
+Source and locator & Question or stated problem & Answer and scope\\
+\midrule
+Mi\k ekisz (1999) \cite{miekisz1999}, \S4, Open Problem~3, p.~846
+& ``To construct a nonfrustrated lattice model with a unique nonperiodic ground state which satisfies the strict boundary condition for all finite arrangements of particles.''
+& \textbf{Uniqueness of measure.} The planar model is nonfrustrated. Corollaries~\ref{cor:strict-boundary}--\ref{cor:zero-temperature} give the boundary bound for every pattern and a unique invariant ground-state measure. Individual configurations need not be unique.\\ \addlinespace[3.25pt]
+Mi\k ekisz (2025) \cite{miekisz2025}, arXiv v1, \S5, question~1, p.~9
+& ``Does there exist a uniquely ergodic non-periodic tiling system which satisfies the Strict Boundary Condition?''
+& \textbf{A uniquely ergodic tiling.} The bound in Corollary~\ref{cor:strict-boundary} includes locally matching patches that cannot extend to a tiling of the plane.\\ \addlinespace[3.25pt]
+Mi\k ekisz (2025) \cite{miekisz2025}, arXiv v1, \S5, question~2, p.~9
+& ``Does there exists a a [sic] classical lattice-gas model with finite-range interactions and with a unique non-periodic ground-state measure which is stable with respect to small perturbations of interactions?''
+& \textbf{At each fixed finite range.} Corollary~\ref{cor:zero-temperature} preserves the unique invariant ground-state measure for small translation-invariant perturbations. The bound can depend on the range.\\ \addlinespace[3.25pt]
+Mi\k ekisz (2026) \cite{miekisz2026}, arXiv v1, \S2, Open Problem~1, p.~4
+& ``Does there exists a uniquely ergodic non-periodic system of finite type with Strict Boundary Property?''
+& \textbf{A planar system of finite type.} Corollary~\ref{cor:strict-boundary} gives the bound. Regions may have holes or several components.\\
+\midrule
+Cubitt, P\'erez-Garc\'ia and Wolf (2015) \cite{cpw15}, Discussion, p.~211
+& ``We do not know how stable the results are to small deviations from this.'' The authors mean their Hamiltonians\textquoteright{} special form.
+& \textbf{In part.} A and J cover every small uniform shift on the new cubes and rings. For F and G within their stated uniform-error balls, a separator would imply that the shift computes halting. Almost every shift avoids this exception (Corollary~\ref{cor:uniform-cone}).\\ \addlinespace[3.25pt]
+Bausch, Cubitt and Watson (2021) \cite{bcw}, arXiv v2, \S3, p.~17
+& ``Stability of undecidability under arbitrary local perturbations to the Hamiltonian remains a challenging but important topic for future research''
+& \textbf{In part.} Theorems~\ref{thm:field} and~\ref{thm:radius} cover the discrete gap problem on corner-fixed cubes in three dimensions under one shared static field. Persistence of a continuous phase diagram is a different question.\\ \addlinespace[3.25pt]
+Perales-Eceiza et al.\ (2025) \cite{perales}, arXiv v2, \S5.1.4, p.~37
+& ``what remains undecidable (if anything) at finite temperature, or under other sources of noise such as disorder in the interactions''
+& \textbf{In part.} Theorem~\ref{thm:radius} allows arbitrary Hermitian errors on side-three blocks below relative radius $2^{-64}$, fixed at each anchor across indices and sizes of corner-fixed cubes. The finite-temperature correlation question remains open here.\\ \addlinespace[3.25pt]
+Perales-Eceiza et al.\ (2025) \cite{perales}, arXiv v2, \S6.3, p.~53
+& ``which undecidability results are stable under natural sources of noise''
+& \textbf{In part.} A and J cover every small uniform shift on cubes and rings. F and G with Corollary~\ref{cor:uniform-cone} cover almost every such shift and every computable one. H and I allow site dependence on corner-fixed cubes. Section~\ref{sec:chain-fragility} gives decidability for two restricted chain classes.\\ \addlinespace[3.25pt]
+Castilla-Castellano and Lucia (2026) \cite{ccl}, arXiv v1, \S4, p.~16
+& ``the extent to which this phenomenon is generic remains an open question.'' The phenomenon is sensitivity to perturbations.
+& \textbf{In part.} Theorem~\ref{thm:chain} and Proposition~\ref{prop:chain-mark} show both outcomes. Corollary~\ref{cor:uniform-cone} gives typical robustness for these corrected families. Typicality across families remains open.\\ \addlinespace[3.25pt]
+Bausch et al.\ (2020) \cite{bclpg}, \S IX, p.~031038-21
+& ``whether the construction obeys some form of stability with respect to perturbations.'' They expect that ``no form of stability should hold in the encoded phase.''
+& \textbf{In part.} In G each uncorrected $T(k)$ has its own tolerance $\epsilon_k$ by \eqref{eq:chain-radius}. In J Lemma~\ref{lem:ring-tolerance} protects the selected simulation tables. A weak rank-one onsite field destabilizes the 2020 family~\cite[Theorem~6]{ccl}. No radius fixes all labels (Proposition~\ref{prop:uniform}).\\
+\bottomrule
+\end{tabular}\par\endgroup

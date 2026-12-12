@@ -37,8 +37,7 @@ For $h(n)+V$ on open cubes the gapped and strongly gapless index sets
 have no computable separator. One fixed index satisfies neither promise
 throughout this ball. On tori every index satisfies neither throughout the ball.
 \end{mainthm}
-This is the uniform-error construction that works even when no algorithm
-can approximate the error matrix.
+Corollary~\ref{cor:cube-radii} gives relative radii of at least $1/4$ and one for open inseparability by enlarging the family. The all-index periodic clause here uses the original radius.
 
 \paragraph{How accurate must a correction be?}
 Here $p$ is a positive integer supplied to the universal two-counter machine.
@@ -141,7 +140,7 @@ term $h(n)+V_v$ on the block with lower corner $v$.
 \begin{mainthm}[Site-dependent errors on corner-fixed cubes]\label{thm:field}
 There is a uniformly computable family of translation-invariant Hermitian
 local terms $h(n)$ of side $R=65$ and norm at most one, with site dimension
-$d_{\rm site}=2^{34\,926\,830}$. Put $b=2^{64}$ and $t=2^{-2^b}$ and
+$d_{\rm site}=2^{34\,926\,830}$. Put $h=64$, $J=2^{2^h}=2^{2^{64}}$, $t=2^{-J}$ and
 $r=2^{-8192}t^{8\cdot2^{20}}$. Fix any field $V=(V_v)_{v\in\N^3}$ of
 Hermitian operators on the corresponding side-$65$ blocks with
 $\|V\|_\infty=\sup_v\|V_v\|<r$. Use this field for every size and index,
@@ -149,7 +148,7 @@ allowing arbitrary site dependence and noncomputable entries. For
 $H_L(n,V)$ on corner-fixed open cubes $[1,L]^3$ the gapped and strongly
 gapless index sets have no computable separator.
 \end{mainthm}
-The $34\,926\,830$ binary factors per site store the spatial programs and gauge and matter registers. The scale $t$ pays for the growth of the perturbation series in Section~\ref{sec:field-exchange}. A local attraction could trap the moving charge used in Theorem~\ref{thm:A}.
+Here $J$ denotes the integer in the exponent, local to the construction of H. The $34\,926\,830$ binary factors per site store the spatial programs and gauge and matter registers. The scale $t$ pays for the growth of the perturbation series in Section~\ref{sec:field-exchange}. A local attraction could trap the moving charge used in Theorem~\ref{thm:A}.
 Here pairs of distant charges on parallel planes supply many small
 energy splittings instead.
 
@@ -168,17 +167,34 @@ analytic crossing curve. Section~\ref{sec:field-query} bounds the error
 in polynomial interpolation from those samples to $u=0$. This analytic
 continuation would compute $Q(0)$, whose value encodes halting.
 
-The reduction uses a fixed lower corner and the same field across indices and sizes. Independent rounding at each index
-defeats the family conclusion (Proposition~\ref{prop:field-moving} and the
-construction following it). Whether the field may change with system size is open.
 
-\Needspace{7\baselineskip}
-For a computable common shift we can generate rational approximations.
-Theorem~\ref{thm:A} uses less precision per seed than the square or chain procedure, enough
-to count an entire batch of predictions without approximating the actual
-shift. The finite-net contradiction is specific to that family. With periodic boundary conditions, every member of Theorem~\ref{thm:A}'s family satisfies neither promise. The letters C and E refer
-to earlier disorder results (Appendix~\ref{sec:released}).
+\Needspace{12\baselineskip}
+The next construction keeps H's energy comparison and replaces the sparse placement and the estimates on the perturbation series.
 
+\begin{mainthm}[An explicit radius for arbitrary local disorder]\label{thm:radius}
+There is a uniformly computable family of translation-invariant Hermitian tables $h_i$ on $3\times3\times3$ blocks of fixed finite site dimension with
+\[
+ J=\sup_i\|h_i\|\le452000,\qquad r^*/J\ge2^{-64}.
+\]
+More precisely, for every field $(V_v)_{v\in\Z_{\ge1}^3}$ of Hermitian block operators with $\sup_v\|V_v\|<452000\cdot2^{-64}$, the gapped and strongly gapless index sets of
+\[
+        \sum_{v\in[1,L-2]^3}(h_i+V_v)_{v+[0,2]^3}
+\]
+on corner-fixed open cubes have no computable separator. The same assignment is used for every index and size, with arbitrary spatial dependence and no computability requirement. Here $r^*$ is the supremum of radii with this property.
+\end{mainthm}
+No counterterms are used. An index sets the overall scale and one corner price. One error may couple all 27 sites of its block, including their internal registers.
+
+\Needspace{11\baselineskip}
+On a ring a change in cell lengths would appear to move the computation. The construction keeps its coordinates fixed and allows the cell divisions themselves to move.
+
+\begin{mainthm}[Uniform errors on rings]\label{thm:ring}
+For every sufficiently large fixed integer $m$, enumerate the rational Hermitian two-site tables of norm below one on $4m$ states per site. This gives a uniformly computable family $(h_n)$ such that for each Hermitian $V$ with $\|V\|<1/8$ the gapped and strongly gapless index sets of
+\[
+        H_L(n,V)=\sum_{z\in\Z/L\Z}(h_n+V)_{z,z+1}
+\]
+have no computable separator. Use the same $V$ for every bond, index and length, allowing noncomputable entries. Both promises use every sufficiently large integer $L$.
+\end{mainthm}
+Rational here allows rational real and imaginary parts. By rescaling and translating tables within this very enumeration, Corollary~\ref{cor:ring-unit} extends the conclusion to every $\|V\|<1$. Theorem~\ref{thm:ring} uses a different family from G. Closing G into a loop would remove the end conditions that select its program. Theorem~\ref{thm:A}'s periodic clause and Proposition~\ref{prop:tori} concern specific cubic constructions.
 
 \paragraph{Glossary for the proofs.}
 A \emph{promise} is a condition on the spectra at all sufficiently large sizes,
@@ -191,7 +207,11 @@ a \emph{table} specifies one local term by its matrix entries. A mesh of accurac
 
 
 
-\paragraph{Proof of Theorem~\ref{thm:A} at a glance.}
+\paragraph{Which proofs can be read separately?}
+For A, B and D one can start with the two trees of Section~\ref{sec:machine}. F and G use different simulations and share the last search for a correction. H and I share the idea of a limiting crossing. J uses the protected gates of the open chain and the counting idea of the cube. Its comparison on periodic volumes is proved in Section~\ref{ring:A}.
+
+\clearpage
+\subsection*{Proof of Theorem~\ref{thm:A} at a glance}\label{sec:overview-A}
 Figure~\ref{fig:roadmap} traces the computation from the two possible
 machine outcomes to the gap problem.
 
@@ -247,5 +267,3 @@ On sufficiently large cubes, one reserved input accepts on odd sides of the cube
 on even sides. On tori the lowest group of levels narrows to zero width
 while its gap to higher levels stays positive. These are two different
 ways to satisfy neither promise (Figure~\ref{fig:spectra}).
-
-

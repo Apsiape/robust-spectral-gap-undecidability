@@ -1,0 +1,14 @@
+\subsection*{Every sufficiently large circumference}
+Theorem~\ref{thm:ring} uses every bond of a ring in the same way. There is no designated seam. The site dimension is fixed before choosing a program. No divisibility or coprimality test on the ring length restricts either spectral promise.
+
+\paragraph{Prior periodic constructions.}
+Cubitt, P\'erez-Garc\'ia and Wolf use weighted boundary tiles to select a row and column on a periodic square \cite[Section~6.3, Lemma~55]{cpw22}. Bausch, Cubitt, Lucia and P\'erez-Garc\'ia describe a periodic chain with a coprimality condition on the length \cite[Section~VIII A]{bclpg}. In the construction below, different cell counts and their translations communicate by local moves. Every sufficiently long interval can be filled by the allowed lengths.
+
+\paragraph{One coordinate line at every level.}
+A cell may split into two, or two cells may exchange a unit of length. If a register were attached to each cell, a split would change the number of registers. We put the simulated data at absolute integer positions instead. Figure~\ref{fig:ring-divisions} shows how the stored offsets change. Section~\ref{ring:B} gives the rules and Section~\ref{ring:C} estimates the energy cost of varying the amplitudes of these divisions.
+
+\paragraph{From a local operation to a gap.}
+Section~\ref{ring:D} bounds the levels that a fixed number of local operations can reach. Section~\ref{ring:A} turns those bounds into a comparison of quadratic forms on finite rings. The separate density argument there passes from local excitations on the line to a full interval above the actual ring ground energy. A ring need never be exactly frustration free.
+
+\paragraph{A fixed alphabet.}
+The growing alphabets of the intermediate rules are implemented using a finite tape in Section~\ref{ring:E}. Section~\ref{ring:F} bounds all unwanted terms before the halting time is known. Lemma~\ref{lem:ring-tolerance} gives a tolerance for the selected simulation tables. The radius $1/8$ comes from the simultaneous predictions of Section~\ref{ring:G}. An individual simulation can have a much smaller tolerance. Corollary~\ref{cor:ring-unit} reaches radius one by reindexing the same family. Section~\ref{ring:H} details the elementary moves and how the constants are chosen.

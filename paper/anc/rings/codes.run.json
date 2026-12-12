@@ -1,0 +1,14 @@
+{
+  "methods": [
+    "finite basis words and explicit correction signs",
+    "binary parity elimination, coset and factored phase identities"
+  ],
+  "code_size": 8,
+  "dual_size": 16,
+  "distance": 3,
+  "transversal_pairs": 256,
+  "walsh_entries": 256,
+  "cubic_pairs": 64,
+  "differences": 0,
+  "scope": "base code and logical phases only, not the full circuit or the recursive Hamiltonian"
+}

@@ -1,0 +1,120 @@
+{
+  "methods": [
+    "compare full words",
+    "test coincident arithmetic progressions of labeled marks"
+  ],
+  "scope": "idle address strings only; half-open logical intervals; not a proof for all clock histories",
+  "rows": [
+    {
+      "u": 1,
+      "strip_steps": 0,
+      "edit_sites": 3,
+      "base_steps": 14,
+      "checks": 395,
+      "minimum_span": 2,
+      "witness": {
+        "first": [
+          0,
+          14
+        ],
+        "second": [
+          13,
+          27
+        ],
+        "mismatch_extrema": [
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "u": 1,
+      "strip_steps": 5,
+      "edit_sites": 3,
+      "base_steps": 14,
+      "checks": 395,
+      "minimum_span": 7,
+      "witness": {
+        "first": [
+          0,
+          14
+        ],
+        "second": [
+          13,
+          27
+        ],
+        "mismatch_extrema": [
+          13,
+          19
+        ]
+      }
+    },
+    {
+      "u": 2,
+      "strip_steps": 0,
+      "edit_sites": 4,
+      "base_steps": 11,
+      "checks": 2097,
+      "minimum_span": 2,
+      "witness": {
+        "first": [
+          0,
+          22
+        ],
+        "second": [
+          21,
+          43
+        ],
+        "mismatch_extrema": [
+          21,
+          22
+        ]
+      }
+    },
+    {
+      "u": 2,
+      "strip_steps": 4,
+      "edit_sites": 4,
+      "base_steps": 11,
+      "checks": 2097,
+      "minimum_span": 10,
+      "witness": {
+        "first": [
+          0,
+          22
+        ],
+        "second": [
+          21,
+          43
+        ],
+        "mismatch_extrema": [
+          21,
+          30
+        ]
+      }
+    },
+    {
+      "u": 3,
+      "strip_steps": 3,
+      "edit_sites": 6,
+      "base_steps": 10,
+      "checks": 6071,
+      "minimum_span": 11,
+      "witness": {
+        "first": [
+          0,
+          30
+        ],
+        "second": [
+          29,
+          59
+        ],
+        "mismatch_extrema": [
+          29,
+          39
+        ]
+      }
+    }
+  ],
+  "differences": 0
+}

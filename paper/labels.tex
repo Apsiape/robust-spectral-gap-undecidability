@@ -70,3 +70,26 @@ Take $g_T=(1+d_T)^{-1}$. Both kernels vanish in a defective block. On the empty 
 The physical residual at every ordinary copy satisfies $\|(V-D_j)/\lambda\|<3r/\lambda$, including unmatched copies. Make the maximum programmed hopping strength and $3r/\lambda$ smaller than the fixed threshold of Lemma~\ref{lem:stability}. It gives a lowest cluster of the original rank, greater than one, of width $o(1)$, with a uniform positive gap above. This also covers the~diagnostic.
 
 A cluster of rank greater than one and width $o(1)$ (Figure~\ref{fig:spectra}, right column) excludes the gapped promise, even if its finite-volume bottom splits. The gap above this cluster excludes any fixed dense interval: choose a fixed small positive energy below that separation and above the vanishing cluster width. Thus every torus input is neither for every shift in the ball, and both periodic promise sets are empty. This completes the boundary and diagnostic assertions of Theorem~\ref{thm:A}.
+
+\subsection{Explicit radii for the open conclusion of A}\label{sec:open-radii}
+The common radius of Theorem~\ref{thm:A} applies to a whole family. A second choice of rational corrections can therefore protect an entire column of indices at once.
+
+\begin{corollary}[Fixed and variable scales on open cubes]\label{cor:cube-radii}
+There are uniformly computable side-nine families with $\|h(n)\|<1/2$ for which open-cube inseparability holds for every common Hermitian shift of norm below $1/8$ at fixed scale, or below $1/2$ when the scale is part of the index. The relative radii are at least $1/4$ and one, respectively.
+\end{corollary}
+\begin{proof}
+Write $a(i)$ for the entire family of Theorem~\ref{thm:A} and $\rho>0$ for its radius. At fixed scale take
+\[
+                h(i,j)=a(i)/2-D_j,\qquad \|D_j\|<1/8 .
+\]
+Enumerate all rational Hermitian corrections in this ball. Positive definiteness of $(1/8)I\pm D_j$ is an exact rational test. The table norm is below $3/8+1/8=1/2$. For fixed $\|V\|<1/8$, density in this open ball gives one $j_*$ with $\|V-D_{j_*}\|<\rho/2$. On this entire column the Hamiltonian is half that of A with shift $2(V-D_{j_*})$. Positive scaling preserves both promises, scaling also the width above the actual minimum. A separator on pairs would give a separator for A by putting the integer $j_*$ in its code. This argument works even if $V$ computes the halting set.
+
+Now use all $k\ge2$, $s_k=2^{-k}$, and all rational Hermitian $D$ in
+\[
+             h(k,i,D)=s_k a(i)-D,\qquad
+             \|D\|<1/2-3s_k/4 .
+\]
+Every norm is below $1/2$. The supremum is $1/2$ by letting $s_k$ decrease to zero and taking $D$ near the boundary. For $\|V\|<1/2$ choose $k$ so that $V$ is in the indicated ball, then $D$ in it with $\|V-D\|<s_k\rho$. Fixing $k,D$ gives the same contradiction at scale $s_k$.
+\end{proof}
+
+In each case the matching column also supplies a diagnostic input and periodic exclusion on that column. The column can depend on $V$. In fact the variable-scale family loses all-index periodic exclusion at every positive radius. Take $D=0$, make $s_k a(i)$ arbitrarily small, cancel it and add a small positive one-site projector onto the complement of a chosen vector at the center. Its periodic translates pin each site once and give a simple product ground state with a positive gap.

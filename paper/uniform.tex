@@ -30,7 +30,7 @@ The displacement $h(m)-h(n)$ is computable as well.
 \end{proof}
 
 \begin{proposition}[Moving inputs in the sup norm]\label{prop:field-moving}
-In Theorem~\ref{thm:field}, $\mathsf G(V)$ is constant on no nonempty open
+In each of Theorems~\ref{thm:field} and~\ref{thm:radius}, $\mathsf G(V)$ is constant on no nonempty open
 subset of the field ball. Fixed subsets of the two opposite promises
 valid throughout such a subset admit a decidable separator.
 \end{proposition}
@@ -40,7 +40,7 @@ $\|h(m)-h(n)\|<\rho$, put $W'_v=W_v+h(m)-h(n)$ at every block position.
 Then $\|W'-W\|_\infty<\rho$ and $H_L(n,W')=H_L(m,W)$ for every $L$.
 Constancy would give equal membership at $W$. The finite cover of
 \emph{input tables} in Proposition~\ref{prop:uniform} would decide $\mathsf G(W)$,
-even for noncomputable $W$, contradicting Theorem~\ref{thm:field}. Likewise no ball of diameter below $\rho$
+even for noncomputable $W$, contradicting the corresponding theorem. Likewise no ball of diameter below $\rho$
 can meet both fixed subsets. Hard-code their bits on a finite cover,
 choosing either bit on unused balls.
 \end{proof}
@@ -86,3 +86,19 @@ In F the same conclusion holds at fixed $p$ for the square tables $\lambda T_p-D
 In G it holds at fixed $k$ in \eqref{eq:chain-family}, for either normalization.
 In H fix $u=1$ in Section~\ref{sec:field-transmission}. Varying the rational price $\nu$ through its interval produces a segment of limiting traceless tables because the price operator $F$ is nonscalar.
 B and D are outside the undecidability consequence: B has empty gapped index set, and every input of D is eventually gapped while the settling size of the corner readout has no computable bound.
+
+In Theorem~\ref{thm:radius} varying the corner price likewise gives a nontrivial segment. The rational unit ball of Theorem~\ref{thm:ring} has a ball of traceless limit points. The proof of Proposition~\ref{prop:countable-limits} works unchanged for rings, since each finite periodic sum also depends continuously on its table.
+
+\subsection{One shift at each size}\label{sec:across-sizes}
+All blocks at a given size can see the same matrix, even across inputs.
+
+\begin{proposition}[Size-dependent shifts]\label{prop:size-shifts}
+Fix a bounded uniformly computable family of Hermitian tables of fixed range and site dimension on open or periodic boxes. For every $a>0$ there are spatially constant Hermitian shifts $(V_L)$, uniformly computable in $L$ and shared by all indices, with $\sup_L\|V_L\|<a$ for which the promises have a computable separator.
+\end{proposition}
+\begin{proof}
+Choose a rational $0<a'<a$ and a finite open $a'$-net of rational Hermitian tables $D_j$ covering the inputs. Given $n$, find $j(n)$ by certifying $\|D_j-h(n)\|<a'$ in parallel. Store one bit for each center, equal to one precisely if its clean sequence satisfies \eqref{eq:gapped}. A finite list of bits can be part of a program even if there is no uniform way of finding it.
+
+List all positive integer pairs $(n,t)$ in computable order. Assign strictly increasing sizes. For bit zero dovetail strict tests of $\Delta_L(D_{j(n)})<1/t$ over all larger $L$ until one succeeds. Finite-matrix eigenvalue approximation certifies strict inequalities. Such sizes are unbounded since failure of \eqref{eq:gapped} means $\liminf_L\Delta_L=0$, counting multiplicities. For bit one use the next size. At the assigned size put $V_L=D_{j(n)}-h(n)$ for \emph{every} input. Use zero elsewhere, so $\sup_L\|V_L\|\le a'<a$. To compute $V_L$, run the schedule until its assigned size reaches or passes $L$. Only the same finite bits are needed, nonuniformly in the family.
+
+The requested input now has the center's exact spectrum at every size assigned to it. Bit zero rules out \eqref{eq:gapped}. Bit one gives an unbounded subsequence with first gap at least some $\gamma>0$. For any proposed window width $c>0$, the energy $\min(c,\gamma)/2$ above the minimum on this subsequence stays at least that far from the spectrum. This rules out \eqref{eq:gapless}. Returning the stored bit at $j(n)$ separates the promises.
+\end{proof}

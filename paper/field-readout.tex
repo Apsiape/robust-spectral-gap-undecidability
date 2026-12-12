@@ -109,7 +109,12 @@ for the rescaled and physical fields respectively. For $|u|\le t^{-4R_*}$ the pr
 \[
  |f(u,\nu)-f(0,\nu)|\le \frac{10\delta\,t^{4R_*}}{1-5t^{4R_*}}<\nu_0/16 .
 \]
-Hence on $|\nu|\le \nu_0/2$ the price derivative differs from one by at most $1/8$, by the one-variable Cauchy estimate on a radius $\nu_0/2$ (or its limit from smaller circles). In particular $\nu\mapsto \nu-f(u,\nu)$ maps this closed disk into $|\nu|<\nu_0/8$ and is a contraction there. Its iterates from zero converge uniformly to a root $Q(u)$ holomorphic on $|u|<5$ with $|Q|\le \nu_0/2$. All real iterates at real $u$ are real. Use the grid of all rational pairs in $[1,2]\times[-\nu_0/2,\nu_0/2]$, enumerated by increasing positive common denominator and then numerator pair, omitting repetitions. The family and the search for the index of any such pair are computable. On the real interval the derivative is positive, so $\nu>Q(u)$ gives $\mathsf G$ and $\nu<Q(u)$ gives $\mathsf{Gl}$ by Section~\ref{sec:field-dense}. At equality the reduction accepts either answer.
+Hence on $|\nu|\le \nu_0/2$ the price derivative differs from one by at most $1/8$, by the one-variable Cauchy estimate on a radius $\nu_0/2$ (or its limit from smaller circles). At zero price the two bounds give $|f(u,0)|<\nu_0/8$. Thus $T_u(\nu)=\nu-f(u,\nu)$ is a contraction of Lipschitz constant at most $1/8$, with
+\[
+ |T_u(\nu)|\le |f(u,0)|+\tfrac18|\nu|<\nu_0/8+\nu_0/16=3\nu_0/16
+ \qquad (|\nu|\le\nu_0/2).
+\]
+In particular it maps the closed disk into itself. Its iterates from zero converge uniformly to a root $Q(u)$ holomorphic on $|u|<5$ with $|Q|\le \nu_0/2$. All real iterates at real $u$ are real. Use the grid of all rational pairs in $[1,2]\times[-\nu_0/2,\nu_0/2]$, enumerated by increasing positive common denominator and then numerator pair, omitting repetitions. The family and the search for the index of any such pair are computable. On the real interval the derivative is positive, so $\nu>Q(u)$ gives $\mathsf G$ and $\nu<Q(u)$ gives $\mathsf{Gl}$ by Section~\ref{sec:field-dense}. At equality the reduction accepts either answer.
 
 For rational $u\in[1,2]$ start with $[-\nu_0/2,\nu_0/2]$. Query the
 separator at the midpoint price. If it returns one, keep the closed

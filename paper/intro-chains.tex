@@ -1,0 +1,15 @@
+\subsection*{How much of a computation can a local error reach?}
+Imagine storing a bit in a long sequence of spins. If the same spin can be touched arbitrarily many times, the list of touched sites alone gives little information about the effect on the stored bit. The chain argument counts operations. Between two operations it permits an arbitrary sequence of the unperturbed local tests.
+
+\paragraph{The construction.}
+In Theorem~\ref{thm:chain}, marks spaced at a prescribed period select the program. Between marks there is room to encode another chain. Local verification paths check the encoded symbols and implement tests of that next chain. As long as the program runs, the same description applies one level higher. A mark can be crossed by the verification paths. A true cut would split the chain into independent pieces.
+
+\paragraph{The estimates.}
+The main counting step is Lemma~\ref{lem:chain-contraction}. A word containing a bounded number of uncontrolled operations can disrupt many checks at one level. After passing to the encoded data it needs fewer uncontrolled operations. To use the estimate for spectra one has to control a whole linear space of words, since a sum can have much smaller norm than the sum of the norms. Section~\ref{sec:chain-estimates} proves the required bounds. Section~\ref{sec:chain-gates} deals with observations during a gate.
+
+Halting ends the recursion after finitely many steps, giving a positive gap for that input. Indefinite operation gives local excitations of arbitrarily small energy. The proof in Section~\ref{sec:chain-window} explains why many distant excitations fill an interval above the perturbed ground energy. The smallness of the first gap alone would give less information.
+
+\paragraph{From one input to the family.}
+Proposition~\ref{prop:chain-mark} supplies a useful test of the quantifiers. One weak field charging the marks makes every sufficiently late bare input gapless. With rational corrections the matching copy of a given input can change when the field changes. Section~\ref{sec:chain-family} computes the required accuracy. Section~\ref{sec:chain-fragility} then treats accessible cuts and quadratic fermions, where an arbitrarily small common shift permits a decision procedure.
+
+For the corresponding periodic question see Part~\ref{part:rings}. Its moving divisions require a different way to address the encoded data.

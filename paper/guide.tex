@@ -1,0 +1,17 @@
+\subsection*{What information would a decision require?}\label{sec:guide}
+Imagine making a sequence of larger samples from a local specification. An error in the coupling constants shifts the specification. A fabrication defect can also depend on position. For either kind of error, suppose the entire error is fixed before anyone tries to decide the gap. Could there now be an algorithm for the resulting family, even one designed expressly for this error?
+
+For A, H, I and J the answer is no for every error of the indicated kind in the stated ball. For F and G a separator would imply that the uniform error computes the halting set. This excludes every computable shift and almost every shift in those balls. Table~\ref{tab:landscape} gives the radii. The algorithm would receive an integer selecting a material. It need never estimate a gap or predict how large the material must be. On inputs having one of the two promised behaviors, a single correct bit would suffice. The obstruction survives even with that freedom.
+
+\paragraph{Two meanings of robustness.}
+The family can remain undecidable throughout a ball even though individual answers change. If every input kept its answer in a common ball, a finite list of answers would suffice. A corrected copy of a computation can take over from another copy. For an arbitrary field the input cannot list a correction for every position. A different construction makes the field strength a variable in a comparison of two energies.
+
+\paragraph{Reading guide.}
+Read this part alone for the problem, statements, pictures and limits. Section~\ref{sec:statements} gives the precise quantifiers. The letters preserve the cubic results A, B and D. C and E refer to disorder results described in Appendix~\ref{sec:released}. F is the square, G the open chain, H the corner-fixed field, I its quantitative completion and J the ring.
+
+\begin{itemize}[itemsep=3pt]
+\item For uniform errors start with the reduction on cubes in Section~\ref{sec:family}. Take the spectral estimates of Theorem~\ref{thm:seeds} as input. Sections~\ref{sec:open-radii} and~\ref{sec:uniform} explain both the larger radii and their limits.
+\item For the open chain and square, go to Parts~\ref{part:chains} and~\ref{part:squares}. Sections~\ref{sec:chain-family} and~\ref{sec:planar-family} collect the two reductions. Part~\ref{part:cubes} contains the edge band and the impurity.
+\item For local disorder, read the crossing argument in Section~\ref{sec:field-query} before the spatial program in Part~\ref{part:fields}. Part~\ref{part:radius} gives the explicit estimate. For periodic systems start with Part~\ref{part:rings} and the counting argument in Section~\ref{ring:G}.
+\item For the scope of the formal proofs and the finite calculations, see Appendices~\ref{sec:lean} and~\ref{sec:programs}. Appendix~\ref{sec:limits} concerns restrictions of particular encodings.
+\end{itemize}

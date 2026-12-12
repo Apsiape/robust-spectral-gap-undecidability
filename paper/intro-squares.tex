@@ -1,0 +1,13 @@
+\subsection*{How to charge a change of computation}
+An error repeated at every position can favor a different computation through a small energy saving on each tile. A penalty at one corner cannot pay for a saving proportional to the area. The square construction controls the number of times each local pattern occurs, even in a configuration that fails some of its tests.
+
+\paragraph{A local count.}
+Section~\ref{sec:planar-verifier} arranges the gates, wires and copies of a verifier in boxes with prescribed pattern counts. Larger boxes verify the description of the level above them. The program describing the local tests is finite. Its text is one of the inputs to the verifier. Open sides give the initial conditions for the divisions of the square. Section~\ref{sec:planar-controller} uses those divisions to bring an answer to the boundary.
+
+A useful way to read Theorem~\ref{thm:planar-count} is to choose the observation radius before choosing the sample. Count the oriented patches of that radius, recording the exterior wherever the observation crosses an edge. The total discrepancy from a clean count is bounded by a polynomial in the radius times one plus the number of failed tests. The estimate includes malformed patches. Section~\ref{sec:strict-boundary} extracts a classical consequence for arbitrary finite regions.
+
+\paragraph{Two walls.}
+When the answer selects the low band, each of two domain walls can move along an edge. Together their positions form a square of possible states. This gives two distinct tasks. The band must stay isolated under an error that can mix it with higher states. Within the band the levels must also approach the actual perturbed minimum without leaving a hole above it. Section~\ref{sec:planar-spectrum} handles isolation. Section~\ref{sec:planar-band} proves density.
+
+\paragraph{The uniform shift.}
+The tolerance needed for the individual program decreases with its size. For a computable shift one can search for a rational correction meeting that tolerance. Section~\ref{sec:planar-family} finishes Theorem~\ref{thm:planar} and explains why a separating algorithm at any exceptional shift would allow its entries to compute the halting set. The same reasoning applies to open chains.

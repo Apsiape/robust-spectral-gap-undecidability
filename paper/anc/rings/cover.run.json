@@ -1,0 +1,12 @@
+{
+  "methods": [
+    "pair changes in each vertical coordinate",
+    "split and retire tagged horizontal intervals"
+  ],
+  "exhaustive": 131072,
+  "random": 500,
+  "seed": 99927,
+  "max_edges_exhaustive": 7,
+  "differences": 0,
+  "scope": "checks bookkeeping only, not the usable-coordinate assertions"
+}

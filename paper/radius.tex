@@ -1,0 +1,1133 @@
+\section{A spatial program for the side-three interaction}\label{sec:rad-program}
+We prove Theorem~\ref{thm:radius}. The physical term is a rational multiple of a fixed table with an adjustable corner energy. Set
+\[
+ k_0=2^{512},\quad q=.028,\quad \lambda=r_b=1/16,\quad
+ Q=.10,\quad \varepsilon=5\,10^{-11},\qquad N_*=2^{35}.
+\]
+Decimals in inequalities denote exact rationals. Lowercase $q$ is the physical bond parameter and $Q$ its analytic comparison radius. The letters \(m,h,n=m+h\) in the estimates count perturbation orders. A general letter is one occurrence of a field term. The power $h$ counts the selected bonds as specified below. The cutoff \(N_*\) separates two estimates on a single expansion. The inputs enumerate rational pairs \(1\le u\le101/100,\ |\theta|\le2^{-13}\) in increasing common denominator then numerator order, skipping repetitions. Divide the whole raw table, including its single constant shift, by $u$.
+
+In the proof multiply the physical sum by $u$ and subtract reference scalars. The same external field then occurs as \(uV_v\). On \(|u|\le4\) its norm is \(<\varepsilon/4\), and for physical queries \(<.0005\varepsilon\). Take \(|\theta|\le2^{-12}\) in analytic estimates. In fact \(1.01\cdot452000/2^{64}<2.475\cdot10^{-14}\), and \(4\cdot452000/2^{64}<9.802\cdot10^{-14}\). Only the stated Hamiltonian is used to read the gap.
+
+All assertions about large $M$ can require it to exceed a fixed constant. The table is defined at all sizes by ordinary translation. We use \(P\) for the bare kernel projection. Energies and gaps include multiplicity. Variables for local norms and integer programs are local to their sections.
+
+\subsection{Coordinates and output bits}\label{rad:s42}
+
+Write the physical coordinates of a block center as $(x+2,y+2,z+2)$, with \(0\le x,y,z\le M=L-3\). The letter $z$ used for a complex bond amplitude below is unrelated to the third coordinate. The center of each block is its owner. Outside the owners there is a one-site collar.
+
+We adapt the three projections of Section~\ref{sec:field-projections}. The intermediate lists, saturation exponents and program histories need never appear as locally readable records. This matters near the origin, where a count that varied with size could spoil the limiting energy difference.
+
+\subsubsection{Parity banks}\label{rad:s48}
+
+Every bank has two working axes and a copy axis. The usual order is \(x,y;z\). A finite set of roles with tests of the four working faces acts on the coordinate square. A vertex moves to a specified next role by a stay or a single axial step, or is a stop. A success drain keeps the first coordinate and decreases the second to zero. A single refuse drain goes first to second coordinate zero and then to first coordinate zero. Both types of drain thus have a full column in their component. Distinct branches of an algorithm feeding the same success drain are part of one graph. Use a new refuse role in each bank. Unless specified otherwise, overflow, failed preconditions and rejection go to this common refuse drain.
+
+A branch decision can always be made with stays, before a moving role. For a move use a dedicated role with just the intended move if the destination face test permits it, and a stay to failure otherwise. The boundary alternative of an arithmetic instruction is selected by a stay test before such a role. In particular at an ideal interior step there is only one possible displaced head and it is the ideal head. No move into the physical interior is newly created by a wrong face declaration at an owner. All these extra stay steps on a path at a given site have an onward vertex at that site, so they do not increase the counts of distinct destinations below.
+
+Use one vertical binary edge for each role and one horizontal slot per outgoing branch, even for stay transitions. Cross the forest with the full copy interval. Use actual enabled ends, requiring the selected branch at the tail. At enabled centers pin each unused outgoing slot. Check every forward product square with all four incidences and the same branch in both layers by \((1-\prod Z)/2\). At a vertex check \((1-(-1)^s\prod X)/2\) on the incident slots, with XOR of the specified signs as $s$. Bits denoting printed points are classical controls. Each refuse stop has a free sign bit on the far copy face, pinned elsewhere.
+
+Success stops have no free signs. All tests, including incoming decisions and the far corner of the product square, fit at radius one. Only centers have rows. An enabled collar site can supply an incidence. Disabled neighbors are read only for their enable. On all controls these tests commute by even incidence and disjointness from unused slots. Count multiplicities in these rules. Compile all bank tests and all unauthorized bit pins into \textbf{one} OR at the enabled center, identity minus the product of the complementary projections.
+
+On ideal structural data every component is a tree times a path. Indeed all walks terminate, so there is one common terminal in each weak component and the edge count is one less than the vertex count. Flat edge words are gradients by integration on one tree and then along copies. Multiplying all stars in the component requires even total sign. Conversely, writing the gradient of vertex bits \(v\), the signed uniform sum of gradients with phase \((-1)^{\sum s_v v_v}\) is well defined exactly at even parity and gives the unique line satisfying all stars and squares. A comparison is made simply by inserting both sets of source signs in the same bank. Any odd comparison requires a failed star. The refuse bit supplies exactly the parity of the signs arriving there, with no cost when correctly set.
+
+\subsubsection{Getting powers on the rear face}\label{rad:s58}
+
+Put a point bit $R$ at each \((x,y,M)\). Only the appropriate copy-face declarations enable source signs. Take three comparison banks \(j=0,1,2\). Insert $R$ as a sign at the entry to the projection branch which consumes $y$ adding $j$ to $x$ per unit, and then enters the success drain. Other signs in the same bank are constants at the entry to the following computation, one at each \((u,0,M),\ u>0\).
+
+\begin{enumerate}
+\item Form \(r=1+6u\). Saturate by 3, meaning multiply while possible, keeping the exponent modulo 3. Require residue 0. Strip all threes, add 6 and do the same test requiring residue 2. Strip all threes and subtract 6. If a test fails, reject. Require a positive input for each fresh multiplicative loop, and zero scratch at macro headers.
+\item Saturate by 3 again. Replace every 27 by 2, by taking three exact factors of 3 then doubling, until the first factor is unavailable. Reject a partial triple. Replace every 2 by 9. If the result is $A$, form \(1+6\lfloor(A-1)/6\rfloor\).
+\item From this value scan upwards in steps of 6. At each candidate $b$, compare the parity of the saturation exponents for $b$ and \(b+6\), restoring by stripping threes. If different, take $b$. Otherwise continue from \(b+6\). For a normal scan require the residue \(1\bmod 6\) on starting it. This follows from the affine formation. If entered in the middle with an arbitrary positive value divisible by 3, the restoration might otherwise lower it. Therefore at every scan header check nondivisibility by 3 by division with restoration on failure, rejecting divisibility. Both calls then restore exactly on returns to this header. Reject overflow in either argument.
+\item Add $j$ to the selected $b$, multiply by 2 to saturation and enter the success drain.
+\end{enumerate}
+
+For all sufficiently large $M$ the successful starts correspond exactly to
+\[
+ i\ge1,\qquad r_i=1+6\lfloor(M/3^{3i}-1)/6\rfloor\ge7 .
+\]
+Indeed consecutive arguments in step 1 have ratio less than two, so the exponent falls by zero or one. It falls at the required multiple precisely at these bins. An argument exceeding $M$ cannot lose a valid bin for large $M$. Thus \(r_i\le M/3^{3i}<r_i+6<2r_i\). Step 2 has peak at most $M$, with \(A=r_i3^{2i}\) because \(r_i\) is odd and prime to 3. We have \(M/3^i\ge A>M/(2\cdot3^i)\ge M^{2/3}/2\). The starting scan bin is above \(M/3^{i+1}\) for large $M$. Hence the first change gives exactly
+\[
+ B_i=1+6\lfloor(M/3^i-1)/6\rfloor .
+\]
+The second argument fits throughout. Put \(E_i=\lfloor\log_2 3^i\rfloor,\ d_i=2^{E_i}\). Step 4 reaches exactly \((B_i+j)d_i\). At either \(d_i,2d_i\) the leading comparison to $M$ has margin at least \(M/3^i\) by integrality and unique factorization, and the error is at most \(16\cdot 3^i\). This is uniformly smaller than that margin for large $M$.
+
+The three lists are injective within each list, and a progression across them must have one common index. For the leading terms \(M d_i/3^i\), multiply a putative difference or second difference by \(3^I/M\), $I$ the largest index. Unless the indices all agree the terms at $I$ have coefficient sum \(\pm1\) or \(\pm2\), hence the integer is nonzero modulo three. The original margin \(M/3^I\) dominates \(32\cdot 3^I\). Thus the intended $R$ points are exactly
+\[
+                          (B_i d_i,d_i,M).
+\]
+An unintended point can hit at most two intended list entries. Each fixed $i$ appears eventually and all temporary bits are at the rear.
+
+Here are explicit cost details for this small arithmetic. They bound how many different \emph{intended success stops} can be reached from all roles at one working position. For counters \(a,b\) ($b$ scratch), to multiply by $d$ consume a unit of a and increment $b$ $d$ times. Repeat until exhausted, then transfer $b$ back. If an increment is blocked in saturation, restore by adding one to a and transferring \(\lfloor b/d\rfloor\) to a, discarding the remainder. This is exact from normal input because the last batch is incomplete. Other blocked operations reject. Division takes $d$ units at a time into single units of $b$.
+
+On a partial last batch either discard the remainder for floor division, reject, or restore by adding the remainder then transferring $b$ in batches of $d$. In multiply or divide loops each phase consumes its source and the only return to the take header decreases a. Zero or dirty headers reject as required. Even on partial entry into a return phase it finishes or rejects. At higher levels saturation increases a positive integer, stripping and the 27 replacement decrease it, and the 2 replacement decreases the 2-valuation. The scan has the strict rank just specified. A stray first pass can produce an arbitrary next header, which suffices. The projection cycles decrease the second coordinate. This proves termination also on injected roles.
+
+For reproducibility the following counts include all partial roles. Exit headers with several possible control states are counted with their multiplicity. At a multiplication by $d$ the successful possible next values are among \(da+b+s,\ 0\le s\le d\), and \(a+b\) or \(a+b+1\), by finishing a partial batch or return. The transfer back takes two axial steps per unit, so an increment can be pending after the decrement. For saturation add at most three values on restoration, since the possible final answers there are \(a+\lfloor b/d\rfloor\) plus 0, 1 or 2, including entry in the middle of a divide-back.
+
+On entering with $b$ at the upper face one may still be in a partially attempted batch. The same count applies. More explicitly for a blocked batch while taking further units, the number of complete future batches is \(\lfloor(M-b-s)/d\rfloor\) after the partial batch with $s$ increments remaining, so the final result is \(a-\lfloor(M-b-s)/d\rfloor+\lfloor M/d\rfloor\) when \(b+s\le M\), and \(a+1+\lfloor M/d\rfloor\) otherwise. Both have the three offsets just stated. A division by $d$ has at most four quotient answers (\(b+\lfloor(a+r)/d\rfloor\) for \(0\le r\le d\) gives at most two, and the two return answers are \(a+b,a+b+1\)). For the nondivisible return with restoration the answers are \(a+db+s,\ 0\le s\le d\). A straight increment or decrement by $d$ with no incoming transfer has at most \(d+1\) answers. The numeric accounting below uses even looser counts where convenient.
+
+Use this budget per rear comparison (one working site, one bank).
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.50\linewidth}l@{}}\toprule
+Operation & Upper bound\\
+\midrule
+initial affine, two modulo-three saturations with one accepting state each, restorations and shifts & \(9+2+2(3\cdot6+3)+2\cdot8+14=83\)\\\addlinespace[2pt]
+third saturation, three divisions (only the first restores), doubling, division, times nine, affine floor & \(9+8+8+5+7+12+2+4+9+2=66\)\\\addlinespace[2pt]
+scan header, first saturation and strip with two retained parities, shift by six, second saturation with two saved and two running parities, strip for equal or different, return shift & \(4+18+16+14+36+16+7=111\)\\\addlinespace[2pt]
+final shift and saturation, success drain and projection & \(3+8+1+4=16\)\\
+\bottomrule\end{tabular}\caption{Upper bounds for continuations of the rear program.}\label{tab:rad-89}\end{table}
+
+The scan's second saturation retains only the equality result on going to strip. A partial straight segment on dirty scratch rejects at its next normal header. At a projection all possible in-range results belong to \(x+jy+[0,j]\) and the drain column $x$. The scan header rejects on divisibility, so only its four nondivisible restoration answers are counted. The table totals \textbf{276} choices per bank. For a returning saturation test the next parity or residue is part of the finite control. In the initial tests a successful saturation at the bound can continue in only the single required residue. In a loop whose successful path would not restore on overflow only the first \(d+3\) choices are needed.
+
+\subsubsection{Station enumeration}\label{rad:s98}
+
+Set \(k_0=2^{512}\). Print lengths \(K=a2^{h}\) for \(k_0\le a<2k_0\), integer \(h\ge0\). The number of ordinary requests at $K$ is \(2^{\lfloor K/3\rfloor}\). There is also an optional request at \(k_0 2^j\) for blank program $j$. A request will have one or two realizations given by the power list. Keep both.
+
+Use positive integers $n$ as follows. At even \(n=2(3s+c)\), \(0\le c\le2\), reject \(s=0\). Form \(K=3\lfloor\log_2 s\rfloor+c\), rejecting if not listed (halve exactly until below \(2k_0\) and check the range). The binary octave gives the stated count. At odd \(n=2(2^j(2t+1))+1\) take \(K=k_0 2^j\) precisely if program $j$ first stops at time $t$, including a test at time zero. Reject \(n=1\). In both cases write \(\ell=h+1\) so the physical separation is \(a2^\ell=2K\).
+
+Use the two-counter programs of Section~\ref{sec:field-rom}. An integer word 0 ends the program, a positive word \(2^c(2b+1)\) is head $c$ followed by $b$. Fetch afresh from $j$, skipping the program counter many instructions. Exhaustion or head zero stops. For a positive head write its predecessor as \(4d+c,\ 0\le c<4\). For \(c=0,1\) increment that data counter and jump to $d$. Otherwise split \(d+1=2^u(2v+1)\) and on data counter \(c-2\) jump to $u$ for zero, else decrement and jump to $v$. All counters start at zero. Every finite two-counter program is encoded by building the word backwards.
+
+For undecidability, two tape stacks with scanned symbol in control use fixed-base push and pop implemented by finitely many counters with transfers. Distinct prime valuations of one positive integer with one scratch counter implement those counters by multiplication and division. Fixed input can be written by the program. A blank halting decider would thus decide program-input halting, contradicted by running the machine that loops exactly on its predicted halting self-input.
+
+\subsubsection{A bounded amount of damage for an arbitrarily large program}\label{rad:s106}
+
+Here are implementation details of the unbounded-size part of the printer. They ensure that a local error acting on \emph{every} role has bounded cost in the comparison.
+
+Use tokens represented by prime exponents. Select distinct successive primes for all registers, including 2 for the input, 19 for one exit register, a distinct reserve prime, 23 reserved for the paired strip below, and fresh work primes. Include 5 and 7 among the primes, reserving them for later use. There is no dependence of the number of registers on numerical constants in the control. One transfer from one register to another divides by the first prime and multiplies by the second. A zero test restores on nondivisibility and either restores or transfers on divisibility. Use the two physical counters above with a positive code and empty scratch on every normal entrance. Any bad header or overflow rejects. In particular no cost is assigned per elementary register or transition.
+
+Fix a large integer base $B$ and offset $c$ below. Accept a power seed with exponent E only if
+\[
+                   E=2N+\delta,\quad N=B^{n+c},\qquad \delta=0,1,\quad n\ge1.
+\]
+Use physical code \(2^E\). From the rear $R$ point enter a branch which first clears $x$, then transfers $y$ to $x$, so the code is \(d_i\) on the intended input. Check the exponent condition by transferring token pairs into a working register and the reserve and remembering the remainder in control (move that last token into reserve). Reject an empty quotient. Repeatedly divide the working register by $B$, rejecting nonexact divisions down to 1 and counting divisions, then subtract $c$ and check positivity. Division in token units can send each $B$-th token to the quotient and all others to reserve.
+
+The count uses one released token per division. Require one token before attempting a new division. On accepted inputs the test leaves $n$ and a reserve, clearing residual registers by transfers into reserve. On arbitrary entrances every normal positive exact division strictly decreases its operand. No partial loop needs a valid initial program state.
+
+Run the request algorithm on $n$. On success form
+\[
+ P_\ell=12\cdot35^\ell,\qquad
+ T\equiv4\cdot5^{\ell-1}\pmod{4\cdot5^\ell},\quad
+ T\equiv 1+3\cdot7^{\ell-1}\pmod{3\cdot7^\ell}.
+\]
+The two moduli are coprime with product \(P_\ell\). Take the least solution at least \(N\) if \(\delta=0\), and at least \(\lfloor 3N/2\rfloor\) if \(\delta=1\). Prepare \(2^T19^\ell\) as follows. Compute the least nonnegative CRT residue by a bounded search below the product. Compute the residue of the target lower bound using successive multiplications modulo \(2P_\ell\) from 1 for \(n+c\) steps, then take the indicated lower bound modulo \(P_\ell\). This only needs repeated doubling and addition modulo the modulus (the digits of the fixed $B$ in the control). Compute the nonnegative excess \(w<P_\ell\) from the two residues. Keep \(\ell,w\) and send all other tokens into reserve.
+
+Use a distinct work prime for each of the two retained quantities. For \(\delta=0\) form groups of two tokens producing one factor 2 per group. For \(\delta=1\) form groups of four producing three factors 2 per group, with a possible final pair producing one factor 2. Absorb the one surplus input token for \(\delta=1\) into the first group. Use one group per retained \(\ell\)-token, then one per $w$-token, filling each group with reserve. Such a group produces also a factor 19 or an extra factor 2 respectively. All remaining groups use only reserve. There is space since \(N\gg P_\ell+\ell\) and \(\ell\ge1\). This gives exactly the claimed code. Use division for each consumed factor and multiplication for each produced factor. Partial groups on normal but invalid data reject. Test a multiplication by \(2k_0\) and restore by exact division before branching on the requested projection $j$.
+
+Here and only in this discussion $j$ may denote the projection index 0, 1 or 2. Put \(D=2^T\). At \(j=0\) exchange each 19 for 2. At the other two indices strip all factors of 19 and subtract $j$. At \(j=1\) exchange all factors 5 for 7, then all 7 for 10. At \(j=2\) exchange all 7 for 5, then all 5 for 14. Multiply the result of each branch by a in finite control and drain to its success stop. Thus the three outputs are
+\[
+                      X-j\,2K,\qquad X=a2^\ell D .
+\]
+Indeed \(2^4-1=15,\ 2^3-1=7\). Raising a unit \(1+p^m v,\ p\nmid v,\ m\ge1\), to the odd prime $p$ increases the valuation of its difference from one by exactly one, by the binomial theorem. A coprime power preserves it. The CRT conditions therefore give valuation \(\ell\) of \(D-1\) at 5 and of \(D-2\) at 7. The former is prime to 7 and the latter prime to 5 by the same congruences. Subsequent transfers after the common preflight fit under \(2k_0 D19^\ell\), since even the first exchange increases the argument by at most \((7/5)^\ell\). Thus all replicas succeed together or none does. The exits are decreasing valuation loops on positive codes, with zero tests before repetitions. Reject bad input and overflow to the common refuse. This applies also on partial entry. No success used as scratch is permitted.
+
+Here are precise conventions for the finite compilation and choice of large constants. Use fresh temporaries in textual order, consumption into cleared destinations, a restored clone for a nondestructive read, and fresh captured counters for bounded repetitions. In token units clear into reserve, and draw each increment from reserve. A clone sends the operand to a temporary, putting a second copy in the destination from reserve, then returns the temporary. A loop bound is captured before the loop and consumed one at a time with no nested writes to that counter.
+
+Use subtraction on clones for comparisons, and for division or remainder by a variable positive operand use at most the dividend many subtraction tests, with a positive divisor guard. Products use repeated addition. Powers use repeated fixed multiplications. For the request computation count halvings by a loop bounded by the original number. Use $t$ simulated instructions followed by a final stop test, rejecting early halts. Fetch by a bounded skip and unpair by counting exact halvings, then subtract one and halve the odd part. To retain a in control count it down, rejecting outside the stated range.
+
+All templates can be expanded by inlining. Each helper terminates from a partial state by source descent, then each enclosing loop terminates by its protected remaining counter. A stray entry in code formation can use a wrong number of tokens, but cannot repeat forever. Output groups consume their sources without replenishment. These rules describe a finite register list independently of $B$,$c$, which are constants in the control. For a modular multiplication by $B$ use the fixed binary expansion as a sequence of calls reusing the \emph{same} temporaries. Implement the \(n+c\) iterations as a loop on a clone of $n$ and a fixed string of $c$ calls with the same registers.
+
+For explicit slack one may use the following algorithm for constants. Let $p$ be the largest register prime or \(2k_0\), whichever is larger, and $s$ the number of registers plus 100. Put \(H=2^{1000}(p+s+k_0)^{1000}\), \(B=H^{1000}\), \(c=H\). Before the final grouping all computations after decoding $n$ and before clearing to reserve use fewer than \(H^{n+1}\) tokens apart from the reserve. To check this, the program and its decoded operands and data use at most \(n+1\) per value, \(K\le 2k_0(n+1)\), \(\ell\le n+2\), and all CRT arithmetic can use numbers at most \(100(P_\ell+1)^2\) with the indicated modular reductions.
+
+No full power of $B$ is formed. The finite $c$ calls do not store $c$. Clones, comparison differences, captured counters and partial products fit the same bounds or twice them. Even multiplying the sum of these bounds by \(10s\) is sufficient and below the displayed bound. The initial division algorithm uses only its given supply. Every fixed accepted computation on unbounded counters has finite peak, hence fits eventually.
+
+We give the damage argument also for injections, which need not retain the intended valuations. For a positive code A let \(\nu(A)\) be the sum of its exponents at register primes plus the base-two logarithm of its remaining cofactor after removing these primes. Then
+\[
+             \nu(A)\le\log_2 A\le \nu(A)\log_2 p .
+\]
+Every completed unit transfer before the final grouping preserves \(\nu\) on arbitrary codes. A control position inside a transfer can lose or gain one factor before this conservation resumes. Every completed output group consumes at most five factors and produces at least one, without reconsuming the products. Thus it can change the total by a factor at most five, with a possible additive ten for a partial first group. The preflight multiplies or divides by a fixed factor at most $p$. At an actual working position \((x,y)\) within an arithmetic kernel, the next positive completed code reached is between \((1+x+y)/(10p^2)\) and \(10p^2(1+x+y)\).
+
+This follows by the linear batch formulas above, including a partial transfer or division with at most $p$ remainder. A zero is rejected before a new valuation call. Straight subtractions and the preflight obey the same generous bounds up to another factor \(10p^2\).
+
+There is an important exception to conservation when stripping 19 at exits 1 and 2. Use the following \textbf{paired implementation} to prevent even injected exits from collapsing an arbitrarily large code to an arbitrary success. Instead of a bare strip, for each factor 19 consume also one factor 2 and produce one factor of a fresh prime, say 23, then replace each 23 by 2. Reserve 23 for this use from the beginning. The temporary replacement does not exceed the old product. On the intended input \(T>\ell\) this is exactly the required strip. On injected inputs the paired phase reduces \(\nu\) by at most a factor two up to a partial group.
+
+The exchanges with 5 or 7 have at most a factor four effect per phase on the binary logarithm, by the fixed ratios and the absence of the consumed prime in the products. Subtracting 1 or 2 on a surviving positive input changes \(1+\log_2 A\) by at most a factor three. These arguments include all partial calls since a new full iteration starts in the ordinary way.
+
+Consequently, from any site of the arithmetic part, all reachable success coordinates $Y$ obey
+\[
+ H^{-1}(1+\log_2(1+x+y))\le 1+\log_2(1+Y)
+ \le H(1+\log_2(1+x+y)).
+\]
+For instance even \( (100p)^{50}\) suffices by the two code comparisons, partial kernels, grouping, preflight, stripping and two exchange phases. The initial clearing of $x$ before transferring $y$ is separate. At the same site all roles of that clearing phase have only one future code $y$, and transfer roles have at most two codes \(x+y,x+y+1\). The success drain itself has only column $x$. Since \(N\le T<2N\), the intended logarithmic coordinates for $n$ are between $N$ and \(3N\), with consecutive values of $N$ in ratio $B$. The displayed window meets at most one $n$ and hence at most two intended stops.
+
+Including the clearing, transfer and drain gives at most six. The front projection alone adds at most four more by the same partial-step count as on the rear, with subtraction in place of addition. This proof is why a large finite program and the high body order do not impose a corresponding local price.
+
+\subsubsection{Final comparisons and prices}\label{rad:s153}
+
+Use three such banks from $R$ as sources to compare with a front point variable C at \((x,y,0)\) projected by consuming $y$ and subtracting $j$ from $x$ per unit. Failed projections use refuse. Intended C is at \((X,2K,0)\). At any finite sufficiently large $M$ the active columns are separated by more than \(10^{12}\) times the larger length, and $X$ itself exceeds \(10^{12}K\). This follows from the gaps between the two targets $N$ and \(\lfloor3N/2\rfloor\), the much smaller \(P_\ell\), and the growth of $B$. In fact the values of $X$ grow by factors greater than 100. As in the rear comparison an unintended C hits at most two intended entries. In a second difference involving several indices the coefficient sum at the largest $X$ is nonzero and its term dominates. If all indices agree two entries already fix the point.
+
+Use two further copies of the zero projection job, comparing the resulting column with a bit at \((X,0,0)\) and a bit at \((X,0,M)\), respectively. The two comparisons use the sign at the corresponding copy face of the success stop. Enforce a flag at \((X,M,M)\) by one bank on \((x,y;z)\) starting at the first rear bit on the far copy face and walking from $y$ zero to $M$ with parity in the control, initially zero. Go into one of two drains, one per parity, each increasing $y$ to $M$ and keeping $x$. Compare with two output bits at that face, one per drain. Thus the occupied bit also gives the parity of $M$.
+
+This bank, called the identity bank below, has no refuse. Its moving roles can use the blocked upper test itself to enter the corresponding drain by a stay. Thus the four charge flags are the first additional bit, C, the second additional bit and the identity output. All five job banks use exactly the same physical program and preflight on intended $R$ starts. There are eight refuse bits in total.
+
+Price each C by 6, each of the four other flag bits by 1 and each $R$ by 75, at enabled centers even at unauthorized positions. Pin unauthorized bits within the OR. Use one bit per kind of point or flag at every physical site.
+
+For this comparison count a printed one only when enabled and at its geometrically correct \emph{domain} (the indicated face or edge, irrespective of whether it is an intended one). Let $b$ count sites with wrong enable or any wrong face at an enabled owner. Let $d$ count failed ORs. In each bank mark the ideal components containing roles at any such owner. At an enabled collar site also mark the components of the roles at its axial owner neighbor if present. There is at most one. Every unmarked component keeps its incidences and predicates, by the axial movement convention and because a changed stay changes only roles at the same site.
+
+Missing incidences caused by missing owners already touch a marked component in the ideal graph. Incoming vertical links obey the same rule. Any additional source at a false face is at a marked vertex. Thus an unmarked success terminal has even parity. Per $b$ or $d$, at most 276 intended stops in each rear comparison, ten in each front comparison including the projection branch, and one in the identity bank can be affected.
+
+Write \(h_R,w_R,h_C,w_C\) for missing and extra printed ones, \(e_R=h_R+w_R\). By the injection and progression properties, counting only missed \emph{intended} entries gives
+\[
+ 3h_R\le2w_R+828(b+d),\qquad
+ 3h_C\le2w_C+3e_R+30(b+d).
+\]
+Each $R$ error sends at most one extra or missing sign in each job, even if it reaches an unintended column. All comparison counts here concern the graph of ideal incidences with the actual geometrically admitted signs. A sign at an erroneous site in a marked component can be put in or left out without changing the unmarked equations. Let \(h_1,h_2,h_3\) be the missing first front, first rear and last rear bits. Then
+\[
+ h_1,h_2\le e_R+10(b+d),\qquad h_3\le h_2+b+d .
+\]
+For the last inequality a wrong extra first rear bit cannot be at a missing intended column. 
+Group refuse bit errors by site into one counting projection. All eight authorized refuse bits are at the same site \((0,0,M)\). The mass difference pays one per printed bit error and one for any error at that refuse site, except for a debit of at most
+\[
+                 (30\cdot828+70+62+1)(b+d)=24973(b+d).
+\]
+Indeed \(6(w_C-h_C)=w_C+h_C+w_C/3-(7/3)(3h_C-2w_C)\), the three simple masses have debit twice their missing count, and \(75(w_R-h_R)=15(w_R+h_R)-30(3h_R-2w_R)\). After the comparisons the unused slack includes \(e_R+w_C/3\). If \(b+d=0\), a wrong authorized refuse word needs a change of $R$ or C because the other three bits are then determined by $R$. If only C changes, \(w_C>0\) by the C inequality. The money left after integer bit counts is an integer so this pays the one extra unit. Extra paid bits outside domains can be dropped. Allow seven more local errors per $b$ or $d$ to cover all unauthorized, spuriously enabled or disabled output positions at owners, including unauthorized refuse.
+
+Use 25000 for the OR and 25100 per structural fault, reserving one unit for the error itself and at least 100 further units per structurally bad site. This gives the operator comparison on every joint eigenspace. The actual structural rows are specified below. On ideal types, all intended point bits give even success parities, and the refuse bits then settle uniquely. Thus the ideal energy is attainable. The comparison implies uniqueness of the ideal classical word, irrespective of other solutions of parity equations alone. At any fixed position near the growing corner every predicate and edge incidence settles, the rear and refuse occupations disappear, and the finite set of candidate front positions there settles by eventual success of each fixed request. The global printer phases are not local controls.
+
+\section{The reference Hamiltonian and its charges}\label{sec:rad-frame}
+\subsection{The block and its owners}\label{rad:s182}
+
+\subsubsection{Structural terms}\label{rad:s184}
+
+Give each site an enable bit L and six missing-neighbor bits \(F_e\) in signed axial directions e. With \(W=25100\), pay \(W\mathsf L\) at each of the eight extreme corner offsets and subtract \(9W\mathsf L\) at the center. At each of those eight offsets pin the entire non-enable word to zero by a \textbf{single} unit projection when disabled. Each physical site is covered at least once and at most eight times in these offsets for large $M$. Thus the preferred type enables exactly the owners. Also add
+\[
+                  W\sum_e (2(\mathsf L F_e)_{-e}-(\mathsf L F_e)_0).
+\]
+At an owner the coefficient of \(\mathsf L F_e\) in the sum over blocks is \(+W\) if its e-neighbor is an owner and \(-W\) otherwise. It is nonnegative elsewhere. After subtracting the ideal scalar, every bad site therefore costs at least $W$, also if an owner is disabled. This is slightly more than the printer needs. Keep 100 units per bad site besides its own count. Use the printer OR price 25000. Center rows other than the number, structural and scalar rows require the center enabled.
+
+\subsubsection{Frame and transported characters}\label{rad:s192}
+
+The fixed sets on ideal types are \(A=\{z=0\}\) and \(B=\{z=M\}\cup\{x=y=0,\ 1\le z\le M\}\). At enabled sites use the lower $z$ bit for $A$. Off $A$, use the upper $z$ bit or the conjunction of the lower $x$ and lower $y$ bits for $B$. Other enabled vertices are called free. Use the real matrix group
+\[
+ D=\langle (X,I),(Z,X),(I,Z)\rangle\subset O(2)\times O(2).
+\]
+It consists of pairs \(((-1)^s X^aZ^b,(-1)^t X^bZ^c)\). Commutators of the shared generator with the two unshared generators give both independent scalar signs. Both coordinate representations are irreducible since a commuting matrix must commute with $X$ and $Z$. On two copies of the first, the lines in the tensor square are the four Bell lines. Their characters are \(1,(-1)^a,(-1)^b,(-1)^{a+b}\), by simultaneous action, and similarly on the second with $b$,$c$ for a,$b$. The \textbf{only common characters} are \(1,\eta=(-1)^b\).
+
+Put the first representation on the two front charges and the second on the rear charges, each in the first physical factor of the doubled group. The two tensor factors at a charge pair below always refer to the two sites. In the matched frame the invariant space of one marked sheet therefore has two lines, distinguished by the eigenvalue of \(Z\otimes Z\) on the front pair, with the matching eigenvalue of \(X\otimes X\) on the rear pair. In the unmatched frame there is just the positive-positive line. The matrix $Z$ on either single front charge transforms by \(\chi=(-1)^a\), which is outside the common pair. The two front lines have vectors \((|00\rangle+|11\rangle)/\sqrt2\) and \((|01\rangle+|10\rangle)/\sqrt2\). Take the rear vector on the second line to be \((|00\rangle-|11\rangle)/\sqrt2\).
+
+Store a binary link on each outgoing positive edge. At each $x$, superimpose two sheet grids on \((y,z)\). Locally number the slots 0 and 1. An upward $z$ edge joins the same slots, a forward $y$ edge joins opposite slots. Equivalently the conserved sheet name is the slot plus $y$ modulo two. This last description is for the proof only. In each sheet store a pair of $D$ elements on the positive $y$ and $z$ edges, labeled by the tail slot. Together with the common binary link the group is \((D\times D)\rtimes\mathbb Z_2\), with the left bit swapping the right pair in multiplication. The $x$ edges carry only the binary projection.
+
+Use actual enabled neighbors, pin the whole inactive outgoing variable at its enabled tail, test binary flatness on each active forward square and also full group flatness on each active forward sheet square. Flatness means identity of the ordered product, taking inverses on backward steps. Pin the binary projection to zero on each link internal to A or internal to $B$. At each vertex impose one normal group average over \(D\times D\) per slot and an additional simultaneous binary average only at free vertices. Each pin to a value projects onto the orthogonal complement of that value, using the identity element or zero unless specified. A test costs one for the complementary projection.
+
+The actions are left multiplication on outgoing links, inverse right multiplication on incoming links, with the indicated slot conventions, and the corresponding actions on local matter. The binary action is simultaneous on both sheets. One normal action does not change the other sheet's variables.
+
+Keep a single two-state charge register per site. Use a front flag on $A$ (first flag takes priority) in slot 0, or a rear flag on $B$ declaring upper $z$, first in slot 0 and last in the parity slot indicated by the printer. Use first rear before last and even before odd on malformed words. Use the first physical group factor of that slot. Otherwise pin the charge and use the trivial action. Hence on ideal data all charges of a station are in the same sheet, called even. The other sheet has none. There is one carrier qubit with unit number cost at every center irrespective of enable. Its occupied state transforms by \(\chi\) in slot 0, first physical factor, at an enabled A vertex, trivially elsewhere.
+
+At \textbf{every} center use the stride-two $y$ bond with coefficient \(-q/2\), requiring all three vertices enabled A and both binary link bits zero. Use the two first-factor link characters \(\chi\) from left slot 0 through middle slot 1 to right slot 0. Multiply by the two endpoint operators, carrier $X$ at an unmarked site, \(-\lambda Z\) on the charge at a first front mark, \(+\lambda Z\) at a second mark. At a mark the unused carrier retains its cost. Add \(\theta\) times the ascending $z$ link zero-bit projector requiring the tail enabled A declaring all three lower faces and the head enabled $B$. On ideal data it is only at the origin and measures frame equality. Finally subtract \(3W I\) once per table.
+
+All reference tests commute on the full space. In particular the two end actions on an edge commute, normal averages are invariant under binary swaps, the pins between fixed vertices see no binary action, and group changes preserve each active square. An inactive link never participates. Link decisions at disabled sites read only their enable, so whole-word pins commute as well. The price commutes with the tests and the bonds. The latter commute with every test except the relevant carrier numbers, since the two middle characters cancel and the end characters cancel the two matter transformations. The same assertions hold even with malformed declarations, including erroneously enabled collar endpoints. Only owners have number terms. No table looks outside its radius-one cube.
+
+All slots and projections in this description are finite. Use lexicographic indexing of tensor words and the displayed sign and exponent bits for $D$. A fixed ordering of the program roles and the site factors may be chosen arbitrarily, for example order of expansion with false branches before true. This specifies uniformly computable Hermitian matrices. The type and face terms on one table are between \(-15W\) and \(20W\). After the indicated shift, the other positive rows cost below 25200 altogether, by counting eight corner pins, the OR, 75, 6 and four unit masses, one number, three inactive link pins, three tangential pins, five square tests, three averages and a charge pin. The bond and price together have norm below one. Thus \(J\le452000\), including the division by $u$.
+
+\subsubsection{Bare kernel}\label{rad:s212}
+
+Remove bonds and price and subtract the ideal scalar, giving \(H_0\). By the printer comparison this is a sum of commuting local signed terms with
+\[
+ H_0\ \ge\ \sum_i Q_i,\qquad P=\prod_i(I-Q_i).
+\]
+Count one per structural error site (with the extra reserve above), one per printer OR, the ideal-relative output errors as specified, a single whole-word pin at each correctly disabled nonowner and all individual unit frame, charge and number tests. The comparison is an operator statement. For signed rows collect the type, face and mass expressions site by site, using diagonal truth patterns vanishing on the ideal data after subtracting local constants. These too may be included for commutators, without an extra debit in the comparison. A ghost pattern reads only enable or classical predicates used by those rows.
+
+The counts and the signed terms all commute. More explicitly, at owners one may count raw deviations from the ideal printed bits, one per bit except for a single projection for all refuse bits. A raw deviation not paid by an admitted error is covered by the seven-unit allowance at a bad site or failed OR. At a correct nonowner its whole-word pin suffices. The common correct space is nonempty by the printer construction and the following description. Thus the gap above $P$ is at least one.
+
+On the ordinary frame grid all binary flat words integrate along coordinate paths (adjacent step exchanges and cancellations suffice). Fix the potential to zero on $A$. It is constant \(b=0,1\) on $B$ by the tangential pins. On a sheet remove the binary potentials and integrate the normal part. Equivalently assign potentials \(p_v=(g_v^1,g_v^2;u_v)\) with the chosen frame bits and links \(p_v p_w^{-1}\). On each sheet the ambiguity is common right multiplication by a normal element.
+
+On the empty-carrier vacuum, take a tensor invariant under those common right changes in transported coordinates, apply the physical matter matrices of the potentials to it, and put the result with equal normalized amplitude at every gradient word. The choice of representative cancels by invariance. This is an isometry by unitarity on every word. Conversely the vertex invariances give these amplitudes and force precisely the stated residual invariance, by moving to and from one reference word. A group-average projection requires every group invariance, as follows by averaging squared differences.
+
+The first physical factor at a fixed vertex transports from factor \(1+u_v\) when the factors are numbered 1 and 2. In frame 1 the front and rear charges belong to separate factors, so there is just one invariant line per marked sheet. In frame 0 the common-character calculation gives two. Unmarked sheets have one vacuum line in both cases. Thus $P$ has one unmatched label and all independent choices of the signs in the matched frame, with the tensor products of the indicated Bell lines. This description verifies attainability and identifies the bare projection without any restriction of the physical Hilbert space.
+
+\subsubsection{Rectangular reduction}\label{rad:s224}
+
+For a rectangle of active points of span at most \(9n\) with \(n<M/100\) enlarge by one to a physical support rectangle $K$, then by one more to a logical vertex rectangle $P'$ clipped to owners. Use the checks centered in the active rectangle enlarged by three, clipped to all physical sites, as $U$. Write \(P_U\) for their common correct space projection, with counting checks including the pins and ORs. The same argument applies to a general rectangle with these buffers and enlarged span \(< M/10\). A small rectangle is good if $P'$ meets at most one of $A$ and $B$ and contains at most one charge of any given sheet. 
+\begin{lemma}[Local support of a rectangle]\label{lem:rad-support}
+For every operator $O$ on $K$ we have
+\begin{equation}\label{eq:rad-12}
+\begin{gathered}POP\ \text{is diagonal in the bare labels},\\
+  POP=cP\ {\rm on\ a\ good\ rectangle},\qquad
+  OP=0\ \Longrightarrow\ OP_U=0\ {\rm there}.                    \end{gathered}
+\end{equation}
+The first assertion does not require goodness. A dependence on a station label needs two of its charges in $P'$. If the corresponding front signs agree, the matched and unmatched evaluations agree whenever the rectangle misses one fixed set. All evaluations depend only on the local data described here.
+
+\end{lemma}
+\begin{proof}
+Keep the induced edges with both endpoints in $P'$, together with its matter and the fixed variables needed on $K$. Every active slot stored in $K$ is included. Slots in the disabled collar are fixed. For the exterior comparison remove those induced edges. In the frame and ordinary sheet grids all vertices with a surviving edge are in one connected component of each grid. Complete sections outside a projected interval are connected and meet complete sections in the other directions, and a surviving edge at an inside vertex reaches the outside. This uses at least two proper coordinate intervals, valid also at clipped corners.
+
+The exterior frame includes $A$ and $B$ vertices away from the projection. For a printer take the base tree $T$ with subset $S$ in the projected base rectangle and a proper copy interval $I$. Layers outside $I$ are intact. A full working-axis drain supplies a vertex outside $S$ joining these layers by its entire vertical column. Every vertex outside \(S\times I\) reaches these layers, and an inside vertex with a surviving incidence reaches outside. This is per tree, including the common refuse component whenever present.
+
+Every allowed internal flat configuration extends. On an induced forest times $I$ choose potentials per base component in one layer and propagate along the vertical links. The squares then give all horizontal links. Assign other potentials freely. In the frame integrate on the rectangle. Its intersection with A is connected when present, and its intersection with $B$ is a piece of the stalk, a rear rectangle or their connected union at the joining point. Thus fix the additive constant to fit any touched fixed set. If both occur one must respect their relative value. Extend the frame, then integrate the normal factors of each sheet and extend their potentials. The argument uses the full internal flatness checks and pins, which are enforced by $U$.
+
+For the reduced density matrix sample the ket potentials uniformly, with fixed frame convention and the signed printer phases. Each word is sampled with constant multiplicity by the constant right-change redundancies. The internal matter tensors are transformed as above. In tracing the exterior, bra and ket links agree there, so \(p_v^{-1}p'_v=p_w^{-1}p'_w\) along each surviving edge. The frame equality forces the same $b$ and zero difference on the exterior. For each printer and sheet fix the common right change to identify the potentials on all vertices with surviving incidence. This is unique by exterior connectivity.
+
+All residual bra changes are independent vertex transformations at vertices with their entire star inside, respecting the binary fixed sets. No additional factor comes from this sum. A change that fixes every edge is constant and has already been fixed on the exterior. The printer phase ratio reduces to the signs of just the changed internal vertices. Thus distant stop occupations do not occur in this calculation.
+
+The traced charge matrices cancel by unitarity. At least one complete opposite pair on each touched station is outside and forces equality of its two sign labels by orthogonality. A retained single charge has reduced matrix \(I/2\) in the transported indices. A retained front pair has its Bell projection. Empty intersections leave scalar one. The rear pair has separation $M$ and cannot fit. In a patch with at most one fixed set one may put that set at frame zero by a common change of binary convention, relabeling the transported factors simultaneously. This changes no physical link or matter argument. These formulas prove diagonality, local determination and scalar compression as stated.
+
+Finally keep all internal factors before tracing the extra buffer. Partition the allowed internal flat words into orbits of the groups at vertices whose full incident stars are internal, omitting a binary action at a fixed vertex. The actions on link words are free by the exterior fixing just proved. At a representative, arbitrary allowed matter coordinates \(\xi\) extend on the orbit by the group actions and printer signs to vectors \(V\xi\). \(V^*V\) is a positive multiple of identity. $U$ enforces these complete internal stars and all required classical, pin and empty-carrier values.
+
+Hence every patch component of a vector in \(P_U\) lies in the indicated orbit spaces. Conversely each representative on a good patch occurs with positive weight by extension. Its orbit block in the reduced vacuum density is a positive multiple of \(V R V^*\), or a positive sum of such blocks, where $R$ is the transported reduced tensor at the representative. Here $R$ refers to exactly the induced vertex rectangle $P'$. All matter farther out, including the check ring, has already been traced. On a good patch $R$ has full rank on the free matter indices, being the tensor product of the single-charge identities divided by two.
+
+Fixed matter and carrier pins select the same fixed vectors on both sides. Thus the entire indicated orbit space is supported. This proves the annihilation implication by applying it to \(O^*O\), with $O$ extended over the buffer. For a block-preserving good word subtract its scalar and apply the implication also to the adjoint. This is the two-sided local annihilation used in the linear solver.
+
+For precision in this reduction, use the two sheets after the slot relabeling. Common right normal changes are separate on each sheet, and exterior binary differences are fixed by the single exterior frame. The binary transformation at an internal free vertex acts on both sheet frames at once. The inside and surviving-edge conditions for the two normal groups coincide, while the binary condition also requires all $x$ links inside. Thus the transformations parametrizing the reduced blocks really are the complete internal vertex generators. On a printer the full working-axis column can be reversed as in the rear parity transfer.
+
+Both working intervals and the copy interval are proper at the stated sizes. At a retained single charge one traces the rest of the Bell vector even if its partner lies in the check ring. This avoids a rank claim on free charges of that larger ring. The same argument applies in an isolated calculation with one or both front declarations moved to the specified probe sites, keeping the printer unchanged, and with other entire stations suppressed in the charge declarations.
+
+\end{proof}
+
+\section{Spin rotations and local inverses}\label{sec:rad-rotation}
+\subsection{Two carrier paths per sheet}\label{rad:s246}
+
+In the analysis take all centers at \(z=0,\ 1\le y<M\) as nominal, even when the actual predicates fail. Retain those predicates. At each $x$ these operations run on two disjoint ordinary spin paths. The stride is two, with one path for each parity of the endpoints. A spin is the charge with $Z$ as flip at a declared front terminal, with zero mass, or the carrier with $X$ as flip and unit mass otherwise. The unused carrier at a terminal keeps its own cost. An isolated site needs no rotation. Use ordinary Pauli axes for carrier spins.
+
+For a terminal use cyclically permuted axes with physical $Z$ as the new $X$. A Jordan--Wigner ordering is taken separately on each such path. The masses are \(n=(1-Z)/2\) in ordinary axes, so the mass term is \(i\gamma_{2j-1}\gamma_{2j}/2\) up to a constant and a signed bond is \(i q_j\gamma_{2j}\gamma_{2j+1}/2\) in the convention below. We bound the coefficients of the rotation before lifting it to spins. The symbols $D$, $X$ and $F$ in the one-particle derivation are matrices local to it.
+
+\subsubsection{The one-particle calculation}\label{rad:s250}
+
+In Jordan-Wigner coordinates on any finite row, take Hermitian Majoranas with \(\{\gamma_i,\gamma_j\}=2\delta_{ij}\). A quadratic Hamiltonian up to its additive constant is \(\frac14\sum G_{ij}\gamma_i\gamma_j\), with \(G^\top=-G\) and $G$ purely imaginary for real parameters. Each mass is a two-mode dimer of eigenvalues \(1,-1\). A hop couples the second mode at one site to the first mode at the next, with modulus \(|z|\) times the endpoint multipliers. Thus even when the hop signs depend on classical links and flags, on each fixed word the hop matrix is itself a matching. All estimates use the maximum over those words.
+
+Use the norm of a homogeneous expansion at radius \(a\), the sum of coefficient norms times \(a^j\) at degree $j$. For an operator on a direct sum of configurations take the maximum \textbf{at each degree}, using the coefficientwise majorants below. For a variation of one edge use the trace norm on each one-particle configuration, again majorized coefficientwise. Let \(0<a\le .36\). Split heavy (ordinary) and zero (terminal) modes,
+\[
+ G=\begin{pmatrix} D&B\\ C&F\end{pmatrix},\qquad D=J+V,\quad J^2=I.
+\]
+Here \(\|V\|\le a,\ \|B\|,\|C\|\le\lambda a,\ \|F\|\le\lambda^2a\). The zero spectral graph \(\binom X I\) solves
+\[
+ X=J(-B-VX+XF+XCX).
+\]
+Taking the smaller nonnegative formal solution with linear leading term, its norm is at most any $x$ with
+\[
+       a[\lambda+(1+\lambda^2)x+\lambda x^2]\le x
+\]
+by iteration from zero. Write \(b=(1-x^2)^{-1/2}\). The orthogonal matrix
+\[
+ R=\begin{pmatrix}I&X\\-X^\top&I\end{pmatrix}
+ \operatorname{diag}((I+XX^\top)^{-1/2},(I+X^\top X)^{-1/2})
+\]
+block diagonalizes by \(R^\top G R\). Transposes are ordinary transposes. Indeed the second subspace is invariant and its complex bilinear orthogonal complement is invariant by skew symmetry. For real parameters $X$ is real since the graph iteration has this property. The transformed zero block is similar to \(F+CX\) by the normalization in the second column, with norm bounded by
+\[
+       f=b^2(\lambda^2a+\lambda a x).
+\]
+The heavy block \(D'\) is the normalization sandwich of \(D-BX^\top-XC+XFX^\top\). Thus \(\|D'-J\|\) is bounded by
+\[
+             u=a+(b^2-1)(1+a)+b^2(2\lambda a x+\lambda^2a x^2).
+\]
+
+Let \(S=\operatorname{sign}(D')\) with the two spectral groups continuing \(1,-1\). Its expansion has \(\|S-J\|\le e(u)=u+(2/3)u^2+u^3/(2(1-u))\). To prove this integrate the resolvent along the imaginary axis for the difference of the two spectral signs, or subtract the two resolvents in the right-half-plane contour for the positive projection and multiply by two. At order $n$ in \(D'-J\) the integral bound is \(\pi^{-1}\int_{\mathbb R}(1+t^2)^{-(n+1)/2}\,dt\). At 1, 2 and 3 the constants are \(1,2/\pi,1/2\) respectively, and they decrease. This also proves the variation estimate with multiplier \(e'(u)\) in trace norm by varying each factor in the products.
+
+The matrix \(O=(SJ)^{1/2}\), defined by its series at identity, is orthogonal, since both J and $S$ are skew involutions. Also \(OJO^{-1}=S\) by \(J(SJ)J=(SJ)^{-1}\). For real parameters $O$ is real. The remaining heavy matrix \(O^{-1}D'O\) commutes with J and in Fock space is number preserving up to its scalar. Put \(P=(I+S)/2,\ P_0=(I+J)/2\). The rotation on the positive column is
+\[
+                   O P_0=P P_0(P_0 P P_0)^{-1/2}
+\]
+using the inverse on that column. For example \(O+O^{-1}\) commutes with J, its square compressed to this column is \(4P_0PP_0\), and \(O(O+O^{-1})P_0=2PP_0\). In the compression of \(O^{-1}D'O-I\) the numerator is \(P_0P(D'-J)P_0\), since $P$ commutes with \(D'\). The difference \(P_0 P P_0-P_0\) has no term linear in \(D'-J\) by differentiating idempotence. Thus the one-particle number matrix differs from identity in norm by at most
+\[
+                        k=u(1+e(u)/2)/(1-(e(u)-u)/2).
+\]
+The complex second quantization of a matrix with norm $k$ has norm at most \(nk\) on $n$ occupied modes, by the sum on the exterior power. This estimate does not require any normality of the complex extension.
+
+\subsubsection{A local rotation cost}\label{rad:s292}
+
+Vary one edge multiplier on a unit segment, with the other parameters fixed. In the formulas below the derivative bounds are divided by \(2a\), the maximal trace norm of the derivative matching matrix. Use the same multiplier for each block with factors \(1,\lambda,\lambda,\lambda^2\) for \(V,B,C,F\). Then
+\[
+\begin{aligned}
+ x'&=\frac{\lambda+(1+\lambda^2)x+\lambda x^2}
+ {1-a(1+\lambda^2+2\lambda x)},\quad b'=x b^3 x',\\
+ m&=1+a+2\lambda ax+\lambda^2a x^2,\\
+ u'&=b^2(1+2\lambda x+2\lambda a x'+\lambda^2x^2+2\lambda^2 a x x')+2bb'm.
+\end{aligned}
+\]
+The primes on the bounds refer to majorants of the matrix variations. The first results from the graph equation and the others by the product rule on the normalization sandwich. In \(R^{-1}\dot R\), the two off-diagonal copies of \(\dot X\) cost \(2x'\), and the two normalization variations cost at most \(2b'\). A sufficient bound for the trace norm of the logarithmic derivative of \(U=R\,\operatorname{diag}(O,I)\), divided by \(2a\), is
+\[
+ D(a)=
+ (1-e(u))^{-1}[(1+x)b]\,[2b x'+2(1+x)b']
+        +\frac{e'(u)u'}{2(1-e(u))}.
+\]
+Here both \(O^{-1}\) and $O$ have norm bounded by \((1-e(u))^{-1/2}\), using the absolute binomial series. The derivative of the square root costs at most \(1/(2\sqrt{1-e(u)})\) times the derivative of its argument. The bound uses \(e(u)<1\).
+
+The orthogonal change has a lift to spin space by integrating its logarithmic derivative. For a real skew matrix L the spin generator \(\tfrac14\sum L_{ij}\gamma_i\gamma_j\) has norm at most \(\|L\|_1/4\) by real two-plane normal form, and its action on Majoranas is the infinitesimal orthogonal action by the Clifford relations. Apply this to each real Taylor coefficient at zero. All formal bounds extend to the complex disk by absolute convergence. To control the action on a single general letter, first delete all nominal bonds meeting the letter, then restore them along straight segments.
+
+In the deleted system the lift commutes with the letter, because all nonconstant spin monomials are products of the retained bond and number operators. This last assertion follows coefficientwise by expansion in the graph equation, projections and square roots. Each one-particle walk is a product of the path edge and dimer entries. In the Clifford algebra the intermediate Majoranas cancel in the same product, leaving the two endpoints, with scalar identity steps from the type projections. An equivalent verification uses the one-particle formula on each connected component after deletion, with identity transformation on isolated modes.
+
+Dependence on a terminal choice always requires an incident edge. For the deleted transformation take the lift continuously from the identity at zero, which fixes its sign. When varying the restored edges use the right logarithmic derivative, so the conjugation starts with the unchanged letter. The two commutator terms and the spin-generator norm give the factor
+\[
+                   \exp(N a D(a))
+\]
+on the original norm if at most $N$ nominal edges meet it. Here \(N\le15\) for a radius-one box since at most three $x$ columns and five $y$ midpoints are involved. This norm estimate for a general off-diagonal letter uses the rotation as an operator on \textbf{all} link and control configurations. The relative lift is block diagonal with the stated uniform generator bound before commutation with the general matrix.
+
+The same walk expansion ensures that the transformation preserves the gauge and printer checks. Physical bonds are covariant and mass operators preserve these checks, and every product retains its own link signs. In the zero block only the unpaired modes between two adjacent terminals can couple, since the zero mass at each terminal separates the Majorana path. Their bilinear includes the intervening carrier parities. Its coefficient begins at the number of bonds between the terminals by the walk property.
+
+\subsubsection{Probe phases and spin locality}\label{rad:s319}
+
+In the full-box bounds all nominal and special coefficients are real up to one common complex degree variable. In the isolated region the possible special at $y$ zero uses only the odd path, disjoint from both probes. Up to two prescribed probe edges may in addition have independent complex multipliers of modulus at most one. The one-particle estimates, including $k$ and $f$, already allow this since the underlying matching bounds are unchanged. For the spin action on a general letter first perform the ordinary rotation with both probes deleted, then vary just those probe bonds.
+
+Use the previous relative-rotation proof for the first step. For the second, replace the real skew bound by \(\|L\|_1/2\) for the lift of a complex skew matrix. Indeed a Majorana combination with unit complex coefficient vector has norm at most \(\sqrt2\) by the anticommutation relation with its adjoint. Apply a singular value decomposition of L and use the two such factors and the coefficient \(1/4\). The same logarithmic derivative majorant works, with the following reductions. A prescribed probe spin is always a terminal in the Gaussian. In the derivative matching blocks, the heavy-heavy variation is zero.
+
+Consequently in the formulas for \(x'\) and \(u'\) omit respectively the term $x$ in the numerator (retain \(\lambda^2 x\)) and the initial one in the parenthesis. Denote the resulting bound by \(D_p\). The series in the common nominal degree $h$ for a rotated general letter, on the whole complex probe polydisk, thus has sum of norms majorized by
+\[
+           \|V_g\|\exp\{15aD(a)+4aD_p(a)\}.
+\]
+This estimate is uniform in the phases. More precisely each $h$ coefficient has a bound independent of the phases from expanding the positive majorant series, since every norm estimate before summing uses just the matching bounds on the individual Taylor coefficients. One can evaluate the smaller-root majorants after summing. A letter not within transverse distance one of a row is unchanged. These bounds do not require estimating each separate monomial in the independent probe phases. The common degree can be varied while holding those phases fixed, and separate Cauchy estimates for probe derivatives are taken only on the final analytic energies.
+
+\paragraph{Locality of the spin lift}\label{rad:s327}
+
+We record more detail because the action on an arbitrary table can change the very flags on which the rotation is conditioned. Work in a fixed computational word of structural bits, occupations used as controls, and links. Here the term occupations in the controls means printer outputs only. Carrier occupations are spin degrees of freedom. Set the rotation to the identity on isolated spins. For every nominal site use its carrier for the ordinary Majoranas or the charge with permuted axes for a terminal. Unused factors have the identity action. With \(L^\top=-L\), let \(\widehat L=\frac14\sum L_{ij}\gamma_i\gamma_j\). Directly
+\([\,\widehat L,\gamma_k\,]=\sum_i L_{ik}\gamma_i\). This gives the Lie algebra representation and the lift with \(W^{-1}\gamma W=U\gamma\) on a column of Majoranas. For example use \(W=\exp(\widehat{\log U})\) near zero. Its logarithmic derivative \(W^{-1}\dot W\) is the lift of \(U^{-1}\dot U\), by the commutator formula or differentiation of the exponential series. Radial integration gives the continuation throughout the indicated disk. In each finite box this integration is convergent since the one-particle matrices and derivatives are analytic there and have finite trace norms. The identities hold first near zero and then by analytic continuation. In particular varying bonds for the estimates gives the lift with the same choice of sign. The conjugation of the original quadratic form uses \(U^\top G U\).
+
+For locality one can use the Taylor series for the logarithm near zero. In any entry of a product in the graph, spectral projection and rotation formulas, intermediate mode indices match. Bare resolvents of J are linear combinations of $I$ and J, so nontrivial steps are hops or mass dimers. The transpose and zero-space formulas use the same steps in either direction. Trivial steps may test the spin type, but a term with no incident hop at a site acts as identity there in $U$ since isolated spins have identity rotation. A chain from mode $i$ to mode $j$ gives, up to scalar, \(\gamma_i\gamma_j\) by multiplying the bilinears of its steps in order and canceling each internal Majorana twice.
+
+Each step then uses a physical mass (up to its constant), or a physical hop with its own guards, sign and link character. The scalar control predicates used to select spin types are diagonal and commute with all non-number checks. This proves the packet membership and covariance of every coefficient even across the direct sum of classical words. Products of disjoint chains may occur in the exponential $W$, but an iterated commutator acting on a general letter can keep only a chain meeting the union so far. Each hop in such an extension consumes one $h$ power. For a special bond use the same reasoning with its own counted power.
+
+In the transformed quadratic Hamiltonian itself the single matrix product for each entry is a connected walk, and taking the spin bilinear uses the same walk. This proves the exact connected-interval restriction property used in the estimates. It also shows why changing spin types by a general insertion causes no new nonlocal string in that insertion. The deleted transformation commutes with it as an operator on the full tensor product, and only the relative rotation is estimated.
+
+For clarity on the heavy vacuum, compression onto the positive eigenspace of J is the number matrix convention in which one bare dimer gives \(n-1/2\). In a basis of dimer creation and annihilation modes a skew quadratic commuting with J has the positive block H and the negative transpose on the opposite column. Substitution in the Clifford formula gives \(\sum H_{ij}c_i^*c_j-\operatorname{tr}(H)/2\), after choosing the creation-column order (a transpose convention has identical trace and norm). This gives the exterior-power and scalar formulas, including in a complex continuation. The zero-block bilinear between adjacent terminals is the product of the two flip axes and the intervening number parities, with the transported sign, by the same telescoping. It preserves total carrier number.
+
+\subsubsection{Uniform estimates on the other sectors}\label{rad:s336}
+
+Use the common strong comparison disk \(a=.36\). To avoid confusion, a polydisk for probe phases means separate multipliers of modulus at most one before the homogeneous dilation. The actual fields, price and off-front bonds will also use independent parameters. In all quantities in the one-particle majorants take the smaller positive solution for $x$. The bounds used below are
+\[
+             k<.483,\quad f<.0023,\quad D(.36)<2.53 .
+\]
+The norm of the difference between the continuing positive heavy projection and the original one is at most
+\[
+          ((1+x)b)^2 e(u)/2+((1+x)b+1)[xb+b-1]<.40 .
+\]
+This follows by undoing $R$ on the sign projection, adding and subtracting the bare projection. The vacuum scalar is minus half the trace of $G$ times that projection, relative to its bare value. In a variation the derivative of the projection has zero diagonal blocks by idempotence, hence zero trace against $G$. The bare projection pairs to zero with every hop. Integrating one edge from zero therefore costs at most \(.40a\) times its endpoint multipliers. The scalar is independent of all link signs, by removing signs on paths.
+
+To change an endpoint type delete the affected bonds and reinsert, costing at most \(.40a(1+\lambda)\) per bond that changes a terminal to ordinary or conversely. At an isolated spin the change of type has zero vacuum correction. A loss of an edge costs at most \(.40a\). A wrong front declaration affects two incident bonds. A failed tangential edge pin affects at most two bonds on the \textbf{two paths together}. A structural error affects at most three bonds and has a separate reserve. A changed terminal sign alone costs nothing in this comparison.
+
+Each new terminal accounts for at most two new adjacent-terminal zero bilinears of cost \(f/2\) each. Charge these to occupation or structural errors. No row initially has more than one old pair. A surviving pair of $K$ bonds costs at most
+\[
+                   \frac12\lambda^2 a^K/(1-a)^{K-1}.
+\]
+The alternating Majorana path has \(2K-2\) continuing heavy eigenvalues with modulus at least \(1-a\) by the bare resolvent Neumann bound and separation at \(a<1/2\). Its absolute determinant is the squared modulus of the product of edge weights by the unique perfect matching. This gives the bound for the two remaining modes, also when an edge is absent by continuity. There are at most \(2(2^{\lfloor K/3\rfloor}+1)\) pairs at length $K$. The total is less than \(10^{-6}\) since \(2^{1/3}a/(1-a)<.72\) and \(K\ge2^{512}\). In a single isolated problem with probes there is just one possible old pair of any length, costing at most .00115.
+
+There declare replaced real endpoints unmarked and probe endpoints marked independently of the printer, still requiring $A$. A retained adjacent real endpoint has its usual controlled role. Other station charges may be suppressed in entire pairs on both faces with printer bits untouched.
+
+The number-preserving heavy change costs at most .483 relative to total occupation. All other nominal changes just charged to errors together cost below .4 per affected counting check other than the structural checks. For example \(2\cdot.40\cdot.36(1+\lambda)+.0023<.4\) handles a changed front flag. One can first delete lost edges, then switch types on common edges and then insert new edges, so an edge charged to a type switch never needs restoration at a different flag value on the same step. A terminal at a new site splits at most one old interval, and a zero-block coupling not between the two old sites has at least one new end. These are form bounds for complex coefficients, $i$.e. absolute pairings bounded by the geometric mean of the respective cost forms. The ordinary old-pair allowance is on the full space. In particular the zero block is not dropped.
+
+At \(z=0,\ y=0,M\) the two special bonds require an enabled nonowner endpoint. Their rotation restores at most one incident nominal bond, at cost \(\exp(aD(a))\), and their initial norm is at most \(a/2\). They still require the bad ghost type. Each such endpoint owns just one possible special. At \(z>0\) a bond requires an incorrect midpoint type or face. It commutes with the rotation, and costs at most .18 there per bad site. The price charges its own tail on every erroneous activation, except the origin term of norm at most \(2^{-12}\). Keep
+\[
+ H_c=H_0+\text{off-front bonds}+\text{price},\qquad
+ D_T=\text{rotated nominal change plus rotated specials}.
+\]
+Subtract the ideal heavy vacuum shift in estimates. Both parts preserve $P$. For the nominal part this follows from check covariance and number conservation after rotation. The other bonds vanish on both sides on $P$. Off-front and special bounds, including derivative estimates at zero, use the hundred reserved units per structural error. All statements apply to arbitrary deletions of bond occurrences, recomputing the rotation, and any deletion of price occurrences.
+
+Thus relative to \(H_0\) on the high space the combined change has form cost .483 plus an ordinary bound .002 on the entire space. In particular the sum of the two multiplier bounds for the inverse below is at most .487, or at most .827 with a .34 allowance. For \(H_c\) alone that sum is below .0042. For the first derivative of \(D_T\) in the common nominal and special amplitude at zero it is at most 1.04. Indeed first order is the number-preserving compression on heavy modes, norm at most one per occupied carrier, the adjacent zero couplings between actual neighboring terminals, and bare specials of norm at most \(1/2\) each. New terminal errors, specials and numbers have separate counts. An original one-bond pair can add \(\lambda^2/2\) in ordinary norm. This proves the asserted derivative bound also on a probe interval.
+
+One further bound will be useful. On a segment using $N$ spins, the homogeneous degree costs of the rotated nominal change before the ideal scalar subtraction have the positive series majorant
+\[
+                  N T(a),\qquad T(a)=k(a)+f(a)-a/2 .
+\]
+Indeed for degree at least two use the complex spin lift on the heavy block and its negative transpose (trace norm bounded by twice the number of spins times the number matrix norm), and likewise on the zero block. There is no extra scalar when the unrotated and rotated spin expressions are subtracted since the bare spin constants agree. For the linear term take the projection of each bare bond to total-number conserving operators by averaging its number rotations. This retains exactly the number-conserving and terminal-terminal terms and costs at most \(1/2\) per bond. This justifies the subtraction in $T$.
+
+Per special use the positive series \(g(a)=a\exp(aD(a))/2\). All the series here have nonnegative coefficients after majorization. The derivative majorants used to define $D$ involve the same formal positive products as the underlying equations. All are uniform in the choices of allowed phases.
+
+\subsection{Linear solver estimates}\label{rad:s371}
+
+We now remove matrix elements between the bare kernel and its complement. Short words with no access to a pair or the frame junction will contribute only common scalars on the kernel. Other words have to be estimated in total norm. Here a word means an operator summand with its input occurrences and geometric support retained as part of its description. Use commuting checks, \(H_0\ge g\sum Q\), kernel \(P\). For a connected collection of elementary operators let \({\cal A}\) be the star algebra they generate together with all the checks they do not commute with. It is invariant under \([H_0,\cdot]\). Other checks commute with everything in the algebra. Here include the commuting local summands of the signed bare reference among the checks for forming the algebra, keeping the comparison projections for the form inequality.
+
+\textbf{Local lifting.} On \({\cal M}={\cal A}P{\cal H}\) all other checks vanish. The space reduces the algebra. Any operator in the restricted algebra lifts to the original algebra with exactly the same norm, preserving products and adjoints. Indeed the kernel of restriction is an ideal, and its Hilbert-Schmidt orthogonal complement in the algebra is also an ideal by cyclicity of trace. These two ideals multiply to zero. Restriction on the latter is a bijective star homomorphism onto the image. It preserves the operator norm by applying the spectral theorem to \(A^*A\), with nonzero spectral projections given by polynomials without constant term.
+
+This lift is determined by the local reduced support of \(P\). An operator restricts to zero precisely when its products with all algebra elements annihilate \(P\), tested against that support. On this space \(H_0\) is just its touched part, and \(P\) is the kernel projection of the latter. Accordingly \(P\) also belongs to the image algebra.
+
+Let \(D_i\) be low-block preserving, and let \(V\) be a new word. Solve
+\[
+           {\rm off}_P(V+[H_0+\sum z_iD_i,S])=0
+\]
+with only the two off-diagonal blocks of $S$. In a coefficient of \(z^\alpha\) one need only use the algebra of \(V\) and the indicated \(D_i\)'s, including their adjoints and the checks of their elementary factors. The two blocks have formal recursions by the inverse of \(H_0\) on the complement. Their restrictions and lifts therefore give exactly the global off-diagonal blocks. In computing later coefficients the diagonal blocks of earlier lifts have no effect, since \(D_i\) preserve both spaces. A coefficient with disconnected union vanishes in these off-diagonal blocks. In the recursion use the lift for each subcoefficient. Starting at \(V\), the next commutator has to hit its active support. Thus we can discard disconnected coefficients.
+
+For good words subtract their common scalar for estimates only. Suppose the resulting words vanish on both sides on the local vacuum of \(U_i\). For exceptional words charge total norm instead. On \(P^\perp\), the good-word sum satisfies
+\[
+ \|H_0^{-1/2}\sum z_i(D_i-c_i)H_0^{-1/2}\|
+ \le 2 g^{-1}\max_j\sum_{i: j\in U_i}|z_i|\,\|D_i\|.
+\]
+Use the local-excitation projections on both sides, Cauchy-Schwarz and the reference inequality. The exceptional left and right multipliers in the Sylvester equation cost at most \(2g^{-1}\sum |z_i|\|D_i\|\). The same bound works for creation or annihilation by using the energy weight on the excited side only. At total contraction \(\beta<1\), the ordinary off-diagonal operator norm of the solution, and thus also of each coefficient after lifting and applying Cauchy, costs \(\|V\|/[g(1-\beta)]\) times the inverse polyradii.
+
+\textbf{Cell estimate.} Partition the good terms in classes $c$ (e.g. degree and anchor cell). Choose class budgets \(p_c\) such that the sum of budgets covering a check is at most 1, including a separate class for all exceptional terms as global. For a given finite multiset of terms, of multiplicities \(\alpha_i\), let \(n_c=\sum_{i\in c}\alpha_i\). Use radii \(z_i^{\rm max}=\beta g p_c\alpha_i/(2n_c\|D_i\|)\). Then the inverse radii product is at most
+\[
+  \prod_c \frac{n_c!}{\prod_{i\in c}\alpha_i!}
+     \prod_{i\in c}\left(\frac{2e\|D_i\|}{\beta g p_c}\right)^{\alpha_i}.
+\]
+Here \(n_c^{n_c}\le e^{n_c}n_c!\) and \(\alpha_i!\le\alpha_i^{\alpha_i}\). Thus the charge is a sum over ordered lists in each occupied cell. Attach each cell via a single active intersection along a spanning tree rooted at \(V\), marking one member of its list as the contacting term. Its other members can be anywhere in the cell. It is the size of the active union that counts possible children. A list of length \(l\) costs the geometric-series coefficient \(l x_c^{l-1}\) after paying for the marked term, with \(x_c\) the sum of allowed term weights in that cell.
+
+\subsubsection{Late solves without repeated cell penalties}\label{rad:s397}
+
+For compact active supports use continuous sup distance. For \(l>0\), \(M_l(K)=|K+[-l,l]^d|/(2l)^d\). When two sets intersect, the union's \(M_l-1\) is at most the sum of those quantities because the common enlargement covers at least one translate of the \(l\)-cube. Also \(M_{l+b}(K)\le M_l(K)\) follows by enlarging one coordinate interval at a time, using the fact that the union of equal intervals grows by a factor at most the ratio of lengths, then use Fubini. These inequalities apply to the finite unions of rectangles needed here.
+
+At solve \(j\) use grid cells of width \(b_j\), and mark the cells of \emph{all} input supports in a homogeneous coefficient of the linear solve. For a finite cell set, restrict the forcing word and all block words to those whose supports are contained in it, then use Boolean inclusion-exclusion on subsets. Since a retained coefficient requires a connected union, its exact cell set has a connected witness with that union, and the grouped support is contained in the witness enlarged by \(b_j\). On a restricted set use the same inverse estimate for the entire previous block sum, with no polynomial or combinatorial charge per $D$ letter.
+
+The inclusion-exclusion costs at most \(2^N\) for \(N\) cells. The lift can be taken in the common algebra of the retained cells, as the off-diagonal answer is linear and vanishing of disconnected coefficients is tested before the lift. With a fixed root cell, the number of connected sets of \(N\) cells is at most \((4\cdot3^d)^{N-1}\) by rooted plane trees with neighbor directions. Also \(N\le2^d M_{b_j}(K)\) for a witness $K$.
+
+For a history of grade $n$ initially built by intersecting elementary components with \(M_l-1\le C n/l\) for \(l\ge1\), an additional enlargement by \(b_i\) at a step of minimum grade \(2^i\) has cost
+\[
+ M_l(\text{out})-1\ \le\ (1+b_i/l)^d(M_l(K)-1)+[(1+b_i/l)^d-1].
+\]
+At fixed \(l\ge b_j\), multiply these factors across earlier scales and charge the additive term at most \(n/2^i\) times. For \(b_i\) growing geometrically with ratio strictly between 1 and 2, \(\prod_{i<j}(1+b_i/l)^d\) and \(\sum_i b_i/2^i\) are bounded. Thus one still has \(M_l-1\le C' n/l\) for \(l\ge b_j\). The logarithm of the grouping cost per grade is summable in $j$ (a constant per history and \(O(n/b_j)\) per grade-n history). An active volume of order \(b_j^{d-1} n+b_j^d\) is sufficient for subsequent bracket bounds. This is a late-step argument. Direct use from $j$=0 would be very expensive.
+
+\paragraph{Details on norms and restriction of the inverse}\label{rad:s409}
+
+Here is the precise inverse estimate used with the extra block-preserving background. Let \(Q=I-P\) just in this paragraph, \(H=Q H_0 Q\) on the complement and $A$ the entire block-preserving change with arbitrary scalar removed. For \(X=QSP\) the equation on \(Y=H^{1/2}X\) becomes
+\[
+        Y + (H^{-1/2}QAQ H^{-1/2})Y
+             - H^{-1}Y(PAP) = - H^{-1/2}QVP .
+\]
+The sum of the two multiplier bounds is the contraction used here. For \(PSQ\) use the transposed order with the energy weight on the right. The norm of a block-off-diagonal operator is the maximum of the two block norms. This proves the stated cost, including the cases of complex, nonnormal blocks. To see the good-sum bound directly, insert \(I-P_{U_i}\) on both sides of each scalar-subtracted word. Apply Cauchy--Schwarz to the two resulting lists of vector norms with weights \(2|z_i|\|D_i\|\). Then \(I-P_{U_i}\le\sum_{j\in U_i}Q_j\) and the bare inequality give the result. Good subtractions contribute no low multiplier.
+
+More explicitly, in a local coefficient solve, the inverse on the restricted cyclic space exists in the restricted algebra. Multiplication by the low and high projections belongs to it. The Sylvester map with retained local background takes its off-diagonal part to itself, and is injective there by the preceding inverse estimate. In finite dimension it is surjective on that part as well. Lifting the answer need not give an operator with only off-diagonal blocks outside the cyclic space. It gives the prescribed \textbf{two global blocks}, since $P$ is entirely inside the cyclic space and the latter reduces the algebra.
+
+To see that they solve the full equation, the omitted \(H_c\) terms in the packet argument below either commute with the lift or have zero products with it. All retained terms reduce the cyclic space. The source and the retained products take the bare kernel into this space, also for their adjoints. Equality of both off-diagonal blocks there therefore suffices globally.
+
+A lift made for a smaller set of packets is an element of the algebra for any larger set containing it. Its off-diagonal blocks on the global $P$ have not changed. The lift of the same answer made directly in the larger set might be different on the complement. In the coefficient recursion any such change has zero off-diagonal commutator with every block-preserving insert. In the \textbf{whole-space} evaluation of $W$ one keeps the already chosen smaller lifts, with all their diagonal parts. When $W$ lies in that algebra we can pinch the new increment there. Otherwise we use the factor two proved below.
+
+There is no assumption that lifting commutes with passage to a larger algebra. These observations also justify grouping the off-diagonal answers by a set before lifting by a fixed linear map. The lifting ideal can be computed from the null space of \(A\mapsto (ABP)_{B\in\mathcal B}\) for any basis \(\mathcal B\) of the local algebra, since the range of all \(BP\) spans the cyclic space. A basis on the local tensor factors and the local reduced support determine this null space. This makes the stated locality independent of dimensions of distant tensor factors.
+
+We use a saving on each nonempty ordered list. For \(k\ge1\), \(k^k/k!\le e^{k-1}\) by integrating \(\log x\) from 1 to $k$. Thus the marked member of the list may be charged \(2/(\beta g p_c)\) in place of \(2e/(\beta g p_c)\). The other entries still use the original list cost. Here \(g=1\) in the solver throughout.
+
+\section{The expansion from single bonds to large regions}\label{sec:rad-expansion}
+\subsection{Local generators and their supports}\label{rad:s424}
+
+Use the general grade $m$ for field occurrences and $h$ for nominal and special powers, with \(n=m+h\). The price and off-front amplitudes are independent parameters, held fixed in \(H_c\). The strong bounds use general profiles of norm at most \(\varepsilon\) per center and nominal and special amplitudes at most $Q$. One common dilation, or separate dilations for the two grades, can be used for homogeneous coefficients after fixing all profiles. In a single region up to two forced bonds have independent complex multipliers as above.
+
+Choose the following packets.
+
+\begin{itemize}
+\item A general center $G$ has active cube of radius two. Use all operators on its radius-one physical box, checks meeting that box, all off-front operations centered in the physical box with their endpoint numbers, and all prices meeting it. Include the diagonal correct-midpoint projectors (not enabled A) for exterior off-front bonds meeting this box or sharing an endpoint with an included off-front bond, and any touched checks. These extra projectors reach at most three longitudinally and one transversely. Only include actual operations for the calculation in question.
+\item A row packet has its length-two segment active. It contains the actual controlled bond, its endpoint numbers where present, and the diagonal enabled, terminal, role and frame predicates used by that bond. In particular it needs no unguarded link character or charge action. Majorana telescoping above shows that every coefficient uses these algebras, including the vacuum terms. The non-number predicates commute with the checks.
+\end{itemize}
+
+A packet algebra is the unital star algebra, including the indicated checks. Disjoint active sets give commuting algebras. General centers farther than four apart cannot touch a common check, and the extra exterior conditions and number contacts are covered at that distance. A row can have actual contact with a $G$ only within one in $x$ and $z$ and at most two in $y$ between centers. A $G$ may include commuting checks further away, but a row commutes with them except for numbers meeting the physical box. Here a nominal or special row at $z$ zero never intersects an off-front spin.
+
+Only numbers in the physical box can give the indicated number contacts. Different $x$ rows commute. On each $x$ we can use the more generous possible contact at $y$ distance two between row centers, even allowing the two paths to contact. In particular a row can first be reached only from a near $G$ (third coordinate 0 or 1). Keep the indicated narrow contact test for small coefficients.
+
+On a union of packets the \(H_c\) commutator is represented by touched checks, price terms meeting original boxes and off-front bonds centered in the boxes. An omitted off-front bond which might cause a contact has its correct-midpoint projector in the algebra, central and equal to one on the cyclic space, since that center is outside all physical boxes. Both products of the bond with the lifting ideal vanish on the entire space. Other omitted terms commute with the algebra. This works also for attempted collar operations. For a missed contact through an endpoint number at the original physical box the same exterior projector is included.
+
+On the cyclic space $P$ is the kernel of the touched part of \(H_0\). Thus one may solve with the retained background and lift as above, using the inverse bound for deletions. The off-diagonal equation then holds globally. The lifted commutator with the full \(H_c\) is the represented one on the lifting ideal and zero on its complementary ideal. In particular \textbf{its norm equals the norm of its global off-diagonal part} when the restricted $S$ is off-diagonal. Indeed it is purely off-diagonal on the reducing cyclic space containing $P$.
+
+\subsubsection{One iteration}\label{rad:s437}
+
+Use \(D\) for the accumulated small block-preserving words, V for the current forcing. Initially \(D=0\) and V is the sum of all rotated general letters. Use \(K=H_c+D_T+D\). Solve on the two off-diagonal blocks
+\[
+             {\rm off}_P(V+[K,S])=0.
+\]
+Lift the coefficients as described below, leaving the global off-diagonal solution unchanged. For real input use anti-Hermitian $S$. Form \(B=V+[K,S]\), add $B$ to $D$ and replace the forcing by
+\[
+            \sum_{r\ge1}\frac{{\cal C}_S^r(r V+B)}{(r+1)!},
+              \qquad {\cal C}_S(Y)=[Y,S].
+\]
+The formula is the expansion of \(e^{-S}(K+V)e^S\). All splittings can be made symmetrically for adjoints with the formal variables real and then extended analytically without conjugating a parameter. The minimum $m$ of V at step $j$ starting with zero is \(2^j\). At every finite truncation all these procedures use only finitely many choices. In particular \(PBP=PVP\) for the total increment even though its whole-space norm need not be bounded by that of V.
+
+Here and below \(PBP=PVP\) refers to a full increment at fixed homogeneous grades, before any further estimates by the triangle inequality. Let $W$ be the forcing plus the last commutators with \(D_T,D\) in this equation, omitting \([H_c,S]\). A single homogeneous lift for the coefficient or a group of monomials gives
+\[
+                 \|B\|\le 2\|W\|.
+\]
+In fact the preceding commutator observation bounds \([H_c,S]\) by the norm of the off-diagonal part of $W$. If $W$ belongs to the chosen algebra, pinching on the lifting ideal and keeping $W$ on the complementary ideal gives the stronger \(\|B\|\le\|W\|\). No compatibility of the lifts in different algebras is assumed.
+
+For each forcing input, multiset of $D$ terms, and $t$ additional nominal and special powers in the solve, the off-diagonal answer is a sum over connected histories. To verify this, introduce independent formal variables on the bonds and $D$ terms. Expand about the \(H_c\) solve. One additional commutator must hit the preceding algebra. Use the lift for the preceding monomial in taking it since any diagonal parts make zero off-diagonal contribution. Each degree-$d$ pure transport term is on a connected walk of at most $d$ bonds. This gives a connected witness and membership in the algebra of exactly the inputs and used packets, by induction. Compute the estimates by Cauchy in a common fresh transport variable up to .36 and the $D$ variables of the cell estimate, holding the input coefficients fixed. At actual weighted transport radius \(bQ\) this costs
+\begin{equation}\label{eq:rad-1}
+C\|V\|\,\mathcal P_{\rm cell}\, x^t,\qquad x=bQ/.36,\quad C=6,
+\end{equation}
+where $\mathcal P_{\rm cell}$ is the product of the inverse cell radii bounded by the ordered lists. Use \(\beta=.34\) and the .487 background bound. This also holds for arbitrary deletions of extra bonds. At the first solve without $D$ use 2. Indeed \(1/(1-.487)<2\). For \(t=0,1\) there use instead \(1.01,1.15 bQ\), by the \(H_c\) inverse and one application of the first derivative bound, with \(1.04(1.01)^2<1.15\). All $S$ choices commute with adjoints in the sense of the anti-Hermitian real solution, by taking homogeneous coefficients for real variables then complexifying.
+
+\subsubsection{Dense row support for \(n<N_*\)}\label{rad:s462}
+
+In the initial rotation at $h$, and first solve at total bond degree $h$, use all available row centers at $x$ within one of the single near $G$ and within \(2h\) longitudinally, omitting row packets at $h=0$. Include the original $G$ and the row segments. At a fixed $G$ and total $h$, use this one common algebra, also when summing over the degree split between the incoming rotated field and additional powers. This contains earlier sublifts and all last commutators, so pinching applies. Equivalently one can keep the degree split separate and lift on the same algebra for each split. The $y$ span is at most \(4n\). The first Lie operations just take unions.
+
+For subsequent solves the following bookkeeping is useful. At each $x$ keep a set of $y$ coordinates, called seeds in this paragraph only. Each near $G$ supplies its own $y$ at all $x$ within one, and an included row supplies its bond center. These coordinates may include geometric fillers, with only actual packet generators used. Two inputs can touch at general centers within four, or on a common $x$ through seeds within two. Group $y$ coordinates into fixed cells of \textbf{30 consecutive integers}. A cell is near the inputs at its $x$ if occupied by a seed or immediately adjacent to an occupied cell.
+
+For $t$ extra powers, group the formal answer by the set $Z$ of \emph{other} cells visited by those extra powers. Use the entire near set and the subsets of $Z$, then take a Boolean difference. This is a difference on the new powers only, leaving the inputs fixed. A set of $k$ other cells costs at most \(2^k\) in \eqref{eq:rad-1}.
+
+Lift $S$ on the union of all connected realizations for these inputs, $t$ and $Z$. A realization uses at most $t$ new centers, including occurrences with multiplicity, with their actual sets of visited exterior cells. Connectivity may use the generous center tests above. Include the input algebras and each row packet occurring in at least one such realization. This gives the right two global blocks by linearity and the smaller-algebra recursion. In particular \textbf{each} possible contact with a new row packet of this lift has a witness that reaches that packet. The rotation of a single field as well as a grouped lower-order word is one input in this statement.
+
+Group $W$ by the same $Z$. For a last $D$ contact, drop the cells of the preceding $S$ which become near on adding that $D$ input. This means to erase those cells from the exterior index, retaining their operators and supports. This is the right grouping because the near rule is monotone in inputs. For a last pure row term of degree $d$, the prior $S$ has exterior set \(Z'\subset Z\) and the new row must complete the union. Use Boolean differences on \(Z\setminus Z'\) with \(Z'\) freely allowed. This gives the exact off-diagonal $W$ for the chosen group even though whole-space sublifts can differ from one large lift. A surviving commutator uses an actual contact.
+
+Select the preceding realization witnessing that contact and adjoin the new input or connected row term. Thus $W$ too has a connected realization for its group. For its \textbf{support} and that of $B$ we retain the union of the algebras actually used, including the entire preceding sublifts. All new centers are within \(2t\) in $y$ of an input seed on that $x$, and in near cells or $Z$. These facts hold on adding the last term since it costs $d$ further powers or adds an input. They do not require a single realization containing the entire lift. The bound \(2\|W\|\) applies separately per group.
+
+To see the bookkeeping at the operator level, make $W$ using the actual previously lifted $S$ groups, before any norm estimates. Its off-diagonal part is prescribed because the last inputs preserve both blocks. For a fixed group its negative is the off-diagonal commutator with \(H_c\) of the new $S$ lift. This proves block preservation of each $B$, including the case of a zero off-diagonal answer and a nonzero $W$. In later solves keep the whole support just assigned to $B$ as an input.
+
+An interval component of newly reached centers on a given $x$ touches an input seed, with steps at most two. Cover the new centers by runs from seeds. More explicitly, order the used centers on a line, join consecutive ones within distance two and adjoin the contacting seeds. Between adjacent seeds divide the reached subintervals into a left prefix and a right suffix, using any split when they meet. Each side that visits $k'$ exterior cells spends at least \(30k'\) in geometric length before the last such cell, because the first adjacent cell is free. With several seed intervals one may charge each exterior cell once to the side reaching it. Hence
+\begin{equation}\label{eq:rad-2}
+30 k\le 2t,\qquad
+       \#\{Z: |Z|=k\}\le \binom{6m+k-1}{k}.
+\end{equation}
+Indeed there are at most \(3m\) seed intervals. One may and will fill gaps \emph{within} each visited arm by the integer interval leading back to the input (on adding geometrical coordinates use a shortest such arm). Equivalently take all points reachable from seeds by steps of size at most two within the allowed cells and within the step budget. Each component still contains an input seed. For $W$ include the preceding support and the final contacting arm. No filler supplies new operators. For clarity if a cell is reached on both sides of a gap, its full exterior set is a union of prefixes and suffixes even if it has been counted just once. A jump of two cannot skip a cell of width 30. These arguments apply inductively including $t=0$. In counting near regions at a given $x$ one may start from the merged intervals of old seeds. At a bracket use unions throughout.
+
+The new input connections have a spanning tree with distance sum at most $t$, where direct $G$ contacts cost zero, and pairs of seeds at a common $x$ and distance $r$ cost \(\max(0,\lceil r/2\rceil-1)\), minimized over alternatives. Indeed on each line traverse ordered runs with the contacting seeds, taking consecutive seed gaps only once. A gap crossed via $d$ new centers costs at most $d$. Together with direct contacts this connects the inputs, so delete cycles. The argument uses the realization, including the selected witness of a last contact.
+
+In particular the sum of $y$ spans increases by at most \(2t\) in connecting input active rectangles and \(4t\) more in the outward extensions (including the packet radii, already present at each seed). Transverse spans are subadditive. A convenient bound is transverse span \(4m\) and longitudinal span \(4m+8h\). Geometric fillers can be restricted to the same extents.
+
+We record more detailed size bounds. At the start of solve \(j\ge1\) every history has first-step seed intervals of radius at most twice its individual first bond degree, on at most three $x$ values per defining $G$. Extensions by near cells grow the hull on each side by at most one cell per solve after initially completing the original cells. The exterior cells add length at most \(2t\) in total by \eqref{eq:rad-2}. For a support before solve $j$ this gives at most
+\[
+             (15+180j)m+12h
+\]
+seed sites summed over $x$ (omit \(180j\) for \(j=1\)). For a new solve one can instead add \(12tm\) to the input size since the total number of seed intervals is at most \(3m\) and the extensions from them are within \(2t\). Mergers of old intervals do not increase these bounds. To make the hull estimate precise, begin with the first-step intervals rounded out to whole cells. In every subsequent solve dilate each inherited cell interval by one cell each way, then append the exterior cells. Merge any touching intervals, assigning appended lengths to the merged interval. The same bound holds after any bracket. A run joining several original seeds never needs an isolated extra interval.
+
+For a fixed input A at the start of solve $j$ the number bound for contacts with $B$ is
+\begin{equation}\label{eq:rad-3}
+[ (950+600(j+1)+72d+288 n_B)m_A+72h_A]\,\mu_B ,
+\end{equation}
+where $d$ allows tree distance at most $d$ and \(\mu_B\) is the supremum over a general center of the norm sum containing that center at fixed bidegree. The bound applies also after solve $j$ in brackets. Count \(729m_A\) direct centers. For a seed contact choose one defining near $G$ of $B$ on that $x$, with at most three $x$ choices and two $z$ choices and $y$ within \(8n_B+2d+2\) of $A$'s seed set. The latter set has at most \(3m_A\) intervals. In counting their unexpanded lengths use the common first-step interval for the up to three copies in $x$ of each near $G$ of $A$, and the simultaneous dilations by \(j+1\) cells.
+
+This costs at most ten transverse positions per defining $G$ (five $x$ choices, two $z$ choices). Any extra length appended by exterior cells can be charged at six per unit separately on each $x$. Formally, the union after dilation is covered by these original dilated intervals and extra portions of total length at most the appended lengths. Dilation of intervals with appended portions connected to their bases cannot increase that excess, since expanding the bases first covers the same boundary growth. This remains true through mergers.
+
+Thus the undilated length count with transverse multiplicity is at most \(10[(5+60(j+1))m_A+4h_A]+12 h_A\), allowing even the first and later powers to be counted twice. The further endpoint charge is at most \(18m_A(16n_B+4d+4)\). These bounds imply \eqref{eq:rad-3}. This counts contacts using the roots of $B$, so $B$ need not have its entire $x$ extent close to A. In brackets both orders count whichever input contains the specified root. Summation by parts with distance weight \(.9^d\) replaces $d$ in \eqref{eq:rad-3} by 9.
+
+\subsection{The first 35 steps}\label{rad:s493}
+
+Work modulo grades \(n\ge 2^{35}\). All active sets in this section are small, with $M$ sufficiently large, say \(M>10^6 N_*\). In the full cube all exceptional words of these sizes have their test box covering the origin. Indeed two charges on a sheet cannot fit, and meeting $A$ and the $B$ stalk forces the origin into the rectangle. In a single isolated region with at most the one modified front pair and with all other charge pairs and the junction beyond a \(100N_*\) buffer, every such exception covers a fixed one of the two charges. This is the only common-point property used.
+
+Use \(Y=\sum_{m,h}a^m b^h\mu_{m,h}\), \(\mu\) the general-center norm supremum of \eqref{eq:rad-3}, with the \(\varepsilon,Q\) already included. Take suprema at fixed bidegree before summing. We prove bounds at \(a=1.073,\ b=1.08\). In the rotation functions write \(u=bQ\) locally, unrelated to the input scale. In this section \(\dot f=u\,df/du\).
+
+\subsubsection{One general occurrence}\label{rad:s499}
+
+A positive majorant for the graded rotation of a single field is $F$. At the first step the generator and increment have the respective majorants $S$ and $B$ below (the same letters here denote series).
+\[
+\begin{aligned}
+ F &= a\varepsilon \exp(u(15D(u)+4D_p(u))),\\
+ S &= (1.01+1.15u+2(u/.36)^2/(1-u/.36))F,\\
+ B &= F+6[(5T+g)S+4(\dot S T+S\dot T)] .
+\end{aligned}
+\]
+For $B$ use $W$ and pinching. A last degree-$d$ pure commutator on a preceding bond degree $h$ sees at most \(4(h+d)+5\) spin positions in each of three $x$ columns, counting both parities together. Only the walks meeting the preceding algebra are needed, so restrict to that segment. At most one special per column is in reach. The commutator costs two. This proves the formula including the change of spin types. In particular it sums the coefficient bounds $T$ and g at the actual weighted argument. The first-order costs for both $S$ and $T$ matter here.
+
+At \(a=2.30,b=1.22\) the bounds on $F$, $S$, \(\dot S\), $B$, \(B+\dot B\) are respectively
+\[
+ 6.3\,10^{-10},\quad 9.4\,10^{-10},\quad 2.9\,10^{-9},\quad
+ 9.7\,10^{-9},\quad 5.8\,10^{-8}.
+\]
+Put \(W_0=F+B,\ r=a\varepsilon\). For the term with one bracket in the next forcing use
+\[
+         424 S W_0+80(S\dot W_0+\dot S W_0)+729r(1.01 W_0+2S)
+                   <1.2\,10^{-14}.
+\]
+In either rooting the $G$--$G$ count for a near child is \(9\cdot9\cdot2=162\). Row contacts use at most ten transverse positions with at most \(4(h_1+h_2)\) further $y$ positions outside direct contact. Use 212 in place of 162. A far child costs at most 729 positions and has only $h=0$. The commutator factor cancels the factorial two. In higher brackets use that all words are unions of these single-center atoms. One such union calling another has direct incidence at most 729 per parent occurrence. To count extending row contacts one can mark an atom in each union, but take the center supremum for the child.
+
+If the child has several atoms the $y$ extent to the contacting \emph{atom's own} $G$ may depend on its degree. In the repeated bracket one input is always a single atom. With the union as parent this costs \(729m_A+40(h_A+m_A h_S)\) using $S$ for that atom. With $S$ as parent and the union as child use a touching child atom's $G$ within the $y$ range enlarged by the \textbf{total} child $h$, costing \(729+40(h_S+h_A)\). To avoid an extra factor per child degree, in the first count use the largest $y$ extension of the single atom on each of the \(m_A\) intervals. Thus a safe combined bracket bound including two products is
+\[
+           1600(m+.1h)(1+.1h_S)
+\]
+at output $m$,$h$. This follows by expansion with \(m=m_A+1,\ h=h_A+h_S\). With a loss .02 in log a and .002 in log $b$ from \(2.35,1.24\) respectively, the $r$-fold contribution for \(r\ge2\) is bounded in sum by
+\[
+            (F+B)\,Z^2/(1-Z),\qquad Z=1600(S+.1\dot S)/.02 .
+\]
+All quantities here are at the larger weights. Indeed every intermediate grade costs at most the final grade in that factor, and \(s^r e^{-s}\le r!\). The Lie coefficients are bounded by \(1/r!\) on the sum of the two input norms. This remainder is below \(10^{-15}\). In particular at the first later start \(2.30,1.22\) we can take \(U_1=1.65\,10^{-14}\) for the forcing.
+
+\subsubsection{Small cell budgets}\label{rad:s526}
+
+For each good term use as $U$ in \eqref{eq:rad-12} the test centers inside the active rectangle enlarged by three. Classes below use the midpoint of that test box before clipping, rounded down. A grid width in a coordinate is at least the number of possible centers across that box, so at most two cells can cover a fixed test in that coordinate. For near words use just $x$ and $y$ and one common class across $z$ in each grid cell. Here near means that some general occurrence has third coordinate 0 or 1. Every row operation can only come from such a word. For far words use three axes. Use a single global exceptional cell across all bins, assigned before the other rules.
+
+The table gives \textbf{total} fractions, to be divided by four for near cells and eight for far cells, except the global exceptional fraction. In dyadic bins take the first containing bin.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\RaggedRight\arraybackslash}p{.37\linewidth}ll@{}}\toprule
+Terms & Upper ends or rule & Widths & Fraction\\
+\midrule
+exceptional & all & global & .14\\\addlinespace[2pt]
+near \(m=1\) & \(n\le72\) & 11, 295 & .55\\\addlinespace[2pt]
+near \(m=1\) & \(N=72\cdot2^i,\ i\ge1\) & 11, \(4N+7\) & \(.01\,2^{-i}\)\\\addlinespace[2pt]
+far \(m=1\) & all & 11 each & .06\\\addlinespace[2pt]
+near \(m\ge2\) & \(M'=24\cdot2^i,\ N=76\cdot2^i,\ i\ge0,\ m\le M',\ n\le N\) & \(4M'+7,8N+7\) & .09 at zero, \(.11\,2^{-i}\) later\\\addlinespace[2pt]
+far \(m\ge2\) & \(M'=20\cdot2^i,\ i\ge0,\ m\le M'\) & \(4M'+7\) each & \(.04\,2^{-i-1}\)\\
+\bottomrule\end{tabular}\caption{Cell budgets for the first 35 steps.}\label{tab:rad-532}\end{table}
+
+They sum to one. Put \(\alpha_c=2e/(.34p_c)\), with \(p_c\) the individual cell fraction. Use \(X\le.05\) for the sum of \(\alpha_c\)-weighted old $D$ masses in any one cell. Use $R$ and $R'$ for marked-member bounds in the general-center norm at the current weights, including factors \(\alpha_c/e\) and \(\alpha_c n/e\) respectively. The common upper bounds used at each step are
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}\toprule
+\(j\) & \(R\) & \(R'\)\\
+\midrule
+1 & \(6.8\,10^{-7}\) & \(4.5\,10^{-6}\)\\\addlinespace[2pt]
+2 & \(5.5\,10^{-7}\) & \(6\,10^{-6}\)\\\addlinespace[2pt]
+3 through 34 & \(4.1\,10^{-7}\) & \(6\,10^{-6}\)\\
+\bottomrule\end{tabular}\caption{Bounds for the two marked sums.}\label{tab:rad-543}\end{table}
+
+All three assertions are inductive. The numerical verification below uses only contributions already made, even when a larger positive sum is used as bound.
+
+\subsubsection{Tree estimate}\label{rad:s551}
+
+In solve $j$ set
+\[
+ K_j=1700+600(j+1),\qquad L_j=2500+1200(j+1),\quad
+ C_1=1400,\quad C_j=1400+3100j\ (j\ge2).
+\]
+Use the following choices. The four entries \(d,f,l,v\) are log-weight losses on $m$,$h$ for taking moments, then on $m$,$h$ for Lie summation. They follow an initial loss below. Set \(r=(2/j)^2\) for \(j\ge2\).
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllllll@{}}\toprule
+\(j\) & \(\Lambda\) & \(\delta\) & \(d\) & \(f\) & \(l\) & \(v\)\\
+\midrule
+1 & \(2.5\,10^{-6}\) & .012 & .065 & .02 & .10 & .026\\\addlinespace[2pt]
+later & \(1.35\,10^{-6}r^2\) & $.007r$ & $.03r$ & $.009r$ & $.036r$ & $.009r$\\
+\bottomrule\end{tabular}\caption{Parameters in the distance-tree estimate.}\label{tab:rad-560}\end{table}
+
+First pay
+\begin{equation}\label{eq:rad-4}
+\begin{aligned}
+ c_m&=(K_j R+288R')/.95^2+\Lambda(K_j+288/(2.71\delta))+\delta+.0016,\\
+ c_h&=72(R/.95^2+\Lambda)+\delta .
+\end{aligned}
+\end{equation}
+
+Here is the summation proof. Assign temporary multiplier \(\Lambda/U_j\) to the forcing and count one occurrence. The distance tree supplies \(.9^{\sum d_e}\) out of \(.9^t\). For the remaining $t$ weights use \(y=.122/(.36\cdot .9)\). Sum at fixed number $k$ of exterior cells. Boolean differences cost at most \(4^k\), including $W$ as detailed shortly. For \(i=0,1,2\),
+\[
+ \sum_{t\ge15 k}t^i y^t\le A_i(.525)^{15k},\qquad
+            (A_0,A_1,A_2)=(1.75,1.3,3).
+\]
+Use geometric moments at \(k=0,1\), then the ratio after shifting by 15 is at most \(4(y/.525)^{15}\) after division by the right power. Thus \eqref{eq:rad-2} sums these costs with factor \((1-4(.525)^{15})^{-6m}\le e^{.0016m}\). This is the last part of the loss on $m$. The same summation without a cell difference applies to last $D$ contacts by counting the preceding $S$ groups directly.
+
+Expand the cell majorant as one ordered list per occupied $D$ cell, with one singleton for the forcing. Collapse the input tree onto these vertices, deleting loops and cycles. Mark the contacting term at each end of each edge. Root at a list containing the specified general center, marking one member, or at the forcing itself. Children of a member are unordered, distinguished by their cell or by the unique forcing. Summing ordered children with a factorial denominator covers all possibilities. Dropping the distinctness restrictions after that division gives an upper bound. Repeated terms inside one list have their positions. One can first choose a single witness for each configuration of ordered lists, so no lower bound on the number of different witnesses is needed.
+
+Use induction from bounded tree depth. Pay the first two terms of \(c_m\) and the first term of \(c_h\) times the corresponding grades of each member for its children. After this charge the child $D$ masses are no larger than at the current start. A marked list position costs at most \(1/(1-X)^2\) times the contacting marked mass after summing all other positions. By \eqref{eq:rad-3} and summation by parts the single-child $D$ total is at most
+\[
+           ((K_jR+288R')m+72Rh)/.95^2 .
+\]
+The forcing child sum is at most \(\Lambda[(K_j+288/(2.71\delta))m+72h]\), using its remaining \(\delta\) for the $n$ moment. Exponentiate to cover all children. This proves the induction and then the unrestricted sum by monotonicity. At the root the sum before restoring the one forcing is at most \(\Lambda+R/.95^2\). Thus use
+\[
+                         P_j=1+R/(.95^2\Lambda)
+\]
+times \(U_j\). All operations are on positive majorants at fixed bidegrees before summing. This respects the use of the supremum at those bidegrees. For unmarked positions take a common coefficientwise majorant once the marked member's bidegree and near or far status are given. They determine its regular bin. Add to that bin's vector, uniform over the location of the cell, the vector for the exceptional cell, since the marked member might instead be exceptional. The sum still fits $X$ as checked below. For the marked member itself the regular price always bounds the exceptional price.
+
+In $R$ and $R'$ sum separate bounds for near and far, each allowing its own exceptional members. Thus no maximizing center needs to work simultaneously at different bidegrees. More formally one can majorize tree sums by positive series, splitting the marked grade and status first, charging independent unmarked positions by the indicated common series, and bounding a subtree at each grade uniformly in its parent by \eqref{eq:rad-3}. Each product is then a convolution of majorants before evaluation at the stated weights.
+
+\paragraph{Support in the last commutator.}\label{rad:contact} The final commutator in $W$ requires a distinction between a contact and the support of the increment. For each contact choose a realization reaching that particular generator. Different contacts may use different realizations, as in the sketch on page~\pageref{rad:contact-sketch}. The support is the union of the algebras used in the lifts. If adjoining the last $D$ makes an exterior cell near, erase it only from the exterior index. Keep the entire preceding lift, including the operators in that cell. With a final $D$ commutator use the original Cauchy radii for the preceding $S$ estimate. Restoring a deleted inverse radius costs \(2\|D_i\|\) times that radius.
+
+Summing over distinct choices costs at most .34 per occupied cell, hence at most \(.34m\). For that last term the same distance tree argument applies to the full input set and the preceding $S$ cell bound is no larger than the one for $m$. With a last row of degree $d'$ use the preceding \(S_{t-d'}\) on \(Z'\subset Z\). The transport term can be restricted to centers within \(2d'\) of the preceding seed intervals and within the current allowed cells. Indeed all other connected walks miss the commutator. Use \(2^{|Z'|}\) for that $S$ and \(2^{k-|Z'|}\) for the required inclusion of the missing cells. The sum is \(4^k\). The spin count at the last step is at most
+\[
+                   (21+180j)m+12h_{\rm in}+12tm .
+\]
+Here \(h_{\rm in}\) is the sum on input words. Omit \(180j\) for $j=1$. There are at most \(3m\) intervals, adding two endpoint positions each, and at most \(6m\) special bonds. Cauchy at .36 costs at most .5 per spin and .5 per special by $T$ before the linear improvement and by g. The commutator costs two, and there are $t$ choices of last degree. Including the factor two for $B$ and the 6 in \eqref{eq:rad-1}, the costs are bounded by
+\[
+  1 +12[.34m A_0+((36+180j)m+12h_{\rm in})A_1+12m A_2]
+                       \le C_j m+200 h_{\rm in},
+\]
+again omitting \(180j\) at the first later solve. The 1 covers the original forcing, for which pinching applies. For completely far inputs with $h=0$ use just \(1+12(.34)m\le5m\). The $S$ multiplier is \(6A_0<11\).
+
+Consequently after \eqref{eq:rad-4} the $S$ norm is at most \(H=11P_j U_j\), and for $B$ use \(P_j U_j\) times the indicated linear polynomial on output grades. In particular at the next start each $B$ contributes a positive majorant of total mass at most \(P_j U_j\) \textbf{before} the multipliers
+\begin{equation}\label{eq:rad-5}
+(C_jm+200h)\exp(-(d+l)m-(f+v)h) .
+\end{equation}
+For completely far terms use \(5m\) in place of the linear expression. This is a moment statement, also usable for the supremum of weighted incidence counts times these multipliers.
+
+\subsubsection{Lie summation and margins}\label{rad:s609}
+
+For \(M_j=2^j\) put
+\[
+ T_j(p,q')=e^{-dM_j}\big[pM_j+\max(p/d,q'/f)/2.71\big].
+\]
+It bounds the supremum of \((pm+q'h)e^{-dm-fh}\) for \(m\ge M_j\). At the first further loss $d$,$f$ let \(B'=P_j U_j T_j(C_j,200)\). For a bracket of any inner term with $S$, root in either input and use \eqref{eq:rad-3} at distance zero. With \(m,h\) the output and \(m_S,h_S\) the $S$ grades the factor including both products is bounded by
+\[
+     2(L_j+400)(m+400h/L_j)(m_S+400h_S/L_j).
+\]
+Indeed before doubling the mixed terms are at most \(288(n_S m_{\rm in}+n_{\rm in} m_S)\), and the linear terms are at most \((950+600(j+1))m+72h\). Expand the displayed product using \(m_S\ge1\). With the Lie losses $l$,$v$ the same factorial bound as before gives
+\[
+ \zeta=\frac{2(L_j+400)H T_j(1,400/L_j)}{\min(l,v L_j/400)},
+ \qquad U_{j+1}\ \text{may be taken at}\ (U_j+B')\zeta/(1-\zeta)
+\]
+or any larger bound. This uses the $S$ moment only once per bracket. There is no factorial loss from an entire rectangular volume. The new weights are the old ones multiplied by \(e^{-c_m-d-l},e^{-c_h-f-v}\).
+
+For $1\le j\le6$ the following bounds work in order.
+\[
+  1.65\,10^{-14},\ 3.5\,10^{-17},\ 2\,10^{-20},\
+  4\,10^{-25},\ 2\,10^{-32},\ 10^{-43}.
+\]
+After six reduce by ten orders per step. All \(\zeta<10^{-5}\). The first two pairs of output weights are below \((1.862,1.152),(1.68,1.123)\). At the end the weights still exceed \(1.073,1.08\). For \(j=1,\ldots,4\) use \(P_j\le1.31,1.5,2.8,6.5\). Summed over \(1\le j\le34\), \(Y(S_j)<2.5\,10^{-13}\) and \(Y(V_j)<1.66\,10^{-14}\). These use the indicated positive bounds, not precision lost by subtracting nearly equal matrices.
+
+\subsubsection{Checking the cell induction}\label{rad:s633}
+
+For transparency these are the actual majorants in the certificates. For a near cell with maximum \(M',N\) count at most
+\[
+             2(4M'+14+4m)(8N+14+4m+8h)
+\]
+possible near $G$ centers at bidegree $m$,$h$, by the distances to the box midpoint in $x$ and $y$ and the two choices of $z$. At $m=1$ replace the $y$ width term by \(4N+7+4n+7\). For a far cell count \((8M'+14)^3\). In an exceptional class use the same counts at the common point. They cover rounding of the midpoint by using integer intervals of the given widths. One can use the untrimmed rectangle on the infinite grid.
+
+At $m=1$ the marked factors for the first near bin and far case are at most 43 and 785 respectively, with full factors at most 117 and 2140. For the high bins use \(6500\cdot2^i\) even for full factors. The mass at \(b=1.70,\ a=2.30\) is less than \(8.2\,10^{-8}\) by the same $B$ formula. Thus the $n$ tail above 72 uses at most that times \((1.22/1.70)^{72}\) before factors. Use the first-bin factor 13000 and the subsequent doublings directly. Even with the first moment or center count the maximum is in the first high bin. The high-bin contributions to $R$ and $R'$ are below \(10^{-11},10^{-10}\).
+
+For instance the high-bin center count uses \(44\cdot1180\) at \(i=1\), with a doubling per further bin. Thus its full mass is below \(10^{-6}\). For the first near bin the full cell mass is at most \(2\cdot22\cdot590\cdot117\cdot9.7\,10^{-9}<.031\). The far mass is below .003. For the later starts reevaluate the $m=1$ formula at the first two upper weight pairs above and use monotonicity thereafter.
+
+For \(m\ge2\) let \(D=d+l,\ F'=f+v,\ z=Dm+F'h\) in \eqref{eq:rad-5}, using the weights of the step producing the term. In a near bin, lower-bound $z$ by \(z_0=DM_j\), raised for \(i>0\) to at least
+\[
+        \min(D(M'/2+1), DM_j+F'(N/2+1-M_j)).
+\]
+In a far bin use \(D\max(M_j,M'/2+1)\) for \(i>0\). Use
+\[
+             p_k(s)=\max(s,k)^k e^{-\max(s,k)} .
+\]
+In a near bin put \(A=4M'+14,\ B=8N+14,\ a'=4/D,\ b'=8/F'\). With \(\alpha=64\) divided by the bin fraction (since \(2e/.34<16\)), use \(w=\alpha P_j U_j\max(C_j/D,200/F')\). Then $X$ costs at most
+\[
+    2w[ABp_1+(Ab'+Ba')p_2+a'b'p_3](z_0).
+\]
+$R$ and $R'$ cost at most \(wp_1(z_0)/2.71,\ wp_2(z_0)/(2.71 F')\). For far use \(\alpha=128\) divided by the fraction, \(w=5\alpha P_jU_j/D\). Use \((8M'+14)^3wp_1(z_0)\) for $X$ and the same two marked bounds with $D$ in place of \(F'\). Sum for \(j\le4,\ i\le10\). For each such $j$ the lower limits at $i=10$ exceed 100 and grow at least by a factor 1.9 in each following bin. The factors outside the exponential grow by at most \(2^7\) per bin, so twice the last bin bounds it and the remaining tail. In the interval calculation we therefore include bin 10 twice in each sum through the bins.
+
+For \(j\ge5\) we have \(n\ge32\), so the full factors are bounded by \(60n,640n\), the center counts by \(2(40n)^2,(40n)^3\). Indeed the preceding bin fails in at least one coordinate unless at the initial bin, and in the far case \(n=m\). Bound the resulting powers by \((k/(2.71 F'))^k\) for degree $k$, replacing \(F'\) by $D$ for far terms. These higher contributions to $X$ total below .0001.
+
+The resulting \(m\ge2\) contributions are below \(3\,10^{-8},2\,10^{-6}\) for $R$ and $R'$. The largest regular near and far cell bounds here are below .041 and .045. For the exceptional cell all terms must cover one point. At \(m=1\) its full mass using 115 is at most
+\[
+ 115[2\cdot11(4\cdot5.8\,10^{-8}+7\cdot9.7\,10^{-9})+11^3\cdot1.15\,10^{-10}]<.0008
+\]
+using the first moment for the \(4n+7\) $y$ positions. At \(m\ge2\) first sum the per-bin bounds for \(j\le4\) with 115 instead, obtaining less than .007. This can be divided by four since at the common point the near count is \(2(4m+7)(4m+8h+7)\) and the far count \((4m+7)^3\), at most one quarter of the bin counts. Add .0001 for the higher $j$. Hence the exceptional vector has mass less than .003. Even adding it to any regular bin leaves \(X\le.05\). This proves the required $X$ and marked $R$ and $R'$ bounds in the induction. At start one there is only the $m=1$ part. At later starts use \eqref{eq:rad-5} only from preceding steps, bounded by the positive sums just given. Thus there is no assumption about terms not yet constructed.
+
+The early block increments with scalar good parts subtracted have relative plus exceptional multiplier cost at most \(2\cdot.05\cdot.34/(2e)<.007\), by the cell budget and local form inequality. In particular the ordinary norm of the exceptions is at most \(.05\cdot.14\cdot.34/(2e)\). All sublists satisfy these bounds. After 35 iterations the remaining minimum general degree is \(2^{35}\), so no forcing remains in the quotient.
+
+\subsection{The tail on the full Hilbert space}\label{rad:s665}
+
+Here all active sets use the lattice points of the packets. A union includes all points of its recorded intervals and cubes. Use continuous boxes with the same integer endpoints for the volume estimate in the linear solver. An active point need not be in the physical cube. Outside points are only for counting and never supply generators. The strong norm at $s$ is
+\[
+       [A]_s=\sum_{n\ge1} e^{sn}\sup_v
+       \sum_{\text{words of grade n active at }v}\|\text{word}\|.
+\]
+In this norm use the general radius \(\varepsilon\) and the nominal and special radius \(.10\) as before. For clarity, one can take fixed complex phases and amplitude ratios in those disks, dilate the two groups by a common variable, and use its homogeneous coefficients. The off-front and price part of the reference is held fixed. All inequalities are uniform and any needed supremum over the underlying parameters can be taken on each majorant. For real inputs the grouping and lifts commute with taking adjoints. They use fixed algebras, independent of the dilation and of the analytic parameters.
+
+\subsubsection{Reconstituting the exact force}\label{rad:s674}
+
+In the first 35 steps use the generators $S$ obtained below \(N_*\) only. Conjugate the \textbf{whole} rotated Hamiltonian by their actual exponentials in the prescribed order. Through grade \(N_*-1\) the quotient computation is exact. Keep \(H_c+D_T\) in full, including the whole clean energy, and all the early $B$ terms of grade \(<N_*\). The remaining force is therefore the grade \(\ge N_*\) part of the exact conjugate \textbf{less the same tail of \(D_T\)}. In the following bounds this means to omit the uncommuted \(D_T\). No re-expansion of \(H_c\) is made.
+
+A small word uses at most \(6500n\) lattice points. Count 125 per $G$ cube and the preceding seed bound with up to 35 cells on each side and two endpoint positions per component. The initial rotated letters even beyond the cutoff satisfy the same bound. At a prescribed active point, use at most \(155+96 n\) candidate general centers per bidegree. This counts the 125 direct choices and a $G$ on the row's $x$ within one, at either front depth, and within the $y$ span on one side or the other. For the first $S$ alone use \(155+24h\). Thus, since \(\log(1.073)>.070\),
+\[
+ \sum_{j<35}[S_j]_{.050}
+ \le 155(9.4\,10^{-10})+24(2.9\,10^{-9})
+        +(155+96/(.020\cdot2.71))\,2.5\,10^{-13}<2.5\,10^{-7}.
+\]
+Any pure degree-$d$ \(D_T\) coefficient uses connected walks, hence can be listed by intervals of at most $d$ bonds on the relevant path. Difference in the inclusion of the two extreme bonds (just once for length one). The spin and special bounds at .36 give at most \(8(2d+3)(.10/.36)^d\) per interval ignoring irrelevant scalar shifts. At most \((2d+3)^2\) intervals reach a point, counting both paths by the physical midpoint positions. Thus \([D_T]_{.050}<10^6\) by summing the geometric polynomial at ratio .3.
+
+Also \([V_0]_{.050}<1\) by the rotation bound at \(b=1.22\). A first commutator with \(H_c\) on a generator uses no extra active points by the packet argument and costs at most \(10^{14}n\) times its norm. For this count use the actual grouped Hamiltonian rows, prior to decomposing any diagonal row into patterns. Even \(10^6\) per site within distance four suffices since \(2\cdot9^3\cdot6500\cdot10^6<10^{14}\).
+
+Each bracket of positive grades costs at most \(13000n\) in the norm convolution, by either rooting and counting contacts in the first support. For $r$ brackets over all early exponentials the factorials sum by the multinomial theorem, giving the $r$-th power of the sum of generator norms divided by \(r!\) before bracket factors. Reducing $s$ by .008 gives ratio \(13000(2.5\,10^{-7})/.008<.41\). With the one possible first \(H_c\) commutator charged instead at \(10^{14}n\), the new force is below \(10^{14}\) at .042 and its tail at .036 is below \(\exp(-.002 N_*)\). The uncommuted \(D_T\) is excluded. All these words have connected witnesses and span at most \(8n\). Here a pure interval of $d$ bonds itself has span at most \(2d\) and costs at most \(d/\ell\) in the excess volume below.
+
+Here are geometric details for the change of scale. For \(\ell\ge4\cdot2^{31}\) every early word or reconstituted tail word satisfies
+\[
+                              M_\ell-1\le 16n/\ell .
+\]
+A $G$ cube costs at most \(7/\ell\). The first row extensions are at most \(4h\) in length on each of three lines, attached to the $G$ cube, costing at most \(6h/\ell\). In a further solve with $t$ new powers an inherited set can be enlarged in the near cells by radius \(w=\min(2t,61)\). For volume control of actual connected supports one may use the intervals of active segments, including their endpoints. The portion beyond that radius is in the exterior cells, covered by at most $k$ attached intervals of length 32, using one such interval per exterior cell.
+
+To see the attachment, restrict to arms from old seeds along the reached row. A portion in an exterior cell is charged with that entire cell and its two endpoints. If the degree reach cuts off before that cell there is no such portion. Each chain starts in the near enlargement. These are upper covers, so they can meet before the actual supports do. All inputs of a connected witness are joined. Use the enlargement inequality for \(M_\ell\) after connecting the inherited sets. The multiplicative factors on the excess on a branch are at most \(\exp(3\cdot34\cdot61/\ell)\).
+
+First adjoin a single connected witness using at most $t$ row segments (total added length at most \(2t\)), then dilate this connected union just once. The cost for the witness is at most \(t/\ell\), by addition at intersections. The dilation now adds at most \((1+w/\ell)^3-1\le 6.1t/\ell\). The exterior intervals cost at most \(16k/\ell\le(16/15)t/\ell\). Use 9 per new power in units of \(1/\ell\), even if the same segment was covered twice. The $G$ and first row costs above use disjoint grades $m$ and $h$. Multiplication by the branch factor still gives the stated 16. Unions at Lie brackets cost no extra factor.
+
+\subsubsection{Strong and total norms}\label{rad:s694}
+
+Index subsequent steps by \(j=0,1,\ldots\) afresh. Minimum forcing grade is now \(n_j=2^{35+j}\). Use
+\[
+        b_j=2^{31+\lfloor j/2\rfloor},\qquad
+        l_j=.003\cdot2^{-\lfloor j/2\rfloor}.
+\]
+Here $b$ denotes a spatial width unrelated to the preceding weights. Start at \(s_0=.036\), reduce by \(l_j\) twice in each step. Thus \(s_\infty>.010\). In the full problem use a second norm, the \textbf{total} sum over the box and all terms with weight \(\exp(sn)3^{-n}\). In a single region use the total norm with \(\exp(sn)\) alone. For full physical parameters the weaker scale suffices. The nominal and special amplitudes are \(.028\) and the general amplitude on the whole scale disk will be at most \(\varepsilon/4\). The analytic estimate for one region uses the larger scale.
+
+Maintain two lists of forces and of generators, the first measured in strong norm and the second in total norm. Initially the second force list is empty. Use all early block words in the first list, including early exceptions. In the late iterations keep only good new block words in the first list and put the rest, and all already second-list increments, into the second block list. In the solve use the first-list answer computed with just the first-list forcing and first-list blocks. Use as second-list answer the difference between the full answer and that first answer, at the same formal coefficients.
+
+This difference always has a second-list input. This convention avoids paying the number of stations repeatedly on the same iteration history. It does not change the homological equation. For a single region use only actual packet generators in the region for lifting, including all their required checks. The geometric cells can extend outside. One may suppress all other matter pairs by fixed declarations, keeping their printer outputs and prices. The reference comparison and potential formulas are unchanged on the used region. Thus for counting exceptional rectangles in a single region there is just the frame junction and one front pair.
+
+Use \(s=s_j\) and write \(u_j\) for the sum of the two force norms there. We prove \(u_j\le\exp(-.001 n_j)\). For the estimates within a solve we maintain the following loose bounds for \textbf{all} previously added late block terms. In the strong list the relative form cost of the scalar-subtracted sum of good late terms is below .001. The total norm of the second list is below .001. In fact both will be bounded by a rapidly summable series at their indicated weights. Use all these bounds for arbitrary sublists.
+
+With the early .007 and the reference estimates, the Sylvester bound 5 in ordinary off-diagonal norm holds on both scales, including the energy-weighted inverse on the excited side used in the linear solver. All these assertions apply also to the restriction of the calculation to a set of cells. The uniform bound on \(D_T\) there means the rotation computed just with retained edges.
+
+\subsubsection{Cell grouping and its geometry}\label{rad:s707}
+
+Partition the lattice into disjoint width-\(b_j\) cells by integer part. For each forcing and previous block word retain it in a cell set $X$ if all its active points lie in $X$. For \(D_T\) retain exactly the nominal and special edges with their whole segments in $X$ and compute the rotated expression on them. This is just restriction by edge sets in its formal connected expansion. Ignore scalar subtractions in commutators. For each subset solve the exact off-diagonal equation before lifting. For each grade use Boolean inclusion-exclusion on the subsets of $X$. The union counted by this difference is exactly $X$.
+
+Lift the result into the algebra of all allowed packets contained in $X$, including every input algebra there, with all the required local checks and the \(H_c\) conventions. For the second list use the same linear lift on the difference. The off-diagonal result on the global kernel is unchanged. Algebra membership and existence of a connected witness follow by the formal expansion at degree $n$, as in the packet construction. Before grouping use the algebra for the actual monomial, omitting disconnected products. This gives the desired off-diagonal answer, so it can be lifted in the larger common algebra. When restricting to $X$ any exterior midpoint guards of $G$ packets are included by definition of the packet even if their physical slots are just outside $X$. Only active points are used for this test.
+
+For the increment $B$ form $W$ before the \(H_c\) commutator by using the forcing and all last commutators with \(D_T,D\), including \textbf{whole-space} sublifts, grouped by union of cell sets. Equivalently sum the sublifts for cell sets contained in each restriction $Y$, form the commutators with the terms restricted to $Y$, and use the same Boolean difference. Pinching as in the packet construction bounds the $B$ norm by the $W$ norm for each exact set. This works for the difference too by linearity of the pinching. A nonzero $W$ has a connected witness using either an original forcing word or an already thickened current $S$ set and a last term meeting that set. A nonzero $S$ alone needs no last enlargement before its own.
+
+Record the union of the full cells as the new active support. A bracket outside this cell procedure uses just the union of the two active supports, and a surviving bracket requires an intersection. Cells in a set are connected by nearest or diagonal neighbors. For continuous volume counting use the closed hull of the lattice points in each cell. Connectedness of a union of whole cells here means lattice adjacency, sufficient for the cell count. Every enlargement of a witness lies within its sup enlargement by \(b_j\), also for these continuous hulls.
+Evaluate the volume measure for stage $j$ at \(\ell=4b_j\). One cell enlargement per stage per branch is sufficient. In particular when $W$ ends in a contact of a current $S$ set and another input, keep the $S$ cells unchanged and enlarge only the new input to its cells. These two sets already meet. An $S$ solve itself takes a connected witness and enlarges its union once. Across a history each enlargement at stage $i$ applies to a group of at least \(n_i\) grades for $S$, but the last $W$ term joined to $S$ can have \textbf{smaller} grade. Count at most two enlargements per $W$ node, charging the second to this same $S$ solve.
+
+On any one branch there is still at most one. An original forcing term in $B$ uses just one. Thus there are at most \(2n/n_i\) enlargements at stage $i$. Use \((1+r)^3-1\le4r\) at \(r=b_i/\ell\le1/4\), \(\sum_{i\le j}b_i\le4b_j,\ \sum_{i\ge0}b_i/n_i=3/16\). This gives
+\[
+           M_\ell-1\le e^3(16+8\cdot3/16)n/\ell <360 n/\ell.
+\]
+The span grows by at most \(4\sum_i b_i n/n_i\), hence is at most \(9n\). Compare disjoint \textbf{half-open} cell volumes with the enlarged support, assigning an entire cell by a lattice point in it. Since \(2\ell/b_j=8\), the number of cells satisfies
+\begin{equation}\label{eq:rad-6}
+N\le512(1+90n/b_j)\le 46200\cdot2^{-31-\lfloor j/2\rfloor} n.
+\end{equation}
+This works for both a witness and its cell cover. Use actual lattice points when counting incidences and the volume comparison up to cell endpoints of measure zero. Thus at most \(2^{512+2j}n\) active points are used, a generous bound also preserved under brackets at this stage.
+
+\subsubsection{Quantitative grouping costs}\label{rad:s722}
+
+On the common dilation circle of radius \(e^s\) for the first list, and on its corresponding total-norm circle for the full calculation, put \(R=1+N b_j^3\), bounding one plus the number of sites in the cells. For a fixed set $X$ let \(d_X\) be the total-norm sum of old second-list block words contained in $X$ and \(v_X\) the analogous second forcing. For every subset $Y$ the total ordinary first forcing on $Y$ is at most \(R u_j\) by the active incidence norm. The first off-diagonal answer therefore has norm \(\le 5R u_j\). The difference has norm at most
+\[
+                         5v_X+50 R u_j d_X .
+\]
+For the difference use the inverse identity with the two commutator multipliers of the changed blocks. Equivalently first plug the first solution into the full equation and apply the full inverse to its residual. On the weaker circle all first-list norms remain bounded. These assertions use the actual restricted analytic functions. Cauchy gives the same bounds on each homogeneous coefficient multiplied by the corresponding radius power. Boolean differences cost \(2^N\) and the lift costs one.
+
+For use in $W$ the sum of ordinary coefficient norms of restricted block words on either circle (apart from \(H_c\)) is bounded by \(10^{12} R\), dropping arbitrary scalars. For \(D_T\) use the pure interval bound given above, and for early $D$ use the center count \(155+96n\) with the .036 versus \(\log(1.073)\) margin and the marked budgets. In fact \(Y(D)\le 6.8\cdot10^{-7}\) at the final early weights by the marked budget, since even the marked cell factors exceed one. For late good blocks use the strong norm bound below, which is maintained in addition to the form estimate.
+
+The absolute sum of the changes in the restricted block words due to the second list is at most \(d_X\). The sums of exact-set $S$ sublifts in $Y$ at any one grade cost at most \(3^N\) times the preceding ungrouped inverse bounds, by summing \(2^{|Z|}\) for \(Z\subset Y\). In a convolution with restricted block words one can use this same uniform one-grade bound because the other factor was summed over all grades. Including the commutator factor two and the outer Boolean difference, the bounds for both $S$ and $B$ at a fixed $X$ and grade are therefore at most
+\begin{equation}\label{eq:rad-7}
+10^{18} 6^N R^2
+       \begin{cases}
+          u_j &\text{first list},\\
+          v_X+u_j d_X &\text{second list}.
+       \end{cases}
+\end{equation}
+In the second line the part from a second forcing alone also multiplies by the full block, whereas only the old second block multiplies the unchanged first solution in taking the difference. All bounds are already weighted by the appropriate radius power at $s$.
+
+There are at most \(324^{N-1}\) connected cell sets with a given cell as root (plane trees and \(3^3\) direction choices). In the strong norm take the cell of the counted active point. In the total norm sum first over a word contributing to \(v_X\) or \(d_X\), and root at a fixed point of that word. This costs the same connected count and replaces \(v_X+u_jd_X\) by at most \(2u_j\). The cell sets can also be indexed when a member hits the physical boundary by using the same infinite grid. We can apply \eqref{eq:rad-7} simultaneously to all grades even if a chosen coefficient is zero. For nonzero terms use \eqref{eq:rad-6}, summing only to that many cells. In particular \(R\le 2^{514+2j} n\).
+
+Reducing the weights by \(l_j\) now pays for all these costs. We detail the reserve used. A good first-list $B$ word of grade $n$ contributes to the form bound at a given test only if it has an active point within \(9n+5\). This costs at most \((30n)^4\) by incidence counting. For an exceptional word of that grade there are at most \((100n)^6 2^{1.55 n}\) possible counted points in the full problem. If \(n\ge M/100\), count a physical box of side \(M+3\) enlarged by \(10n\), bounded by this estimate for \(n\ge N_*\). Otherwise the rectangular test is small, so it contains the junction or a front pair with \(2K\le 9n+4\).
+
+Use \(2(2^{\lfloor K/3\rfloor}+1)\) possible stations per such length and the same span bound for all active points. The transfer of this exceptional $B$ to the total norm has an extra factor \(3^{-n}\), which more than covers \(2^{1.55n}\). In a single region the corresponding count is bounded by \((100n)^6\), because there is just one pair and the junction. One can use the same single-region count for the transfer without changing scales. For a small support use the good test on the entire active box and its prescribed enlargements, even if some generators in it were not used. All huge words are classified as exceptional. This count applies equally to either choice of parameters on its respective circle.
+
+Concretely, for \(n\ge n_j\), after rooting and summing $N$, the cost including all the preceding polynomial reserves, the form factor two, and a factor 100 for simultaneous sums, is bounded by
+\[
+  10^{45}\, 2^{1100+5j} n^{12}
+        \exp(20\cdot 46200\cdot2^{-31}\,2^{-\lfloor j/2\rfloor}n)
+                    <\exp(l_j n/4).
+\]
+For the inequality the polynomial log divided by $n$ decreases from \(n_j\). There it is at most \(10^4(1+j)/2^{35+j}\). Summing the remaining geometric series costs at most \(4/l_j\) with ratio \(\exp(-l_j/2)\). Thus at \(s-l_j\) the $S$ norms, the $B$ norms (both before and after exceptional transfer), and the new form and total charges together are at most
+\begin{equation}\label{eq:rad-8}
+e^{-l_j n_j/3}u_j .
+\end{equation}
+This verifies the loose induction assumptions on all accumulated late blocks (including strong norm \(<.001\)) by summing these bounds. The sum of the late increments even with these indicated costs is below \(10^{-100}\).
+
+For the Lie expression, use the separate $B$ lists \textbf{before} transferring newly exceptional first terms. A product with at least one second-list input is put in the second list. For a mixed bracket count first from the total word, using the strong norm of its neighbor at the weaker scale. For two total words one can use the product of total norms. For two strong words count both possible roots. The convolution bound in the sum of norms is at most \(2^{515+2j} n\). Use the factorial Lie estimate with this constant and the remaining loss \(l_j\) on $n$. The ratio is at most
+\[
+        2^{515+2j} e^{-l_j n_j/3}u_j/l_j <u_j/10 .
+\]
+The next forcing has minimum grade \(2n_j\), and the sum of its norms is at most \(u_j^2\). This closes the induction without any rate depending on the Hilbert-space dimension or $M$.
+
+\subsubsection{Consequences of convergence}\label{rad:s762}
+
+For a fixed finite box ordinary operator convergence follows from the local bounds by multiplying by the volume for words with a physical root. Every constructed word uses at least one physical packet, even in a full-cell group. The same conclusion follows by polynomial counting of points with the grade margin. The exponentials and their inverses converge in product norm and are unitary at real parameters. Thus the final equality is a similarity for the whole finite matrix, block diagonal for the bare $P$. All the functions used are analytic.
+
+The finite coefficient solves are inverses on a fixed linear space with a convergent inverse bound and fixed linear lifts. The sums converge locally uniformly on the stated parameter domains. The estimates hold up to the circles by absolute majorization or continuous limits. In particular the small-force and late series can be evaluated at physical strengths. For a finite fixed grade all late steps after the minimum grade exceeds that grade are absent.
+
+Subtract the nominal ideal vacuum and all good scalars. At real strengths the bounds on the rotated nominal change, specials and \(H_c-H_0\) costs .483 relative and .002 ordinary, the early increments less than .007 including their exceptional bound, and the remaining costs less than .001 each. The entire low block lies in \([-.01,.01]\) after these subtractions, and the complement is above .4 by the bare unit gap. In particular no excited sector can enter the desired low interval.
+
+A convenient common tail bound is the following. In the full problem the final block, apart from \(H_c\), can be listed with active spans at most \(9n\) and with strong incidence norm at actual parameters and exponent .009 less than \(10^{12}\), including the late total terms. Use the same estimate in one region on its whole larger disk. For the pure row term use the interval decomposition above, ignoring a label-independent scalar. For early increments use the center count and \eqref{eq:rad-3}, and for late increments use \eqref{eq:rad-8}. A term classified as exceptional solely for its size can always be counted in the same bound. An active point of every history may be chosen in or near the physical box, and the whole support lies within \(10n+10\) of it. This gives in particular a vanishing whole-block norm if the terms with \(n\ge M/100\) are omitted, at most
+\[
+            10^{12}\sum_{n\ge M/100}(M+30n+30)^4 e^{-.009n}.
+\]
+All these estimates concern the original spectrum because all similarities were implemented on the entire space.
+
+\section{Energy splittings and the limiting crossing}\label{sec:rad-response}
+\subsection{Renewal on a single row}\label{rad:s774}
+
+\subsubsection{Normalized intervals}\label{rad:s776}
+
+A single occupied row has sites \(0,\ldots,K\) in stride units with charges at 0 and $K$ and ordinary carriers strictly between. A cut marked $j$ uses the bond \((j-1,j)\). Write \(q\) for the dimensionless hopping parameter (the physical bond coefficient before terminal factors is \(-q/2\)), \(r_b\) for an extra positive factor at a charge endpoint. For \(0\le a<b\le K+1\) keep bonds \(a+1,\ldots,b-1\) unmarked. Include a forced linear occurrence of a when \(a>0\), with a probe charge at its left site. Similarly include a linear occurrence of $b$ when \(b\le K\), with a probe at its right site.
+
+Retain a real end if it lies on this interval. Thus exactly two external charges are present, counting a probe and the neighboring real end even for a one-bond interval. Restrict general letters to the corresponding strip, with the cut buffers excluded. At a cut of midpoint $p$ the whole two-column section means centers \(p-1\) and $p$. Restrict all other bonds to lie strictly between the sections. Leave the exterior beyond an original end unrestricted up to the far boundary of the isolated region. Probe charges use the same vertex representation as a real end. Whenever the discarded charge is already at the new probe position, replace its role by the same fixed probe rule. A choice of signs on probe couplings is just a choice of normalization.
+
+Let \(F_{ab}\) be minus twice the single-character coefficient of the energy, with the forced couplings differentiated at zero, in dimensionless bond variables. Normalize by both terminal factors \(r_b^2\), with the sign reversal divided out if present. Below denote the result by \(B_{ab}\). Each bond in the interior contributes $q$ at leading order. Set \(l=b-a-1\), and let \(H_{ab}=q^{-l}B_{ab}\), a strictly upper triangular array. Use
+\[
+              C=H(I+H)^{-1}=H-H^2+H^3-\cdots .
+\]
+This is an identity in finite triangular matrices. Products correspond to partitions by a set of internal cuts. With the unnormalized entries \(q^l C_{ab}\) each additional cut contributes one factor $q$ to the product of the \(B\)'s.
+
+In the clean scalar chain every internal interval with two forced end bonds has \(B_{ab}=q^l\) \textbf{exactly}. Here is a way to see the zero-frequency mechanism. On ordinary sites order the two Majoranas \(a_j=(\prod_{h<j}Z_h)X_j,\ b_j=(\prod_{h<j}Z_h)Y_j\). Include the external charge spins at the ends with their physical $Z$ serving as the flip axis. After transport and a relabelling of Pauli axes, the Hamiltonian, up to scalar, has a mass \(i a_j b_j/2\) on each ordinary site and \(i q_j b_{j-1}a_j/2\) on each bond. There is no terminal mass.
+
+The outermost two Majoranas are absent, while the internal string from the left terminal $b$ to the right terminal a consists of alternating weights \(q_1,1,q_2,\ldots,1,q_d\). The product of the scattering signs at the endpoints (the product of the two terminal flip operators) is the fermion parity of this internal string up to a fixed sign by telescoping the prefixes. Consequently the lowest energy difference in the two terminal-product sectors is the smallest positive one-particle energy. Each fixed choice of terminal flips with the same product gives the same energy by flipping all ordinary $X$ axes.
+
+This is also the transported gauge-sector energy. Carrier flips toggle the corresponding character, and applying the first terminal $Z$ to the empty front line on odd-parity carrier words fixes the relative phase. In this basis the ordinary spin Hamiltonian has scalar boundary flip signs of the prescribed product.
+
+For real parameters near zero the one-particle energies are the singular values of the bidiagonal matrix with diagonal \(q_1,\ldots,q_d\) and unit subdiagonal. This follows by rotating the $b$ and a Majoranas separately by orthogonal matrices of a singular value decomposition. The energy contributions become independent pairs \(\pm\sigma_j/2\). At zero end couplings there is one zero singular value and the others have product one, since the nonzero square minor after deleting the zero row and column is unit triangular.
+
+The signed energy difference at small end couplings is therefore \(\prod q_j\) divided by a factor tending to one as both end couplings tend to zero, by the determinant. The sign for positive boundary couplings is ferromagnetic. For example the sector with equal positive signs is lower by the entrywise absolute-value variational comparison on the ordinary-spin matrix (replace both boundary coefficients by the same sign, using the signed graph of spin flips). When both boundary flips are on one spin their entries add in that sector. Strictness follows from the nonzero singular value. The direct one-bond case is immediate.
+
+This proves the forced coefficient statement, with extension by the power series. For one forced bond, the analogous denominator is the norm of the vector of maximal minors, namely \(\sqrt{1+r_b^2\sum_{j=1}^{l}q^{2j}}\) for uniform interior $q$. This follows by deleting each possible row of the rectangular matrix, which leaves the consecutive products beginning at the real end.
+
+\subsubsection{A cut criterion}\label{rad:s790}
+
+For this calculation take a region of anchors around one station containing no other station or frame junction even after a fixed enlargement, and of span much smaller than $M$ in each direction. Use one formal variable per spatial insertion type, keeping multiplicities. At a left boundary a retain general centers on its right outside the buffer and bond centers strictly to its right, plus the single specified probe at the boundary. At a right boundary $b$ retain centers strictly to the left of its two-column section (general centers also outside the buffer) and that probe. A missing boundary leaves that side unrestricted. In particular even a bond that vanishes on the ideal controls is included if its center is retained. At a marked cut \(j\) with midpoint \(p=2j-1\) exclude all general insertion centers with
+\[
+                          p-2\le y\le p+1 .
+\]
+A general letter means an arbitrary error on the side-three box. All other insertions in the vacuum logarithm are carrier bonds, including terms vanishing on the ideal word. Here use the bare evolution with the guarded price retained, including its possible action on defective structural words. Away from the junction this adds a commuting term of relative size at most \(2^{-12}\), zero on the bare vacuum. It has diameter one and commutes with every bond and the path operations below. Use real prices for this identity, and for contour estimates one may take bare gap \(g=1-2^{-12}\).
+
+Use every $x$ on both parities of the front. At a clean cut retain a noncrossing bond on the left for midpoint below \(p-1\) and on the right above $p$. A forced bond at a boundary is only the selected even-path operation. Assign the reversal sign to the first real charge, including in the interval ending at the cut, taking the probe at the replaced first charge in the other interval positive. Thus for normalization divide out one minus sign precisely in intervals starting at the original left end, including when its very first bond is forced. The interval consisting just of an exterior bond has clean normalized coefficient one. In general it retains the exterior letters on its side.
+
+The formal series for the energy of a specified label can be defined by the coefficientwise vacuum logarithm, as in Section~\ref{sec:field-exchange}. Here is a proof using the unital algebra of all insertions and their incident bare checks. The kernel compression is diagonal in the labels since the region misses the rear of every touched station, and this remains true for all products in this algebra. The different label vectors generate mutually orthogonal cyclic subspaces by the compression property. The bare Hamiltonian restricted to each has one vacuum line.
+
+For a simple line the vacuum logarithm divided by minus the imaginary time converges coefficientwise to its continued energy. To verify the limit, separate the eigenprojection by a contour about zero in the finite matrix. The vacuum overlap has constant term one and the complementary exponential has coefficients bounded by a polynomial times \(\exp(-g\beta/2)\) by a contour in the complementary half-plane. Dividing by the leading exponential, then taking the formal logarithm gives the assertion.
+
+\paragraph{A cut using an extra character}\label{rad:s800}
+
+Compute vacuum moments in the matched frame. A front patch missing the junction has the same unmatched moments as the positive line. At a clean section left general letters have centers at most \(p-3\), right letters at least \(p+2\). Their supports end at \(p-2\) and start at \(p+1\), so they touch disjoint sets of bare checks of diameter at most two. Noncrossing bonds reach at most \(p-1\) on the left, down to $p$ on the right. They touch only their endpoint numbers. For instance, though a left general letter's support may reach \(p-2\), its touched checks cannot extend to any right general support starting at \(p+1\). A number at the opposite noncrossing endpoints is also out of reach.
+
+The two columns \(p-1,p\) are untouched by general letters. Off-front midpoints there cannot activate. On the front the possible crossings are the even-path bond centered at $p$ and the odd-path bond centered at \(p-1\), separately at every $x$ used. If \(p=1\) the latter special bond is absent in these moments, since its ghost is untouched and disabled. The midpoint type and status are ideal in each case. Endpoint declarations on the outer sides of the section need not be ideal.
+
+For each possible crossing use a temporary bit on that sheet at the rear vertex of its own midpoint column. At zero it is trivial and at one it transforms by \(\chi\) in the first physical factor of the appropriate slot. Give it no mass and extend the vertex checks. There is \textbf{one bit per sheet}, because the two midpoints use opposite conserved sheet names. With these bits at zero this is the original problem. At fixed matched frame and rear labels, in the extended bare kernel all temporary bits must be zero except possibly the one on the selected even sheet. All other sheets reached by a crossing have no charges, so a lone \(\chi\) cannot be invariant. On the selected sheet the state at one has the unique front tensor \(Z_L\Phi_s\) for the given rear sign $s$, since each front character occurs once. In particular \(Z_R\Phi_s=sZ_L\Phi_s\).
+
+On each path from a crossing midpoint vertically through its $z$ links to the corresponding rear vertex, take the ordered product and evaluate \(\chi\) on the initial physical first factor, multiplying by a flip of that temporary bit. Call this $W$ for that crossing. Require enabled vertices, the fixed endpoint kinds and total binary transport zero. This guard commutes with the checks by invariance under interior changes. On the matched vacuum it is one and it stays so in every moment because neither column is touched by general letters, and carrier operations are diagonal on controls and links. Hence \(W^2=I\) there. $W$ supplies the compensating character at the midpoint and is invariant at the rear.
+
+Split a crossing \textbf{before} time evolution. Give each half its own endpoint operation (including multipliers and reversal), the half-link character and binary zero test, the corresponding enabled and $A$ tests, and $W$. The two halves together reproduce the crossing, with the bond constant left outside. Character covariance shows each half preserves all tests except its outer carrier number, including on faulty outer controls. A left half of the odd crossing can use column \(p-2\) while its right half ends at $p$. A left half of the even crossing ends at \(p-1\) while its right half can use \(p+1\).
+
+Interior column overlaps involve diagonal link or control reads, commuting temporary flips, or an endpoint operation on a different factor from those reads. In particular the odd crossing sees the charge or carrier at $p$ only on its right, and the even crossing sees the one at \(p-1\) only on its left. No half uses an opposite general letter's support. There are no shared touched checks across the division, also for submultisets.
+ 
+Thus one may use the two halves at the same insertion time, including in an arbitrary moment with several crossings. Collect all left operators and all right operators independently, preserving the time order in each half. This is legitimate also after bare evolution, since the two sets commute and touch disjoint sets of checks. \textbf{Insert the extended bare kernel projection between the two products.} Indeed from either outside vacuum the corresponding product preserves zero on every check not touched on its side. The only common syndrome is the all-zero one.
+
+The matched frame is preserved in this compression, by a vertical test line outside the whole region. Rear labels are preserved as well. One can measure them on the rear along the run between the rear charges, by the product of $X$ on their two matter factors transported by their character \((-1)^c\), guarded by the fixed edge tests. This commutes with the reference, with the temporary flips and with all front insertions. Untouched stations also keep their labels. Thus the intermediate bit on each sheet is exactly the parity of its crossing count and the intervening line is unique if it exists.
+
+To compare the two rear labels in the left factor, transport the shared character \(\eta\) from the \textbf{right} front charge vertically to the rear and along it to one rear charge, putting $X$ at that front charge and $Z$ at that rear charge. Guard the path as above. On the bare matched line this interchanges the labels, and acts in the same way with or without the extra bit since $X$ on the right commutes with \(Z_L\). It commutes with all L insertions and the bare evolution. Indeed the right charge has coordinate at least \(p+1\), with its whole column disjoint from the L general letters, and the rear path uses only diagonal links.
+
+All path conditions are invariant under internal gauges. For $R$ use the left front charge, at most \(p-1\), out of reach of the $R$ insertions. This time exchanging the labels introduces a minus on the occupied intermediate line because $X$ and \(Z_L\) anticommute. The vertical paths and the use of the rear are valid also for endpoint probes, which are by definition fixed charges in the same representation on $A$. Thus a nonzero moment has sign exponent equal to the parity of the selected crossing count and every other crossing count is even. Products of moments have the same rule. This proves it for the formal logarithm, with the multiplicities assigned before collecting variables.
+
+For exactly one crossing, the two factors with intermediate bit one are the two ordinary one-probe moments, up to their explicit normalizations. Here is the identification. For the L factor apply $W$ together with the outgoing right half-link and transport further along the front to the discarded right charge where one applies $Z$, using no intermediate matter. Use zero frame along this front segment. This operation commutes with the reference by covariance, and with all the L insertions other than the crossing, which do not act there. It takes the outside bare line with temporary bit zero to \(s\) times the line with bit one.
+
+On multiplying it into the crossing at its time the two $W$ factors cancel. One is left with the full front link to a $Z$ probe, possibly with a longer extension through untouched vertices. For $R$ do the same on the left, in which case there is no factor $s$. The guarded extensions are valid since their sites see ideal controls throughout, including at the discarded endpoint. For the $R$ calculation an erroneous bond centered at \(p+1\) can reach $p$ but uses no edge of this left extension. Thus the product is $s$ times the two sign-divided probe amplitudes. More explicitly each ordinary one-probe amplitude carries its own $s$, so their product cancels these two signs and the full contraction has one $s$.
+
+A probe can be moved from the old discarded endpoint to the first discarded vertex \(p+1\) or \(p-1\) exactly. Change only the matter/pin declaration, leaving the entire printer in place. Swap the active matter into the new slot using the first-factor matrix of parallel transport along the intervening segment, moving the inactive pinned factor back. On the sector with ideal controls and zero frame along that segment this intertwines the bare Hamiltonians (the active representation changes at the new endpoints by transport, and the pin is carried to the old unused slot).
+
+It maps the bare lines into their counterparts by the potential formula. Conjugation of $Z$ cancels the extra link characters. No other retained insertion uses the segment or these two matter slots. The replacement of the flip rule at these sites thus affects only the forced operation, where the probe takes a prescribed factor \(r_b\) and positive sign. This argument also applies if the segment has length zero with no swap needed. In the no-crossing product the same move shows that the two factors are the ordinary no-crossing moments on the two probe intervals. All these arguments may use the first-factor and zero-frame tests on the front and rear because these particular unused paths are between fixed vertices with tangential pins. The interior vertical $W$ paths require only the \textbf{total} frame test.
+
+For completeness, the scalar factor in the logarithm is obtained by differentiating once in the crossing variable. With it absent the vacuum amplitude is the product of the two no-crossing amplitudes by the projection insertion above. At the marked time the normalized derivative therefore factors into the two normalized marked densities times the sign and the coupling correction. The independently ordered time lists interleave by the partition of their product of simplices, with equal-time boundaries of zero measure. Each normalized marked density tends in the interior of the integration interval to its constant continued value, coefficient by coefficient.
+
+Apply the simple-line contour argument on both intervals of lengths \(t,\beta-t\) with the forced bond set to zero. The two low propagators give a constant after normalization. Each remainder after formal division is bounded at fixed degree by sums of polynomials in either interval length times its exponentially decaying factor, or the corresponding bound in \(\beta\). For this estimate factor out the continued simple eigenvalue exponential separately on each interval. Hence their integrated product divided by \(\beta\) tends to the product of the constants. Other prescribed boundary derivatives act just on their own sides.
+
+The bond has coefficient \(q/2\) in the negative Hamiltonian and the negative energy difference multiplies the sign coefficient by two. Each probe derivative in dimensionless units has coefficient \(1/2\) and likewise gets a factor two. The two additional probe factors cancel against the two extra terminal normalizations. The real negative endpoint sign, if applicable, stays with its half. Thus one crossing contributes exactly $q$ times the product of normalized $B$ entries.
+
+Pairing partitions with and without any such single crossing cancels it in the unnormalized \(q^l C_{ab}\). In this count a partition cut itself is one crossing, with the two probe operations representing its endpoint factors. A clean cut is one with no general center in the stated forbidden range. A chosen partition cut is clean by the interval support restrictions, and splitting at another clean cut assigns all remaining variables to the appropriate sides. To pair terms take the first clean single crossing in the total multiset including partition cuts.
+
+Its position and multiplicities are unchanged by the pairing. A clean internal section in a partition piece requires odd selected count and even others, by the sign rule just proved. Since at most two midpoint cuts per general letter are unclean, with $G$ general letters and $h$ powers of $z$ after the required probe derivatives, every surviving coefficient satisfies
+\begin{equation}\label{eq:rad-A}
+h\ \ge\ 3\max(0,l-2G).
+\end{equation}
+Here $h$ counts all bond powers after the probe derivatives, including powers of the off-front bonds held fixed in the convergence grading.
+
+\subsection{Applying the estimates}\label{rad:s826}
+
+\subsubsection{Locality of the graded coefficients}\label{rad:s828}
+
+We spell out which local data enter a coefficient. The bare projection is used locally via the annihilating ideal in the finite packet algebra. For lifts on a small rectangle the reduced support needed to find this ideal is exactly the one given by the potential formula in the main text. It depends on all locally attainable choices of labels there. The matched frame alone supplies all independent choices of front signs. If the junction is present include the unmatched option with just the positive signs. Traces, kernel tests and scalar evaluations in the proof of lifting can be performed within that algebra with those reduced supports.
+
+In particular a remote omitted check cannot change a local denominator by distinguishing an intermediate word. More explicitly, solving at a fixed grade can always be done by the recursion with the represented \(H_c\) and the retained lower coefficients, rather than by taking a contour integral of a box-wide inverse. The latter is used for estimates. The represented equation on the cyclic space has the same unique off-diagonal answer by the packet construction. A check not reached there vanishes on the cyclic space, or its retained-price counterpart commutes with the local algebra and cancels in a commutator. The instruction to omit irrelevant off-front operations is exactly the central midpoint projection rule in that proof.
+
+At fixed $n$, expansions and inclusion-exclusion use finitely many operations per finite region. Each contributing word and its subwords can be computed using just its active set with a constant enlargement, or, generously, a \(100n+100\) neighborhood of any active point. A subword is contained in the assigned region of its parent. For row rotations and restrictions use connected paths only. For the early lifts and increments the whole packet algebras are included by the interval extensions. For the exact high tail use just the surviving brackets and, for the first commutator with \(H_c\), the packet rule.
+
+In a later cell solve the lifted algebra for $X$ contains the subalgebras in all the subsets, so even the evaluation by cancellation can use just that set with the fixed physical allowance. The grids are anchored at coordinate zero. All directions of choice for the lifts (including which allowed packets to include) can be fixed independently of the coefficient values. In an early lift take exactly the indicated general packets and the prescribed row intervals, without adding new general packets in the intervening space. In a late lift take all allowed packets contained in the indicated cell set.
+
+Isolated calculations always respect their region restrictions. Distinguishing a first and second list or identifying a good scalar need not affect these rules. Adding the lists recovers the same linear lifts and the same commutator sums by bilinearity. Use the same rule on identical cell sets for both lists. Higher-parameter scalar subtractions in an estimate are always ignored in the actual commutators. This proves locality by induction and fixes the construction for comparison across different restrictions.
+
+The box-wide and isolated calculations therefore agree through every degree whose contributing regions and this allowance fit in the retained patch. In this statement comparisons of nonconstant diagonal differences ignore all common scalars. Suppressing a matter pair on a distant sheet in the isolated reference changes no required reduced support, since it is entirely traced out. In the isolated calculation retain the price terms in the patch, just as in the full calculation. They cost nothing on the ideal controls. Keep every actual background insertion in the patch, subject to the strip and probe rules when calculating subintervals.
+
+Near any station of length $K$, take all centers in the box of radius \(10^9 K\) around the first mark, clipped physically to the center cube. Here and below $K$ is the stride length. The station separation proved above puts all other columns with charges and the junction more than \(10^{12} K\) away and gives \(M>10^{12}K\). The station itself may be exactly on the upper $x$ face. No assumption of margin on that face is made. All operators generated in an isolated calculation are restricted to actual retained packets, with their checks, hence are contained in a fixed proper front rectangle even for the largest grades.
+
+Cell enlargements used for counting do not add other generators. Products of these operators always have diagonal bare compression. Therefore the isolated low entries are precisely the continued simple-line energies used in the cut argument. To see this also for complex parameters, the conjugations, the frame price and the reference preserve the cyclic spaces defined there. Bare commutation does so because all touched checks can be included. Each space has one bare line, and the transformed operator preserves that line. Near zero its eigenvalue is the simple one by uniqueness, hence the Taylor identification holds. In the vacuum calculation one may enlarge the generating algebra to include every packet and its checks in the proper rectangle. At a cut the projection argument is made for the raw insertions, prior to any lifting.
+
+\subsubsection{Analytic input to renewal}\label{rad:s836}
+
+For all intervals first fix the price and use a field profile of norm at most \(\varepsilon\) per center times $v$ with \(|v|\le1\). Vary all bonds with $z$, \(|z|\le Q=.1\), giving the at most two forced ones their own independent variables on the same disk. This latter variation uses the probe phase estimate. The grade $h$ for convergence holds the off-front amplitudes fixed. The exponent in \eqref{eq:rad-A} counts \textbf{all} bond powers after differentiating the required probes. The analytic identification just proved allows these two expansions to be used separately.
+
+Compare an energy splitting with that at zero error. Below the cutoff use the V compressions in place of total increments. At step zero use the actual support of the rotated letter itself. Its $x$ extent stays in the physical radius-one range, its $y$ radius is at most \(1+2h\) and its third-coordinate radius is one. Indeed every connected extension is along a row at a transverse coordinate meeting that box. Thus the vertex test for a specified point has at most \(15(5+4h)\) centers, counting $x$ choices 5 and depths 3 since the reference point is on the front. The reduction applies to this smaller support directly. Use \(F\le1.84\,10^{-10},\ \dot F\le3.1\,10^{-10}\) at \(a=1,b=1\).
+
+At later steps at most \((8m+10)^2(16n+10)\) general centers are needed when a vertex rectangle sees the specified point, by the transverse and longitudinal spans. This estimate applies to a label or the junction. At step one, after dividing by \(2.30^m1.22^h\) the supremum is below 8000. Bound by the separate maxima after removing \(e^{.60m+.195n}\). For all subsequent steps the analogous supremum is below \(2\cdot10^7\) by \((16n+10)^3 e^{-.070n}\). These follow by maximizing shifted powers times exponentials. The sum of the corresponding forcing norms from step two onwards is below \(4\cdot10^{-17}\). Late nonscalar terms use \eqref{eq:rad-8}. The resulting bound, \textbf{prior to differentiation}, is
+\begin{equation}\label{eq:rad-9}
+2[15(5\cdot1.84\,10^{-10}+4\cdot3.1\,10^{-10})
+       +8000\cdot1.65\,10^{-14}
+       +2\cdot10^7\cdot4\,10^{-17}]+10^{-90}<6.95\,10^{-8}.
+\end{equation}
+Cauchy for up to two derivatives costs at most 100. Dividing by both terminal factors costs 256. Thus the normalized variation is below .0018. The same \eqref{eq:rad-9} before normalization holds for the full retained frame difference on its physical scale disk, even at complex prices. Only the junction contributes to early grades there. At late grades use the exceptional total charge. This bounds variation at two specified labels without requiring analytic minimization.
+
+\subsubsection{Numerical reduction of the sign estimate}\label{rad:s850}
+
+We give the sign estimate with a precise analytic hypothesis. The preceding section proved this hypothesis. It concerns a single isolated station and all its intervals above. Take \(q=.028,\ Q=.10,\ s=.99,\ p=9/10,\ A=sp\) and \(0<r_b\le1\). Use a parameter $v$ multiplying a fixed profile of general errors, with actual \(|v|\le.0005\). Assume analytic interval energies on the closed bidisk \(|z|\le Q, |v|\le1\) ($z$ replaces $q$), with the same formal series as above, satisfying
+\begin{equation}\label{eq:rad-B}
+|B_{ab}(z,v)-B_{ab}(z,0)|\le .0018 .
+\end{equation}
+This bound is \textbf{after} dividing out terminal factors and differentiating the at most two probe bonds. In particular one cannot just use a bound on unnormalized energies as if differentiation had cost nothing.
+
+On \(|z|=Q\), use unnormalized entries \(\widetilde C_{ab}=z^l C_{ab}\). Their matrix product under this convention costs one additional $z$, and the row norm with weight \(s^l\) costs a further $s$ per product. Write \(\widetilde C^0\) for the clean value. Except for the full interval its one-step entry is 1. In the interior all greater lengths vanish by the exact probe formula. At one real end they are differences \(f_l-f_{l-1}\) times \(z^l\), for
+\[
+             f_l=\left(1+r_b^2\sum_{i=1}^l z^{2i}\right)^{-1/2}.
+\]
+This follows by inverting the triangular array of ones on the internal indices. On the circle \(|f_l-f_{l-1}|\le Q^{2l}\) by the derivative estimate on \(|u|\le Q^2/(1-Q^2)\) for \((1+u)^{-1/2}\). Thus the row and column sums of \(|\widetilde C^0_{ab}|s^l\), omitting its full entry, are each below 1.1. Every term of the variation of C uses at least one variation of H. In the identity
+\[
+ C-C^0=(I-C^0)\Delta H\sum_{j\ge0}[-(I-C^0)\Delta H]^j(I-C^0)
+\]
+the omitted full entry cannot contribute. In unnormalized form the endpoint multipliers cost at most \(1+1.1Q\) on either side. By \eqref{eq:rad-B}, \(\Delta B\) has weighted entry supremum at most 0.0018 and weighted row sum at most \(0.0018/(1-s)\). Keep one entry supremum and sum the remaining factors by row and column bounds. This gives
+\[
+  s^l|\widetilde C_{ab}-\widetilde C^0_{ab}|
+       \le\frac{0.0018(1+1.1Q)^2}{1-Q(1+1.1Q)0.0018/(1-s)} <0.0023 .
+\]
+For degree \(G\ge1\) in $v$, use Cauchy on the unit circle and apply the maximum principle in $z$ after removing the minimum power from \eqref{eq:rad-A}. The sum in a row of \(|C-C^0|p^{-l}\) at the physical parameters is at most
+\[
+ .0023\sum_{G\ge1}|v|^G\sum_{l\ge0}
+ (Aq)^{-l}(q/Q)^{3\max(0,l-2G)}
+ \le .0023\left(\frac1{1-AQ}+\frac{\tau}{1-\tau}\right)\frac{X}{1-X},
+\]
+where \(\tau=q^2/(AQ^3),\ X=.0005/(A^2 q^2)\). Indeed the summand peaks at \(l=2G\). The steps toward smaller $l$ have ratio Aq, bounded by AQ, and the steps to greater $l$ have ratio \(\tau\). The right side is below 0.085.
+
+For the real clean full entry put \(K\ge16\). The normalized full \(H^0_{0,K+1}\) is the reciprocal of the norm of the adjugate of the $K$-bond bidiagonal matrix. Its entries on the nonzero triangle, up to row and column signs, are the outer product of the prefix and suffix products of the diagonal couplings, of lengths \(i,j\ge0,\ i+j<K\). Extending the product over \(0\le i,j<K\) changes the norm by at most \(K q^K\). Both norms are at least one. The extended rank-one norm has reciprocal \(f_{K-1}^2\). By \(H=C+CH\) the clean full C entry differs from \(H^0_{0,K+1}\) by subtracting
+\[
+             \sum_{i=0}^{K-1}(f_i-f_{i-1}) f_{K-1-i},\qquad f_{-1}=0.
+\]
+Replacing the last factor by \(f_{K-1}\) gives exactly \(f_{K-1}^2\). The resulting error is at most \(K q^{2K}/(1-q^2)\) by the difference bound, with zero error at \(i=0\). These estimates put the row sum of \(|C^0-\text{unit superdiagonal}|p^{-l}\) below .002 including the full entry. One can overcount by \(2q^2/(p-q^2)+40(q/p)^{16}\) since \(K(q/p)^K\) decreases.
+
+Finally solve the triangular renewal backwards with final value one. Each preceding value is the row of C times the later values. By induction all ratios to the next value lie in \([0.9,1.1]\), since each difference from one is bounded by the weighted row error, less than .087. The first value is \(H_{0,K+1}\). Consequently the properly signed physical splitting is between
+\[
+             r_b^2 q^K(0.9)^{K+1}
+             \quad\text{and}\quad r_b^2 q^K(1.1)^{K+1}.
+\]
+The induction is uniform in the length. The conclusion below transfers these bounds to the labels of the full box.
+
+\subsection{From the low block to the promises}\label{rad:s892}
+
+\subsubsection{Uniform sign and the anchored limit}\label{rad:s894}
+
+Use \(q=.028,\ r_b=1/16\) throughout. At physical queries the scaled general field has norm at most \(.0005\varepsilon\), by the scale bounds above. In the isolated problem the analytic estimate, \eqref{eq:rad-A}, and the triangular renewal estimate therefore give the splitting between labels \(+\) and \(-\) in the claimed order. To specify the sign convention, let the sign label $s$ be the front \(Z\otimes Z\) eigenvalue and let the reversal sign be \(\sigma=-1\) on the original left end. The sign coefficient of the energy is \((E_+-E_-)/2\). The normalized $B$ at the full interval is \(-(E_+-E_-)/(\sigma r_b^2)\). Thus after the reversal the positive label costs more.
+
+In the full low block retain grades \(n<M/100\), together with the entire grade-zero block. It is diagonal by the rectangular reduction. Common scalars can be dropped. The omitted norm is \(o(1)\) uniformly by the whole-block tail estimate. 
+\begin{lemma}[Changing one sign]\label{lem:rad-sign}
+At any physical query, for every sufficiently large cube and any fixed choice of the other signs, the cost in the retained diagonal of changing a sign of length $K$ in the matched frame from negative to positive satisfies
+\begin{equation}\label{eq:rad-10}
+L_K=r_b^2(.899 q)^K
+           \ \le E_+-E_-\le\
+           U_K=r_b^2(1.101 q)^K .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take all terms through grade \(10^5 K\). The cutoff is larger, and every contributing term must contain both front charges in the vertex rectangle. Its entire computation therefore fits in the isolated region from the locality calculation. It cannot see any other pair or the junction. Every other label is immaterial in that calculation. At the same orders the isolated terms contributing to the difference have the same data and hence the same sum. Both tails affecting the specified label have combined absolute value at most
+\[
+       4\cdot10^{12}\sum_{n>10^5 K}(30n+30)^4 e^{-.009n}
+                         < q^{4K}.
+\]
+For the isolated tail, a large word either meets the marked positions in its enlarged rectangle or, at \(n\ge M/100\), can use the box count. In the latter case replace \(30n+30\) by \(140n+30\) in the bound, with the same last inequality. To check it, absorb the entire prefactor and quartic in \(e^{.004n}\) for \(n>10^5 k_0\) and sum the geometric remainder. The same bound covers all price choices and all assignments of other signs. Since \(K\ge2^{512}\), the margins between \(.9^{K+1},1.1^{K+1}\) and \(.899^K,1.101^K\), respectively, absorb this error after multiplication by \(r_b^2 q^K\). This proves \eqref{eq:rad-10}.
+\end{proof}
+
+Thus the all-negative matched label uniquely minimizes the retained matched diagonal.
+
+Write \(f_M\) for the retained energy of that chosen label minus the retained unmatched energy. Use those \textbf{specified} entries also at complex parameters. We claim convergence, locally uniformly and with a uniform bound on \(|u|\le4,\ |\theta|\le 2^{-12}\), for every shared field in the asserted ball. For each grade $n$ positive a contributing rectangle sees the junction or two marks of a station with \(2K\le9n+4\). There are at most \(2(2^{\lfloor K/3\rfloor}+1)\) possible such stations at that $K$, uniformly over all $M$.
+
+At fixed grade their positions for the limit are a finite set (including at most two true optional positions), without a claim of effective enumeration of the halting ones. For convergence of the tail use the \textbf{total} bounds. The early range is finite. For late $B$ only exceptional increments survive the difference and their total weighted sum is finite by \eqref{eq:rad-8}. Hence their aggregate beyond grade $N$ is \(O(e^{-.009N})\). For the clean \(D_T\) contribution the only sign-dependent terms are the adjacent-terminal pieces, on the ideal word. The heavy vacuum scalar is common to both frames.
+
+Here is a direct bound if one uses the interval decomposition of \(D_T\). Each term seeing a pair in the clean diagonal has \(K\le n\) since the only nonconstant terms connect the terminals. A connected interval has at most $n$ bonds and, for a given row and pair, at most \((2n+3)^2\) possible intervals reaching it. Its actual degree-n cost is at most \(8(2n+3)(q/.36)^n\). Thus the sum over lengths and stations is exponentially summable. Equivalently, in a given interval the nominal expression depends on the terminal labels only through a zero block, which requires all intervening edges. The grade-zero compression is just the matched price plus a common scalar.
+
+For each fixed grade all the local data used near these finitely many positions stabilize. Indeed the owner multiplicities, types, face values, source tests, active incidences and occupations have stabilized by the printer argument. The physical field at every such center is fixed across sizes. Control information at the receding garbage face does not occur in the local potential formula. For a fixed grade only finitely many subsets, brackets, packet choices, grids and lifting operations are needed in those finite neighborhoods. The local support of the projection and all required label evaluations are fixed by the geometry. Thus the contribution at that grade stabilizes as a function on the parameter disks. This proves uniform convergence to an analytic $f$ in the interiors by the uniform tail bounds. The statement requires no computable modulus of convergence.
+
+\subsubsection{Clean value and the scale query}\label{rad:s915}
+
+At zero error,
+\begin{equation}\label{eq:rad-11}
+f(0,\theta)=\theta-\sum_{K}
+        \big(a_K+b_K\big)\,\Delta_K ,
+\end{equation}
+where \(a_K\) is the computable ordinary multiplicity and \(b_K=0\) except at \(K=k_0 2^j\), where it is zero for nonhalting and either one or two for halting. In fact the strictly increasing sequence \(E_i=\lfloor\log_2 3^i\rfloor\) has jumps 1 or 2, so it hits at least one of each pair \(2N,2N+1\). Test membership by integer comparisons of powers. All such fixed hits fit eventually. This gives \(2^{\lfloor K/3\rfloor}\le a_K\le2\cdot2^{\lfloor K/3\rfloor}\) by finite enumeration of the octave for $K$. The optional multiplicity when present can depend on the first stop time. Here the sum over $K$ runs over the length list.
+
+The number \(\Delta_K\) is the smallest singular value of the $K$-by-K bidiagonal matrix in the clean-chain calculation, with unit subdiagonal and diagonal couplings $q$ multiplied by \(r_b\) at the first and last bond. In particular it is positive and uniformly computable, for example by computing the norm of the rational inverse via successively finer finite nets on the unit sphere and the Frobenius norm as an error bound, then taking its reciprocal.
+
+Here is why the full row extending past a terminal makes no correction in \eqref{eq:rad-11}. At each frame the empty-carrier potential formula identifies the gauge-invariant states in the carrier subspace. For a marked row the total parity of the occupied carriers in a word supplies the character \(\chi\) to that power. Apply \(Z_L\) to the bare front line exactly in the odd case, leaving the prescribed rear sign fixed. This gives all such lines since each required character occurs once. This rule works for the unmatched row as well, with the positive tensor and the separate unchanged rear invariant.
+
+In this basis the two boundary matrix elements, apart from the physical signs and couplings, are one and $s$ by \(Z_R\Phi_s=s Z_L\Phi_s\). The transported link characters cancel the carrier and charge transformations. Ordinary bonds just flip the two spins. Every bond to the right of the last charge acts only on that tail's carrier factor, with at most the one $s$ at its left boundary, removed by conjugating all tail carriers by their number parities. Carriers at the terminals have no flip and remain empty. Unmarked rows, including the other path at the same $x$, have a common vacuum branch in the two frames.
+
+Their carriers on a given sheet have even total parity in this branch, since ordinary hops flip two and the rotation preserves the gauge action. This proves by tensor addition, or by the disjoint Majorana paths, that a marked row contributes exactly \(-\Delta_K\) to the matched-minus-unmatched difference. The first charge is at the beginning of the row. The clean Gaussian preserves the same sectors, and its continuing empty state gives the indicated eigenvalue by the separated heavy modes. All non-number checks are preserved and the supplementary prices are scalars on this ideal word. The clean retained-tail estimate thus gives \eqref{eq:rad-11} upon passage to the limit.
+
+The adjugate calculation gives \(\frac12 r_b^2 q^K\le\Delta_K\le r_b^2 q^K\) because the adjugate norm is at least one and at most the norm of the full rank-one extension plus the stated tail, below two. The ordinary sum is computable by these bounds, with a geometric tail even if all integer lengths are included. The optional tail after an optional length $K$ is bounded by \(2r_b^2 q^{2K}/(1-q)<\Delta_K/4\). A computable zero of \eqref{eq:rad-11} would therefore decide all the halting bits. Subtract the ordinary sum and all earlier decoded optional contributions and compare the residual to both \(\Delta_K/2\) and \(3\Delta_K/2\) by successive approximations. The three possibilities have a positive margin, so even the multiplicities needed for the subsequent subtractions are recovered. This is impossible by the program enumeration in the printer construction.
+
+The station sum in \eqref{eq:rad-11} has magnitude below \(10^{-20}\). By \eqref{eq:rad-9}, uniformly on the two parameter disks,
+\[
+                |f(u,\theta)-\theta|< 10^{-7}.
+\]
+For \(|\theta|\le2^{-13}\), Cauchy in a disk of radius \(2^{-13}\) gives \(|\partial_\theta f-1|<.003\). Hence \(\theta\mapsto\theta-f(u,\theta)\) is a strict contraction of this closed smaller disk into itself. Iterating from zero gives a root \(\Theta(u)\), bounded by \(2^{-13}\), real on real inputs by Hermiticity, and holomorphic for \(|u|<4\) by uniform convergence on smaller disks. The real ordering is strict on the two sides of this root.
+
+\subsubsection{The gap and the dense interval}\label{rad:s934}
+
+At a real query with \(f>0\), eventually the unique unmatched label is lower by at least \(f/2\) than the matched minimum in the retained diagonal. The complementary spectral bound and min--max for the omitted block norm give a simple ground and a strictly positive eventual gap. For \(f<0\), the matched minimum is lower by a fixed positive amount, and \eqref{eq:rad-10} gives the following net inside that sector.
+
+If \(K'\) follows $K$ in the length list then \(K'\le(1+1/k_0)K\), also across the doubling step. One has
+\[
+                2^{\lfloor K'/3\rfloor} L_{K'}\ \ge U_K .
+\]
+Indeed \(2^{1/3}>1.25\), \(1.25\cdot.899/1.101>1.02\), and
+\((1.25\cdot.899q)^{1/k_0}>.99\), using \(k_0>1000\) and \(.99^{1000}<1/100\). The factor \(1/2\) allowed by the floor is absorbed already at the first length. Set \(c=2^{\lfloor k_0/3\rfloor}L_{k_0}/2\). To approximate any point in \([0,c]\) start at all negative, visit ordinary stations by increasing length, and flip a sign whenever its actual conditional diagonal cost fits the remaining amount. At each length either a flip was skipped and the remainder is at most \(U_K\), or the entire capacity was used and the remainder is zero, by induction and the displayed inequality. Later flips never increase the remainder.
+
+Every finite prefix of ordinary stations is present for all sufficiently large $M$. Since \(U_K\to0\), the retained diagonals give a uniform net for the whole interval. This uses the actual interacting costs for the current configuration. The omitted norm changes the net relative to the true minimum by at most twice that norm, by min--max with multiplicity. The positive change of units by $u$ for the physical table simply rescales the interval and the lower gap. This proves the two promised behaviors for the Hamiltonian itself. No promise at equality has been used.
+
+\subsubsection{Contradiction to a separator}\label{rad:s945}
+
+For every rational \(1\le u\le101/100\) the separator would compute \(\Theta(u)\) by bisection on the price grid. If a queried midpoint is the root either output retains it as an endpoint. For \(n+1\) equally spaced nodes in this $u$ interval compute the degree-n Lagrange interpolant at zero. The contour formula on \(|z|=3\) bounds the error by
+\[
+              2^{-13}\left(\frac{101}{199}\right)^{n+1}.
+\]
+Indeed integrate \(\Theta(z)\prod_i(0-u_i)/(z\prod_i(z-u_i))\) and take the residues at zero and the nodes. The rational interpolation weights at zero are available exactly, so bisection precision can be chosen to make the sum of their absolute weighted errors arbitrarily small. This would compute the noncomputable zero \(\Theta(0)\) of \eqref{eq:rad-11}. The same field across indices was essential to obtain this one holomorphic function, and the same field across sizes was essential to the anchored limit. The reduction never queries the field. This proves Theorem~\ref{thm:radius}.\hfill$\square$

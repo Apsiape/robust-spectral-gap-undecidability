@@ -1,0 +1,605 @@
+{
+  "methods": [
+    "subsets, boundary deletion or relocation, breadth-first search",
+    "compositions, local gap substitutions, union-find"
+  ],
+  "checks": 62,
+  "differences": 0,
+  "rows": [
+    {
+      "t": 1,
+      "L": 1,
+      "divisions": 1,
+      "edges": 0,
+      "components": [
+        1
+      ]
+    },
+    {
+      "t": 1,
+      "L": 2,
+      "divisions": 3,
+      "edges": 2,
+      "components": [
+        3
+      ]
+    },
+    {
+      "t": 1,
+      "L": 3,
+      "divisions": 7,
+      "edges": 12,
+      "components": [
+        7
+      ]
+    },
+    {
+      "t": 1,
+      "L": 4,
+      "divisions": 11,
+      "edges": 32,
+      "components": [
+        11
+      ]
+    },
+    {
+      "t": 1,
+      "L": 5,
+      "divisions": 21,
+      "edges": 70,
+      "components": [
+        21
+      ]
+    },
+    {
+      "t": 1,
+      "L": 6,
+      "divisions": 39,
+      "edges": 156,
+      "components": [
+        39
+      ]
+    },
+    {
+      "t": 1,
+      "L": 7,
+      "divisions": 71,
+      "edges": 336,
+      "components": [
+        71
+      ]
+    },
+    {
+      "t": 1,
+      "L": 8,
+      "divisions": 131,
+      "edges": 704,
+      "components": [
+        131
+      ]
+    },
+    {
+      "t": 1,
+      "L": 9,
+      "divisions": 241,
+      "edges": 1458,
+      "components": [
+        241
+      ]
+    },
+    {
+      "t": 1,
+      "L": 10,
+      "divisions": 443,
+      "edges": 2980,
+      "components": [
+        443
+      ]
+    },
+    {
+      "t": 1,
+      "L": 11,
+      "divisions": 815,
+      "edges": 6028,
+      "components": [
+        815
+      ]
+    },
+    {
+      "t": 2,
+      "L": 2,
+      "divisions": 2,
+      "edges": 0,
+      "components": [
+        1,
+        1
+      ]
+    },
+    {
+      "t": 2,
+      "L": 3,
+      "divisions": 3,
+      "edges": 0,
+      "components": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "t": 2,
+      "L": 4,
+      "divisions": 6,
+      "edges": 4,
+      "components": [
+        3,
+        3
+      ]
+    },
+    {
+      "t": 2,
+      "L": 5,
+      "divisions": 10,
+      "edges": 15,
+      "components": [
+        10
+      ]
+    },
+    {
+      "t": 2,
+      "L": 6,
+      "divisions": 17,
+      "edges": 42,
+      "components": [
+        17
+      ]
+    },
+    {
+      "t": 2,
+      "L": 7,
+      "divisions": 21,
+      "edges": 70,
+      "components": [
+        21
+      ]
+    },
+    {
+      "t": 2,
+      "L": 8,
+      "divisions": 38,
+      "edges": 168,
+      "components": [
+        38
+      ]
+    },
+    {
+      "t": 2,
+      "L": 9,
+      "divisions": 57,
+      "edges": 243,
+      "components": [
+        57
+      ]
+    },
+    {
+      "t": 2,
+      "L": 10,
+      "divisions": 92,
+      "edges": 450,
+      "components": [
+        92
+      ]
+    },
+    {
+      "t": 2,
+      "L": 11,
+      "divisions": 143,
+      "edges": 759,
+      "components": [
+        143
+      ]
+    },
+    {
+      "t": 2,
+      "L": 12,
+      "divisions": 225,
+      "edges": 1320,
+      "components": [
+        225
+      ]
+    },
+    {
+      "t": 2,
+      "L": 13,
+      "divisions": 351,
+      "edges": 2236,
+      "components": [
+        351
+      ]
+    },
+    {
+      "t": 2,
+      "L": 14,
+      "divisions": 555,
+      "edges": 3808,
+      "components": [
+        555
+      ]
+    },
+    {
+      "t": 2,
+      "L": 15,
+      "divisions": 868,
+      "edges": 6345,
+      "components": [
+        868
+      ]
+    },
+    {
+      "t": 2,
+      "L": 16,
+      "divisions": 1366,
+      "edges": 10688,
+      "components": [
+        1366
+      ]
+    },
+    {
+      "t": 3,
+      "L": 3,
+      "divisions": 3,
+      "edges": 0,
+      "components": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "t": 3,
+      "L": 4,
+      "divisions": 4,
+      "edges": 0,
+      "components": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "t": 3,
+      "L": 5,
+      "divisions": 5,
+      "edges": 0,
+      "components": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "t": 3,
+      "L": 6,
+      "divisions": 9,
+      "edges": 6,
+      "components": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "t": 3,
+      "L": 7,
+      "divisions": 14,
+      "edges": 21,
+      "components": [
+        14
+      ]
+    },
+    {
+      "t": 3,
+      "L": 8,
+      "divisions": 20,
+      "edges": 48,
+      "components": [
+        20
+      ]
+    },
+    {
+      "t": 3,
+      "L": 9,
+      "divisions": 30,
+      "edges": 99,
+      "components": [
+        30
+      ]
+    },
+    {
+      "t": 3,
+      "L": 10,
+      "divisions": 35,
+      "edges": 140,
+      "components": [
+        35
+      ]
+    },
+    {
+      "t": 3,
+      "L": 11,
+      "divisions": 55,
+      "edges": 275,
+      "components": [
+        55
+      ]
+    },
+    {
+      "t": 3,
+      "L": 12,
+      "divisions": 85,
+      "edges": 504,
+      "components": [
+        85
+      ]
+    },
+    {
+      "t": 3,
+      "L": 13,
+      "divisions": 117,
+      "edges": 650,
+      "components": [
+        117
+      ]
+    },
+    {
+      "t": 3,
+      "L": 14,
+      "divisions": 168,
+      "edges": 980,
+      "components": [
+        168
+      ]
+    },
+    {
+      "t": 3,
+      "L": 15,
+      "divisions": 248,
+      "edges": 1620,
+      "components": [
+        248
+      ]
+    },
+    {
+      "t": 3,
+      "L": 16,
+      "divisions": 356,
+      "edges": 2464,
+      "components": [
+        356
+      ]
+    },
+    {
+      "t": 3,
+      "L": 17,
+      "divisions": 510,
+      "edges": 3723,
+      "components": [
+        510
+      ]
+    },
+    {
+      "t": 3,
+      "L": 18,
+      "divisions": 738,
+      "edges": 5760,
+      "components": [
+        738
+      ]
+    },
+    {
+      "t": 3,
+      "L": 19,
+      "divisions": 1064,
+      "edges": 8797,
+      "components": [
+        1064
+      ]
+    },
+    {
+      "t": 3,
+      "L": 20,
+      "divisions": 1539,
+      "edges": 13360,
+      "components": [
+        1539
+      ]
+    },
+    {
+      "t": 4,
+      "L": 4,
+      "divisions": 4,
+      "edges": 0,
+      "components": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "t": 4,
+      "L": 5,
+      "divisions": 5,
+      "edges": 0,
+      "components": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "t": 4,
+      "L": 6,
+      "divisions": 6,
+      "edges": 0,
+      "components": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "t": 4,
+      "L": 7,
+      "divisions": 7,
+      "edges": 0,
+      "components": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "t": 4,
+      "L": 8,
+      "divisions": 12,
+      "edges": 8,
+      "components": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "t": 4,
+      "L": 9,
+      "divisions": 18,
+      "edges": 27,
+      "components": [
+        18
+      ]
+    },
+    {
+      "t": 4,
+      "L": 10,
+      "divisions": 25,
+      "edges": 60,
+      "components": [
+        25
+      ]
+    },
+    {
+      "t": 4,
+      "L": 11,
+      "divisions": 33,
+      "edges": 110,
+      "components": [
+        33
+      ]
+    },
+    {
+      "t": 4,
+      "L": 12,
+      "divisions": 46,
+      "edges": 192,
+      "components": [
+        46
+      ]
+    },
+    {
+      "t": 4,
+      "L": 13,
+      "divisions": 52,
+      "edges": 247,
+      "components": [
+        52
+      ]
+    },
+    {
+      "t": 4,
+      "L": 14,
+      "divisions": 77,
+      "edges": 434,
+      "components": [
+        77
+      ]
+    },
+    {
+      "t": 4,
+      "L": 15,
+      "divisions": 110,
+      "edges": 720,
+      "components": [
+        110
+      ]
+    },
+    {
+      "t": 4,
+      "L": 16,
+      "divisions": 156,
+      "edges": 1152,
+      "components": [
+        156
+      ]
+    },
+    {
+      "t": 4,
+      "L": 17,
+      "divisions": 204,
+      "edges": 1411,
+      "components": [
+        204
+      ]
+    },
+    {
+      "t": 4,
+      "L": 18,
+      "divisions": 276,
+      "edges": 1926,
+      "components": [
+        276
+      ]
+    },
+    {
+      "t": 4,
+      "L": 19,
+      "divisions": 380,
+      "edges": 2831,
+      "components": [
+        380
+      ]
+    },
+    {
+      "t": 4,
+      "L": 20,
+      "divisions": 529,
+      "edges": 4320,
+      "components": [
+        529
+      ]
+    },
+    {
+      "t": 4,
+      "L": 21,
+      "divisions": 721,
+      "edges": 6174,
+      "components": [
+        721
+      ]
+    }
+  ],
+  "scope": "resting divisions only; no numerical estimate for a quantum gap"
+}

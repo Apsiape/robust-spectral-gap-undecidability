@@ -1,0 +1,443 @@
+{
+  "methods": [
+    "intermediate-normalization eigenvector recursion",
+    "formal root of continuant determinant"
+  ],
+  "scope": "isolated scalar excursion with no concurrent tapes",
+  "checks": 36,
+  "differences": 0,
+  "rows": [
+    {
+      "masses": [
+        1
+      ],
+      "terminal": "-3/5",
+      "order": 3,
+      "coefficient": "-3/5"
+    },
+    {
+      "masses": [
+        1
+      ],
+      "terminal": "1/7",
+      "order": 3,
+      "coefficient": "1/7"
+    },
+    {
+      "masses": [
+        1
+      ],
+      "terminal": "-3/5",
+      "order": 3,
+      "coefficient": "-3/5"
+    },
+    {
+      "masses": [
+        1
+      ],
+      "terminal": "1/7",
+      "order": 3,
+      "coefficient": "1/7"
+    },
+    {
+      "masses": [
+        1,
+        2
+      ],
+      "terminal": "-3/5",
+      "order": 5,
+      "coefficient": "-3/20"
+    },
+    {
+      "masses": [
+        1,
+        2
+      ],
+      "terminal": "1/7",
+      "order": 5,
+      "coefficient": "1/28"
+    },
+    {
+      "masses": [
+        1,
+        2
+      ],
+      "terminal": "-3/5",
+      "order": 5,
+      "coefficient": "-3/20"
+    },
+    {
+      "masses": [
+        1,
+        2
+      ],
+      "terminal": "1/7",
+      "order": 5,
+      "coefficient": "1/28"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3
+      ],
+      "terminal": "-3/5",
+      "order": 7,
+      "coefficient": "-1/60"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3
+      ],
+      "terminal": "1/7",
+      "order": 7,
+      "coefficient": "1/252"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3
+      ],
+      "terminal": "-3/5",
+      "order": 7,
+      "coefficient": "-1/60"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3
+      ],
+      "terminal": "1/7",
+      "order": 7,
+      "coefficient": "1/252"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal": "-3/5",
+      "order": 9,
+      "coefficient": "-1/960"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal": "1/7",
+      "order": 9,
+      "coefficient": "1/4032"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "terminal": "-3/5",
+      "order": 9,
+      "coefficient": "-1/540"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "terminal": "1/7",
+      "order": 9,
+      "coefficient": "1/2268"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "terminal": "-3/5",
+      "order": 11,
+      "coefficient": "-1/24000"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "terminal": "1/7",
+      "order": 11,
+      "coefficient": "1/100800"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "terminal": "-3/5",
+      "order": 11,
+      "coefficient": "-1/4860"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "terminal": "1/7",
+      "order": 11,
+      "coefficient": "1/20412"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "terminal": "-3/5",
+      "order": 13,
+      "coefficient": "-1/864000"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "terminal": "1/7",
+      "order": 13,
+      "coefficient": "1/3628800"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "terminal": "-3/5",
+      "order": 13,
+      "coefficient": "-1/43740"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "terminal": "1/7",
+      "order": 13,
+      "coefficient": "1/183708"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "terminal": "-3/5",
+      "order": 15,
+      "coefficient": "-1/42336000"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "terminal": "1/7",
+      "order": 15,
+      "coefficient": "1/177811200"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "terminal": "-3/5",
+      "order": 15,
+      "coefficient": "-1/393660"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "terminal": "1/7",
+      "order": 15,
+      "coefficient": "1/1653372"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminal": "-3/5",
+      "order": 17,
+      "coefficient": "-1/2709504000"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminal": "1/7",
+      "order": 17,
+      "coefficient": "1/11379916800"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "terminal": "-3/5",
+      "order": 17,
+      "coefficient": "-1/3542940"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "terminal": "1/7",
+      "order": 17,
+      "coefficient": "1/14880348"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "terminal": "-3/5",
+      "order": 19,
+      "coefficient": "-1/219469824000"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "terminal": "1/7",
+      "order": 19,
+      "coefficient": "1/921773260800"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "terminal": "-3/5",
+      "order": 19,
+      "coefficient": "-1/31886460"
+    },
+    {
+      "masses": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "terminal": "1/7",
+      "order": 19,
+      "coefficient": "1/133923132"
+    }
+  ]
+}

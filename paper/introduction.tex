@@ -1,94 +1,32 @@
-\subsection*{Questions this paper answers}\label{sec:questions}
-Quoted clauses follow the cited versions. The first four rows concern classical existence and stability.
+\subsection*{Which errors can a family tolerate?}\label{sec:comparison}
+A uniform error is one matrix on a whole block, repeated at every position. A field assigns a matrix to each block anchor. In the gap reductions the assignment stays fixed across indices and sizes. The norm is the operator norm on a single block, with the supremum over anchors for a field. The relative radius divides a sufficient radius by the supremum $J_{\rm fam}$ of the family norms. All balls are open.
 
-\medskip
-\noindent\begingroup\fontsize{9.3}{10.3}\selectfont
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.184\linewidth}
- >{\raggedright\arraybackslash}p{.369\linewidth}
- >{\raggedright\arraybackslash}p{.405\linewidth}@{}}
+\begingroup\setlength{\intextsep}{9pt}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.194\linewidth}>{\RaggedRight\arraybackslash}p{.215\linewidth}>{\RaggedRight\arraybackslash}p{.222\linewidth}>{\RaggedRight\arraybackslash}p{.322\linewidth}@{}}
 \toprule
-Source and locator & Question or stated problem & Answer and scope\\
+Geometry & Allowed error & Radius and scale & What is protected\\
 \midrule
-Mi\k ekisz (1999) \cite{miekisz1999}, \S4, Open Problem~3, p.~846
-& ``To construct a nonfrustrated lattice model with a unique nonperiodic ground state which satisfies the strict boundary condition for all finite arrangements of particles.''
-& \textbf{Planar realization.} Corollaries~\ref{cor:strict-boundary}--\ref{cor:zero-temperature} give a two-dimensional nonfrustrated model with a unique invariant ground-state measure and the strict boundary bound for every finite pattern.\\ \addlinespace[3.25pt]
-Mi\k ekisz (2025) \cite{miekisz2025}, arXiv v1, \S5, question~1, p.~9
-& ``Does there exist a uniquely ergodic non-periodic tiling system which satisfies the Strict Boundary Condition?''
-& \textbf{Fully.} Corollary~\ref{cor:strict-boundary} includes locally matching patches that cannot extend to a tiling of the plane.\\ \addlinespace[3.25pt]
-Mi\k ekisz (2025) \cite{miekisz2025}, arXiv v1, \S5, question~2, p.~9
-& ``Does there exists a a [sic] classical lattice-gas model with finite-range interactions and with a unique non-periodic ground-state measure which is stable with respect to small perturbations of interactions?''
-& \textbf{Fully.} Corollary~\ref{cor:zero-temperature} preserves the unique invariant ground-state measure for small translation-invariant perturbations at each fixed finite range. The bound can depend on that range.\\ \addlinespace[3.25pt]
-Mi\k ekisz (2026) \cite{miekisz2026}, arXiv v1, \S2, Open Problem~1, p.~4
-& ``Does there exists a uniquely ergodic non-periodic system of finite type with Strict Boundary Property?''
-& \textbf{Fully.} Corollary~\ref{cor:strict-boundary} gives a planar example. Regions may have holes or several components.\\
+1D open, G & Uniform, four sites & $1/2$ with $J_{\rm fam}\le3/2$ & Inseparability for computable shifts and almost every shift\\ \addlinespace
+1D ring, J & Uniform, two sites & $1/8$ in J, $1$ in Cor.~\ref{cor:ring-unit}\newline $J_{\rm fam}=1$ & Inseparability for every shift, all large lengths\\ \addlinespace
+2D open, F & Uniform, $3\times3$ & $1/16$ with $J_{\rm fam}\le1$ & Same error quantifiers as G\\ \addlinespace
+3D open, A & Uniform, side nine & Some $r>0$ with $J_{\rm fam}\le3/4$ & Every shift. One fixed input is neither. On tori all are neither.\\ \addlinespace
+3D open,\newline Cor.~\ref{cor:cube-radii} & Uniform, side nine & $1/8$ or $1/2$\newline $J_{\rm fam}\le1/2$ & Open inseparability only. Relative radii at least $1/4$ and one.\\ \addlinespace
+3D open, H & Field, side 65 & $2^{-8192}t^{8\cdot2^{20}}$\newline $J_{\rm fam}\le1$ & Every field, fixed corner, no corrections\\ \addlinespace
+3D open, I & Field, side three & $452000\cdot2^{-64}$\newline $J_{\rm fam}\le452000$ & Every field, fixed corner, no corrections\\
 \midrule
-Cubitt, P\'erez-Garc\'ia and Wolf (2015) \cite{cpw15}, Discussion, p.~211
-& ``We do not know how stable the results are to small deviations from this.'' The authors mean their Hamiltonians\textquoteright{} special form.
-& \textbf{In part.} Theorem~\ref{thm:A} covers every small uniform shift on the new cubes. On the new squares and chains, a shift permitting a separator would have to encode halting. Almost every shift avoids this exception (Corollary~\ref{cor:uniform-cone}).\\ \addlinespace[3.25pt]
-Bausch, Cubitt and Watson (2021) \cite{bcw}, arXiv v2, \S3, p.~17
-& ``Stability of undecidability under arbitrary local perturbations to the Hamiltonian remains a challenging but important topic for future research''
-& \textbf{In part.} Theorem~\ref{thm:field} covers the discrete gap problem on corner-fixed cubes in three dimensions under one shared static field. Persistence of a continuous phase diagram is a different question.\\ \addlinespace[3.25pt]
-Perales-Eceiza et al.\ (2025) \cite{perales}, arXiv v2, \S5.1.4, p.~37
-& ``what remains undecidable (if anything) at finite temperature, or under other sources of noise such as disorder in the interactions''
-& \textbf{In part.} Theorem~\ref{thm:field} treats every Hermitian field on side-65 blocks with sup norm below its stated radius. One field is used at the same block anchors for all indices and all open cubes grown from a fixed corner. The finite-temperature correlation question remains open here.\\ \addlinespace[3.25pt]
-Perales-Eceiza et al.\ (2025) \cite{perales}, arXiv v2, \S6.3, p.~53
-& ``which undecidability results are stable under natural sources of noise''
-& \textbf{In part.} A covers every small uniform shift. F and G with Corollary~\ref{cor:uniform-cone} cover almost every such shift and every computable one. Theorem~\ref{thm:field} covers a shared bounded site-dependent field on corner-fixed cubes. Section~\ref{sec:chain-fragility} gives decidability for two restricted chain classes.\\ \addlinespace[3.25pt]
-Castilla-Castellano and Lucia (2026) \cite{ccl}, arXiv v1, \S4, p.~16
-& ``the extent to which this phenomenon is generic remains an open question.'' The phenomenon is sensitivity to perturbations.
-& \textbf{In part.} Theorem~\ref{thm:chain} and Proposition~\ref{prop:chain-mark} show both outcomes. Corollary~\ref{cor:uniform-cone} gives typical robustness for these corrected families. Typicality across families remains open.\\ \addlinespace[3.25pt]
-Bausch et al.\ (2020) \cite{bclpg}, \S IX, p.~031038-21
-& ``whether the construction obeys some form of stability with respect to perturbations.'' They expect that ``no form of stability should hold in the encoded phase.''
-& \textbf{In part.} Theorem~\ref{thm:chain} gives robust families. Each new bare input has a positive radius $\epsilon_k$ (eq.~\eqref{eq:chain-radius}). A weak rank-one onsite field destabilizes the 2020 family~\cite[Theorem~6]{ccl}. No radius fixes all labels (Proposition~\ref{prop:uniform}).\\
-\bottomrule
-\end{tabular}\par\endgroup
-
-\clearpage
-\subsection*{Comparing the constructions}
-A local term acts on one block. We add it at every position where the
-block fits. In \eqref{eq:gapped} the eventual ground state is simple with a positive lower gap.
-In \eqref{eq:gapless}, there is an interval of fixed positive width starting at each sample's own ground energy. For each prescribed accuracy, every sufficiently large sample has an eigenvalue within that accuracy of every energy in its interval. The width can depend on the index and error.
-
-\begingroup\setlength{\intextsep}{7pt}\setlength{\defaultaddspace}{3pt}\begin{table}[H]
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.18\linewidth}>{\RaggedRight\arraybackslash}p{.245\linewidth}>{\RaggedRight\arraybackslash}p{.232\linewidth}>{\RaggedRight\arraybackslash}p{.28\linewidth}@{}}
-\toprule
-Open sample or class & Error and block & Radius and scale\newline Site dimension & Correction accuracy\newline or conclusion\\
-\midrule
-Chain (\ref{thm:chain}) \newline pp.~\pageref{thm:chain}, \pageref{sec:chain-reduction}
- & Uniform, four sites & $1/2$ against $3/2$\newline $2+2^{688387}$ & Bare $\epsilon_k$ or normalized $\lambda_{\rm ch}\epsilon_k$, computed from~$k$\\ \addlinespace
-Square (\ref{thm:planar}) \newline pp.~\pageref{thm:planar}, \pageref{sec:planar-family}
- & Uniform, $3\times3$ & $1/16$ against $1$\newline $8|\mathcal A_{\rm cl}|$ & $\lambda\tau_p$, with $\log(1/\tau_p)=\Theta(p^2)$\\ \addlinespace
-Uniform cube (\ref{thm:A}) \newline pp.~\pageref{thm:A}, \pageref{sec:family}
- & Uniform, arbitrary entries, side $9$ & $0<r<1/8$ against $3/4$\newline $2^{3+|E|+|\mathcal R|}$ & $\delta_p$ from \eqref{eq:columns}, with exponent $530$ sufficient\\ \addlinespace
-Corner-fixed cube (\ref{thm:field}) \newline pp.~\pageref{thm:field}, \pageref{sec:field-query}
- & Site-dependent, arbitrary entries, side $65$ & $2^{-8192}t^{8\cdot2^{20}}$ against $1$\newline $2^{34\,926\,830}$ & No corrections. The index gives two rational couplings.\\ \addlinespace
-Edge band (\ref{thm:B}) \newline pp.~\pageref{thm:B}, \pageref{sec:square}
- & Uniform Hermitian, side $R_2$ & $r_2$ against $\|h_2\|$ & Isolated transported band with \eqref{eq:gapless}.\\ \addlinespace
-Impurity (\ref{thm:D}) \newline pp.~\pageref{thm:D}, \pageref{sec:impurity}
- & Host and defect of side nine; error diameter at most $\rho$, possibly size-dependent & $r_\rho$ against defect norm $1$ (host norm $\|h\|$) & Simple ground, gap at least $1/32$ and stable corner bit.\\ \addlinespace
-Cut chains (Thm~\ref{thm:chain-cuts}) & Bounded computable family in the cut-preserving space & Arbitrarily small common computable shift in that space & All three labels decidable if $\sigma\le0$ on the closure (pointwise for exact algebraic input).\\ \addlinespace
-Quadratic chains (Thm~\ref{thm:chain-quadratic}) & Bounded computable, fixed modes and range, full Fock space & Arbitrarily small common computable quadratic shift & All three labels decidable. Exact algebraic input needs no shift.\\
+2D edge, B & Uniform, side $R_2$ & $r_2>0$ & Dense lowest band, separated from the rest\\ \addlinespace
+3D impurity, D & Diameter $\le\rho$, may vary with size & $r_\rho>0$ in summed incident norm & Simple ground state, gap at least $1/32$, stable bit\\ \addlinespace
+1D cuts & Computable, cut-preserving & Arbitrarily small & A common shift decides all labels under the excess condition of Theorem~\ref{thm:chain-cuts}.\\ \addlinespace
+1D quadratic & Quadratic, computable & Arbitrarily small & A common shift decides all labels on full Fock space at fixed modes and range.\\
 \bottomrule
 \end{tabular}
-\caption{Pages give statement and proof. G, F, A and H fix one Hermitian error across indices and sizes. In F and G a separator requires a shift encoding halting. Almost every shift preserves inseparability (Corollary~\ref{cor:uniform-cone}). A covers the whole ball. Radii are strict and use one block, except D sums incident norms per site. Theorem~\ref{thm:field} defines $t$. On the square $|\mathcal A_{\rm cl}|$ counts the classical register tuples apart from the flag and two spins (Section~\ref{sec:planar-bare}). In the cube $E$ lists transitions and $\mathcal R$ lists machine states. The edge-band radius $r_2$, the uniform-cube radius and tolerance prefactor, the planar tolerance constants, and the bounds $r_\rho,N_\rho$ in Theorem~\ref{thm:D} are existential. The iid result belongs to the companion paper~\cite[Theorem~A]{gapdisorder}.}\label{tab:landscape}
+\caption{Scope of the results. The upper rows concern inseparability, the lower rows individual spectral behavior or decidability. \emph{Every} includes noncomputable entries. For F and G a separator requires an error computing halting (Corollary~\ref{cor:uniform-cone}). Theorem~\ref{thm:field} defines $t$. The radii in A, B and D are existential. The two explicit variants of A use different index sets. The companion treats iid disorder \cite[Theorem~A]{gapdisorder}.}\label{tab:landscape}
 \end{table}\endgroup
 
-\noindent\textbf{Reading guide.}
-For the reductions read Sections~\ref{sec:chain-family} (chains),
-\ref{sec:planar-family} (squares), \ref{sec:family} (cubes) and
-\ref{sec:field-branches}--\ref{sec:field-query} (local fields).
-Appendices~\ref{sec:lean} and~\ref{sec:programs} list the hypotheses
-of the Lean proofs and the finite computations. Figures~\ref{fig:planar}--\ref{fig:spectra} show the square walls, cubic charges and their spectra.
-
-\smallskip\noindent\textbf{Three consequences.}
-The square construction gives planar answers to Mi\k ekisz's strict-boundary questions, including for locally admissible patches that cannot be extended (Section~\ref{sec:strict-boundary}).
-Theorem~\ref{thm:B} isolates a gapless edge band without a protecting symmetry.
-In Theorem~\ref{thm:D} the gap stays open while a local answer can take
-longer to settle than any computable bound allows.
-
+\noindent\textbf{How large is a site?}
+G uses $2+2^{688387}$ states, J uses $4m$ for any sufficiently large fixed $m$, and H uses $2^{34\,926\,830}$. Let $\mathcal A_{\rm cl}$ be the full single-site alphabet of the classical square controller, including its selector, beam and answer transport. The two spin bits and center flag of \S\ref{sec:planar-bare} give F dimension $8|\mathcal A_{\rm cl}|$. In A the dimension is $2^{3+|E|+|\mathcal R|}$, with the transition slots and roles of \S\ref{sec:table-registers}. I specifies its registers by a finite program.
 \clearpage\begingroup\setlength{\intextsep}{5pt}\setlength{\abovecaptionskip}{4pt}\input{planar-figure}
 
 \begin{figure}[H]

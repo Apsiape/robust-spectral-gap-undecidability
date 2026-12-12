@@ -1,0 +1,41 @@
+\subsection*{How small can the blocks be?}
+Theorem~\ref{thm:radius} gives a quantitative completion of Theorem~\ref{thm:field}. A single error can couple all registers of 27 neighboring sites. Its strength may be as large as any number strictly below $452000\cdot2^{-64}$. The proof uses a new table. Its site dimension is fixed independently of the input and the field.
+
+\paragraph{Sharing a direction.}
+In Section~\ref{sec:rad-program} the same direction serves to copy the computation and to separate front from rear charges. A program entered at a stray instruction must have few ways to reach an intended output. Conservation of prime exponents restricts the possible output scales. Section~\ref{sec:rad-frame} then puts two interleaved paths on each row. Alternating the local sheet names supplies the required parity information.
+
+\paragraph{Paying for all contacts.}
+An error can touch several paths. We first rotate the spin paths and bound the change of a local insertion under that rotation. We next solve for the part of the interaction connecting low and high states. For the first 35 steps it pays to record which distant cells of a row a word visits. For the remaining steps the available decay pays for a larger spatial grouping. These two estimates control one and the same series.
+
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering\small\phantomsection\label{rad:contact-sketch}
+\begin{tikzpicture}[x=1cm,y=.62cm,font=\small]
+\foreach \y/\desc in {2/One realization,1/Another realization,0/Retained together}{
+ \node[left] at (-.2,\y) {\desc};
+ \draw[black!30] (0,\y)--(6,\y);
+ \fill (2.92,\y-.127) rectangle (3.08,\y+.127);
+}
+\foreach \y in {2,0}{
+ \draw[very thick,blue!60!black] (3.1,\y)--(6,\y);
+ \foreach \x in {4.5,6}\fill[blue!60!black] (\x,\y) circle (2.3pt);
+}
+\foreach \y in {1,0}{
+ \draw[very thick,teal!80!black] (0,\y)--(2.9,\y);
+ \foreach \x in {0,1.5}\fill[teal!80!black] (\x,\y) circle (2.3pt);
+}
+\draw[thick] (6,2) circle(4.6pt);
+\node[right] at (6.26,2) {contact};
+\node[right] at (6.26,0) {part of the lift};
+\end{tikzpicture}\par\smallskip
+Both paths start at the square. The upper path witnesses the circled contact. The lift retains packets from every realization in the group (\S\ref{rad:s462}).
+\end{minipage}
+\end{center}
+
+\paragraph{Getting a sign.}
+An absolute error bound on an energy would overwhelm the effect of two far-apart charges. Section~\ref{sec:rad-response} cuts a row at places untouched by a general insertion and estimates the remaining series relative to the clean transmission. The comparison is uniform in the labels elsewhere. The resulting lower and upper bounds in Lemma~\ref{lem:rad-sign} determine which assignment minimizes the low block and which further energies it can approximate.
+
+\paragraph{Route through the proof.}
+For the logical reduction, take \eqref{eq:rad-10} and the vanishing error of the low block as given and begin with Section~\ref{rad:s892}. For the numerical bound, follow the estimates in Sections~\ref{rad:s493} and~\ref{rad:s665} and the finite sums in Appendix~\ref{sec:programs}. The program and the rotation are specified below independently of the much smaller coupling used in H.
+
+\paragraph{Notation for the estimates.}\label{rad:key}
+The largest zero-based center coordinate is $M=L-3$. A separation of $K$ strides spans $2K$ lattice spacings. In the convergence estimates $m$ counts field insertions, $h$ counts nominal and special bond powers and $n=m+h$. After 35 steps the index $j$ restarts at zero with minimum grade $N_*=2^{35}$, then $2^jN_*$ at step $j$. The input scale $u$ divides the raw table, so it multiplies the field in raw units. In the renewal estimate $z$ varies bond amplitudes and $v$ multiplies the field profile.

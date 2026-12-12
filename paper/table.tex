@@ -3,7 +3,7 @@ We specify the Hamiltonian of Theorem~\ref{thm:A}, including its action on faile
 
 Logical edges have immutable endpoints; their activity is a Boolean coefficient. This distinction ensures that malformed controls still give commuting gauge tests.
 
-\subsection{Registers, activity and signs}
+\subsection{Registers, activity and signs}\label{sec:table-registers}
 Write the physical directions as $a,b,t$. Let $\mathcal R$ be the fixed role set of Lemma~\ref{lem:forest}, including the parity roles, and let $E$ be the deduplicated list of all possible transitions $(s,s',v)$, with $v\in\{0,\pm a,\pm b\}$. At each site store a type bit $T_x$, selector $z_x$, hard-core occupation $n_x$, one gauge qubit for every slot in $E$, and one vertical gauge qubit for every $s\in\mathcal R$. Thus
 \[
  q=2^{3+|E|+|\mathcal R|}

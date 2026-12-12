@@ -104,12 +104,16 @@ consistency model with an affine branch, a diagonal spectral grid and
 a substitute volume map. It establishes joint consistency of the
 hypotheses. The corner-fixed physical volume requires the estimates above.
 
-\paragraph{Reproducing all four cores.}
+\input{additions-lean}
+
+\Needspace{9\baselineskip}
+\paragraph{Reproducing all five cores.}
 From the ancillary directory on a Linux system with the pinned toolchain,
 Mathlib cache access and bubblewrap, run the following in a shell. The
 Challenge library contains intentional templates. The default libraries
 supply proofs. The accepted exports use \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}.
+\begingroup\small
 \begin{verbatim}
 set -eu
 export LEAN_NUM_THREADS=1
@@ -141,5 +145,11 @@ done
   python3 -I -B scripts/gen_source_rom.py "$table" --check
   python3 -I -B scripts/gen_banks.py "$table" --check
   python3 -I -B scripts/check_printer.py "$table" )
+( cd additions-lean
+  chmod +x scripts/gated-bwrap.sh
+  lake exe cache get
+  bash scripts/accept.sh
+  sha256sum -c SOURCE.sha256 )
 \end{verbatim}
 \end{minipage}\par
+\endgroup

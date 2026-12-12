@@ -292,12 +292,7 @@ By the first linear bound $|S|_v\le F_i e^{-\xi N}$. For $j\ge1$ distribute a to
 \]
 In particular $\rho\le e^{-\xi N/2}/[10(1+J_0)]$ by the choices above (or directly by the two bounds on $F_i$). This proves absolute summability over all bracket lengths and all input orders, so grouping by order agrees with finite-volume conjugation. It is legitimate first to prove \eqref{eq:chain-bracket} for finite partial lists and then take increasing sums of the nonnegative norm bounds.
 
-In particular, write $B=\sum_{N\le n_\beta<2N}B_\beta$ for
-the terms subtracted when forming $A=W-B$ in this batch. Each
-$B_\beta$ retains its input order. Both $B$ and $S$ start at order
-$N$, so $(\operatorname{ad}_S)^j(B)$ has order at least $2N$
-for every $j\ge1$. The same bracket estimate applies to these terms
-and to the corresponding brackets of $V_b$.
+Apply this estimate to the whole batch $V_b$. In the split $W=A+B$ of each member, the subtracted term $B$ keeps the order of $W$. Both pieces therefore start at order at least $N$, as does $S$. A bracket with $S$ raises either piece to order at least $2N$. Only the uncommuted batch contributes below that threshold.
 
 Conjugate the entire current Hamiltonian by $e^S$ and its inverse. The linear terms $V_b+[S,K_0]$ are exactly the new regular terms, the endpoint contributions and scalars, and the residuals from \eqref{eq:chain-residual}. Assign a residual of input order $n$ order $2n$. Its total norm at $u_{i+1}$ is at most
 \[

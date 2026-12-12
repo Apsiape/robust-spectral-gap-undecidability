@@ -1,0 +1,112 @@
+\subsection*{Why one label per neighborhood cannot suffice}\label{sec:overview-copies}
+Suppose an input table lies close to another input table with the opposite answer. Adding their difference makes the two Hamiltonians identical at every size. Thus a uniform radius preserving all labels would separate tables with different labels by a fixed distance. Boundedness and finite dimension now allow only finitely many neighborhoods to distinguish. Their labels can be built into a program (Proposition~\ref{prop:uniform}).
+
+There is a stronger restriction. A sequence converging to one table cannot keep its gapped set undecidable for a comeager set of uniform shifts in a ball. If the traceless parts have only countably many limit points, a residual set of shifts makes the gapped set decidable (Proposition~\ref{prop:countable-limits}). The proof moves the countable list off the boundary of an open set on which a gap is guaranteed. A finite cover then handles all but finitely many indices. The countable family in the ring theorem gets around this by being dense in an entire ball.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={font=\small}]
+\foreach \y/\name in {2/{program 1},1/{program 2},0/{program 3}}{
+\node[anchor=east] at (-.4,\y) {\name};
+\draw[black!45] (0,\y)--(9,\y);
+\foreach \x in {.6,1.9,3.2,4.5,5.8,7.1,8.4}{\fill[blue!60!black] (\x,\y) circle (2pt);}
+}
+\foreach \x/\y/\w in {4.5/2/1.45,4.5/1/1.14,5.8/0/.55}
+{\draw[teal!80!black,very thick] (\x-\w,\y-.15) rectangle (\x+\w,\y+.15);}
+\draw[dashed,thick] (5.40,-.5)--(5.40,2.48) node[above] {fixed error $V$};
+\draw[->] (0,-.6)--(9,-.6) node[below left] {rational corrections};
+\end{tikzpicture}
+\caption{A slice of correction space. A dot represents a copy of a program. A frame shows the tolerance around one acceptable correction in each row. With shrinking tolerances the matching column can change. The cubic amplification instead corrects an already robust family with a single column.}\label{fig:copies}
+\end{figure}
+
+\paragraph{Three ways to use a correction.}
+For a computable error, search until the residual is below the tolerance of the individual input. This suffices for F and G. For an arbitrary uniform error in A and J, a whole batch of inputs admits a common finite list of candidate corrections. The possible strings of halting answers outnumber the list. Finally, once A gives a positive radius for an entire family, one rational correction with index $j_*$ works for every input in a column. The reduction can store that one integer. It never queries the error. On rings the same idea, with a change of scale, gives the open unit ball (Corollary~\ref{cor:ring-unit}).
+
+\paragraph{Scales.}
+In G the tolerance is $\epsilon_k$ before normalization and $\lambda_{\rm ch}\epsilon_k$ after it. In F it is $\lambda\tau_p$ with $\log(1/\tau_p)=\Theta(p^2)$. In A the inverse polynomial in \eqref{eq:columns} suffices with exponent $530$. The family radius measures a different quantity from any of these tolerances.
+
+\clearpage
+\subsection*{A computation with no marked origin}\label{sec:overview-ring}
+On an open chain an end can set the phase of a sequence of marks. A ring offers no such reference point. Repeating a single block length would also exclude infinitely many circumferences. One might let the blocks change length, but then even the number of blocks can change. Where would the computation live?
+
+In J the positions of the simulated particles are integers modulo the original circumference. A cell stores an offset for a particle it contains. Its boundary can move while its stored particle stays at the same integer. A superposition of different divisions thus uses one common space of data.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.56cm,y=1cm,>=Stealth,every node/.style={font=\small}]
+\foreach \y/\desc in {2.1/{three cells},0/{four cells}}{
+\draw[thick] (0,\y)--(18,\y);
+\foreach \x in {0,...,17}{\fill[black!50] (\x+.5,\y) circle (1.3pt);}
+\draw[->] (18,\y) to[out=30,in=150,looseness=.36] (0,\y);
+\node[right] at (18.5,\y) {\desc};
+\foreach \x in {2.5,13.5}{\fill[blue!65!black] (\x,\y) circle (3.5pt);}
+}
+\foreach \x in {0,5,13,18}{\draw[thick] (\x,1.86)--(\x,2.34);}
+\foreach \x in {0,5,9,14,18}{\draw[thick] (\x,-.24)--(\x,.24);}
+\foreach \x in {2.5,13.5}{\draw[blue!65!black,dashed] (\x,.15)--(\x,1.95);}
+\node[fill=white,inner sep=3pt] at (8.7,1.15) {same two positions};
+\end{tikzpicture}
+\caption{Two divisions of one periodic coordinate line, drawn cut at the same point. Vertical ticks are cell boundaries. The particle on the right changes its cell and its offset. The number of available coordinates stays fixed. Only the coordinate bookkeeping is illustrated. These cell counts and particle spacings do not represent a legal operating level.}\label{fig:ring-divisions}
+\end{figure}
+
+\paragraph{What moves freely?}
+A local clock chooses a bounded group of neighboring cells, acquires the space to run a test, and returns it. Two routes to a new division meet only after the data have been checked and put into a common representation. A comparison with random resampling gives a positive gap for this motion at each fixed level. One detail is essential. A neighboring clock may be about to use a boundary. It can withdraw for the duration of a move and then resume where it was.
+
+\paragraph{Where do low energies come from?}
+If the program halts, recursion stops after finitely many levels. The gap estimates through those levels have a positive product independent of the circumference. If operation continues indefinitely, a change in a sufficiently deep register costs arbitrarily little energy. Many distant copies of a local excitation approximate multiples of a small positive spectral value. Returning from the line to rings gives a dense interval measured from the actual minimum for every large length.
+
+\paragraph{Why the torus obstruction still holds.}
+The fixed periodic incidence and component comparison of Proposition~\ref{prop:tori} allow one weak occupation field to separate the promises on three-tori. In J a legal local move can change the division itself. The assumptions of that comparison do not describe the ring construction.
+
+\clearpage
+\subsection*{How a static field can reveal its zero-field limit}\label{sec:overview-field}
+A uniform error has finitely many entries. A field gives an entire array of matrices. Even one attractive well can separate a particle from the bottom of a band. H and I instead use pairs of charges on many sheets. The local program puts them at positions determined by computation. For each fixed finite part of the calculation, the relevant positions eventually stabilize.
+
+One sector has a single low state. In the other, distant pairs allow choices of signs. The upper bound on a flip cost decreases with separation. The number of available flips at the next separation compensates for their small individual lower bound. The estimate must hold for every configuration of the other signs, since the perturbation may correlate all the choices.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={font=\small}]
+\fill[blue!8] (4.8,0) rectangle (7,3.2);
+\draw[->] (0,0)--(8,0) node[right] {scale $u$};
+\draw[->] (0,0)--(0,3.6) node[above] {corner price};
+\draw[blue!65!black,dashed,thick] (0,1.05) .. controls (2.1,2.8) and (3.4,.75) .. (4.8,1.55);
+\draw[blue!65!black,thick] (4.8,1.55) .. controls (5.5,1.95) and (6.1,2.2) .. (7,1.85);
+\fill (0,1.05) circle (2pt) node[left] {$\Theta(0)$};
+\foreach \x/\y in {5/1.66,5.65/1.94,6.35/2,6.82/1.91}{
+\draw[teal!80!black,thick] (\x-.09,\y-.22)--(\x+.09,\y-.22) (\x,\y-.22)--(\x,\y+.22) (\x-.09,\y+.22)--(\x+.09,\y+.22);}
+\node[above] at (5.9,3.23) {query interval};
+\node at (2.15,2.95) {gapped};
+\node at (2.15,.58) {dense levels};
+\node[below] at (0,0) {$0$};
+\node[below] at (4.8,0) {$1$};
+\node[below] at (7,0) {$1.01$};
+\end{tikzpicture}
+\caption{Recovering the crossing in I. The curve is schematic and the shaded interval is enlarged horizontally. A decision at the midpoint of a price bracket halves its length. The dashed part is obtained by analytic continuation. Only the shaded interval is queried.}\label{fig:crossing}
+\end{figure}
+
+\paragraph{Two uses of sharing.}
+At a fixed position, the same error on larger cubes gives a limiting contribution to the energy difference. Across different input pairs the same error gives a single analytic function. Changing the overall scale of the clean table varies the effective field strength. Bisection locates the price at which the difference vanishes. Interpolation with an explicit error bound recovers the value at zero field. That value encodes halting.
+
+\paragraph{Why the radius is explicit.}
+In I each field term can touch several paths. We bound the spin rotation, the first 35 elimination steps and the remaining series separately. The final sign estimate, \eqref{eq:rad-10}, survives the entire ball. The site dimension is finite but very large. The bound is sufficient, and its optimal value is unknown.
+
+\clearpage
+\subsection*{Consequences and remaining questions}\label{sec:overview-open}
+The distinction between a label and a decision problem also matters outside the main families. The following results describe which information is stable and which restricted families admit an algorithm.
+
+\paragraph{Two classes of open chains.}
+A cut separates the two parts of a chain into independent factors. For a bounded uniformly computable family in the cut-preserving space with nonpositive excess $\sigma$ on its closure, an arbitrarily small common computable shift in that space decides all three labels (Theorem~\ref{thm:chain-cuts}). The theorem gives a pointwise alternative for uniformly presented algebraic tables with $\sigma\le0$ at each input. For quadratic fermions at fixed range and mode count on the full Fock space, the three sets of coefficients are effectively semialgebraic (Theorem~\ref{thm:chain-quadratic}). A common computable quadratic shift of arbitrarily small norm suffices for a bounded computable family. Exact algebraic inputs need no shift.
+
+\paragraph{Pattern counts on a square.}
+Theorem~\ref{thm:planar-count} bounds the change in the histogram of local patterns by one plus the number of faults, with a constant depending on the observation range and the fixed construction. Corollary~\ref{cor:strict-boundary} bounds the discrepancy for each finite pattern by a constant times the boundary of the region. The region can have holes and the patch need not extend. The unique invariant ground-state measure persists under small translation-invariant changes at each fixed finite range (Corollary~\ref{cor:zero-temperature}).
+
+\paragraph{Which comparisons carry the proofs?}
+For open chains Theorem~\ref{thm:chain-stability} gives the relative form comparison \eqref{eq:chain-stability} at each length, up to a scalar and unitary conjugation. For rings Lemma~\ref{lem:ring-form} also allows a remainder tending to zero in total norm. Theorem~\ref{thm:planar-dense-window} gives a dense window from the two moving walls. Theorem~\ref{thm:seeds} transfers the halting test to a corrected cube. By contrast, Theorem~\ref{thm:homogeneous} restricts attempts to encode the answer in planar connectivity over a homogeneous vacuum. Under its incidence and protection assumptions one cannot preserve the halting bit in every exact minimizing word throughout a ball of diagonal shifts.
+
+\paragraph{What remains open?}
+\begin{itemize}[itemsep=4pt]
+\item Can one allow an arbitrary shared, site-dependent field on chains or squares? Can a periodic system tolerate that kind of error?
+\item Can open chains and squares cover every uniform shift in the stated balls, including those that compute halting? Can smaller local spaces support the ring or cubic constructions?
+\item How large can the relative radius be for genuine spatial disorder in three dimensions? The rescaling argument for uniform shifts cannot correct an entire spatial array.
+\item Does the planar classical example admit an aperiodic Gibbs state at fixed positive temperature?
+\end{itemize}
+
+The next page relates these conclusions to specific questions in the literature. The proofs begin with open chains on page~\pageref{part:chains}.

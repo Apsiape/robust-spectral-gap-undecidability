@@ -10,19 +10,10 @@ tests. A cut in Theorem~\ref{thm:chain-cuts} separates the two sides
 into independent factors. Rewarding accessible cuts bounds the lengths
 of the pieces that can contribute near the ground energy.
 
-\paragraph{Computability and boundary conditions.}
-The argument for arbitrary Hermitian perturbations on cubes uses an effective diagonal construction
-with a finite net. On chains and squares a separator would let the shift's entries compute halting. Almost every uniform error preserves inseparability, and the same holds on a comeager set (Corollary~\ref{cor:uniform-cone}). Can either construction give inseparability even for shifts that compute halting? Can one reduce
-the local dimension in Theorem~\ref{thm:chain} or obtain the same
-conclusion with nearest-neighbor interactions?
-The chain uses its ends to fix the initial mark and the selector
-boundary conditions. The planar construction uses the open sides to
-read exact division records and fix the path ends. An intrinsic bulk
-gap and a periodic realization require different boundary arguments.
-Cubitt, P\'erez-Garc\'ia and Wolf construct a seam selected by the
-energy on periodic volumes \cite[Section~6.3]{cpw22}. For the cubic
-family the periodic spectrum is described in Theorem~\ref{thm:A}, with the
-spectral behavior proved in Section~\ref{sec:labels}. Appendix~\ref{sec:limits} shows which parts of the cubic connectivity mechanism fail on squares and tori (Propositions~\ref{prop:plane}, \ref{prop:tori}, \ref{prop:contrast} and~\ref{prop:nonperiodic}).
+\paragraph{What changes on closing the chain?}
+The open ends in Theorem~\ref{thm:chain} fix an initial mark and the selector conditions. On rings the offset stored in a cell refers to the original circumference, so a division can change without changing the simulated coordinates. The schedule comparison in Section~\ref{ring:s235} joins these divisions. Theorem~\ref{thm:ring} covers every sufficiently large integer length and every common shift of norm below $1/8$. Corollary~\ref{cor:ring-unit} extends this to the open unit ball by reindexing the same two-site family. It remains open here whether the open chain and square families G and F work even at shifts that compute the halting set. Corollary~\ref{cor:uniform-cone} leaves only a null and meager exceptional set.
+
+Cubitt, P\'erez-Garc\'ia and Wolf select a seam on periodic volumes \cite[Section~6.3]{cpw22}. The cubic family of Theorem~\ref{thm:A} instead has a narrowing cluster on tori (Section~\ref{sec:labels}). For the class of three-torus controllers in Proposition~\ref{prop:tori}, fixed periodic incidence, independent source factors and comparison with a massive reference allow a separating shift. The moving divisions on a ring fall outside these hypotheses. Appendix~\ref{sec:limits} gives the corresponding restrictions on planar and nonperiodic connectivity arguments.
 
 \Needspace{6\baselineskip}
 \paragraph{A gapped sample and its eventual response.}
@@ -43,55 +34,57 @@ family. Its sign estimates (Lemma~\ref{lem:field-diagonal}) compare the
 two lowest candidate energies even when the fields on different planes
 are correlated.
 
-Can site-dependent errors have a macroscopic radius relative to the local interaction strength? Can one obtain the same conclusion on squares, chains or periodic
-volumes? What if the field can vary with the size but must still be
-shared across indices? The limit in Lemma~\ref{lem:field-limit} then loses
-its fixed local coefficients. The per-index case is settled by the construction after
-Proposition~\ref{prop:field-moving}.
+Theorem~\ref{thm:radius} obtains a relative radius of at least $2^{-64}$ on side-three blocks. It pays for errors touching several neighboring paths and uses no counterterms. How much larger can this radius be? Can one tolerate every bounded field in some ball on open chains or squares, or on periodic volumes? The nearest-neighbor result on rings still requires a spatially uniform error.
+
+\paragraph{Why the field is shared.}
+Allowing separate errors at every input permits rounding to finitely many tables. Proposition~\ref{prop:size-shifts} shows that even one common matrix at each size can suffice for separation. For each fixed family the sequence of matrices can be computable in the size. Scheduling an unbounded subsequence for each input already defeats one of the two eventual promises. The argument applies to any bounded uniformly computable family on fixed blocks. Whether the shifts can meet a prescribed mode of convergence remains open.
+
+\paragraph{How to interpret the radius.}
+For a uniform shift on open cubes, Corollary~\ref{cor:cube-radii} gives relative radii of at least $1/4$ at fixed scale and one at variable scale. A very small scale makes room for a large correction. The radius describes the decision problem on the whole family. It gives no common lower bound on the tolerance of its individual programs. Proposition~\ref{prop:uniform} forces label changes, and Proposition~\ref{prop:countable-limits} forces a continuum of limiting traceless tables for robustness on a comeager set. Neither proposition requires the particular form of the corrected copies. Theorems~\ref{thm:field} and~\ref{thm:radius} realize this continuum by varying couplings in a fixed material.
 
 \paragraph{Positive temperature.}
 The strict boundary estimate controls the ground-state measure at
 zero temperature. Does the planar system admit an aperiodic Gibbs
 state at any fixed positive temperature?
 
-\paragraph{What has been shown.}
-Exact couplings are unnecessary for spectral-gap undecidability on open
-chains, squares and cubes. Corrected copies protect the decision problem
-under every small uniform error whose entries cannot compute halting. On cubes a counting argument covers every error in the ball. For site-dependent errors on corner-fixed
-cubes, the crossing of two energies carries the computation. In both
-settings the hard indices can change while the decision problem remains
-undecidable.
+The uniform-error results cover open samples in dimensions one, two and three, and periodic chains. On corner-fixed cubes the computation survives even arbitrary spatial variation of the local error inside a fixed ball. In each setting an individual answer can change while the two sets of answers remain computably inseparable.
 
 \section*{How this work was done}\phantomsection\label{sec:methods}
 \addtocontents{toc}{\protect\tocunnumbered}%
 \addcontentsline{toc}{section}{How this work was done}
-The authors take responsibility for the proofs and computations, including the work assisted by the language models named on page~1. The arguments combine explicit local rules, finite-volume comparisons
+The language models named on page~1 assisted with the mathematical arguments, exposition and supporting programs. The arguments combine explicit local rules, finite-volume comparisons
 and analytic estimates on the full Hilbert space. The finite examples use exact integer and rational calculations for
 the cubic gauge identities and primitive box keys, with a separate
 modular fingerprint comparison for the box windows. The chain
 calculations compare the local rules with finite histories and test
 matrix elements in exact arithmetic. The field calculations reconstruct
 the factored table, compare local contractions and test the two-branch
-readout. Appendix~\ref{sec:programs} distinguishes exact identities from numerical tests. Lean verifies the chain getter on word-bounded inputs and the field printer through logical settling. Appendix~\ref{sec:lean} gives the remaining packed-column and physical-operator hypotheses.
+readout. Integer intervals bound the finite sums for Theorem~\ref{thm:radius}. The ring examples compare finite divisions, address rules, code operations and perturbative coefficients. Appendix~\ref{sec:programs} distinguishes exact identities from numerical tests. Lean verifies the chain getter on word-bounded inputs and the field printer through logical settling. It also checks the readout in Theorem~\ref{thm:radius} and the reduction in Theorem~\ref{thm:ring} conditional on the inputs in Appendix~\ref{sec:lean}.
 
 \addtocontents{toc}{\protect\medskip\protect\noindent\protect\textbf{Appendices}\protect\par}
 \appendix
 
-\section{What the four Lean developments prove}\label{sec:lean}
-All four projects use Lean~4.35.0 and Mathlib revision \texttt{56a0058}
+\clearpage\section{What the five Lean developments prove}\label{sec:lean}
+The cubic, planar, chain and field projects cover the reductions for A, F, G and H. A fifth project checks the readout for I and the reduction for J. Its 152 targets cover both implications together. The rescalings in Corollaries~\ref{cor:cube-radii} and~\ref{cor:ring-unit} and the schedule in Proposition~\ref{prop:size-shifts} lie outside these developments.
+
+All five projects use Lean~4.35.0 and Mathlib revision \texttt{56a0058}
 \cite{lean,mathlib}. Their receipts record the audited target signatures,
 axioms and independent kernel replays. A consistency witness may use a
-substitute volume map. Applying an implication to a physical open sample
+substitute volume map. Applying an implication to the physical volumes
 requires precisely the inputs in Table~\ref{tab:lean} and the details below.
 
 \begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.103\linewidth}>{\RaggedRight\arraybackslash}p{.268\linewidth}>{\RaggedRight\arraybackslash}p{.24\linewidth}>{\RaggedRight\arraybackslash}p{.307\linewidth}@{}}
 \toprule Core\newline (targets) & What Lean checks & Inputs to the reduction & Work outside the core\\\midrule
 Cube A\newline 26 & Unbounded machine, strict norm test, correction list, finite net and uniform-label obstruction & Matched-seed theorem for the physical open-cube sum & Finite-square forest and drains, spectral estimates, diagnostic and periodic spectra\\ \addlinespace
 Square F\newline 43 & Register controller, selector excess, encoding and bound for the abstract letter rule, computable correction & Microscopic rule, histogram, conditional band isolation and two-wall density & Verifier layout and finite-board correctness, physical histogram, flow and edge estimates\\ \addlinespace
 Chain G\newline 142 & Canonical table, word ROM, packed layouts, getter, decoded matching, conditional raw-table reduction & Register contraction, selective gap, phase compression, form and spectral transfers, effective majorant & Actual packed queries, Python agreement and fuel on packed columns, geometry, determinant and analytic estimates\\ \addlinespace
 Field H\newline 154 & Exact tape, source lowering, station selection, logical routing and settling, analytic readout & Bounded computable material, expansion and exchange interfaces, physical calibration for exact tape & Packed operators and physical settling, whole-space bounds, kernels and expansion, exchange, signs and tails\\
-\bottomrule\end{tabular}\caption{Formal coverage of the four open-lattice constructions. Counts refer to checked target statements in each accepted core.}\label{tab:lean}
+\addlinespace
+Cube I\newline joint core & Rational queries, norm arithmetic, clean decoder, bisection and contour bound & Rational stencil and energy enclosure, clean spectrum and sums, bounded holomorphic root with spectral implications & Physical printer, damage bounds, rotations, renewal, anchored limit and transfer to the two promises\\ \addlinespace
+Ring J\newline joint core & Ordered rational tables, common net point, missing row and diagonal program for $\|V\|<1/8$ & Delayed interpreter and computable centers with both spectral implications on their tolerance balls & Finite hardware, program tests, schedule paths and visit bounds, quantum compression and spectral estimates\\
+\bottomrule\end{tabular}\caption{Each row states a conditional implication. The last two rows share one core with 152 checked targets in total.}\label{tab:lean}
 \end{table}
 
 \paragraph{The cubic implication.}
@@ -174,13 +167,23 @@ Sections~\ref{sec:planar-verifier}--\ref{sec:planar-histogram}.
 \input{chain-programs}
 \input{field-programs}
 
+\Needspace{16\baselineskip}\subsection{The radius and the ring calculations}\label{sec:new-programs}
+The following programs use Python~3.13 and its standard library. Run each in its indicated directory with \texttt{python -I -B} followed by its filename. Each writes a JSON record with the same stem and suffix \texttt{.run.json}.
+
+\paragraph{Cubic radius.}
+In \texttt{anc/radius} run \texttt{certify.py}, then \texttt{verify.py}. The former evaluates the rotation and the first increment through two derivatives, then bounds the finite sums of Sections~\ref{rad:s493}--\ref{rad:s665}. It uses outward integer intervals with denominator $10^{150}$, integer square roots and the exponential series through degree 99 after reduction to absolute argument at most $1/2$. One unit in the last place covers the remainder. An exponential below $e^{-400}$ can be enclosed by zero and that same unit. Bin 10 enters twice in the cell sums to cover the remaining bins. The comparisons precede rounding for display. The first bracket bound is below $1.2\cdot10^{-14}$ and the two final weights exceed $1.073$ and $1.08$.
+
+The second calculation uses 88-digit decimal arithmetic, iteration, centered differences in the logarithmic radius, explicit moment sums and logarithmic comparisons. It also follows individual axial moves. The proof uses the outward intervals and analytic tail bounds. The decimal calculation checks their scale.
+
+\paragraph{Rings.}
+In \texttt{anc/rings}, \texttt{layout.py} compares two descriptions of 62 finite division graphs. The tested graphs with $L\ge4t$ are connected. The program \texttt{strip.py} compares literal addresses with arithmetic progressions. For the overlapping cells $[0,14)$ and $[13,27)$ at unit spacing, five strip steps increase the minimum span in the test to seven. The program \texttt{cover.py} compares endpoint pairing with tracking tagged intervals on $131072$ exhaustive and $500$ seeded random histories.
+
+The program \texttt{codes.py} compares enumeration and binary elimination for the distance-three base code, including $256$ transversal pairs, $256$ transform entries and $64$ cubic pairs. Finally, \texttt{signal.py} compares eigenvector recursion with the tridiagonal determinant for $36$ signed excursions. The leading orders and coefficients agree exactly. These examples test finite instances. The conditional results of Appendix~\ref{sec:additions-lean} use the estimates of Parts~\ref{part:radius} and~\ref{part:rings} for arbitrary lengths.
+
 \section{Relation to the released cubic result}\label{sec:released}
 Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:D} give the open-cube,
 planar edge-band and impurity results of the cubic paper
 \cite[Theorems~A, B and~D]{gapv3}. The proofs of those results are
 included here. The companion paper treats random disorder.
 
-Theorems A, B and D retain the letters of the cubic paper \cite{gapv3}.
-Theorem C is the earlier cubic disorder result \cite[Theorem~C]{gapv3},
-and the letter E belonged to the dimension-90 disorder theorem of versions 2.0.0 and 2.1.0 of the cubic paper,
-which is now Theorem~A of the companion paper \cite[Theorem~A]{gapdisorder}.
+The letter C refers to the earlier cubic disorder result \cite[Theorem~C]{gapv3}. The letter E denoted the dimension-90 disorder result of earlier versions of this paper, now \cite[Theorem~A]{gapdisorder}.
