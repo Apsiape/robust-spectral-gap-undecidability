@@ -1,6 +1,6 @@
 # Spectral-gap undecidability does not require fine-tuning
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 6.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 6.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24853342) (all versions). Version 6.0.0 [DOI 10.5281/zenodo.25118381](https://doi.org/10.5281/zenodo.25118381).
 
 *Robustness to shared and local perturbations, with and without boundaries*
 
