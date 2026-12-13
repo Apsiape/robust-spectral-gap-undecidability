@@ -2,7 +2,7 @@
   "title": "Undecidability of the spectral gap under local errors",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "7.0.0",
+  "version": "7.0.1",
   "creators": [
     {
       "name": "Douglas, Seth",
@@ -23,10 +23,10 @@
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
-  "notes": "Preprint. Version 7.0.0. Text and documentation are licensed under CC BY 4.0. Code is available under MIT or Apache-2.0. This focused 110-page paper asks whether one algorithm can separate gapped from strongly gapless inputs when the local errors are fixed across inputs and sizes. The algorithm may depend on the errors, even when their entries are noncomputable. Theorem A allows arbitrary site-dependent Hermitian errors on overlapping 3×3×3 blocks of open cubes grown from a fixed corner. The relative radius is at least 2^-64. No counterterms are needed. Theorem B covers every uniform Hermitian two-site shift of norm below one on nearest-neighbour rings at all sufficiently large lengths. A computable reindexing extends the radius from 1/8 to the open unit ball. Four limit results explain why the gapped set varies within every open subball, why generic undecidability needs a continuum of limiting tables and how arbitrarily small computable shifts that vary with size can permit a separator. Two dependency maps connect the proofs to their formal assumptions. The revision gives the site dimensions, clarifies station spacing and interpolation on cubes, and specifies the placement of protected copies, the interpreter and the finite-spectrum error bound on rings. The other constructions and the fragility results remain in the 319-page version 6.0.0 (10.5281/zenodo.25118381).",
+  "notes": "Version 7.0.1 credits the 19 November 2026 Open Quantum Problems review for the finite-grid rounding argument for input-dependent errors (limits section). Text and documentation are licensed under CC BY 4.0. Code is available under MIT or Apache-2.0.",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/Apsiape/robust-spectral-gap-undecidability/tree/v7.0.0",
+      "identifier": "https://github.com/Apsiape/robust-spectral-gap-undecidability/tree/v7.0.1",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
@@ -86,5 +86,5 @@
       "scheme": "doi"
     }
   ],
-  "publication_date": "2026-12-12"
+  "publication_date": "2026-12-13"
 }

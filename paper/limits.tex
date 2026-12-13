@@ -35,6 +35,8 @@ If $n,m$ were in the two opposite fixed sets, the identity would force the same 
 \end{proof}
 
 \paragraph{If each index has its own error.}
+The \href{https://github.com/jpbruneton/open_quantum_problems/blob/e88919f84482a08e5010e223048a7148b7696d0b/docs/reviews/2026-11-19-proposal-selection.md#L46}{19 November 2026 review} by Open Quantum Problems and its \href{https://github.com/jpbruneton/open_quantum_problems/blob/e88919f84482a08e5010e223048a7148b7696d0b/app/data/proposals.js#L210-L214}{proposal PU1} observed that input-dependent errors allow rounding a bounded computable family to a finite rational grid at any fixed positive tolerance. Theorems~A and~B keep the errors fixed across inputs and sizes.
+
 For any prescribed $r>0$ choose a finite open net of rational Hermitian tables $D_j$ with covering radius less than $r$. Search for a center within that radius of $h(n)$ and use the constant shift $D_j-h(n)$ at this index. The resulting sequence is exactly that of $D_j$ at every size. The assignment of errors is uniformly computable, and the finitely many clean labels can again be hard-coded. Even this spatially uniform freedom suffices to decide all labels.
 
 Cubitt, P\'erez-Garc\'ia and Wolf discuss arbitrarily many transitions under small changes of a parameter \cite[arXiv version, Discussion]{cpw15}. Bausch et al.\ discuss stability of the encoded phase \cite[Section~IX]{bclpg}. Here a finite cover forces some answer to change at every scale. The choice of input matters in this argument. In the noisy automaton of \cite[Theorem~E]{robust} the input selects a readout distance in one system. The weak-field erasure result for fixed positional two-site Gibbs events in \cite[Theorem~B and Corollary~5.4]{erasure} allows all interaction ranges.
