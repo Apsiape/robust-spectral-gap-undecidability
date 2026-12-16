@@ -150,7 +150,7 @@ At a free edge use the underlying cell grammar and allow juxtaposition only of t
 
 Reserve at least ten data-free sweeps between acquisition and data processing. Pad each complete check with at least \(U^{10}\) data-free complete sweeps before testing, with enough passes before any output is exposed. Unweighted paths are used. A terminal check is on the terminal head, even when a distant part of a path is absent.
 
-\paragraph{Logical operations}\label{ring:s163}
+\paragraph{Logical operations.}\label{ring:s163}
 
 We use protected checking circuits in the sense of \cite[\S\S5.3 and~9]{archive}. We specify the privacy property here and prove it in Section~\ref{ring:s204}. For any fixed constant \(s\) use a fixed-depth concatenated Steane packet with distance greater than \(3s\), with implementations of logical reversible classical gates and Hadamards private on \(s\) qubits at every intermediate elementary time, as in the simulatable-code construction of Grilo, Slofstra and Yuen \cite[Theorem~6 and Section~5, arXiv version]{gsy}. Privacy means that on the code with initialized resources every operator on those qubits has scalar compression, by polarization.
 
@@ -158,7 +158,9 @@ Completed operations leave only data-independent resources. A fixed additional c
 
 First accumulate violations of the packet generators and spare zeros into a reversible counter without wrap. Extract and unextract each syndrome about its increment. For a packet valid on both sides of a matrix element, an unfinished controlled Pauli string can be replaced by its complementary suffix up to phase and stabilizer. At depth \(a\), distance \(d=3^a\), generators can be taken of weight at most \(4\cdot3^{a-1}\) by using minimum-weight logical Pauli representatives in the inner code. Two copies of a prefix on the two sides cancel modulo signs or leave a single prefix, reducible to weight at most \(2d/3\).
 
-Including \(s\) extra errors still gives scalar compression. The entire syndrome counter can therefore be exposed during this part, including with arbitrary initial syndromes on other packets. On failure skip all data operations. \par\noindent\textbf{Clean copies of the flag.}\phantomsection\label{ring:flags}
+Including \(s\) extra errors still gives scalar compression. The entire syndrome counter can therefore be exposed during this part, including with arbitrary initial syndromes on other packets. On failure skip all data operations.
+
+\paragraph{Clean copies of the flag.}\label{ring:flags}
 The ordinary spares may be dirty on a failure. Create two extra parked qubit slots in zero by the isometric birth rule, with a check on each orthogonal complement. The classical clock determines their presence. Let \(r\) be the fixed insertion width of \S\ref{ring:D}. Choose \(n_0\) so that \(b_n>8(w+10s+10r+200)\) at every operating level, where \(w\) is the strip width of \S\ref{ring:s195}. In the first participating cell starting at \(x\), park the two fresh factors at the ordinary slots of indices \(\lfloor b_n/4\rfloor\) and \(\lfloor b_n/2\rfloor\), measured from \(x\). Copy the syndrome success bit into both. Their separation on the coordinate line is at least \((b_n/4-1)u_n>r u_n\). Neither slot moves before the copies are released. Leave at least ten full data-free traversals between parking and controlled processing and between processing and release. Throughout processing the gates and the steps used to align nearby times act as the identity on both parked factors. An insertion on \(r u_n\) consecutive coordinates therefore leaves at least one copy untouched. Its inner product between the failed and executing branches is zero. On withdrawal undo both copies. Beyond the successful conditional passage both values are known and can be deleted with the corresponding complement checks. Put noncommuting special steps on separate padded traversals. This costs a constant alphabet factor. Packet tests report failure as a penalty. Other tests on failed participants do nothing. The empty sweeps and parking operations have a fixed itinerary independent of the bits.
 
 On success use encoded circuits. Test format of each register, skip the logical operation on a format failure, and make the packet test also report its own format violation. While the bits are encoded these controls use only reversible classical and quantum gates, with no measurement. For a legal format a too-close check measures precisely the indicated occupation product. Before other operations, including redivision, require absence of too-close pairs within the participating cells. In operator language this condition is a product of complements of upper close-pair tests there.
@@ -169,7 +171,7 @@ All upper moves preserve spacing violations and are performed with the original 
 \]
 with \(P\) replaced by the guarded check where applicable. Decode only the answer. The terminal check pulls back exactly to that projection and preserves the initialized space, as does its adjoint. Tests for an empty window, or for a particular spacing between successive occupied sites, use the bounded list including offsets, never a scan of \(U\) quantum bits.
 
-\paragraph{Joining the two divisions}\label{ring:s175}
+\paragraph{Joining the two divisions.}\label{ring:s175}
 
 A redivision is a pair of paths joined by one edge. Each path first acquires its own cells as above. On failed syndrome, format, or separation the arm terminates without entering the joining part. For precision the following is a way of making the junction with no nonlocal classical update.
 
@@ -188,7 +190,7 @@ Flip the side \textbf{only at the head} at the join, using as the last passed la
 
 All transfers at and after the successful cleanup identify the \emph{same} encoded list isometrically on both sides. There is no extra record of which division was entered. A complementary tape orthogonal to this initialized image cannot escape from one arm to a valid start at the other end. Indeed the entire transmitted images coincide at the join, and each elementary projection preserves the initialized image in path coordinates. This observation is needed for arbitrary errors on the live heads.
 
-\paragraph{Size and uniform indexing}\label{ring:s186}
+\paragraph{Size and uniform indexing.}\label{ring:s186}
 
 A verifier needs access to the local rules of the next level. For the corresponding self-reference in tiling systems see Durand, Romashchenko and Shen \cite[Sections~2 and~3]{fixedtiles}. Here we also need access to single gates within a polynomial time bound. Use one fixed deterministic program for the classical local predicate, edge mate and elementary gate index, with \textbf{its program text as an extra input}. In a verifier of that predicate use a bounded-time universal classical computation with this text supplied as both code and text argument. In answer to a query for one gate of that verifier, return the corresponding gate of a regular unrolling of the universal computation, \emph{without running the computation being unrolled}. The initialization bits of that unrolling use the text argument. At all levels set the text argument to the fixed program's actual finite text. This is the stored-program convention of \cite[\S5]{archive}. We give bounds for choosing the exponents.
 
@@ -299,7 +301,7 @@ Fix a refresh block and the exterior record \(E\), including all crossing tiles.
 \[
                   \frac{1}{2|\Omega|\,|F_E|}.
 \]
-The intermediate elementary moves may change \(E\). For example, a chooser on the first strip slot to the right of a free delimiter can block a change from one length-\(2t\) cell to two length-\(t\) cells immediately to its left. Both divisions are compatible with that chooser. To realize the change we must briefly withdraw it, as shown on page~\pageref{ring:split-sketch}.
+The intermediate elementary moves may change \(E\). For example, a chooser on the first strip slot to the right of a free delimiter can block a change from one length-\(2t\) cell to two length-\(t\) cells immediately to its left. Both divisions are compatible with that chooser. To realize the change we must briefly withdraw it, as \hyperref[ring:split-sketch]{sketched below}.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \phantomsection\label{ring:split-sketch}
@@ -347,7 +349,6 @@ The bound on the number of steps also holds in a patch containing one of the sav
 For each such \(E\) save the missing local data, including neighboring decorations, and one reverse filling in \(F_E\) with the unused left of \(a\) and right of \(b\). Interchange the roles of the two fillings in the margin rule to obtain the reverse bridge of length at least \(t\). Restore the original exterior in this record. Near an end use the unprocessed source or target and save the bounded differences. Outside the patch the forward edge exhibits the complementary pieces, so these records recover the ordered pair. At most \({\rm poly}(U)|F_E|\) pairs for this \(E\) use the edge.
 
 Cancel \(|F_E|\) against its own conditional normalization before summing over exteriors. Cauchy--Schwarz along the path costs another polynomial, giving total load at most \({\rm poly}(U)/|\Omega|\). Thus the actual schedule form has gap at least \(1/P\) after increasing the polynomial. The static coupling used only conditional sampling and remains valid. Motion preserves the absolute upper data at every step, including during exterior withdrawals. Expanding in an orthonormal basis proves the same variance estimate for vectors.
-
 \end{proof}
 \subsubsection{Transferring the quantum tests}\label{ring:s250}
 
@@ -784,4 +785,4 @@ Fix $\|V\|<1$. Choose a positive rational $s<1-\|V\|$, then a rational Hermitian
 Positive scaling preserves both promises at the same lengths. A separator after adding $V$, composed with this map, would separate the original family after adding $(V-D)/s$. The latter shift has norm below $1/8$.
 \end{proof}
 
-The missing row excludes the separator provided by this lemma. The choices of $s,D$ in the last proof can depend on the one fixed $V$, since the contradiction requires only the existence of the resulting program. Within the radius-$1/8$ argument the required precision varies with $j$. There we had to use the whole finite list at each level. These two uses of the common shift establish Theorem~\ref{thm:ring} on the full open unit ball.\hfill$\square$
+The missing row excludes the separator provided by this lemma. The choices of $s,D$ in the last proof can depend on the one fixed $V$, since the contradiction requires only the existence of the resulting program. Within the radius-$1/8$ argument the required precision varies with $j$. There we had to use the whole finite list at each level. These two uses of the common shift establish Theorem~\ref{thm:ring} on the full open unit ball.\qed

@@ -2,7 +2,7 @@
   "title": "Undecidability of the spectral gap under local errors",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "7.0.1",
+  "version": "7.1.0",
   "creators": [
     {
       "name": "Douglas, Seth",
@@ -23,10 +23,10 @@
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
-  "notes": "Version 7.0.1 credits the 19 November 2026 Open Quantum Problems review for the finite-grid rounding argument for input-dependent errors (limits section). Text and documentation are licensed under CC BY 4.0. Code is available under MIT or Apache-2.0.",
+  "notes": "Version 7.1.0 cites the repaired form of the two-dimensional construction of Cubitt, Pérez-García and Wolf (doi:10.5281/zenodo.25230106). Text and documentation are licensed under CC BY 4.0. Code is available under MIT or Apache-2.0.",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/Apsiape/robust-spectral-gap-undecidability/tree/v7.0.1",
+      "identifier": "https://github.com/Apsiape/robust-spectral-gap-undecidability/tree/v7.1.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
@@ -84,7 +84,12 @@
       "identifier": "10.1007/978-3-031-89857-0_11",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25230106",
+      "relation": "cites",
+      "scheme": "doi"
     }
   ],
-  "publication_date": "2026-12-13"
+  "publication_date": "2026-12-15"
 }

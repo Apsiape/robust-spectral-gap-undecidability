@@ -1,7 +1,7 @@
 \clearpage
 \section{What the formal proofs assume and establish}\label{sec:lean}
 
-The \href{https://github.com/Apsiape/robust-spectral-gap-undecidability/tree/v6.0.0/paper/anc/additions-lean}{public Lean project} is archived with \cite[Appendix~A.4]{archive} and at the \href{https://doi.org/10.5281/zenodo.24853342}{concept DOI}. The versioned archive supplies the unmodified project under \texttt{paper/anc/additions-lean}. Its I corresponds to Theorem~\ref{thm:radius} here and its J to the radius-\(1/8\) step of Theorem~\ref{thm:ring}. The archived concordance identifies the formal premises. The unit-ball extension in Lemma~\ref{cor:ring-unit} and the four propositions of Section~\ref{sec:limits} lie outside the formal development. Neither implication assumes that the separate open-chain Python program agrees with its word machine on packed columns, which remains an open question \cite[Appendix~A.2]{archive}.
+The \href{https://github.com/Apsiape/robust-spectral-gap-undecidability/tree/v6.0.0/paper/anc/additions-lean}{public Lean project} is archived with \cite[Appendix~A.4]{archive} and at the \href{https://doi.org/10.5281/zenodo.24853342}{concept DOI}. The versioned archive supplies the unmodified project under \texttt{paper/anc/additions-lean}. Its Theorem~I corresponds to Theorem~\ref{thm:radius} here and its Theorem~J to the radius-\(1/8\) step of Theorem~\ref{thm:ring}. The archived concordance identifies the formal premises. The unit-ball extension in Lemma~\ref{cor:ring-unit} and the four propositions of Section~\ref{sec:limits} lie outside the formal development. Neither implication assumes that the separate open-chain Python program agrees with its word machine on packed columns, which remains an open question \cite[Appendix~A.2]{archive}.
 
 \input{additions-lean}
 
@@ -11,7 +11,7 @@ Use a disposable copy of \texttt{paper/anc/additions-lean} from version 6.0.0 on
 \begin{verbatim}
 set -e
 ref=8fd2de8d049c353e0ab38fb75c9a580a9b30c26b3cb5489fcd91c25da96fd386
-printf '%s  SOURCE.sha256\n' "$ref" | sha256sum -c -
+printf '%s\040\040SOURCE.sha256\n' "$ref" | sha256sum -c -
 cp SOURCE.sha256 SOURCE.distributed
 sha256sum -c SOURCE.distributed
 chmod +x scripts/gated-bwrap.sh

@@ -3,7 +3,7 @@
 \foreach \y/\desc in {2.1/{three cells},0/{four cells}}{
 \draw[thick] (0,\y)--(18,\y);
 \foreach \x in {0,...,17}{\fill[black!50] (\x+.5,\y) circle (1.3pt);}
-\draw[->] (18,\y) to[out=30,in=150,looseness=.36] (0,\y);
+\draw[->] (18,\y+.24) .. controls (16.9,\y+.69) and (1.1,\y+.69) .. (0,\y+.28);
 \node[right] at (18.5,\y) {\desc};
 \foreach \x in {2.5,13.5}{\fill[blue!65!black] (\x,\y) circle (3.5pt);}
 }

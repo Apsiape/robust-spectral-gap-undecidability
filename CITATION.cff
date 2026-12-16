@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: |-
   Arbitrary disorder on open cubes and uniform shifts on nearest-neighbour rings
-  Version 7.0.1 credits the 19 November 2026 Open Quantum Problems review for the finite-grid rounding argument for input-dependent errors (limits section). Text and documentation are licensed under CC BY 4.0. Code is available under MIT or Apache-2.0.
+  Version 7.1.0 cites the repaired form of the two-dimensional construction of Cubitt, Pérez-García and Wolf (doi:10.5281/zenodo.25230106). Text and documentation are licensed under CC BY 4.0. Code is available under MIT or Apache-2.0.
 title: "Undecidability of the spectral gap under local errors"
-version: 7.0.1
+version: 7.1.0
 doi: "10.5281/zenodo.24853342"
-date-released: '2026-12-13'
+date-released: '2026-12-15'
 license: CC-BY-4.0
 authors:
   - family-names: Douglas
